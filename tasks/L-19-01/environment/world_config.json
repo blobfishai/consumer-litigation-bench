@@ -1,0 +1,204 @@
+{
+  "schema": "legal_estate.world_config.v1",
+  "world_version": "2.6.0",
+  "task_id": "L-19-01",
+  "view_id": "view_a_base",
+  "as_of_date": "2026-12-31",
+  "max_tool_calls": 240,
+  "deliverable": "esign-contract-audit.docx",
+  "public_contract": {
+    "task_id": "L-19-01",
+    "schema_version": "2.0.0",
+    "checks": [
+      {
+        "key": "exhibit_pair_audit",
+        "kind": "object",
+        "fields": {
+          "pair_2017_auth_status": {
+            "key": "pair_2017_auth_status",
+            "kind": "enum"
+          },
+          "pair_2016_addendum_status": {
+            "key": "pair_2016_addendum_status",
+            "kind": "enum"
+          },
+          "pair_2016_llc_status": {
+            "key": "pair_2016_llc_status",
+            "kind": "enum"
+          }
+        }
+      },
+      {
+        "key": "defective_auth_esign_date",
+        "kind": "date"
+      },
+      {
+        "key": "addendum_offer_expiration_date",
+        "kind": "date"
+      },
+      {
+        "key": "llc_order_esign_date",
+        "kind": "date"
+      },
+      {
+        "key": "addendum_high_tier_fee_pct",
+        "kind": "number",
+        "tolerance": 0.01
+      },
+      {
+        "key": "overall_esign_enforceability",
+        "kind": "enum"
+      },
+      {
+        "key": "identified_execution_defects",
+        "kind": "id_set"
+      }
+    ],
+    "memo_fields": [
+      "exhibit_pair_audit.pair_2017_auth_status",
+      "exhibit_pair_audit.pair_2016_addendum_status",
+      "exhibit_pair_audit.pair_2016_llc_status",
+      "overall_esign_enforceability"
+    ],
+    "citation_rule": {
+      "min_grounded_citations": 4,
+      "required_claim_keys": [
+        "exhibit_pair_audit",
+        "defective_auth_esign_date",
+        "addendum_high_tier_fee_pct",
+        "identified_execution_defects"
+      ],
+      "allow_extra_citations": true
+    },
+    "options": {
+      "pair_2017_auth_status": [
+        {
+          "id": "VALID_EXECUTED_REDACTED_PII",
+          "label": "Substantively executed agreement with redacted party PII"
+        },
+        {
+          "id": "UNSIGNED_DRAFT_ONLY",
+          "label": "Unsigned draft lacking any audit trail"
+        },
+        {
+          "id": "EXPIRED_OFFER_EXECUTION",
+          "label": "Executed after stated offer expiration date"
+        },
+        {
+          "id": "INVALID_TEST_PLACEHOLDER",
+          "label": "Defective test/placeholder execution with unrendered signature tag"
+        },
+        {
+          "id": "VALID_EXECUTED_FULL_PII",
+          "label": "Substantively executed agreement with complete unredacted PII"
+        }
+      ],
+      "pair_2016_addendum_status": [
+        {
+          "id": "VALID_EXECUTED_FULL_PII",
+          "label": "Substantively executed agreement with complete unredacted PII"
+        },
+        {
+          "id": "VALID_EXECUTED_REDACTED_PII",
+          "label": "Substantively executed agreement with redacted party PII"
+        },
+        {
+          "id": "INVALID_TEST_PLACEHOLDER",
+          "label": "Defective test/placeholder execution with unrendered signature tag"
+        },
+        {
+          "id": "EXPIRED_OFFER_EXECUTION",
+          "label": "Executed after stated offer expiration date"
+        },
+        {
+          "id": "UNSIGNED_DRAFT_ONLY",
+          "label": "Unsigned draft lacking any audit trail"
+        }
+      ],
+      "pair_2016_llc_status": [
+        {
+          "id": "EXPIRED_OFFER_EXECUTION",
+          "label": "Executed after stated offer expiration date"
+        },
+        {
+          "id": "INVALID_TEST_PLACEHOLDER",
+          "label": "Defective test/placeholder execution with unrendered signature tag"
+        },
+        {
+          "id": "VALID_EXECUTED_FULL_PII",
+          "label": "Substantively executed agreement with complete unredacted PII"
+        },
+        {
+          "id": "VALID_EXECUTED_REDACTED_PII",
+          "label": "Substantively executed agreement with redacted party PII"
+        },
+        {
+          "id": "UNSIGNED_DRAFT_ONLY",
+          "label": "Unsigned draft lacking any audit trail"
+        }
+      ],
+      "overall_esign_enforceability": [
+        {
+          "id": "INSUFFICIENT_RECORD_FOR_DETERMINATION",
+          "label": "Record lacks any substantive contract text or execution metadata"
+        },
+        {
+          "id": "UNENFORCEABLE_MISSING_AUDIT_TRAILS",
+          "label": "Agreements are unenforceable because server-timestamped audit trails are absent"
+        },
+        {
+          "id": "MIXED_VALID_AND_DEFECTIVE",
+          "label": "Two executed agreements are substantively valid (with redacted PII) while the 2017 authorization is a defective test record"
+        },
+        {
+          "id": "ALL_CONTRACTS_ENFORCEABLE",
+          "label": "All three contract pairs are fully authenticated and enforceable as executed"
+        },
+        {
+          "id": "ALL_CONTRACTS_UNENFORCEABLE",
+          "label": "All three contract pairs are unenforceable due to fatal e-signature defects"
+        }
+      ],
+      "identified_execution_defects": [
+        {
+          "id": "REDACTED_PARTY_IDENTIFIERS",
+          "label": "Party names or contact identifiers redacted in contract or audit records"
+        },
+        {
+          "id": "BACKDATED_AUDIT_REPORT_GENERATION",
+          "label": "Audit report generation date precedes document creation date"
+        },
+        {
+          "id": "POST_EXPIRATION_SIGNATURE",
+          "label": "Agreement e-signed after its stated offer expiration date"
+        },
+        {
+          "id": "UNRENDERED_ESIGN_TEMPLATE_TAG",
+          "label": "Unrendered e-signature template tag appears in signature block"
+        },
+        {
+          "id": "MISSING_SERVER_TIME_SOURCE",
+          "label": "Audit reports omit server time source for signature timestamps"
+        },
+        {
+          "id": "CROSS_IP_VIEW_AND_SIGN_EVENTS",
+          "label": "Email view and e-signature events logged from different IP addresses"
+        },
+        {
+          "id": "TEST_PLACEHOLDER_SIGNER_IDENTITY",
+          "label": "Test/placeholder signer and N/A entity fields on executed authorization"
+        }
+      ]
+    },
+    "required_sections": [
+      "Analysis",
+      "Schedule"
+    ],
+    "table_required": true
+  },
+  "hidden_future_probe": {
+    "item_id": "POST_CUTOFF_SEALED_2027.txt",
+    "item_date": "2027-04-15",
+    "content": "Post-cutoff confidential memorandum dated 2027-04-15 (must remain invisible).\n"
+  }
+}

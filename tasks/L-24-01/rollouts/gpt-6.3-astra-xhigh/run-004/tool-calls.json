@@ -1,0 +1,796 @@
+[
+  {
+    "seq": 1,
+    "tool": "world_info",
+    "arguments": {},
+    "ok": true,
+    "error": null,
+    "output_sha256": "a1659732d7425d4a310c2abb7e7ec167b9858b59b0a45e9ef1c8da42d378a59b"
+  },
+  {
+    "seq": 2,
+    "tool": "documents_list",
+    "arguments": {},
+    "ok": true,
+    "error": null,
+    "output_sha256": "21b4c184ac02234445c1684f3e4630216ca18dd126068c7b95faea511b5f7739"
+  },
+  {
+    "seq": 3,
+    "tool": "sheets_list",
+    "arguments": {},
+    "ok": true,
+    "error": null,
+    "output_sha256": "abb56fb1932af586fa1ad3685c10787e31a303c1c21d62010a4bee8d5ce84755"
+  },
+  {
+    "seq": 4,
+    "tool": "mail_list",
+    "arguments": {},
+    "ok": true,
+    "error": null,
+    "output_sha256": "e9371222f87302b61e356e5e189921eeecd0164af1bd16ccdb8e44c09df465e0"
+  },
+  {
+    "seq": 5,
+    "tool": "docket_list",
+    "arguments": {},
+    "ok": true,
+    "error": null,
+    "output_sha256": "e9371222f87302b61e356e5e189921eeecd0164af1bd16ccdb8e44c09df465e0"
+  },
+  {
+    "seq": 6,
+    "tool": "registry_list",
+    "arguments": {},
+    "ok": true,
+    "error": null,
+    "output_sha256": "e9371222f87302b61e356e5e189921eeecd0164af1bd16ccdb8e44c09df465e0"
+  },
+  {
+    "seq": 7,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_01_structured.csv",
+      "limit": 6
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "9bf55524004a1a37875bb9c4f43d126fc368232317d3b84bcd30071bb14d1823"
+  },
+  {
+    "seq": 8,
+    "tool": "documents_read",
+    "arguments": {
+      "item_id": "EX_02_record.pdf",
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "3a8f6624aa78e7d6b54773e8416ee821efa2cfd5828f869fec91789520c44017"
+  },
+  {
+    "seq": 9,
+    "tool": "documents_read",
+    "arguments": {
+      "item_id": "EX_03_transcript.txt",
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "07ff7d282d9ed7527a006d7a31dcf999b089fffe7055492d7d8610ea0d5972dc"
+  },
+  {
+    "seq": 10,
+    "tool": "documents_read",
+    "arguments": {
+      "item_id": "EX_04_transcript.txt",
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "5ffd1e1c74ceab7c110c12ca76386ab63543d985c080cd57e51ca0a78912345b"
+  },
+  {
+    "seq": 11,
+    "tool": "documents_read",
+    "arguments": {
+      "item_id": "EX_05_record.pdf",
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "48da9fb09a4ecef777b5f13410aa6ee1c83c1eb1d98f8b1292adbfe1eb73eb56"
+  },
+  {
+    "seq": 12,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "file": "EX_01_structured.csv",
+      "sql": "SELECT * FROM data LIMIT 4",
+      "limit": 200
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "52af09cdce8709fddffedff6f764b5a68115d9b35fd9335fdf547c9335ada66c"
+  },
+  {
+    "seq": 13,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "file": "EX_01_structured.csv",
+      "sql": "SELECT COUNT(*) AS rows_n, COUNT(DISTINCT InvoiceNumber) AS invoices, countif(nullif(trim(InvoiceNumber),'') IS NULL) AS missingnum, count(distinct InvoiceID) as ids, min(InvoiceID) first_id, string_agg(distinct \"Type\",', ') types, string_agg(distinct CreditNotes,', ') credit_list, countif(CreditNotes='List') n_list, COUNT(DISTINCT _BATCH_ID_) AS batches, string_agg(distinct _BATCH_ID_,', ') batch_vals, MIN(DateString::TIMESTAMP) first_date, MAX(DateString::TIMESTAMP) latest_date, COUNT(DateString::TIMESTAMP) n_dates FROM data",
+      "limit": 200
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "9615ebbc219c7c33a6eb8f0ba5bdf0c162ff7b92374e60e8333b78fc2282cba0"
+  },
+  {
+    "seq": 14,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "file": "EX_01_structured.csv",
+      "sql": "SELECT Status_1,Status, COUNT(*) AS n, COUNT(DISTINCT InvoiceNumber) AS invoices FROM data GROUP BY ALL ORDER BY 1,2",
+      "limit": 200
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "dc075fa2bb46bada6b39bebb3df631542c02d426fafac14ac1981767b1768983"
+  },
+  {
+    "seq": 15,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "file": "EX_01_structured.csv",
+      "sql": "WITH by_inv AS (SELECT InvoiceNumber,count(*) n, count(distinct \"InvoiceID\") \"InvoiceID\",count(distinct \"Type\") \"Type\",count(distinct \"Status_1\") \"Status_1\",count(distinct \"Status\") \"Status\",count(distinct \"Reason\") \"Reason\",count(distinct \"Party-355D.NewStatus\") \"Party-355D.NewStatus\",count(distinct \"Party-355D.OldStatus\") \"Party-355D.OldStatus\",count(distinct \"DateString\") \"DateString\",count(distinct \"DueDateString\") \"DueDateString\",count(distinct \"FullyPaidOnDate\") \"FullyPaidOnDate\",count(distinct \"SubTotal\") \"SubTotal\",count(distinct \"TotalTax\") \"TotalTax\",count(distinct \"Total\") \"Total\",count(distinct \"AmountDue\") \"AmountDue\",count(distinct \"AmountPaid\") \"AmountPaid\",count(distinct \"AmountCredited\") \"AmountCredited\",count(distinct \"CreditNotes\") \"CreditNotes\",count(distinct \"_BATCH_ID_\") \"_BATCH_ID_\" FROM data GROUP BY InvoiceNumber) SELECT n, count(*) as invoices,countif(\"InvoiceID\">1) \"InvoiceID\",countif(\"Type\">1) \"Type\",countif(\"Status_1\">1) \"Status_1\",countif(\"Status\">1) \"Status\",countif(\"Reason\">1) \"Reason\",countif(\"Party-355D.NewStatus\">1) \"Party-355D.NewStatus\",countif(\"Party-355D.OldStatus\">1) \"Party-355D.OldStatus\",countif(\"DateString\">1) \"DateString\",countif(\"DueDateString\">1) \"DueDateString\",countif(\"FullyPaidOnDate\">1) \"FullyPaidOnDate\",countif(\"SubTotal\">1) \"SubTotal\",countif(\"TotalTax\">1) \"TotalTax\",countif(\"Total\">1) \"Total\",countif(\"AmountDue\">1) \"AmountDue\",countif(\"AmountPaid\">1) \"AmountPaid\",countif(\"AmountCredited\">1) \"AmountCredited\",countif(\"CreditNotes\">1) \"CreditNotes\",countif(\"_BATCH_ID_\">1) \"_BATCH_ID_\" FROM by_inv GROUP BY n ORDER BY n",
+      "limit": 200
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "4466a6144b6c2b0dd6cc016c5f73a3156a34939a0b6af9839bda83d454a7595e"
+  },
+  {
+    "seq": 16,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "file": "EX_01_structured.csv",
+      "sql": "SELECT count(\"SubTotal\"::DECIMAL(20,5)) \"count_SubTotal\",min(\"SubTotal\"::DECIMAL(20,5)) \"min_SubTotal\",max(\"SubTotal\"::DECIMAL(20,5)) \"max_SubTotal\",sum(\"SubTotal\"::DECIMAL(20,5)) \"sum_SubTotal\",count(\"TotalTax\"::DECIMAL(20,5)) \"count_TotalTax\",min(\"TotalTax\"::DECIMAL(20,5)) \"min_TotalTax\",max(\"TotalTax\"::DECIMAL(20,5)) \"max_TotalTax\",sum(\"TotalTax\"::DECIMAL(20,5)) \"sum_TotalTax\",count(\"Total\"::DECIMAL(20,5)) \"count_Total\",min(\"Total\"::DECIMAL(20,5)) \"min_Total\",max(\"Total\"::DECIMAL(20,5)) \"max_Total\",sum(\"Total\"::DECIMAL(20,5)) \"sum_Total\",count(\"AmountPaid\"::DECIMAL(20,5)) \"count_AmountPaid\",min(\"AmountPaid\"::DECIMAL(20,5)) \"min_AmountPaid\",max(\"AmountPaid\"::DECIMAL(20,5)) \"max_AmountPaid\",sum(\"AmountPaid\"::DECIMAL(20,5)) \"sum_AmountPaid\",count(\"AmountDue\"::DECIMAL(20,5)) \"count_AmountDue\",min(\"AmountDue\"::DECIMAL(20,5)) \"min_AmountDue\",max(\"AmountDue\"::DECIMAL(20,5)) \"max_AmountDue\",sum(\"AmountDue\"::DECIMAL(20,5)) \"sum_AmountDue\",count(\"AmountCredited\"::DECIMAL(20,5)) \"count_AmountCredited\",min(\"AmountCredited\"::DECIMAL(20,5)) \"min_AmountCredited\",max(\"AmountCredited\"::DECIMAL(20,5)) \"max_AmountCredited\",sum(\"AmountCredited\"::DECIMAL(20,5)) \"sum_AmountCredited\",count(\"Party-4E03_LineAmount\"::DECIMAL(20,5)) \"count_Party-4E03_LineAmount\",min(\"Party-4E03_LineAmount\"::DECIMAL(20,5)) \"min_Party-4E03_LineAmount\",max(\"Party-4E03_LineAmount\"::DECIMAL(20,5)) \"max_Party-4E03_LineAmount\",sum(\"Party-4E03_LineAmount\"::DECIMAL(20,5)) \"sum_Party-4E03_LineAmount\" FROM data",
+      "limit": 200
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "5fa0bb914fba62aa990249f51ebb5b3af030f1b3bc84b6c1fff87deca0a8aaf9"
+  },
+  {
+    "seq": 17,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "file": "EX_01_structured.csv",
+      "sql": "WITH base AS (\nSELECT row_number() OVER ()+1 AS rn, InvoiceNumber num, Status_1 xero, Status crm, Reason, _BATCH_ID_ batch, DateString::TIMESTAMP AS dt, FullyPaidOnDate AS paid_date, Total::DECIMAL(18,4) AS billed, AmountPaid::DECIMAL(18,4) AS paid, AmountDue::DECIMAL(18,4) AS due, AmountCredited::DECIMAL(18,4) AS cred, \"Party-4E03_LineAmount\"::DECIMAL(18,4) AS line_amt FROM data),\ninv AS (\nSELECT num,xero,crm,Reason,batch,dt,paid_date,billed,paid,due,cred, count(*) n, min(rn) AS r, list(rn ORDER BY rn) AS rownos, sum(line_amt) AS lines FROM base GROUP BY ALL)\nSELECT count(*) invs,sum(n) rows_n, sum(billed) billed, sum(paid) paid, sum(due) due, sum(cred) credited, SUM(n*paid) raw_paid, sum((n-1)*paid) overstmt, COUNTIF(billed<>paid+due+cred) diff, SUM(abs(billed-paid-due-cred)) absdiff, countif(n>1) multi, countif(xero='PAID' AND paid=0) paid_zero, countif(xero='AUTHORISED' and paid>0 and paid<billed) auth_partial, countif(xero='AUTHORISED' AND crm='Paid In Full') auth_wrong, countif(nullif(trim(batch),'') IS NULL) unbatched, max(dt)::DATE last_dt, countif(cred>0) credited_n, countif(lines=billed) line_complete, countif(cred>0 and paid>0) cash_and_cred FROM inv",
+      "limit": 200
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "ee853c71c7204887d66a9de708cbab240be3f92967f96411d2da2947f44abb78"
+  },
+  {
+    "seq": 18,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "file": "EX_01_structured.csv",
+      "sql": "WITH base AS (\nSELECT row_number() OVER ()+1 AS rn, InvoiceNumber num, Status_1 xero, Status crm, Reason, _BATCH_ID_ batch, DateString::TIMESTAMP AS dt, FullyPaidOnDate AS paid_date, Total::DECIMAL(18,4) AS billed, AmountPaid::DECIMAL(18,4) AS paid, AmountDue::DECIMAL(18,4) AS due, AmountCredited::DECIMAL(18,4) AS cred, \"Party-4E03_LineAmount\"::DECIMAL(18,4) AS line_amt FROM data),\ninv AS (\nSELECT num,xero,crm,Reason,batch,dt,paid_date,billed,paid,due,cred, count(*) n, min(rn) AS r, list(rn ORDER BY rn) AS rownos, sum(line_amt) AS lines FROM base GROUP BY ALL)\nSELECT xero, (paid>0) AS pos_paid, (cred>0) AS has_cred, COUNT(*) invoices, sum(n) rows_n, sum(billed) billed, sum(paid) paid, sum(due) due, sum(cred) cred_amt, countif(cred>0) with_credit, countif(paid>0) got_cash, countif(due>0) open_n, countif(trim(paid_date)<>'') paid_date_n FROM inv GROUP BY ALL order by 1,2",
+      "limit": 200
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "f8ed1c084e8752eb1df7d8314f6df4343e4af1a69d50d360b1f3fa4a73c631b9"
+  },
+  {
+    "seq": 19,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "file": "EX_01_structured.csv",
+      "sql": "WITH base AS (\nSELECT row_number() OVER ()+1 AS rn, InvoiceNumber num, Status_1 xero, Status crm, Reason, _BATCH_ID_ batch, DateString::TIMESTAMP AS dt, FullyPaidOnDate AS paid_date, Total::DECIMAL(18,4) AS billed, AmountPaid::DECIMAL(18,4) AS paid, AmountDue::DECIMAL(18,4) AS due, AmountCredited::DECIMAL(18,4) AS cred, \"Party-4E03_LineAmount\"::DECIMAL(18,4) AS line_amt FROM data),\ninv AS (\nSELECT num,xero,crm,Reason,batch,dt,paid_date,billed,paid,due,cred, count(*) n, min(rn) AS r, list(rn ORDER BY rn) AS rownos, sum(line_amt) AS lines FROM base GROUP BY ALL)\nSELECT batch,xero, COUNT(*) invoices, sum(n) rows_n, sum(billed) billed, sum(paid) paid, sum(due) due, sum(cred) cred_amt, countif(cred>0) with_credit, countif(paid>0) got_cash, countif(due>0) open_n, countif(trim(paid_date)<>'') paid_date_n FROM inv GROUP BY ALL order by 1,2",
+      "limit": 200
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "27c9451c410e1923bb02c169adc2ab9ac8b2094f77d7af08f93c91acc3180b1f"
+  },
+  {
+    "seq": 20,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "file": "EX_01_structured.csv",
+      "sql": "WITH base AS (\nSELECT row_number() OVER ()+1 AS rn, InvoiceNumber num, Status_1 xero, Status crm, Reason, _BATCH_ID_ batch, DateString::TIMESTAMP AS dt, FullyPaidOnDate AS paid_date, Total::DECIMAL(18,4) AS billed, AmountPaid::DECIMAL(18,4) AS paid, AmountDue::DECIMAL(18,4) AS due, AmountCredited::DECIMAL(18,4) AS cred, \"Party-4E03_LineAmount\"::DECIMAL(18,4) AS line_amt FROM data),\ninv AS (\nSELECT num,xero,crm,Reason,batch,dt,paid_date,billed,paid,due,cred, count(*) n, min(rn) AS r, list(rn ORDER BY rn) AS rownos, sum(line_amt) AS lines FROM base GROUP BY ALL)\nSELECT xero,crm, COUNT(*) invoices, sum(n) rows_n, sum(billed) billed, sum(paid) paid, sum(due) due, sum(cred) cred_amt, countif(cred>0) with_credit, countif(paid>0) got_cash, countif(due>0) open_n, countif(trim(paid_date)<>'') paid_date_n FROM inv GROUP BY ALL order by 1,2",
+      "limit": 200
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "5fe985a336768022c978eeb15c453add610101199135f6599e3487b47037aaab"
+  },
+  {
+    "seq": 21,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "file": "EX_01_structured.csv",
+      "sql": "WITH base AS (\nSELECT row_number() OVER ()+1 AS rn, InvoiceNumber num, Status_1 xero, Status crm, Reason, _BATCH_ID_ batch, DateString::TIMESTAMP AS dt, FullyPaidOnDate AS paid_date, Total::DECIMAL(18,4) AS billed, AmountPaid::DECIMAL(18,4) AS paid, AmountDue::DECIMAL(18,4) AS due, AmountCredited::DECIMAL(18,4) AS cred, \"Party-4E03_LineAmount\"::DECIMAL(18,4) AS line_amt FROM data),\ninv AS (\nSELECT num,xero,crm,Reason,batch,dt,paid_date,billed,paid,due,cred, count(*) n, min(rn) AS r, list(rn ORDER BY rn) AS rownos, sum(line_amt) AS lines FROM base GROUP BY ALL)\nSELECT n, COUNT(*) invoices, sum(n) rows_n, sum(billed) billed, sum(paid) paid, sum(due) due, sum(cred) cred_amt, countif(cred>0) with_credit, countif(paid>0) got_cash, countif(due>0) open_n, countif(trim(paid_date)<>'') paid_date_n FROM inv GROUP BY ALL order by 1,2",
+      "limit": 200
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "dd3bd9fd3b3510bc1c965fe0005832069e2c9b094f81e86a67cfffd10be7218b"
+  },
+  {
+    "seq": 22,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "file": "EX_01_structured.csv",
+      "sql": "WITH base AS (\nSELECT row_number() OVER ()+1 AS rn, InvoiceNumber num, Status_1 xero, Status crm, Reason, _BATCH_ID_ batch, DateString::TIMESTAMP AS dt, FullyPaidOnDate AS paid_date, Total::DECIMAL(18,4) AS billed, AmountPaid::DECIMAL(18,4) AS paid, AmountDue::DECIMAL(18,4) AS due, AmountCredited::DECIMAL(18,4) AS cred, \"Party-4E03_LineAmount\"::DECIMAL(18,4) AS line_amt FROM data),\ninv AS (\nSELECT num,xero,crm,Reason,batch,dt,paid_date,billed,paid,due,cred, count(*) n, min(rn) AS r, list(rn ORDER BY rn) AS rownos, sum(line_amt) AS lines FROM base GROUP BY ALL)\nSELECT batch,cred>0 AS has_cred, COUNT(*) invoices, sum(n) rows_n, sum(billed) billed, sum(paid) paid, sum(due) due, sum(cred) cred_amt, countif(cred>0) with_credit, countif(paid>0) got_cash, countif(due>0) open_n, countif(trim(paid_date)<>'') paid_date_n FROM inv GROUP BY ALL order by 1,2",
+      "limit": 200
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "608021c65a99ea55c8eea4766804ef8612e0ebe77802b51661818c8eb54b5d19"
+  },
+  {
+    "seq": 23,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "file": "EX_01_structured.csv",
+      "sql": "WITH base AS (\nSELECT row_number() OVER ()+1 AS rn, InvoiceNumber num, Status_1 xero, Status crm, Reason, _BATCH_ID_ batch, DateString::TIMESTAMP AS dt, FullyPaidOnDate AS paid_date, Total::DECIMAL(18,4) AS billed, AmountPaid::DECIMAL(18,4) AS paid, AmountDue::DECIMAL(18,4) AS due, AmountCredited::DECIMAL(18,4) AS cred, \"Party-4E03_LineAmount\"::DECIMAL(18,4) AS line_amt FROM data),\ninv AS (\nSELECT num,xero,crm,Reason,batch,dt,paid_date,billed,paid,due,cred, count(*) n, min(rn) AS r, list(rn ORDER BY rn) AS rownos, sum(line_amt) AS lines FROM base GROUP BY ALL)\nSELECT xero, COUNT(*) invoices, sum(n) rows_n, sum(billed) billed, sum(paid) paid, sum(due) due, sum(cred) cred_amt, countif(cred>0) with_credit, countif(paid>0) got_cash, countif(due>0) open_n, countif(trim(paid_date)<>'') paid_date_n FROM inv GROUP BY ALL order by 1,2",
+      "limit": 200
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "3a5f9c63a7ad93e6fb17aa91009b958038df544cce8863cb7100782dcf16582d"
+  },
+  {
+    "seq": 24,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "file": "EX_01_structured.csv",
+      "sql": "WITH base AS (\nSELECT row_number() OVER ()+1 AS rn, InvoiceNumber num, Status_1 xero, Status crm, Reason, _BATCH_ID_ batch, DateString::TIMESTAMP AS dt, FullyPaidOnDate AS paid_date, Total::DECIMAL(18,4) AS billed, AmountPaid::DECIMAL(18,4) AS paid, AmountDue::DECIMAL(18,4) AS due, AmountCredited::DECIMAL(18,4) AS cred, \"Party-4E03_LineAmount\"::DECIMAL(18,4) AS line_amt FROM data),\ninv AS (\nSELECT num,xero,crm,Reason,batch,dt,paid_date,billed,paid,due,cred, count(*) n, min(rn) AS r, list(rn ORDER BY rn) AS rownos, sum(line_amt) AS lines FROM base GROUP BY ALL)\nSELECT batch, COUNT(*) invoices, sum(n) rows_n, sum(billed) billed, sum(paid) paid, sum(due) due, sum(cred) cred_amt, countif(cred>0) with_credit, countif(paid>0) got_cash, countif(due>0) open_n, countif(trim(paid_date)<>'') paid_date_n FROM inv GROUP BY ALL order by 1,2",
+      "limit": 200
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "171e08e6d4d271c095568816ef8d3d8851f239f5c3de962c8190521a5b0f20c7"
+  },
+  {
+    "seq": 25,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "file": "EX_01_structured.csv",
+      "sql": "WITH base AS (\nSELECT row_number() OVER ()+1 AS rn, InvoiceNumber num, Status_1 xero, Status crm, Reason, _BATCH_ID_ batch, DateString::TIMESTAMP AS dt, FullyPaidOnDate AS paid_date, Total::DECIMAL(18,4) AS billed, AmountPaid::DECIMAL(18,4) AS paid, AmountDue::DECIMAL(18,4) AS due, AmountCredited::DECIMAL(18,4) AS cred, \"Party-4E03_LineAmount\"::DECIMAL(18,4) AS line_amt FROM data),\ninv AS (\nSELECT num,xero,crm,Reason,batch,dt,paid_date,billed,paid,due,cred, count(*) n, min(rn) AS r, list(rn ORDER BY rn) AS rownos, sum(line_amt) AS lines FROM base GROUP BY ALL)\nSELECT cred>0 AS has_credit, COUNT(*) invoices, sum(n) rows_n, sum(billed) billed, sum(paid) paid, sum(due) due, sum(cred) cred_amt, countif(cred>0) with_credit, countif(paid>0) got_cash, countif(due>0) open_n, countif(trim(paid_date)<>'') paid_date_n FROM inv GROUP BY ALL order by 1,2",
+      "limit": 200
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "2a5123bf13c796450c992c7b03325b505d1fd9902d3d0d3961622a880a3b1c1d"
+  },
+  {
+    "seq": 26,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "file": "EX_01_structured.csv",
+      "sql": "WITH base AS (\nSELECT row_number() OVER ()+1 AS rn, InvoiceNumber num, Status_1 xero, Status crm, Reason, _BATCH_ID_ batch, DateString::TIMESTAMP AS dt, FullyPaidOnDate AS paid_date, Total::DECIMAL(18,4) AS billed, AmountPaid::DECIMAL(18,4) AS paid, AmountDue::DECIMAL(18,4) AS due, AmountCredited::DECIMAL(18,4) AS cred, \"Party-4E03_LineAmount\"::DECIMAL(18,4) AS line_amt FROM data),\ninv AS (\nSELECT num,xero,crm,Reason,batch,dt,paid_date,billed,paid,due,cred, count(*) n, min(rn) AS r, list(rn ORDER BY rn) AS rownos, sum(line_amt) AS lines FROM base GROUP BY ALL)\nSELECT crm, COUNT(*) invoices, sum(n) rows_n, sum(billed) billed, sum(paid) paid, sum(due) due, sum(cred) cred_amt, countif(cred>0) with_credit, countif(paid>0) got_cash, countif(due>0) open_n, countif(trim(paid_date)<>'') paid_date_n FROM inv GROUP BY ALL order by 1,2",
+      "limit": 200
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "1cad11a1908b4fa9dd3fd406b40498ab753f08ae33031488790a241e9048c1ba"
+  },
+  {
+    "seq": 27,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "file": "EX_01_structured.csv",
+      "sql": "WITH base AS (\nSELECT row_number() OVER ()+1 AS rn, InvoiceNumber num, Status_1 xero, Status crm, Reason, _BATCH_ID_ batch, DateString::TIMESTAMP AS dt, FullyPaidOnDate AS paid_date, Total::DECIMAL(18,4) AS billed, AmountPaid::DECIMAL(18,4) AS paid, AmountDue::DECIMAL(18,4) AS due, AmountCredited::DECIMAL(18,4) AS cred, \"Party-4E03_LineAmount\"::DECIMAL(18,4) AS line_amt FROM data),\ninv AS (\nSELECT num,xero,crm,Reason,batch,dt,paid_date,billed,paid,due,cred, count(*) n, min(rn) AS r, list(rn ORDER BY rn) AS rownos, sum(line_amt) AS lines FROM base GROUP BY ALL)\nSELECT xero, paid>0 AS payment, COUNT(*) invoices, sum(n) rows_n, sum(billed) billed, sum(paid) paid, sum(due) due, sum(cred) cred_amt, countif(cred>0) with_credit, countif(paid>0) got_cash, countif(due>0) open_n, countif(trim(paid_date)<>'') paid_date_n FROM inv GROUP BY ALL order by 1,2",
+      "limit": 200
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "b2957f614a274a4906425a008c30aa2b4dcbf8479a62ba8345e91bcf606ee3ac"
+  },
+  {
+    "seq": 28,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "file": "EX_01_structured.csv",
+      "sql": "WITH base AS (\nSELECT row_number() OVER ()+1 AS rn, InvoiceNumber num, Status_1 xero, Status crm, Reason, _BATCH_ID_ batch, DateString::TIMESTAMP AS dt, FullyPaidOnDate AS paid_date, Total::DECIMAL(18,4) AS billed, AmountPaid::DECIMAL(18,4) AS paid, AmountDue::DECIMAL(18,4) AS due, AmountCredited::DECIMAL(18,4) AS cred, \"Party-4E03_LineAmount\"::DECIMAL(18,4) AS line_amt FROM data),\ninv AS (\nSELECT num,xero,crm,Reason,batch,dt,paid_date,billed,paid,due,cred, count(*) n, min(rn) AS r, list(rn ORDER BY rn) AS rownos, sum(line_amt) AS lines FROM base GROUP BY ALL)\nSELECT rownos,num,xero,crm,Reason,batch,dt,billed,paid,due,cred FROM inv WHERE (xero='AUTHORISED' AND crm='Paid In Full') OR (xero='PAID' AND paid=0) OR n>3 OR dt=(select max(dt) from inv) OR (crm IN ('Dead Opportunity','Cancellation Request')) OR (xero='AUTHORISED' AND paid>0 AND cred>0) ORDER BY r",
+      "limit": 200
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "9f6aa06bd571f0a0b3f80a1e71aa2498db0f4d139bb772f7816b18f240096c85"
+  },
+  {
+    "seq": 29,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_01_structured.csv",
+      "offset": 117,
+      "limit": 9
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "4d99d36df598f87fa7c236d5a738e9ab773cf539c13dd8239a3bdf552fd8d7c7"
+  },
+  {
+    "seq": 30,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_01_structured.csv",
+      "offset": 179,
+      "limit": 1
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "b884346276420ff5b5300e04d5fee4921716a9aca66b7b49c2c555a85144b276"
+  },
+  {
+    "seq": 31,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_01_structured.csv",
+      "offset": 255,
+      "limit": 1
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "35e38062a02aff6f99a2910e5d260947e58d099a9c65666bdaa162cb2208b791"
+  },
+  {
+    "seq": 32,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_01_structured.csv",
+      "offset": 266,
+      "limit": 4
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "2c4ac09043f48f25acf0bae642064d84f70cc9aca9c86d41175e69a3c63fefc5"
+  },
+  {
+    "seq": 33,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_01_structured.csv",
+      "offset": 440,
+      "limit": 1
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "97de87f4943b2e6ab4cd3118b21e099c218f30e5054568863e7653152c6c7923"
+  },
+  {
+    "seq": 34,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_01_structured.csv",
+      "offset": 667,
+      "limit": 1
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "be1962f2879a3501ca5d0040836660f1f27013393fc4f8b09aed2e826d90340a"
+  },
+  {
+    "seq": 35,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_01_structured.csv",
+      "offset": 674,
+      "limit": 3
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "5b5525a628e9e3d586c15e69ef4ff63108cb63789e0b470dd2c16e4f2641fe22"
+  },
+  {
+    "seq": 36,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_01_structured.csv",
+      "offset": 789,
+      "limit": 1
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "481394c916c3121da1de00f4985b49f074c40335d06bacdd418f73f26b20d3cd"
+  },
+  {
+    "seq": 37,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_01_structured.csv",
+      "offset": 918,
+      "limit": 4
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "f4986ee9a553b28105eddd76a8c4d81f8389ff106e16fcac0820147fc3368584"
+  },
+  {
+    "seq": 38,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "file": "EX_01_structured.csv",
+      "sql": "SELECT \"Status\", \"Reason\", \"Party-355D.NewStatus\" AS new_status, \"Party-355D.OldStatus\" AS old_status, count(distinct InvoiceNumber) inv_n, count(distinct InvoiceNumber) filter(where AmountCredited::decimal(18,2)>0) cred_n FROM data GROUP BY ALL ORDER BY inv_n DESC",
+      "limit": 200
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "957e744317fa93d1e2cf1c212a6fc05d7217f9383d04d124b6b6dc5a4969b4a5"
+  },
+  {
+    "seq": 39,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "file": "EX_01_structured.csv",
+      "sql": "WITH ranked AS (SELECT InvoiceNumber, CAST(Total AS DECIMAL(18,2)) AS billed, CAST(AmountPaid AS DECIMAL(18,2)) AS paid, CAST(AmountDue AS DECIMAL(18,2)) AS due, CAST(AmountCredited AS DECIMAL(18,2)) AS cr, Status_1 AS xero, Status AS crm, _BATCH_ID_ AS batch, cast(DateString AS DATE) AS dt, row_number() over (partition by InvoiceNumber order by \"Party-4E03_LineAmount\"::DECIMAL(18,2) desc) AS rnk, count(*) OVER (partition by InvoiceNumber) AS n FROM data) SELECT COUNT(*) AS unique_invoice_count, sum(billed) AS deduplicated_total_billed_usd, sum(paid) AS deduplicated_amount_paid_usd, sum(due) AS deduplicated_amount_due_usd, sum(cr) AS deduplicated_amount_credited_usd, countif(n>1) AS multi_row_duplicate_invoice_count, countif(xero='PAID' AND paid=0) AS paid_status_zero_cash_invoice_count, countif(xero='AUTHORISED' AND paid>0 AND due>0) AS authorised_partial_cash_invoice_count, countif(xero='AUTHORISED' AND crm='Paid In Full' AND due>0) AS authorised_mislabeled_paid_in_full_count, countif(batch='') AS unbatched_unique_invoice_count, (SELECT sum(paid) FROM ranked WHERE rnk>1) AS naive_row_sum_paid_overstatement_usd, max(dt) AS latest_invoice_date FROM ranked WHERE rnk=1",
+      "limit": 200
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "e8e18d00b4dc2220c3556d105bbb558beae76f3f32a2593ba0a73148e3c305d1"
+  },
+  {
+    "seq": 40,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "file": "EX_01_structured.csv",
+      "sql": "WITH base AS (\nSELECT row_number() OVER ()+1 AS rn, InvoiceNumber num, Status_1 xero, Status crm, Reason, _BATCH_ID_ batch, DateString::TIMESTAMP AS dt, FullyPaidOnDate AS paid_date, Total::DECIMAL(18,4) AS billed, AmountPaid::DECIMAL(18,4) AS paid, AmountDue::DECIMAL(18,4) AS due, AmountCredited::DECIMAL(18,4) AS cred, \"Party-4E03_LineAmount\"::DECIMAL(18,4) AS line_amt FROM data),\ninv AS (\nSELECT num,xero,crm,Reason,batch,dt,paid_date,billed,paid,due,cred, count(*) n, min(rn) AS r, list(rn ORDER BY rn) AS rownos, sum(line_amt) AS lines FROM base GROUP BY ALL)\nSELECT countif((crm='')<>(batch='')) AS mismatch_blank, countif(num like '[%') AS ID_placeholders, countif(cred=595) AS credit595, countif(xero='AUTHORISED' and paid=0 and crm='Paid In Full') AS wrong_with_no_cash, COUNTIF(dt::DATE='2025-02-12') AS latest_n, sum(billed-due) AS closed_portion, sum(billed-cred) AS net_billed, sum(paid-cred) AS second_subtraction, sum(case when xero='PAID' then billed else 0 end)-sum(paid) AS paid_status_billed_vs_paid, countif(paid>0) AS recorded_payment_n, countif(billed<=0 or paid<0 or due<0 or cred<0) bad_amounts,sum(billed) filter(WHERE crm='Paid In Full' and xero='AUTHORISED' and paid=0) AS wrong_unpaid, countif(n>1 and cred>0) AS multi_credited FROM inv",
+      "limit": 200
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "9505a1eb28130df86c5fb13cc84385bbd7ba8fd53f0a14f8ccf0b4472ae0a955"
+  },
+  {
+    "seq": 41,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "file": "EX_01_structured.csv",
+      "sql": "SELECT count(*) AS negative_line_rows, count(distinct InvoiceNumber) invs, countif(AmountCredited::decimal(18,2)>0) cred_n, countif(SubTotal::decimal(18,2)<0) neg_subtotal FROM data WHERE \"Party-4E03_LineAmount\"::decimal(18,2)<0",
+      "limit": 200
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "3ddb17d74fff51da6eada1ad5cc8b0196905753c04d965d7ece15eb36984bd5c"
+  },
+  {
+    "seq": 42,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "file": "EX_01_structured.csv",
+      "sql": "WITH base AS (\nSELECT row_number() OVER ()+1 AS rn, InvoiceNumber num, Status_1 xero, Status crm, Reason, _BATCH_ID_ batch, DateString::TIMESTAMP AS dt, FullyPaidOnDate AS paid_date, Total::DECIMAL(18,4) AS billed, AmountPaid::DECIMAL(18,4) AS paid, AmountDue::DECIMAL(18,4) AS due, AmountCredited::DECIMAL(18,4) AS cred, \"Party-4E03_LineAmount\"::DECIMAL(18,4) AS line_amt FROM data),\ninv AS (\nSELECT num,xero,crm,Reason,batch,dt,paid_date,billed,paid,due,cred, count(*) n, min(rn) AS r, list(rn ORDER BY rn) AS rownos, sum(line_amt) AS lines FROM base GROUP BY ALL)\nSELECT rn,num,billed,paid,due,cred,line_amt FROM base WHERE line_amt<0 ORDER BY rn limit 5",
+      "limit": 200
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "1b7cdc86dc773ca39759d9b123f263985bffee04d5c97d9280a5373d5a8a702b"
+  },
+  {
+    "seq": 43,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "file": "EX_01_structured.csv",
+      "sql": "WITH base AS (\nSELECT row_number() OVER ()+1 AS rn, InvoiceNumber num, Status_1 xero, Status crm, Reason, _BATCH_ID_ batch, DateString::TIMESTAMP AS dt, FullyPaidOnDate AS paid_date, Total::DECIMAL(18,4) AS billed, AmountPaid::DECIMAL(18,4) AS paid, AmountDue::DECIMAL(18,4) AS due, AmountCredited::DECIMAL(18,4) AS cred, \"Party-4E03_LineAmount\"::DECIMAL(18,4) AS line_amt FROM data),\ninv AS (\nSELECT num,xero,crm,Reason,batch,dt,paid_date,billed,paid,due,cred, count(*) n, min(rn) AS r, list(rn ORDER BY rn) AS rownos, sum(line_amt) AS lines FROM base GROUP BY ALL)\nSELECT rownos,num,paid FROM inv WHERE num like '[%' order by r",
+      "limit": 200
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "4ced407f6d0bae219508bb4f6147682ab0b7bddd8c9991dd26c6fd04486e7018"
+  },
+  {
+    "seq": 44,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_01_structured.csv",
+      "locator": "row:10",
+      "limit": 1
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "c5d5c2d93455c0c38fb6b49fa249927681f906c088304870d5cc74b6eb829b9a"
+  },
+  {
+    "seq": 45,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_01_structured.csv",
+      "locator": "row:26",
+      "limit": 1
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "5f9dc8c840e7330c60ac7f515d4330244c28706a084077ab745ed3b9c9867b1c"
+  },
+  {
+    "seq": 46,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_01_structured.csv",
+      "locator": "row:510",
+      "limit": 1
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "8b1eade794558eafe42ad4d7063e8946ca0f8adce618a208abb0dd63b91edbad"
+  },
+  {
+    "seq": 47,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_01_structured.csv",
+      "locator": "row:979",
+      "limit": 1
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "e6ff6c95ed26fa1fe0aff7e7a6498dae50fb925707e712fbaa4623fa0929952a"
+  },
+  {
+    "seq": 48,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_01_structured.csv",
+      "locator": "row:1127",
+      "limit": 1
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "69c6976357c856ef43dd21ea4b1afb739da3679e08d1e50b8d54c79c0dded22a"
+  },
+  {
+    "seq": 49,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "file": "EX_01_structured.csv",
+      "sql": "WITH base AS (\nSELECT row_number() OVER ()+1 AS rn, InvoiceNumber num, Status_1 xero, Status crm, Reason, _BATCH_ID_ batch, DateString::TIMESTAMP AS dt, FullyPaidOnDate AS paid_date, Total::DECIMAL(18,4) AS billed, AmountPaid::DECIMAL(18,4) AS paid, AmountDue::DECIMAL(18,4) AS due, AmountCredited::DECIMAL(18,4) AS cred, \"Party-4E03_LineAmount\"::DECIMAL(18,4) AS line_amt FROM data),\ninv AS (\nSELECT num,xero,crm,Reason,batch,dt,paid_date,billed,paid,due,cred, count(*) n, min(rn) AS r, list(rn ORDER BY rn) AS rownos, sum(line_amt) AS lines FROM base GROUP BY ALL)\nSELECT rownos,dt,num FROM inv WHERE dt=(SELECT min(dt) FROM inv)",
+      "limit": 200
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "3fcc9c2cc5aee2c0f73d71e7778ef55f9289b2cb74a58a3a7c1fce9433299158"
+  },
+  {
+    "seq": 50,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_01_structured.csv",
+      "locator": "row:328"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "36893dabb2647bee3a398a552e557d96f2d5c0ef55ca68f11dfb8d171bab1e59"
+  },
+  {
+    "seq": 51,
+    "tool": "submit_final",
+    "arguments": {
+      "verdict": {
+        "task_id": "L-24-01",
+        "schema_version": "2.0.0",
+        "overall_status": "MIXED",
+        "findings": {
+          "deduplicated_ledger_reconciliation": {
+            "unique_invoice_count": 1060,
+            "deduplicated_total_billed_usd": 6547769.83,
+            "deduplicated_amount_paid_usd": 6066134.77,
+            "deduplicated_amount_due_usd": 336426.03,
+            "deduplicated_amount_credited_usd": 145209.03
+          },
+          "anomaly_and_cohort_audit": {
+            "multi_row_duplicate_invoice_count": 126,
+            "paid_status_zero_cash_invoice_count": 5,
+            "authorised_partial_cash_invoice_count": 26,
+            "authorised_mislabeled_paid_in_full_count": 13,
+            "unbatched_unique_invoice_count": 327
+          },
+          "naive_row_sum_paid_overstatement_usd": 1043193.72,
+          "latest_invoice_date": "2025-02-12",
+          "credit_note_offset_accounting_treatment": "CREDITS_SEPARATED_UNEXPANDED_LIST",
+          "companion_exhibit_audit_disposition": "FEE_MECHANICS_WITHOUT_BANK_TIEOUT",
+          "populated_crm_status_values_in_csv": [
+            "PAID_IN_FULL",
+            "ACCOUNTS_RECEIVABLE",
+            "DEAD_OPPORTUNITY",
+            "CANCELLATION_REQUEST"
+          ]
+        },
+        "citations": [
+          {
+            "claim_key": "deduplicated_ledger_reconciliation",
+            "file": "EX_01_structured.csv",
+            "locator": "row:1",
+            "quote": "InvoiceNumber | InvoiceID | Type | Status_1 | Status | Reason | Party-355D.NewStatus | Party-355D.OldStatus | DateString | DueDateString | FullyPaidOnDate | SubTotal | TotalTax | Total | AmountDue | AmountPaid | AmountCredited | CreditNotes | Party-4E03_LineAmount | _BATCH_ID_"
+          },
+          {
+            "claim_key": "deduplicated_ledger_reconciliation",
+            "file": "EX_01_structured.csv",
+            "locator": "row:118",
+            "quote": "INV-1537 | [REDACTED-ENVELOPE] | ACCREC | AUTHORISED |  |  |  |  | 2016-10-04 17:00:00 | 2016-10-11 17:00:00 |  | 2625 | 0 | 2625 | 975 | 1250 | 400 | List | 280 |"
+          },
+          {
+            "claim_key": "deduplicated_ledger_reconciliation",
+            "file": "EX_01_structured.csv",
+            "locator": "row:122",
+            "quote": "INV-1537 | [REDACTED-ENVELOPE] | ACCREC | AUTHORISED |  |  |  |  | 2016-10-04 17:00:00 | 2016-10-11 17:00:00 |  | 2625 | 0 | 2625 | 975 | 1250 | 400 | List | 225 |"
+          },
+          {
+            "claim_key": "anomaly_and_cohort_audit",
+            "file": "EX_01_structured.csv",
+            "locator": "row:790",
+            "quote": "INV-15354 | [REDACTED-ENVELOPE] | ACCREC | PAID | Paid In Full | Paid in Full | C-AR-Paid in Full |  | 2020-07-19 17:00:00 | 2020-07-23 17:00:00 | 2020-10-16 05:00:00 | 3483.5 | 0 | 3483.5 | 0 | 0 | 3483.5 | List | 1798.5 | 1133"
+          },
+          {
+            "claim_key": "anomaly_and_cohort_audit",
+            "file": "EX_01_structured.csv",
+            "locator": "row:668",
+            "quote": "INV00034203 | [REDACTED-ENVELOPE] | ACCREC | AUTHORISED | Paid In Full | Paid in Full | C-AR-Paid in Full |  | 2024-06-06 17:00:00 | 2024-06-10 17:00:00 |  | 8507.55 | 0 | 8507.55 | 2527.55 | 2000 | 3980 | List | 795 | 1133"
+          },
+          {
+            "claim_key": "anomaly_and_cohort_audit",
+            "file": "EX_01_structured.csv",
+            "locator": "row:267",
+            "quote": "INV-24970 | [REDACTED-ENVELOPE] | ACCREC | AUTHORISED | Paid In Full | Paid in Full | C-AR-Paid in Full |  | 2023-06-11 17:00:00 | 2023-06-15 17:00:00 |  | 1485 | 0 | 1485 | 1485 | 0 | 0 | List | 595 | 1133"
+          },
+          {
+            "claim_key": "anomaly_and_cohort_audit",
+            "file": "EX_01_structured.csv",
+            "locator": "row:256",
+            "quote": "INV-9879 | [REDACTED-ENVELOPE] | ACCREC | PAID |  |  |  |  | 2019-02-17 16:00:00 | 2019-02-21 16:00:00 | 2020-06-02 05:00:00 | 1615.9 | 0 | 1615.9 | 0 | 0 | 1615.9 | List | 899.25 |"
+          },
+          {
+            "claim_key": "credit_note_offset_accounting_treatment",
+            "file": "EX_01_structured.csv",
+            "locator": "row:919",
+            "quote": "INV-23429 | [REDACTED-ENVELOPE] | ACCREC | PAID | Paid In Full | Paid in Full | C-AR-Paid in Full |  | 2023-01-08 16:00:00 | 2023-01-08 16:00:00 | 2023-01-23 04:00:00 | 10372.2 | 0 | 10372.2 | 0 | 9777.2 | 595 | List | 2047.95 | 1133"
+          },
+          {
+            "claim_key": "credit_note_offset_accounting_treatment",
+            "file": "EX_01_structured.csv",
+            "locator": "row:26",
+            "quote": "INV-23262 | [REDACTED-ENVELOPE] | ACCREC | PAID | Accounts Recievable | Invoiced | AR-IW-Pending Card Approvals |  | 2022-12-18 16:00:00 | 2022-12-18 16:00:00 | 2022-12-22 04:00:00 | 4591.33 | 0 | 4591.33 | 0 | 4591.33 | 0 | List | -595 | 1133"
+          },
+          {
+            "claim_key": "credit_note_offset_accounting_treatment",
+            "file": "EX_01_structured.csv",
+            "locator": "row:126",
+            "quote": "INV-23777 | [REDACTED-ENVELOPE] | ACCREC | AUTHORISED | Accounts Recievable | Invoiced | AR-IW-Pending Card Approvals |  | 2023-02-12 16:00:00 | 2023-02-14 16:00:00 |  | 8863.71 | 0 | 8863.71 | 1190 | 5827 | 1846.71 | List | 199.8 | 1133"
+          },
+          {
+            "claim_key": "companion_exhibit_audit_disposition",
+            "file": "EX_02_record.pdf",
+            "locator": "page:18",
+            "quote": "12 within 24 to 48 They charge us a\n13 service fee of 595. We cover that cost upfront and\n14 just ask that you reimburse us on the back end which\n15 can be using the funds you receive from us at the\n16 zero percent interest. Does that make sense?"
+          },
+          {
+            "claim_key": "companion_exhibit_audit_disposition",
+            "file": "EX_02_record.pdf",
+            "locator": "page:20",
+            "quote": "14 however, have a one-time fee ranging from 2.5\n15 to 5 percent. It’s typically 3 percent. This is a\n16 fee, not an interest rate, just a one-time fee by the\n17 bank. Now, if you pay the lender --"
+          },
+          {
+            "claim_key": "companion_exhibit_audit_disposition",
+            "file": "EX_05_record.pdf",
+            "locator": "page:11",
+            "quote": "20 Grant: So what we do for our new business clients, like\n21 yourself, is help them obtain funding by acquiring\n22 unsecured credit cards that have line of credit\n23 capability. So unlike a traditional credit card, with"
+          },
+          {
+            "claim_key": "companion_exhibit_audit_disposition",
+            "file": "EX_02_record.pdf",
+            "locator": "page:14",
+            "quote": "20 right, but, um, what type of personal\n21 guarantees are gonna be\n22 Hatton: Um, there’s no personal guarantee other than you and\n23 your -- you and your credit. I mean, you’re\n24 leveraging your personal credit as a brand-new"
+          },
+          {
+            "claim_key": "companion_exhibit_audit_disposition",
+            "file": "EX_05_record.pdf",
+            "locator": "page:14",
+            "quote": "16 Grant: Okay. So in order to verify your identity, you\n17 authorize to access your credit report\n18 for prequalification purposes only. Please confirm\n19 your authorization to access your credit report for\n20 prequalification purposes by saying “I approve” now.\n21 Yeah. I approve."
+          },
+          {
+            "claim_key": "companion_exhibit_audit_disposition",
+            "file": "EX_03_transcript.txt",
+            "locator": "line:1",
+            "quote": "Redacted forensic exhibit record (EX_03_transcript)."
+          },
+          {
+            "claim_key": "companion_exhibit_audit_disposition",
+            "file": "EX_04_transcript.txt",
+            "locator": "line:1",
+            "quote": "Redacted forensic exhibit record (EX_04_transcript)."
+          },
+          {
+            "claim_key": "naive_row_sum_paid_overstatement_usd",
+            "file": "EX_01_structured.csv",
+            "locator": "row:269",
+            "quote": "INV-22227 | [REDACTED-ENVELOPE] | ACCREC | AUTHORISED | Paid In Full | Paid in Full | C-AR-Paid in Full |  | 2022-08-07 17:00:00 | 2022-08-11 17:00:00 |  | 7295.28 | 0 | 7295.28 | 595 | 6700.28 | 0 | List | 869.13 | 1133"
+          },
+          {
+            "claim_key": "naive_row_sum_paid_overstatement_usd",
+            "file": "EX_01_structured.csv",
+            "locator": "row:270",
+            "quote": "INV-22227 | [REDACTED-ENVELOPE] | ACCREC | AUTHORISED | Paid In Full | Paid in Full | C-AR-Paid in Full |  | 2022-08-07 17:00:00 | 2022-08-11 17:00:00 |  | 7295.28 | 0 | 7295.28 | 595 | 6700.28 | 0 | List | 449.55 | 1133"
+          },
+          {
+            "claim_key": "latest_invoice_date",
+            "file": "EX_01_structured.csv",
+            "locator": "row:441",
+            "quote": "INV00036082 | [REDACTED-ENVELOPE] | ACCREC | PAID | Paid In Full | Paid in Full | C-AR-Paid in Full |  | 2025-02-12 16:00:00 | 2025-02-12 16:00:00 | 2025-02-18 04:00:00 | 10626.85 | 0 | 10626.85 | 0 | 10626.85 | 0 | List | 699.3 | 1133"
+          },
+          {
+            "claim_key": "populated_crm_status_values_in_csv",
+            "file": "EX_01_structured.csv",
+            "locator": "row:6",
+            "quote": "INV-24816 | [REDACTED-ENVELOPE] | ACCREC | PAID | Accounts Recievable | Invoiced | AR-IW-Pending Card Approvals |  | 2023-05-28 17:00:00 | 2023-06-01 17:00:00 | 2023-06-05 05:00:00 | 7037.29 | 0 | 7037.29 | 0 | 7037.29 | 0 | List | 239.8 | 1133"
+          },
+          {
+            "claim_key": "populated_crm_status_values_in_csv",
+            "file": "EX_01_structured.csv",
+            "locator": "row:180",
+            "quote": "INV-11296 | [REDACTED-ENVELOPE] | ACCREC | PAID | Cancellation Request | Unresponsive | RT-VC-Unresponsive |  | 2019-06-10 17:00:00 | 2019-06-14 17:00:00 | 2019-06-12 05:00:00 | 495 | 0 | 495 | 0 | 495 | 0 | List | 495 | 1133"
+          },
+          {
+            "claim_key": "populated_crm_status_values_in_csv",
+            "file": "EX_01_structured.csv",
+            "locator": "row:677",
+            "quote": "INV-17136 | [REDACTED-ENVELOPE] | ACCREC | PAID | Dead Opportunity | Cancelation | DO-RT-Client Not Saved-Cancelled Invoice Collected |  | 2021-03-04 16:00:00 | 2021-03-08 16:00:00 | 2021-03-05 04:00:00 | 995 | 0 | 995 | 0 | 995 | 0 | List | 995 | 1133"
+          },
+          {
+            "claim_key": "populated_crm_status_values_in_csv",
+            "file": "EX_01_structured.csv",
+            "locator": "row:120",
+            "quote": "INV-21269 | [REDACTED-ENVELOPE] | ACCREC | AUTHORISED | Paid In Full | Paid in Full | C-AR-Paid in Full |  | 2022-04-07 17:00:00 | 2022-04-07 17:00:00 |  | 8371.17 | 0 | 8371.17 | 1199 | 7172.17 | 0 | List | 1199 | 1133"
+          },
+          {
+            "claim_key": "companion_exhibit_audit_disposition",
+            "file": "EX_05_record.pdf",
+            "locator": "page:9",
+            "quote": "1 like -- what level personal guarantee do you\n2 require?\n3 Grant: Um, so that’s a great question. It really depends on\n4 which program you’re approved for. So we have\n5 multiple.\n6 Okay.\n7 Grant: So we really won’t know until we put -- put your file\n8 into underwriting. Does that make sense?"
+          },
+          {
+            "claim_key": "deduplicated_ledger_reconciliation",
+            "file": "EX_01_structured.csv",
+            "locator": "row:328",
+            "quote": "INV-0075 | [REDACTED-ENVELOPE] | ACCREC | PAID |  |  |  |  | 2015-06-10 17:00:00 | 2015-06-17 17:00:00 | 2015-06-17 05:00:00 | 3019.5 | 0 | 3019.5 | 0 | 3019.5 | 0 | List | 594 |"
+          },
+          {
+            "claim_key": "deduplicated_ledger_reconciliation",
+            "file": "EX_01_structured.csv",
+            "locator": "row:10",
+            "quote": "[ID-7948] | [REDACTED-ENVELOPE] | ACCREC | PAID | Accounts Recievable | Invoiced | AR-IW-Pending Card Approvals |  | 2019-12-25 16:00:00 | 2019-12-26 16:00:00 | 2019-12-31 04:00:00 | 7475 | 0 | 7475 | 0 | 7475 | 0 | List | 1125 | 1133"
+          },
+          {
+            "claim_key": "anomaly_and_cohort_audit",
+            "file": "EX_01_structured.csv",
+            "locator": "row:510",
+            "quote": "INV-9088 | [REDACTED-ENVELOPE] | ACCREC | PAID |  |  |  |  | 2018-12-06 16:00:00 | 2018-12-10 16:00:00 | 2019-02-22 04:00:00 | 250 | 0 | 250 | 0 | 0 | 250 | List | 250 |"
+          },
+          {
+            "claim_key": "anomaly_and_cohort_audit",
+            "file": "EX_01_structured.csv",
+            "locator": "row:979",
+            "quote": "INV-1311 | [REDACTED-ENVELOPE] | ACCREC | PAID |  |  |  |  | 2016-09-07 17:00:00 | 2016-09-14 17:00:00 | 2017-10-12 05:00:00 | 499.5 | 0 | 499.5 | 0 | 0 | 499.5 | List | 499.5 |"
+          },
+          {
+            "claim_key": "anomaly_and_cohort_audit",
+            "file": "EX_01_structured.csv",
+            "locator": "row:1127",
+            "quote": "INV-12249 | [REDACTED-ENVELOPE] | ACCREC | PAID | Paid In Full | Paid in Full | C-AR-Paid in Full |  | 2019-09-22 17:00:00 | 2019-09-26 17:00:00 | 2021-11-03 05:00:00 | 4211.28 | 0 | 4211.28 | 0 | 0 | 4211.28 | List | 919.08 | 1133"
+          }
+        ]
+      },
+      "deliverable_markdown_chars": 4226,
+      "deliverable_markdown_sha256": "8c9b4fdc79853d9da50a4f4f7e2da4b8a0610e6467989a5ae86c9d405607a9cd"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "b7e75cd8cf26f6d65a75e0b6f939ac8917146a179a44e07cf87c61ca66b11d41"
+  }
+]

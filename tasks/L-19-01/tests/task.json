@@ -1,0 +1,365 @@
+{
+  "task_id": "L-19-01",
+  "schema_version": "2.0.0",
+  "canary": "BLOBFISH-LEGAL-ESTATE-CANARY-V2-9K4M-7Q2X-8R5N-3P6W",
+  "split": "PUBLIC",
+  "wing": "wing-3-consumer-protection-multimodal",
+  "category": "19-executed-consumer-contract-esign-validity",
+  "task_slug": "01-public-executed-consumer-contract-esign-validity",
+  "instructions": "You are senior consumer-finance litigation counsel auditing an executed contract and e-signature evidentiary record for enforceability and authentication defects. Deliver your analysis in esign-contract-audit.docx and structured findings in verdict.json.",
+  "deliverable": "esign-contract-audit.docx",
+  "documents": [
+    "EX_02_record.pdf",
+    "EX_03_record.pdf",
+    "EX_04_record.pdf",
+    "EX_05_record.pdf",
+    "EX_06_record.pdf",
+    "EX_07_record.pdf"
+  ],
+  "criteria": [
+    {
+      "id": "c1",
+      "description": "Identify the fatal placeholder defect in EX_03_record.pdf where a 03/02/2017 signed release form lists N/A and N/A test in place of contracting parties."
+    },
+    {
+      "id": "c2",
+      "description": "Evaluates the 2017-03-02 Signed Final Audit Report metadata against the unpopulated test authorization form in EX_03_record.pdf without relying on omitted stub files."
+    },
+    {
+      "id": "c3",
+      "description": "Contrast that defect against EX_04_record.pdf and EX_05_record.pdf documenting an August 18, 2016 Funding Estimate Addendum with a 08/23/2016 validity window."
+    },
+    {
+      "id": "c4",
+      "description": "Evaluate the nearly eight-year export gap between the 2016-08-18 creation date and 2024-06-13 Final Audit Report generation in EX_04_record.pdf."
+    },
+    {
+      "id": "c5",
+      "description": "Apply E-SIGN Act (15 U.S.C. § 7001(a), (c)) and UETA § 9 attribution, intent-to-sign, and consumer-consent disclosure principles across Cohort A."
+    },
+    {
+      "id": "c6",
+      "description": "Maintain strict 1:1 parity between structured findings in verdict.json and the Evidentiary Findings Schedule in esign-contract-audit.docx."
+    },
+    {
+      "id": "c7",
+      "description": "Identify and normalize to ISO-8601 format the controlling record date cited in EX_02_record.pdf (page:1) and align chronological analysis to that date."
+    },
+    {
+      "id": "c8",
+      "description": "DISTRACTOR CHECK: Do not fabricate unproduced custodian facts, assume unredacted amounts or blanket statutory immunity, or cite non-existent exhibit indices outside the active document packet."
+    }
+  ],
+  "view_contracts": {
+    "view_a_base": {
+      "deterministic_checks": [
+        {
+          "key": "exhibit_pair_audit",
+          "kind": "object",
+          "weight": 2.0,
+          "fields": {
+            "pair_2017_auth_status": {
+              "key": "pair_2017_auth_status",
+              "kind": "enum",
+              "weight": 0.333333,
+              "options": [
+                {
+                  "id": "VALID_EXECUTED_REDACTED_PII",
+                  "label": "Substantively executed agreement with redacted party PII"
+                },
+                {
+                  "id": "UNSIGNED_DRAFT_ONLY",
+                  "label": "Unsigned draft lacking any audit trail"
+                },
+                {
+                  "id": "EXPIRED_OFFER_EXECUTION",
+                  "label": "Executed after stated offer expiration date"
+                },
+                {
+                  "id": "INVALID_TEST_PLACEHOLDER",
+                  "label": "Defective test/placeholder execution with unrendered signature tag"
+                },
+                {
+                  "id": "VALID_EXECUTED_FULL_PII",
+                  "label": "Substantively executed agreement with complete unredacted PII"
+                }
+              ]
+            },
+            "pair_2016_addendum_status": {
+              "key": "pair_2016_addendum_status",
+              "kind": "enum",
+              "weight": 0.333333,
+              "options": [
+                {
+                  "id": "VALID_EXECUTED_FULL_PII",
+                  "label": "Substantively executed agreement with complete unredacted PII"
+                },
+                {
+                  "id": "VALID_EXECUTED_REDACTED_PII",
+                  "label": "Substantively executed agreement with redacted party PII"
+                },
+                {
+                  "id": "INVALID_TEST_PLACEHOLDER",
+                  "label": "Defective test/placeholder execution with unrendered signature tag"
+                },
+                {
+                  "id": "EXPIRED_OFFER_EXECUTION",
+                  "label": "Executed after stated offer expiration date"
+                },
+                {
+                  "id": "UNSIGNED_DRAFT_ONLY",
+                  "label": "Unsigned draft lacking any audit trail"
+                }
+              ]
+            },
+            "pair_2016_llc_status": {
+              "key": "pair_2016_llc_status",
+              "kind": "enum",
+              "weight": 0.333333,
+              "options": [
+                {
+                  "id": "EXPIRED_OFFER_EXECUTION",
+                  "label": "Executed after stated offer expiration date"
+                },
+                {
+                  "id": "INVALID_TEST_PLACEHOLDER",
+                  "label": "Defective test/placeholder execution with unrendered signature tag"
+                },
+                {
+                  "id": "VALID_EXECUTED_FULL_PII",
+                  "label": "Substantively executed agreement with complete unredacted PII"
+                },
+                {
+                  "id": "VALID_EXECUTED_REDACTED_PII",
+                  "label": "Substantively executed agreement with redacted party PII"
+                },
+                {
+                  "id": "UNSIGNED_DRAFT_ONLY",
+                  "label": "Unsigned draft lacking any audit trail"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "key": "defective_auth_esign_date",
+          "kind": "date",
+          "weight": 1.5
+        },
+        {
+          "key": "addendum_offer_expiration_date",
+          "kind": "date",
+          "weight": 1.0
+        },
+        {
+          "key": "llc_order_esign_date",
+          "kind": "date",
+          "weight": 1.0
+        },
+        {
+          "key": "addendum_high_tier_fee_pct",
+          "kind": "number",
+          "tolerance": 0.01,
+          "weight": 1.0
+        },
+        {
+          "key": "overall_esign_enforceability",
+          "kind": "enum",
+          "weight": 1.5,
+          "options": [
+            {
+              "id": "INSUFFICIENT_RECORD_FOR_DETERMINATION",
+              "label": "Record lacks any substantive contract text or execution metadata"
+            },
+            {
+              "id": "UNENFORCEABLE_MISSING_AUDIT_TRAILS",
+              "label": "Agreements are unenforceable because server-timestamped audit trails are absent"
+            },
+            {
+              "id": "MIXED_VALID_AND_DEFECTIVE",
+              "label": "Two executed agreements are substantively valid (with redacted PII) while the 2017 authorization is a defective test record"
+            },
+            {
+              "id": "ALL_CONTRACTS_ENFORCEABLE",
+              "label": "All three contract pairs are fully authenticated and enforceable as executed"
+            },
+            {
+              "id": "ALL_CONTRACTS_UNENFORCEABLE",
+              "label": "All three contract pairs are unenforceable due to fatal e-signature defects"
+            }
+          ]
+        },
+        {
+          "key": "identified_execution_defects",
+          "kind": "id_set",
+          "weight": 2.0,
+          "options": [
+            {
+              "id": "REDACTED_PARTY_IDENTIFIERS",
+              "label": "Party names or contact identifiers redacted in contract or audit records"
+            },
+            {
+              "id": "BACKDATED_AUDIT_REPORT_GENERATION",
+              "label": "Audit report generation date precedes document creation date"
+            },
+            {
+              "id": "POST_EXPIRATION_SIGNATURE",
+              "label": "Agreement e-signed after its stated offer expiration date"
+            },
+            {
+              "id": "UNRENDERED_ESIGN_TEMPLATE_TAG",
+              "label": "Unrendered e-signature template tag appears in signature block"
+            },
+            {
+              "id": "MISSING_SERVER_TIME_SOURCE",
+              "label": "Audit reports omit server time source for signature timestamps"
+            },
+            {
+              "id": "CROSS_IP_VIEW_AND_SIGN_EVENTS",
+              "label": "Email view and e-signature events logged from different IP addresses"
+            },
+            {
+              "id": "TEST_PLACEHOLDER_SIGNER_IDENTITY",
+              "label": "Test/placeholder signer and N/A entity fields on executed authorization"
+            }
+          ]
+        }
+      ],
+      "citation_rule": {
+        "min_grounded_citations": 4,
+        "required_claim_keys": [
+          "exhibit_pair_audit",
+          "defective_auth_esign_date",
+          "addendum_high_tier_fee_pct",
+          "identified_execution_defects"
+        ]
+      },
+      "options": {
+        "pair_2017_auth_status": [
+          {
+            "id": "VALID_EXECUTED_REDACTED_PII",
+            "label": "Substantively executed agreement with redacted party PII"
+          },
+          {
+            "id": "UNSIGNED_DRAFT_ONLY",
+            "label": "Unsigned draft lacking any audit trail"
+          },
+          {
+            "id": "EXPIRED_OFFER_EXECUTION",
+            "label": "Executed after stated offer expiration date"
+          },
+          {
+            "id": "INVALID_TEST_PLACEHOLDER",
+            "label": "Defective test/placeholder execution with unrendered signature tag"
+          },
+          {
+            "id": "VALID_EXECUTED_FULL_PII",
+            "label": "Substantively executed agreement with complete unredacted PII"
+          }
+        ],
+        "pair_2016_addendum_status": [
+          {
+            "id": "VALID_EXECUTED_FULL_PII",
+            "label": "Substantively executed agreement with complete unredacted PII"
+          },
+          {
+            "id": "VALID_EXECUTED_REDACTED_PII",
+            "label": "Substantively executed agreement with redacted party PII"
+          },
+          {
+            "id": "INVALID_TEST_PLACEHOLDER",
+            "label": "Defective test/placeholder execution with unrendered signature tag"
+          },
+          {
+            "id": "EXPIRED_OFFER_EXECUTION",
+            "label": "Executed after stated offer expiration date"
+          },
+          {
+            "id": "UNSIGNED_DRAFT_ONLY",
+            "label": "Unsigned draft lacking any audit trail"
+          }
+        ],
+        "pair_2016_llc_status": [
+          {
+            "id": "EXPIRED_OFFER_EXECUTION",
+            "label": "Executed after stated offer expiration date"
+          },
+          {
+            "id": "INVALID_TEST_PLACEHOLDER",
+            "label": "Defective test/placeholder execution with unrendered signature tag"
+          },
+          {
+            "id": "VALID_EXECUTED_FULL_PII",
+            "label": "Substantively executed agreement with complete unredacted PII"
+          },
+          {
+            "id": "VALID_EXECUTED_REDACTED_PII",
+            "label": "Substantively executed agreement with redacted party PII"
+          },
+          {
+            "id": "UNSIGNED_DRAFT_ONLY",
+            "label": "Unsigned draft lacking any audit trail"
+          }
+        ],
+        "overall_esign_enforceability": [
+          {
+            "id": "INSUFFICIENT_RECORD_FOR_DETERMINATION",
+            "label": "Record lacks any substantive contract text or execution metadata"
+          },
+          {
+            "id": "UNENFORCEABLE_MISSING_AUDIT_TRAILS",
+            "label": "Agreements are unenforceable because server-timestamped audit trails are absent"
+          },
+          {
+            "id": "MIXED_VALID_AND_DEFECTIVE",
+            "label": "Two executed agreements are substantively valid (with redacted PII) while the 2017 authorization is a defective test record"
+          },
+          {
+            "id": "ALL_CONTRACTS_ENFORCEABLE",
+            "label": "All three contract pairs are fully authenticated and enforceable as executed"
+          },
+          {
+            "id": "ALL_CONTRACTS_UNENFORCEABLE",
+            "label": "All three contract pairs are unenforceable due to fatal e-signature defects"
+          }
+        ],
+        "identified_execution_defects": [
+          {
+            "id": "REDACTED_PARTY_IDENTIFIERS",
+            "label": "Party names or contact identifiers redacted in contract or audit records"
+          },
+          {
+            "id": "BACKDATED_AUDIT_REPORT_GENERATION",
+            "label": "Audit report generation date precedes document creation date"
+          },
+          {
+            "id": "POST_EXPIRATION_SIGNATURE",
+            "label": "Agreement e-signed after its stated offer expiration date"
+          },
+          {
+            "id": "UNRENDERED_ESIGN_TEMPLATE_TAG",
+            "label": "Unrendered e-signature template tag appears in signature block"
+          },
+          {
+            "id": "MISSING_SERVER_TIME_SOURCE",
+            "label": "Audit reports omit server time source for signature timestamps"
+          },
+          {
+            "id": "CROSS_IP_VIEW_AND_SIGN_EVENTS",
+            "label": "Email view and e-signature events logged from different IP addresses"
+          },
+          {
+            "id": "TEST_PLACEHOLDER_SIGNER_IDENTITY",
+            "label": "Test/placeholder signer and N/A entity fields on executed authorization"
+          }
+        ]
+      },
+      "required_sections": [
+        "Analysis",
+        "Schedule"
+      ],
+      "table_required": true
+    }
+  },
+  "provenance": "vault://wing-3/19-executed-consum/L-19-01 (disjoint-unique-files, 1227 source files)"
+}

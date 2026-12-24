@@ -1,0 +1,744 @@
+[
+  {
+    "seq": 1,
+    "tool": "world_info",
+    "arguments": {},
+    "ok": true,
+    "error": null,
+    "output_sha256": "a1659732d7425d4a310c2abb7e7ec167b9858b59b0a45e9ef1c8da42d378a59b"
+  },
+  {
+    "seq": 2,
+    "tool": "documents_list",
+    "arguments": {},
+    "ok": true,
+    "error": null,
+    "output_sha256": "21b4c184ac02234445c1684f3e4630216ca18dd126068c7b95faea511b5f7739"
+  },
+  {
+    "seq": 3,
+    "tool": "mail_list",
+    "arguments": {},
+    "ok": true,
+    "error": null,
+    "output_sha256": "e9371222f87302b61e356e5e189921eeecd0164af1bd16ccdb8e44c09df465e0"
+  },
+  {
+    "seq": 4,
+    "tool": "sheets_list",
+    "arguments": {},
+    "ok": true,
+    "error": null,
+    "output_sha256": "abb56fb1932af586fa1ad3685c10787e31a303c1c21d62010a4bee8d5ce84755"
+  },
+  {
+    "seq": 5,
+    "tool": "docket_list",
+    "arguments": {},
+    "ok": true,
+    "error": null,
+    "output_sha256": "e9371222f87302b61e356e5e189921eeecd0164af1bd16ccdb8e44c09df465e0"
+  },
+  {
+    "seq": 6,
+    "tool": "registry_list",
+    "arguments": {},
+    "ok": true,
+    "error": null,
+    "output_sha256": "e9371222f87302b61e356e5e189921eeecd0164af1bd16ccdb8e44c09df465e0"
+  },
+  {
+    "seq": 7,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_01_structured.csv",
+      "locator": "header:Subject",
+      "limit": 5
+    },
+    "ok": false,
+    "error": "locator_not_found:header:Subject",
+    "output_sha256": "a1058c86a188c01642264acb70b15f51158d57f19e1cfbcdb64453b83493623b"
+  },
+  {
+    "seq": 8,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_01_structured.csv",
+      "offset": 0,
+      "limit": 8
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "ddcb94c5f91a31201bf974a8a145e699f414b76b40b2e6362d90be45751f0d7e"
+  },
+  {
+    "seq": 9,
+    "tool": "documents_read",
+    "arguments": {
+      "item_id": "EX_02_record.pdf",
+      "offset": 0,
+      "limit": 20
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "3a8f6624aa78e7d6b54773e8416ee821efa2cfd5828f869fec91789520c44017"
+  },
+  {
+    "seq": 10,
+    "tool": "documents_read",
+    "arguments": {
+      "item_id": "EX_03_transcript.txt",
+      "offset": 0,
+      "limit": 5
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "07ff7d282d9ed7527a006d7a31dcf999b089fffe7055492d7d8610ea0d5972dc"
+  },
+  {
+    "seq": 11,
+    "tool": "documents_read",
+    "arguments": {
+      "item_id": "EX_04_transcript.txt",
+      "offset": 0,
+      "limit": 5
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "5ffd1e1c74ceab7c110c12ca76386ab63543d985c080cd57e51ca0a78912345b"
+  },
+  {
+    "seq": 12,
+    "tool": "documents_read",
+    "arguments": {
+      "item_id": "EX_05_record.pdf",
+      "offset": 0,
+      "limit": 20
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "48da9fb09a4ecef777b5f13410aa6ee1c83c1eb1d98f8b1292adbfe1eb73eb56"
+  },
+  {
+    "seq": 13,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "file": "EX_01_structured.csv",
+      "sql": "SELECT COUNT(*) AS row_count, COUNT(DISTINCT InvoiceNumber) AS unique_invoices, COUNT(DISTINCT InvoiceID) AS unique_ids FROM data",
+      "limit": 10
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "da773e4d1618a24a8e201a137c77a0e647c6dea1e244b067783333d25ba823cd"
+  },
+  {
+    "seq": 14,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "file": "EX_01_structured.csv",
+      "sql": "SELECT Status_1, COUNT(*) AS n, COUNT(DISTINCT InvoiceNumber) AS u FROM data GROUP BY 1 ORDER BY n DESC",
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "8fd20be8f8f121c08b269e7cc6bf9491d8c8b9bfe8b7888be7c31835618c48ca"
+  },
+  {
+    "seq": 15,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "file": "EX_01_structured.csv",
+      "sql": "SELECT COALESCE(NULLIF(TRIM(Status), ''), '(blank)') AS crm_status, COUNT(*) AS n, COUNT(DISTINCT InvoiceNumber) AS u FROM data GROUP BY 1 ORDER BY n DESC",
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "0733abad125625fbe5e92e435a1a977a6a7fd87ecb7584ce0eb2d3703eee5295"
+  },
+  {
+    "seq": 16,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "file": "EX_01_structured.csv",
+      "sql": "SELECT CreditNotes, COUNT(*) AS n, COUNT(DISTINCT InvoiceNumber) AS u, SUM(TRY_CAST(AmountCredited AS DOUBLE)) AS credited FROM data GROUP BY 1 ORDER BY n DESC",
+      "limit": 30
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "05ce6753b7719551971dfb3766d643a23ec1552d7c772e07e97b46e10122c187"
+  },
+  {
+    "seq": 17,
+    "tool": "documents_read",
+    "arguments": {
+      "item_id": "EX_02_record.pdf",
+      "locator": "page:18",
+      "limit": 5
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "b5db0081540c87914ef23783a487e98abcb88b996b1f8263664fce530c51bc26"
+  },
+  {
+    "seq": 18,
+    "tool": "documents_search",
+    "arguments": {
+      "query": "refund",
+      "limit": 20
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "0ef67cc4d8326d67c2035e60d8b36e4dbba1b97c3953235986cc725e9cd5d4f9"
+  },
+  {
+    "seq": 19,
+    "tool": "documents_search",
+    "arguments": {
+      "query": "chargeback",
+      "limit": 10
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "0e7be10e37e79518e730048353ea69d96a9f79bf14c68c5ff2a6b1e0bef19b96"
+  },
+  {
+    "seq": 20,
+    "tool": "documents_search",
+    "arguments": {
+      "query": "guarantee",
+      "limit": 15
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "ff47a6c9644bf19e157b319184645016049c71c802b9e388c08518c76c339ef0"
+  },
+  {
+    "seq": 21,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "file": "EX_01_structured.csv",
+      "sql": "WITH g AS (SELECT InvoiceNumber, COUNT(*) AS c, COUNT(DISTINCT Total) AS t, COUNT(DISTINCT SubTotal) AS st, COUNT(DISTINCT AmountPaid) AS p, COUNT(DISTINCT AmountDue) AS due, COUNT(DISTINCT AmountCredited) AS cr, COUNT(DISTINCT Status_1) AS s1, COUNT(DISTINCT COALESCE(Status,'')) AS crm, COUNT(DISTINCT COALESCE(\"_BATCH_ID_\",'')) AS b, COUNT(DISTINCT COALESCE(\"Party-4E03_LineAmount\",'')) AS lines, COUNT(DISTINCT DateString) AS dts FROM data GROUP BY InvoiceNumber) SELECT SUM(CASE WHEN c>1 THEN 1 ELSE 0 END) AS multi_row_invoices, SUM(CASE WHEN c=1 THEN 1 ELSE 0 END) AS single_row, MAX(c) AS max_rows, SUM(c) AS rows_check, SUM(CASE WHEN c>1 AND (t>1 OR st>1 OR p>1 OR due>1 OR cr>1 OR s1>1 OR crm>1 OR dts>1) THEN 1 ELSE 0 END) AS conflicting_header, SUM(CASE WHEN c>1 AND lines>1 THEN 1 ELSE 0 END) AS multi_with_diff_lineamt, SUM(CASE WHEN c>1 AND b>1 THEN 1 ELSE 0 END) AS multi_with_diff_batch FROM g",
+      "limit": 5
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "f9c18c1f91384c01bef91fe95052ef3e7f888bd1a5b97fe0d77554e5a90e538b"
+  },
+  {
+    "seq": 22,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "file": "EX_01_structured.csv",
+      "sql": "SELECT COALESCE(NULLIF(TRIM(Reason),''),'(blank)') AS reason, COUNT(*) n, COUNT(DISTINCT InvoiceNumber) u FROM data GROUP BY 1 ORDER BY n DESC",
+      "limit": 40
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "57f520b1188b934017bce9f751b58b922c04e298f01aa253a1a67fd6687dc580"
+  },
+  {
+    "seq": 23,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "file": "EX_01_structured.csv",
+      "sql": "SELECT COALESCE(NULLIF(TRIM(\"Party-355D.NewStatus\"),''),'(blank)') AS new_status, COUNT(*) n, COUNT(DISTINCT InvoiceNumber) u FROM data GROUP BY 1 ORDER BY n DESC",
+      "limit": 40
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "71780ed790893f028907a0438dcc35b524d9242a5bd0e93c24992067a13e12c1"
+  },
+  {
+    "seq": 24,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "file": "EX_01_structured.csv",
+      "sql": "SELECT ROUND(SUM(TRY_CAST(AmountPaid AS DOUBLE)),2) AS naive_paid, ROUND(SUM(TRY_CAST(Total AS DOUBLE)),2) AS naive_total, ROUND(SUM(TRY_CAST(AmountDue AS DOUBLE)),2) AS naive_due, ROUND(SUM(TRY_CAST(AmountCredited AS DOUBLE)),2) AS naive_credited, ROUND(SUM(TRY_CAST(SubTotal AS DOUBLE)),2) AS naive_sub, MIN(DateString) AS min_dt, MAX(DateString) AS max_dt FROM data",
+      "limit": 5
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "e3b5a3682fe9fbf34a872d3ba871a4b76c33c1ae928434818b5298cb4ae690d7"
+  },
+  {
+    "seq": 25,
+    "tool": "documents_read",
+    "arguments": {
+      "item_id": "EX_02_record.pdf",
+      "locator": "page:19",
+      "limit": 3
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "7c11a6760fb5e748ec3499da64ab83b71a937254965ca3e35b5704b120a4487b"
+  },
+  {
+    "seq": 26,
+    "tool": "documents_read",
+    "arguments": {
+      "item_id": "EX_02_record.pdf",
+      "locator": "page:20",
+      "limit": 3
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "7f4ed916bda2ccf32b947ec26a7da03dcb2cd783e2d98954a7c90984328f2264"
+  },
+  {
+    "seq": 27,
+    "tool": "documents_search",
+    "arguments": {
+      "query": "fee",
+      "limit": 15
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "e147db78a5074e2abf6c31e15600a13ab5ba31849239bb66e3c1c562c44719e4"
+  },
+  {
+    "seq": 28,
+    "tool": "sheets_search",
+    "arguments": {
+      "query": "Accounts Receivable",
+      "limit": 5
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "8b0157bc7b82e9b5b3e95fe21ed3db81358f2bacf0a66eeb9e18b9e61bd6fcd0"
+  },
+  {
+    "seq": 29,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "file": "EX_01_structured.csv",
+      "sql": "WITH inv AS (\n  SELECT InvoiceNumber,\n    MAX(TRY_CAST(Total AS DECIMAL(18,2))) AS total,\n    MAX(TRY_CAST(SubTotal AS DECIMAL(18,2))) AS sub,\n    MAX(TRY_CAST(TotalTax AS DECIMAL(18,2))) AS tax,\n    MAX(TRY_CAST(AmountPaid AS DECIMAL(18,2))) AS paid,\n    MAX(TRY_CAST(AmountDue AS DECIMAL(18,2))) AS due,\n    MAX(TRY_CAST(AmountCredited AS DECIMAL(18,2))) AS credited,\n    MAX(TRIM(Status_1)) AS status_1,\n    MAX(TRIM(Status)) AS crm,\n    MAX(TRIM(COALESCE(\"_BATCH_ID_\", ''))) AS batch,\n    MAX(TRIM(CreditNotes)) AS cn,\n    MAX(DateString) AS dt,\n    COUNT(*) AS n\n  FROM data\n  GROUP BY InvoiceNumber\n)\nSELECT\n  COUNT(*) AS unique_invoice_count,\n  SUM(total) AS billed,\n  SUM(paid) AS paid,\n  SUM(due) AS due,\n  SUM(credited) AS credited,\n  SUM(sub) AS sub,\n  SUM(tax) AS tax,\n  SUM(CASE WHEN n>1 THEN 1 ELSE 0 END) AS multi_row,\n  SUM(CASE WHEN status_1='PAID' AND paid=0 THEN 1 ELSE 0 END) AS paid_zero_cash,\n  SUM(CASE WHEN status_1='PAID' AND paid=0 AND credited=0 AND due=0 THEN 1 ELSE 0 END) AS paid_all_zero,\n  SUM(CASE WHEN status_1='PAID' AND paid=0 AND credited>0 THEN 1 ELSE 0 END) AS paid_zero_cash_credited,\n  SUM(CASE WHEN crm='Paid In Full' AND paid=0 THEN 1 ELSE 0 END) AS crm_pif_zero_cash,\n  SUM(CASE WHEN status_1='AUTHORISED' AND paid>0 AND paid<total THEN 1 ELSE 0 END) AS auth_partial_lt_total,\n  SUM(CASE WHEN status_1='AUTHORISED' AND paid>0 AND due>0 THEN 1 ELSE 0 END) AS auth_partial_due,\n  SUM(CASE WHEN status_1='AUTHORISED' AND paid>0 THEN 1 ELSE 0 END) AS auth_any_cash,\n  SUM(CASE WHEN status_1='AUTHORISED' AND crm='Paid In Full' THEN 1 ELSE 0 END) AS auth_mislabeled_pif,\n  SUM(CASE WHEN status_1='AUTHORISED' AND paid=total AND due=0 THEN 1 ELSE 0 END) AS auth_fully_paid_cash,\n  SUM(CASE WHEN batch='' THEN 1 ELSE 0 END) AS unbatched,\n  SUM(CASE WHEN credited>0 THEN 1 ELSE 0 END) AS with_credit,\n  SUM(CASE WHEN credited>0 AND batch='' THEN 1 ELSE 0 END) AS unbatched_with_credit,\n  SUM(CASE WHEN sub<0 OR total<0 THEN 1 ELSE 0 END) AS negative_invoice,\n  SUM(CASE WHEN ABS(paid+due+credited-total)>0.001 THEN 1 ELSE 0 END) AS break_identity,\n  SUM(CASE WHEN credited>0 AND ABS(paid+due-total)<=0.001 THEN 1 ELSE 0 END) AS credit_embedded_in_paid,\n  SUM(CASE WHEN cn<>'List' THEN 1 ELSE 0 END) AS cn_not_list,\n  MAX(SUBSTR(dt,1,10)) AS latest_invoice_date\nFROM inv",
+      "limit": 5
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "a9e51c8c7b11177d3697ff82544e28ffebf78d64da3faa52115bb5811c799bb5"
+  },
+  {
+    "seq": 30,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "file": "EX_01_structured.csv",
+      "sql": "WITH inv AS (\n  SELECT InvoiceNumber,\n    MAX(TRY_CAST(AmountPaid AS DECIMAL(18,2))) AS paid,\n    COUNT(*) AS n\n  FROM data GROUP BY InvoiceNumber\n), naive AS (\n  SELECT SUM(TRY_CAST(AmountPaid AS DECIMAL(18,2))) AS naive_paid FROM data\n), dedup AS (\n  SELECT SUM(paid) AS dedup_paid FROM inv\n)\nSELECT naive.naive_paid, dedup.dedup_paid, naive.naive_paid - dedup.dedup_paid AS overstatement,\n  (SELECT SUM((n-1)*paid) FROM inv) AS extra_paid_from_dupes\nFROM naive, dedup",
+      "limit": 5
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "c8b1bf3706cb366bef527ea80602109c94b78ac25aed4be1d2b98f131ebdf52a"
+  },
+  {
+    "seq": 31,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "file": "EX_01_structured.csv",
+      "sql": "SELECT TRIM(Status) AS crm, TRIM(Status_1) AS s1, COUNT(DISTINCT InvoiceNumber) AS u,\n  SUM(CASE WHEN TRIM(COALESCE(\"_BATCH_ID_\",''))='' THEN 1 ELSE 0 END) AS blank_batch_rows\nFROM data GROUP BY 1,2 ORDER BY u DESC",
+      "limit": 30
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "94d3db7b440d84da2242c4a7472c4d1ffbda01ace442df23e8460e68568d0994"
+  },
+  {
+    "seq": 32,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "file": "EX_01_structured.csv",
+      "sql": "WITH inv AS (\n  SELECT InvoiceNumber,\n    MAX(TRY_CAST(Total AS DECIMAL(18,2))) AS total,\n    MAX(TRY_CAST(AmountPaid AS DECIMAL(18,2))) AS paid,\n    MAX(TRY_CAST(AmountDue AS DECIMAL(18,2))) AS due,\n    MAX(TRY_CAST(AmountCredited AS DECIMAL(18,2))) AS credited,\n    MAX(TRIM(Status_1)) AS status_1,\n    MAX(TRIM(Status)) AS crm,\n    MAX(TRIM(COALESCE(\"_BATCH_ID_\",''))) AS batch,\n    MAX(SUBSTR(DateString,1,10)) AS dt,\n    COUNT(*) AS n,\n    COUNT(DISTINCT \"Party-4E03_LineAmount\") AS distinct_lines\n  FROM data GROUP BY InvoiceNumber\n)\nSELECT 'zero_cash' AS cohort, InvoiceNumber, total, paid, due, credited, status_1, crm, batch, dt, n FROM inv WHERE status_1='PAID' AND paid=0\nUNION ALL\nSELECT 'auth_partial', InvoiceNumber, total, paid, due, credited, status_1, crm, batch, dt, n FROM inv WHERE status_1='AUTHORISED' AND paid>0 AND paid<total ORDER BY credited DESC LIMIT 8\n",
+      "limit": 20
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "6503fc2f87415a776951d3c04ebfdf624c8ea114998a8f8a5f194450c7758bc4"
+  },
+  {
+    "seq": 33,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "file": "EX_01_structured.csv",
+      "sql": "WITH inv AS (\n  SELECT InvoiceNumber,\n    MAX(TRY_CAST(Total AS DECIMAL(18,2))) AS total,\n    MAX(TRY_CAST(AmountPaid AS DECIMAL(18,2))) AS paid,\n    MAX(TRY_CAST(AmountDue AS DECIMAL(18,2))) AS due,\n    MAX(TRY_CAST(AmountCredited AS DECIMAL(18,2))) AS credited,\n    MAX(TRIM(Status_1)) AS status_1,\n    MAX(TRIM(Status)) AS crm,\n    MAX(TRIM(COALESCE(\"_BATCH_ID_\",''))) AS batch,\n    MAX(SUBSTR(DateString,1,10)) AS dt,\n    COUNT(*) AS n\n  FROM data GROUP BY InvoiceNumber\n)\nSELECT\n  SUM(CASE WHEN status_1='AUTHORISED' AND crm='Paid In Full' AND paid>0 AND paid<total THEN 1 ELSE 0 END) AS mislabel_and_partial,\n  SUM(CASE WHEN status_1='AUTHORISED' AND crm='Paid In Full' AND paid=0 THEN 1 ELSE 0 END) AS mislabel_zero_cash,\n  SUM(CASE WHEN TRY_CAST(AmountPaid AS DECIMAL(18,2)) IS NULL THEN 1 ELSE 0 END) AS null_paid_should_ignore\nFROM inv",
+      "limit": 5
+    },
+    "ok": false,
+    "error": "ValueError: Invalid read-only CSV query",
+    "output_sha256": "dc64cecefc63fe74e3475dda311558614a5341e4d807bd3616d8c80a8cbaa1cd"
+  },
+  {
+    "seq": 34,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "file": "EX_01_structured.csv",
+      "sql": "SELECT InvoiceNumber, COUNT(*) n, MAX(TRY_CAST(Total AS DECIMAL(18,2))) total, MAX(TRY_CAST(AmountPaid AS DECIMAL(18,2))) paid, COUNT(DISTINCT \"Party-4E03_LineAmount\") lines FROM data GROUP BY InvoiceNumber HAVING COUNT(*)>1 ORDER BY COUNT(*) DESC, InvoiceNumber LIMIT 8",
+      "limit": 10
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "95ba6973524499e2ffd547ba6ad7e7876fd5735cf9dcb1c201fd9b6074d06ff1"
+  },
+  {
+    "seq": 35,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "file": "EX_01_structured.csv",
+      "sql": "SELECT InvoiceNumber, Status_1, Status, AmountPaid, AmountDue, AmountCredited, Total, CreditNotes, \"_BATCH_ID_\", DateString FROM data WHERE SUBSTR(DateString,1,10)='2025-02-12' LIMIT 5",
+      "limit": 5
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "90e5dd5633bc6f5634cd6a1159d3817e179ffaa96637a3c8113207dcb1be8ed6"
+  },
+  {
+    "seq": 36,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "file": "EX_01_structured.csv",
+      "sql": "SELECT Status, length(Status) AS len, COUNT(DISTINCT InvoiceNumber) AS u FROM data GROUP BY Status ORDER BY u DESC",
+      "limit": 20
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "be95b2851f0fa5daa79a513b5e7a4086e3c0aa0ccdac9f87eacd3c098ca82283"
+  },
+  {
+    "seq": 37,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "file": "EX_01_structured.csv",
+      "sql": "SELECT SUM(CASE WHEN TRY_CAST(AmountPaid AS DECIMAL(18,2)) IS NULL THEN 1 ELSE 0 END) AS null_paid, SUM(CASE WHEN TRY_CAST(Total AS DECIMAL(18,2)) IS NULL THEN 1 ELSE 0 END) AS null_total, SUM(CASE WHEN TRY_CAST(AmountCredited AS DECIMAL(18,2)) IS NULL THEN 1 ELSE 0 END) AS null_cr, SUM(CASE WHEN TRY_CAST(AmountDue AS DECIMAL(18,2)) IS NULL THEN 1 ELSE 0 END) AS null_due, COUNT(*) AS rows FROM data",
+      "limit": 5
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "dd4e387fdb8dc49ce8ccb414281d47a12cf64254d7c5898a030444e6dbc85764"
+  },
+  {
+    "seq": 38,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "file": "EX_01_structured.csv",
+      "sql": "SELECT InvoiceNumber, TRIM(Status_1) AS s1, TRIM(Status) AS crm, AmountPaid, AmountDue, AmountCredited, Total, CreditNotes, \"_BATCH_ID_\", SUBSTR(DateString,1,10) AS dt FROM data WHERE TRIM(Status_1)='PAID' AND TRY_CAST(AmountPaid AS DECIMAL(18,2))=0 ORDER BY InvoiceNumber",
+      "limit": 20
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "fc6861fbc8a980c545a6d24ede9f66e78bfa13864b51db5ce5386b201c07dcec"
+  },
+  {
+    "seq": 39,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "file": "EX_01_structured.csv",
+      "sql": "SELECT COUNT(*) AS placeholder_rows, COUNT(DISTINCT InvoiceNumber) AS placeholder_invoices FROM data WHERE InvoiceNumber LIKE '[%' OR InvoiceNumber ILIKE '%redact%'",
+      "limit": 5
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "1703c6db34cf4d8ecb809012c74869fef1702487ae9f54730f8a66f62d70ffa0"
+  },
+  {
+    "seq": 40,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "file": "EX_01_structured.csv",
+      "sql": "SELECT TRIM(Status_1) AS s1, TRIM(Status) AS crm, COUNT(DISTINCT InvoiceNumber) AS u FROM data WHERE TRIM(Status_1)='AUTHORISED' AND TRIM(Status)='Paid In Full' GROUP BY 1,2",
+      "limit": 5
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "a0fb2ba156db1320d099e7fefb5489bf0e7948791020c4d42844c932d761d79a"
+  },
+  {
+    "seq": 41,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "file": "EX_01_structured.csv",
+      "sql": "SELECT InvoiceNumber, TRIM(Status) AS crm, TRIM(Status_1) AS s1, Total, AmountPaid, \"_BATCH_ID_\" AS batch FROM data WHERE TRIM(Status) IN ('Dead Opportunity','Cancellation Request') ORDER BY Status, InvoiceNumber",
+      "limit": 20
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "03932ab0cb81adef86befeb64dfa85be0fac07ce2c9df594d4144e59788fd442"
+  },
+  {
+    "seq": 42,
+    "tool": "sheets_search",
+    "arguments": {
+      "query": "INV00033975",
+      "limit": 8
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "daebb779897cf56dd9522a00c803573916bccb7426c21a3d861e016fd323b9e5"
+  },
+  {
+    "seq": 43,
+    "tool": "sheets_search",
+    "arguments": {
+      "query": "INV-12249",
+      "limit": 5
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "367748da7de493a8b7adef3c5d7010977b39efea2651cbb95de15c9d72ba7ffc"
+  },
+  {
+    "seq": 44,
+    "tool": "sheets_search",
+    "arguments": {
+      "query": "INV00034203",
+      "limit": 5
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "5d6921dc45e2fe9f80ad8988c18c08de8e5f0d8c327d4b9a286104b6f336a6e0"
+  },
+  {
+    "seq": 45,
+    "tool": "sheets_search",
+    "arguments": {
+      "query": "INV00036082",
+      "limit": 5
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "026020640b42ffe50f828f029e00fab88f9e11c333ddb12f875aaf43adbaf4c8"
+  },
+  {
+    "seq": 46,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_01_structured.csv",
+      "locator": "row:991",
+      "limit": 1
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "cf599d7bf205e7433f2c7168c5a70dd28439fecf3007451d41c7daece037df47"
+  },
+  {
+    "seq": 47,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_01_structured.csv",
+      "locator": "row:1043",
+      "limit": 1
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "a78d3fbdc5f7fa9c23203f66cff339078c98c9c3874a5124f683a5a2b1537fdd"
+  },
+  {
+    "seq": 48,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_01_structured.csv",
+      "locator": "row:1127",
+      "limit": 1
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "69c6976357c856ef43dd21ea4b1afb739da3679e08d1e50b8d54c79c0dded22a"
+  },
+  {
+    "seq": 49,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_01_structured.csv",
+      "locator": "row:668",
+      "limit": 1
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "22c0fb126fdb3120f44040858836d540aeb9037218e5c2b751ed0f372e5d962b"
+  },
+  {
+    "seq": 50,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_01_structured.csv",
+      "locator": "row:441",
+      "limit": 1
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "20067bbaba2112dc953ef8cb818ea6c7d6895e250fd1ae7b1d0a3675b73e655a"
+  },
+  {
+    "seq": 51,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_01_structured.csv",
+      "locator": "row:5",
+      "limit": 1
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "7da70956a29754f35e72b104ccf7f89918dcc14bc98201fed4d15fde14b90f78"
+  },
+  {
+    "seq": 52,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "file": "EX_01_structured.csv",
+      "sql": "WITH inv AS (\n  SELECT InvoiceNumber,\n    MAX(TRY_CAST(Total AS DECIMAL(18,2))) AS total,\n    MAX(TRY_CAST(AmountPaid AS DECIMAL(18,2))) AS paid,\n    MAX(TRY_CAST(AmountCredited AS DECIMAL(18,2))) AS credited,\n    MAX(TRIM(Status_1)) AS status_1,\n    MAX(TRIM(Status)) AS crm\n  FROM data GROUP BY InvoiceNumber\n)\nSELECT\n  SUM(CASE WHEN status_1='AUTHORISED' AND paid>0 AND paid<total AND credited=0 THEN 1 ELSE 0 END) AS partial_no_credit,\n  SUM(CASE WHEN status_1='AUTHORISED' AND paid>0 AND paid<total AND credited>0 THEN 1 ELSE 0 END) AS partial_with_credit,\n  SUM(CASE WHEN crm='Paid In Full' AND paid=0 THEN 1 ELSE 0 END) AS pif_zero_any_status,\n  SUM(CASE WHEN status_1='AUTHORISED' AND crm='Paid In Full' AND paid=0 THEN 1 ELSE 0 END) AS auth_pif_zero,\n  SUM(CASE WHEN status_1='AUTHORISED' AND crm='Paid In Full' AND paid>0 THEN 1 ELSE 0 END) AS auth_pif_with_cash,\n  SUM(CASE WHEN status_1='PAID' AND crm='Paid In Full' AND paid=0 THEN 1 ELSE 0 END) AS paid_pif_zero\nFROM inv",
+      "limit": 5
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "15b93465a126114ad4e88b68fc4c4585fb60fd3083b4162e7450b248e74e8048"
+  },
+  {
+    "seq": 53,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "file": "EX_01_structured.csv",
+      "sql": "SELECT TRIM(COALESCE(\"_BATCH_ID_\",'<null>')) AS batch, COUNT(*) AS rows, COUNT(DISTINCT InvoiceNumber) AS invoices FROM data GROUP BY 1 ORDER BY rows DESC",
+      "limit": 20
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "1dc1b7a531c7fb1d5605b07434ddadc3c4c4de45f328a65d535e6bc83a736974"
+  },
+  {
+    "seq": 54,
+    "tool": "submit_final",
+    "arguments": {
+      "verdict": {
+        "task_id": "L-24-01",
+        "schema_version": "2.0.0",
+        "overall_status": "MIXED",
+        "findings": {
+          "deduplicated_ledger_reconciliation": {
+            "unique_invoice_count": 1060,
+            "deduplicated_total_billed_usd": 6547769.83,
+            "deduplicated_amount_paid_usd": 6066134.77,
+            "deduplicated_amount_due_usd": 336426.03,
+            "deduplicated_amount_credited_usd": 145209.03
+          },
+          "anomaly_and_cohort_audit": {
+            "multi_row_duplicate_invoice_count": 126,
+            "paid_status_zero_cash_invoice_count": 5,
+            "authorised_partial_cash_invoice_count": 26,
+            "authorised_mislabeled_paid_in_full_count": 13,
+            "unbatched_unique_invoice_count": 327
+          },
+          "naive_row_sum_paid_overstatement_usd": 1043193.72,
+          "latest_invoice_date": "2025-02-12",
+          "credit_note_offset_accounting_treatment": "CREDITS_SEPARATED_UNEXPANDED_LIST",
+          "companion_exhibit_audit_disposition": "FEE_MECHANICS_WITHOUT_BANK_TIEOUT",
+          "populated_crm_status_values_in_csv": [
+            "PAID_IN_FULL",
+            "DEAD_OPPORTUNITY",
+            "CANCELLATION_REQUEST"
+          ]
+        },
+        "citations": [
+          {
+            "claim_key": "deduplicated_ledger_reconciliation",
+            "file": "EX_01_structured.csv",
+            "locator": "row:1",
+            "quote": "InvoiceNumber | InvoiceID | Type | Status_1 | Status | Reason | Party-355D.NewStatus | Party-355D.OldStatus | DateString | DueDateString | FullyPaidOnDate | SubTotal | TotalTax | Total | AmountDue | AmountPaid | AmountCredited | CreditNotes | Party-4E03_LineAmount | _BATCH_ID_"
+          },
+          {
+            "claim_key": "deduplicated_ledger_reconciliation",
+            "file": "EX_01_structured.csv",
+            "locator": "row:991",
+            "quote": "INV00033975 | [REDACTED-ENVELOPE] | ACCREC | PAID | Paid In Full | Paid in Full | C-AR-Paid in Full |  | 2024-05-15 17:00:00 | 2024-05-22 17:00:00 | 2024-05-20 05:00:00 | 5533.79 | 0 | 5533.79 | 0 | 5533.79 | 0 | List | 295 | 1133"
+          },
+          {
+            "claim_key": "deduplicated_ledger_reconciliation",
+            "file": "EX_01_structured.csv",
+            "locator": "row:1043",
+            "quote": "INV00033975 | [REDACTED-ENVELOPE] | ACCREC | PAID | Paid In Full | Paid in Full | C-AR-Paid in Full |  | 2024-05-15 17:00:00 | 2024-05-22 17:00:00 | 2024-05-20 05:00:00 | 5533.79 | 0 | 5533.79 | 0 | 5533.79 | 0 | List | 1870.44 | 1133"
+          },
+          {
+            "claim_key": "deduplicated_ledger_reconciliation",
+            "file": "EX_01_structured.csv",
+            "locator": "row:441",
+            "quote": "INV00036082 | [REDACTED-ENVELOPE] | ACCREC | PAID | Paid In Full | Paid in Full | C-AR-Paid in Full |  | 2025-02-12 16:00:00 | 2025-02-12 16:00:00 | 2025-02-18 04:00:00 | 10626.85 | 0 | 10626.85 | 0 | 10626.85 | 0 | List | 699.3 | 1133"
+          },
+          {
+            "claim_key": "anomaly_and_cohort_audit",
+            "file": "EX_01_structured.csv",
+            "locator": "row:1127",
+            "quote": "INV-12249 | [REDACTED-ENVELOPE] | ACCREC | PAID | Paid In Full | Paid in Full | C-AR-Paid in Full |  | 2019-09-22 17:00:00 | 2019-09-26 17:00:00 | 2021-11-03 05:00:00 | 4211.28 | 0 | 4211.28 | 0 | 0 | 4211.28 | List | 919.08 | 1133"
+          },
+          {
+            "claim_key": "anomaly_and_cohort_audit",
+            "file": "EX_01_structured.csv",
+            "locator": "row:668",
+            "quote": "INV00034203 | [REDACTED-ENVELOPE] | ACCREC | AUTHORISED | Paid In Full | Paid in Full | C-AR-Paid in Full |  | 2024-06-06 17:00:00 | 2024-06-10 17:00:00 |  | 8507.55 | 0 | 8507.55 | 2527.55 | 2000 | 3980 | List | 795 | 1133"
+          },
+          {
+            "claim_key": "anomaly_and_cohort_audit",
+            "file": "EX_01_structured.csv",
+            "locator": "row:5",
+            "quote": "INV-1634B | [REDACTED-ENVELOPE] | ACCREC | PAID |  |  |  |  | 2016-10-31 17:00:00 | 2016-11-03 17:00:00 | 2016-11-05 05:00:00 | 499.5 | 0 | 499.5 | 0 | 499.5 | 0 | List | 499.5 | "
+          },
+          {
+            "claim_key": "credit_note_offset_accounting_treatment",
+            "file": "EX_01_structured.csv",
+            "locator": "row:1127",
+            "quote": "INV-12249 | [REDACTED-ENVELOPE] | ACCREC | PAID | Paid In Full | Paid in Full | C-AR-Paid in Full |  | 2019-09-22 17:00:00 | 2019-09-26 17:00:00 | 2021-11-03 05:00:00 | 4211.28 | 0 | 4211.28 | 0 | 0 | 4211.28 | List | 919.08 | 1133"
+          },
+          {
+            "claim_key": "credit_note_offset_accounting_treatment",
+            "file": "EX_01_structured.csv",
+            "locator": "row:668",
+            "quote": "INV00034203 | [REDACTED-ENVELOPE] | ACCREC | AUTHORISED | Paid In Full | Paid in Full | C-AR-Paid in Full |  | 2024-06-06 17:00:00 | 2024-06-10 17:00:00 |  | 8507.55 | 0 | 8507.55 | 2527.55 | 2000 | 3980 | List | 795 | 1133"
+          },
+          {
+            "claim_key": "companion_exhibit_audit_disposition",
+            "file": "EX_02_record.pdf",
+            "locator": "page:20",
+            "quote": "one-time fee ranging from 2.5"
+          },
+          {
+            "claim_key": "companion_exhibit_audit_disposition",
+            "file": "EX_02_record.pdf",
+            "locator": "page:18",
+            "quote": "service fee of 595"
+          },
+          {
+            "claim_key": "companion_exhibit_audit_disposition",
+            "file": "EX_02_record.pdf",
+            "locator": "page:14",
+            "quote": "personal guarantee other than you and"
+          },
+          {
+            "claim_key": "companion_exhibit_audit_disposition",
+            "file": "EX_05_record.pdf",
+            "locator": "page:12",
+            "quote": "20 percent or higher"
+          },
+          {
+            "claim_key": "companion_exhibit_audit_disposition",
+            "file": "EX_05_record.pdf",
+            "locator": "page:9",
+            "quote": "what level personal guarantee do you"
+          },
+          {
+            "claim_key": "companion_exhibit_audit_disposition",
+            "file": "EX_03_transcript.txt",
+            "locator": "line:1",
+            "quote": "Redacted forensic exhibit record (EX_03_transcript)."
+          },
+          {
+            "claim_key": "companion_exhibit_audit_disposition",
+            "file": "EX_04_transcript.txt",
+            "locator": "line:1",
+            "quote": "Redacted forensic exhibit record (EX_04_transcript)."
+          }
+        ]
+      },
+      "deliverable_markdown_chars": 6754,
+      "deliverable_markdown_sha256": "1868ae022ee4cb632c3fd42226b73c2d1d85c44f53882d329738bcc9fa59f6d3"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "b7e75cd8cf26f6d65a75e0b6f939ac8917146a179a44e07cf87c61ca66b11d41"
+  }
+]

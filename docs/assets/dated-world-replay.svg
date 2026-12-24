@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 290" width="1060" height="290" role="img" aria-label="How a Harbor task replays the record and grades post-exit">
+  <defs>
+    <marker id="a2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+    <style>
+      .box { fill: #FFFFFF; stroke: #CBD5E1; stroke-width: 1.5; rx: 10; }
+      .sub { fill: #F1F5F9; stroke: #CBD5E1; stroke-width: 1.2; rx: 8; }
+      .t { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif; font-size: 13px; font-weight: 700; fill: #0F172A; }
+      .s { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif; font-size: 11px; fill: #475569; }
+      .m { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10.5px; fill: #334155; }
+    </style>
+  </defs>
+  <rect width="1060" height="290" rx="14" fill="#F8FAFC" stroke="#E2E8F0"/>
+  <!-- Timeline bar -->
+  <rect x="28" y="20" width="1004" height="58" rx="8" fill="#FFFFFF" stroke="#E2E8F0"/>
+  <text class="s" x="44" y="38">The record, laid out by the date each item came into being</text>
+  <rect x="44" y="48" width="600" height="16" rx="4" fill="#DBEAFE"/>
+  <rect x="652" y="48" width="364" height="16" rx="4" fill="#F1F5F9" stroke="#CBD5E1" stroke-dasharray="4 3"/>
+  <line x1="648" y1="36" x2="648" y2="74" stroke="#DC2626" stroke-width="2"/>
+  <text class="s" x="344" y="60" text-anchor="middle" fill="#1E40AF" font-weight="600">visible to the agent (/app/documents, read-only)</text>
+  <text class="s" x="834" y="60" text-anchor="middle" fill="#64748B">hidden: post-cutoff / private split</text>
+  <!-- Middle flow: Agent <-> Tools/MCP <-> Container World -->
+  <g transform="translate(28,96)">
+    <rect class="box" width="270" height="72"/>
+    <text class="t" x="135" y="28" text-anchor="middle">Agent (Model under test)</text>
+    <text class="s" x="135" y="48" text-anchor="middle">Closed-book · no internet · no oracle</text>
+    <text class="m" x="135" y="63" text-anchor="middle">writes /app/output/{memo.docx, verdict.json}</text>
+  </g>
+  <line x1="298" y1="132" x2="364" y2="132" stroke="#475569" stroke-width="1.5" marker-end="url(#a2)" marker-start="url(#a2)"/>
+  <g transform="translate(366,96)">
+    <rect class="box" width="328" height="72"/>
+    <text class="t" x="164" y="28" text-anchor="middle">Harbor Container &amp; MCP Tools</text>
+    <text class="s" x="164" y="48" text-anchor="middle">lab-inspect · DuckDB SQL · documents · mail · sheets</text>
+    <text class="m" x="164" y="63" text-anchor="middle">environment/Dockerfile (network off)</text>
+  </g>
+  <line x1="694" y1="132" x2="760" y2="132" stroke="#475569" stroke-width="1.5" marker-end="url(#a2)" marker-start="url(#a2)"/>
+  <g transform="translate(762,96)">
+    <rect class="box" width="270" height="72"/>
+    <text class="t" x="135" y="28" text-anchor="middle">DatedWorld / Frozen Packet</text>
+    <text class="s" x="135" y="48" text-anchor="middle">Same call, same output SHA-256</text>
+    <text class="m" x="135" y="63" text-anchor="middle">SHA-256 verified before grading</text>
+  </g>
+  <!-- Bottom two panels: Grading post-exit & Fresh-world replay -->
+  <g transform="translate(28,186)">
+    <rect class="sub" width="490" height="84"/>
+    <text class="t" x="16" y="24">Grading, after the agent stops (/tests/test.sh)</text>
+    <text class="s" x="16" y="44">Harbor mounts tests/ read-only post-exit. First verifies /app/documents SHA-256,</text>
+    <text class="s" x="16" y="60">clears any tampered reward file, then runs pure code (no model, no network).</text>
+    <text class="s" x="16" y="75">Reward is 1 only when findings, pinpoint citations, and memo schedule all pass.</text>
+  </g>
+  <g transform="translate(542,186)">
+    <rect class="sub" width="490" height="84"/>
+    <text class="t" x="16" y="24">Replay, after the run (lab_core.world.replay)</text>
+    <text class="s" x="16" y="44">Every recorded MCP tool trace is replayed against a fresh DatedWorld copy and</text>
+    <text class="s" x="16" y="60">re-graded deterministically. Output hashes and final rewards must match with</text>
+    <text class="s" x="16" y="75">zero divergence (18 / 18 Harbor world runs verified, 0 mismatches).</text>
+  </g>
+</svg>

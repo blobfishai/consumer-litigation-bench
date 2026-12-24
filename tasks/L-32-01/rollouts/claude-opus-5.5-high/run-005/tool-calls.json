@@ -1,0 +1,631 @@
+[
+  {
+    "seq": 1,
+    "tool": "world_info",
+    "arguments": {},
+    "ok": true,
+    "error": null,
+    "output_sha256": "157fd46afe38e9c846a0f2dfd1c0a612379fae219d9b7845176466ada8fd6b7f"
+  },
+  {
+    "seq": 2,
+    "tool": "documents_list",
+    "arguments": {},
+    "ok": true,
+    "error": null,
+    "output_sha256": "c2649c350f72843348614f11b82d64a8bbd7520d95bf1540ef1bd0d7f5f95474"
+  },
+  {
+    "seq": 3,
+    "tool": "sheets_list",
+    "arguments": {},
+    "ok": true,
+    "error": null,
+    "output_sha256": "2bed5591e89507893dfe96482eba290545bc50c810e4771a1596456702ab8b1f"
+  },
+  {
+    "seq": 4,
+    "tool": "mail_list",
+    "arguments": {},
+    "ok": true,
+    "error": null,
+    "output_sha256": "e9371222f87302b61e356e5e189921eeecd0164af1bd16ccdb8e44c09df465e0"
+  },
+  {
+    "seq": 5,
+    "tool": "docket_list",
+    "arguments": {},
+    "ok": true,
+    "error": null,
+    "output_sha256": "e9371222f87302b61e356e5e189921eeecd0164af1bd16ccdb8e44c09df465e0"
+  },
+  {
+    "seq": 6,
+    "tool": "registry_list",
+    "arguments": {},
+    "ok": true,
+    "error": null,
+    "output_sha256": "e9371222f87302b61e356e5e189921eeecd0164af1bd16ccdb8e44c09df465e0"
+  },
+  {
+    "seq": 7,
+    "tool": "documents_read",
+    "arguments": {
+      "item_id": "EX_02_record.pdf",
+      "offset": 0,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "e84a709fa0160221b970efdf95a8915decd2e2588ab97a3fca65aabadd418f84"
+  },
+  {
+    "seq": 8,
+    "tool": "documents_read",
+    "arguments": {
+      "item_id": "EX_03_record.pdf",
+      "offset": 0,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "15643c51a85314442aa4c1e1ace769c6d0972f5c5db081a28d71063d5eaba8d3"
+  },
+  {
+    "seq": 9,
+    "tool": "documents_read",
+    "arguments": {
+      "item_id": "EX_04_record.pdf",
+      "offset": 0,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "d34476006b9dee99c73cd9586655be5c61e3eed681a4ad7dce6b0ae5e374c03f"
+  },
+  {
+    "seq": 10,
+    "tool": "documents_read",
+    "arguments": {
+      "item_id": "EX_05_record.pdf",
+      "offset": 0,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "67587420d7d6f75fa58f9cdac0e13bafde13300f50483a36b19f07b62ef1be4d"
+  },
+  {
+    "seq": 11,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_01_structured.csv",
+      "offset": 0,
+      "limit": 25
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "91d18eeb506e07372b51b452639729e0540f9593e363c0650f743627ed754d51"
+  },
+  {
+    "seq": 12,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "file": "EX_01_structured.csv",
+      "sql": "SELECT \"Action Status\", COUNT(*) AS n, COUNT(\"Payments_Amount\") AS n_amt, SUM(CASE WHEN \"Payments_Amount\" IS NULL OR TRIM(\"Payments_Amount\")='' THEN 1 ELSE 0 END) AS n_blank FROM data GROUP BY 1 ORDER BY 2 DESC",
+      "limit": 200
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "0648bceab7199cecdde33142794172b5fa26dde5886761331b3fc82f06e39e22"
+  },
+  {
+    "seq": 13,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "file": "EX_01_structured.csv",
+      "sql": "SELECT COUNT(*) AS total_rows FROM data",
+      "limit": 200
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "0a4824bc1179d6f79fe0669a77764a65e3d6a20f04b7d08ee0a6050fa5c320de"
+  },
+  {
+    "seq": 14,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "file": "EX_01_structured.csv",
+      "sql": "DESCRIBE SELECT * FROM data",
+      "limit": 200
+    },
+    "ok": false,
+    "error": "ValueError: Expected one read-only SELECT or WITH on an active CSV",
+    "output_sha256": "cc671c61a62600d772890fa0ef48a7c0053570cc86df70d3dc7fe93ade5d734f"
+  },
+  {
+    "seq": 15,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "file": "EX_01_structured.csv",
+      "sql": "SELECT COUNT(*) AS n, COUNT(DISTINCT \"Payments_Amount\") AS distinct_str, COUNT(DISTINCT CAST(\"Payments_Amount\" AS DOUBLE)) AS distinct_num, ROUND(SUM(CAST(\"Payments_Amount\" AS DOUBLE)),2) AS gross, MIN(CAST(\"Payments_Amount\" AS DOUBLE)) mn, MAX(CAST(\"Payments_Amount\" AS DOUBLE)) mx FROM data WHERE \"Action Status\"='Payment'",
+      "limit": 200
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "b174e8171a07fcdb38522e1f024b88f39df89fcce807acab1dbdc26248090a9a"
+  },
+  {
+    "seq": 16,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "file": "EX_01_structured.csv",
+      "sql": "SELECT CAST(\"Payments_Amount\" AS DOUBLE) AS amt, COUNT(*) AS n, ROUND(SUM(CAST(\"Payments_Amount\" AS DOUBLE)),2) AS gross FROM data WHERE \"Action Status\"='Payment' GROUP BY 1 HAVING COUNT(*)>1 ORDER BY n DESC, amt",
+      "limit": 200
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "39f399470afbde218aae5b81bf6eb7910993db53263164a852ccd37d49ab7ad2"
+  },
+  {
+    "seq": 17,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "file": "EX_01_structured.csv",
+      "sql": "SELECT n AS freq, COUNT(*) AS values_with_freq FROM (SELECT CAST(\"Payments_Amount\" AS DOUBLE) AS amt, COUNT(*) AS n FROM data WHERE \"Action Status\"='Payment' GROUP BY 1) GROUP BY 1 ORDER BY 1 DESC",
+      "limit": 200
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "3dbf97cf65ef91cde73942fd6d249e7b96877593ad1e88b64a986bc28eb5ac83"
+  },
+  {
+    "seq": 18,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "file": "EX_01_structured.csv",
+      "sql": "SELECT COUNT(NULLIF(TRIM(\"Client Last Status\"),'')) cls, COUNT(NULLIF(TRIM(\"Origination Date\"),'')) od, COUNT(NULLIF(TRIM(\"Signed Date\"),'')) sd, COUNT(NULLIF(TRIM(\"VC Scheduled Date\"),'')) vc, COUNT(NULLIF(TRIM(\"Lead Source\"),'')) ls, COUNT(NULLIF(TRIM(\"Funding Proposal Range Minimum\"),'')) fmin, COUNT(NULLIF(TRIM(\"Funding Proposal Range Maximum\"),'')) fmax, COUNT(NULLIF(TRIM(\"Business Stage\"),'')) bs, COUNT(NULLIF(TRIM(\"Business Type\"),'')) bt, COUNT(NULLIF(TRIM(\"Lead Application Fee\"),'')) laf, COUNT(NULLIF(TRIM(\"Lead Conditions Fee\"),'')) lcf, COUNT(NULLIF(TRIM(\"Lead Success Fee\"),'')) lsf, COUNT(NULLIF(TRIM(\"Funding Tier\"),'')) ft, COUNT(NULLIF(TRIM(\"Qualified Lead Status\"),'')) qls, COUNT(NULLIF(TRIM(\"FA Team\"),'')) fa FROM data",
+      "limit": 200
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "e122288a165f75ffc8afebf7df899ca4a0f9cc56895ded43ab2de8a4fa40efae"
+  },
+  {
+    "seq": 19,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "file": "EX_01_structured.csv",
+      "sql": "SELECT \"Action Status\", COUNT(NULLIF(TRIM(\"Client Last Status\"),'')) cls, COUNT(NULLIF(TRIM(\"Origination Date\"),'')) od, COUNT(NULLIF(TRIM(\"Signed Date\"),'')) sd, COUNT(NULLIF(TRIM(\"Lead Application Fee\"),'')) laf, COUNT(NULLIF(TRIM(\"Lead Success Fee\"),'')) lsf, COUNT(NULLIF(TRIM(\"Funding Proposal Range Minimum\"),'')) fmin FROM data GROUP BY 1 ORDER BY 1",
+      "limit": 200
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "126c9c94a6b4e6cd3b19f8f43ec5eca490e024183817cda18ba4058f4450610f"
+  },
+  {
+    "seq": 20,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "file": "EX_01_structured.csv",
+      "sql": "SELECT SUBSTR(\"Action Date\",11) AS time_part, COUNT(*) n FROM data WHERE \"Action Status\"='Payment' GROUP BY 1 ORDER BY 2 DESC",
+      "limit": 200
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "dbbd9a8f39f3babc4a77f2f3e22ae2122838005ade1c3075e1119c8c9d03a32d"
+  },
+  {
+    "seq": 21,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "file": "EX_01_structured.csv",
+      "sql": "SELECT COUNT(*) n_days, SUM(CASE WHEN c>1 THEN 1 ELSE 0 END) multi_days, MAX(c) max_per_day FROM (SELECT SUBSTR(\"Action Date\",1,10) d, COUNT(*) c FROM data WHERE \"Action Status\"='Payment' GROUP BY 1)",
+      "limit": 200
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "02a08d579e504f268ab77db08515d741c7392d0bf33d0cd43662b48682174122"
+  },
+  {
+    "seq": 22,
+    "tool": "documents_search",
+    "arguments": {
+      "query": "arbitrat",
+      "limit": 20
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "bb2b0b834f6e566649220d638cd962ce2195ca1e06acdab5eb3af4fda5bc35f5"
+  },
+  {
+    "seq": 23,
+    "tool": "documents_search",
+    "arguments": {
+      "query": "refund",
+      "limit": 20
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "0ef67cc4d8326d67c2035e60d8b36e4dbba1b97c3953235986cc725e9cd5d4f9"
+  },
+  {
+    "seq": 24,
+    "tool": "documents_search",
+    "arguments": {
+      "query": "disburs",
+      "limit": 20
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "aaa3862241c6bb7915d045f8ae57a978be62c36b940d4198bda198ce0d9e5dd5"
+  },
+  {
+    "seq": 25,
+    "tool": "documents_search",
+    "arguments": {
+      "query": "DocuSign",
+      "limit": 20
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "4b013aca84a7281e083f66838e932f4876f3bac139fe78baae95aeba36654b1a"
+  },
+  {
+    "seq": 26,
+    "tool": "documents_search",
+    "arguments": {
+      "query": "agreement",
+      "limit": 20
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "e1d6a6a3e5778a8a083167da1a7aa9fdc9ea93452ddd0fbed433f4c4d13cf194"
+  },
+  {
+    "seq": 27,
+    "tool": "documents_search",
+    "arguments": {
+      "query": "fee",
+      "limit": 20
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "909577693dca3acd88fa23a4494dc9cf0f0308e40349e3e5d6b94df7f7ba009d"
+  },
+  {
+    "seq": 28,
+    "tool": "documents_search",
+    "arguments": {
+      "query": "approved",
+      "limit": 20
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "117d19ec889d6011f747042f56f08d86562220cfc1c0f5013a9dbcd05a568fab"
+  },
+  {
+    "seq": 29,
+    "tool": "documents_search",
+    "arguments": {
+      "query": "class",
+      "limit": 20
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "ab1343c646bec2d7f4a4fdc0c8cc75b328ae476402fc07df8a69ceef27b5fe71"
+  },
+  {
+    "seq": 30,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "file": "EX_01_structured.csv",
+      "sql": "WITH p AS (SELECT CAST(\"Payments_Amount\" AS DECIMAL(18,2)) amt FROM data WHERE \"Action Status\"='Payment'), f AS (SELECT amt, COUNT(*) n FROM p GROUP BY amt), top4 AS (SELECT amt, n FROM f ORDER BY n DESC, amt LIMIT 4) SELECT (SELECT COUNT(*) FROM p) AS obs, (SELECT COUNT(*) FROM f) AS distinct_vals, (SELECT COUNT(*) FROM p) - (SELECT COUNT(*) FROM f) AS beyond_distinct, (SELECT SUM(n) FROM top4) AS obs_top4, (SELECT SUM(amt*n) FROM top4) AS gross_top4, (SELECT SUM(amt) FROM p) AS gross_all, (SELECT SUM(amt) FROM p WHERE amt NOT IN (SELECT amt FROM top4)) AS gross_excl_top4, (SELECT SUM(n-1) FROM f WHERE amt NOT IN (SELECT amt FROM top4)) AS excess_outside_top4, (SELECT COUNT(*) FROM p WHERE amt NOT IN (SELECT amt FROM top4)) AS obs_outside_top4, (SELECT string_agg(CAST(amt AS VARCHAR)||'x'||CAST(n AS VARCHAR), ', ') FROM top4) AS top4_list",
+      "limit": 300
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "256c8a7541bb66fd608f8807ace381e8016709a1ac0f170015932dced7f1d33a"
+  },
+  {
+    "seq": 31,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "file": "EX_01_structured.csv",
+      "sql": "SELECT rn, amt, ad FROM (SELECT row_number() OVER () + 1 AS rn, \"Action Status\" st, CAST(\"Payments_Amount\" AS DECIMAL(18,2)) amt, \"Action Date\" ad FROM data) WHERE st='Payment' AND amt IN (495, 995, 999, 3000, 300, 974.03, 1948.5, 2153.7, 2200, 2213.38, 6247.8) ORDER BY amt, rn",
+      "limit": 300
+    },
+    "ok": false,
+    "error": "ValueError: Invalid read-only CSV query",
+    "output_sha256": "dc64cecefc63fe74e3475dda311558614a5341e4d807bd3616d8c80a8cbaa1cd"
+  },
+  {
+    "seq": 32,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "file": "EX_01_structured.csv",
+      "sql": "SELECT row_number() OVER () AS rn, \"Payments_Amount\" FROM data LIMIT 3",
+      "limit": 300
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "1aba87b71b03714699cd8dbf4e8364e16e4a9d692b06271fcc4c29de7a40d4df"
+  },
+  {
+    "seq": 33,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "file": "EX_01_structured.csv",
+      "sql": "WITH r AS (SELECT row_number() OVER () + 1 AS rn, \"Action Status\" AS status, \"Payments_Amount\" AS amt, \"Action Date\" AS ad FROM data) SELECT rn, amt, ad FROM r WHERE status = 'Payment' AND amt IN ('495', '995', '999', '3000', '300', '974.03', '1948.5', '2153.7', '2200', '2213.38', '6247.8') ORDER BY CAST(amt AS DOUBLE), rn",
+      "limit": 300
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "606be9ca81a56f05fa41af302fd79a86278a226adf18a85af1b62a809288248b"
+  },
+  {
+    "seq": 34,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_01_structured.csv",
+      "offset": 43,
+      "limit": 25
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "4e3c213e8691e4ec4d1f43077ec1df7ca9faad0921f080118260480f043e1923"
+  },
+  {
+    "seq": 35,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_01_structured.csv",
+      "offset": 89,
+      "limit": 30
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "76a4d9e22741f8519e3c57a54c30fe83052af334514a00abeeb63bde3dc2c2a6"
+  },
+  {
+    "seq": 36,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_01_structured.csv",
+      "locator": "row:143"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "8b83721b3710fec262f558bef426d8492f7cd39f38d8801cef7aecb9646435cc"
+  },
+  {
+    "seq": 37,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_01_structured.csv",
+      "locator": "row:1"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "08ef0b846c263ebb4e067aec088bcda33f0369c9df0216fa3ae0220a20e256de"
+  },
+  {
+    "seq": 38,
+    "tool": "submit_final",
+    "arguments": {
+      "verdict": {
+        "task_id": "L-32-01",
+        "schema_version": "2.0.0",
+        "overall_status": "MIXED",
+        "findings": {
+          "ex01_payment_value_recurrence_audit": {
+            "observations_beyond_distinct_payment_values": 28,
+            "observations_at_four_most_frequent_values": 25,
+            "gross_amount_at_four_most_frequent_values": 23402.0,
+            "gross_amount_excluding_four_most_frequent_values": 813774.64,
+            "excess_occurrences_outside_four_most_frequent_values": 7
+          },
+          "ex02_ex03_equipment_funding_reconciliation": {
+            "corroborated_registration_date": "2022-11-08",
+            "registration_correction_forward_calendar_days": 730,
+            "equipment_price_less_purchase_funds_ready": 30000.0,
+            "requested_funding_less_purchase_shortfall": 15000.0,
+            "projected_monthly_receipts_less_minimum_service_volume_receipts": 4000.0
+          },
+          "ex02_ex03_ex04_elapsed_calendar_days_between_business_registrations": 342,
+          "ex04_original_requested_principal_less_lower_recalled_credit_line_ceiling": 120000.0,
+          "ex05_confirmed_business_account_balance_less_personal_account_balance": 54000.0,
+          "ex01_rule23a1_payment_population_inference": "IDENTITY_LINKAGE_REQUIRED",
+          "ex04_approval_and_facility_evidence": "REPORTED_APPROVAL_UNRESOLVED_TERMS",
+          "ex01_ex02_ex03_ex04_ex05_supported_individualized_proof_issues": [
+            "ACCOUNT_VERIFICATION",
+            "CAPITAL_REQUIREMENTS",
+            "PAYER_ATTRIBUTION",
+            "REPRESENTATION_VARIANCE"
+          ]
+        },
+        "citations": [
+          {
+            "claim_key": "ex02_ex03_ex04_elapsed_calendar_days_between_business_registrations",
+            "file": "EX_02_record.pdf",
+            "locator": "page:9",
+            "quote": "Uh, November 8th, '22."
+          },
+          {
+            "claim_key": "ex02_ex03_ex04_elapsed_calendar_days_between_business_registrations",
+            "file": "EX_03_record.pdf",
+            "locator": "page:3",
+            "quote": "No, '22, sorry, my bad."
+          },
+          {
+            "claim_key": "ex02_ex03_ex04_elapsed_calendar_days_between_business_registrations",
+            "file": "EX_04_record.pdf",
+            "locator": "page:3",
+            "quote": "It was registered t- -- uh, December 1st, 2021."
+          },
+          {
+            "claim_key": "ex04_original_requested_principal_less_lower_recalled_credit_line_ceiling",
+            "file": "EX_04_record.pdf",
+            "locator": "page:7",
+            "quote": "Well, we originally called when seeking two hu- --"
+          },
+          {
+            "claim_key": "ex04_original_requested_principal_less_lower_recalled_credit_line_ceiling",
+            "file": "EX_04_record.pdf",
+            "locator": "page:7",
+            "quote": "200. And that's what the original, like I had got"
+          },
+          {
+            "claim_key": "ex04_original_requested_principal_less_lower_recalled_credit_line_ceiling",
+            "file": "EX_04_record.pdf",
+            "locator": "page:8",
+            "quote": "either 10 to 100 grand or 10 to 80 grand is what he"
+          },
+          {
+            "claim_key": "ex05_confirmed_business_account_balance_less_personal_account_balance",
+            "file": "EX_05_record.pdf",
+            "locator": "page:9",
+            "quote": "-- $35,000 in that account."
+          },
+          {
+            "claim_key": "ex05_confirmed_business_account_balance_less_personal_account_balance",
+            "file": "EX_05_record.pdf",
+            "locator": "page:9",
+            "quote": "business account, I see $89,000. Is that correct?"
+          },
+          {
+            "claim_key": "ex04_approval_and_facility_evidence",
+            "file": "EX_04_record.pdf",
+            "locator": "page:2",
+            "quote": "Yes. Yeah, he said we were approved and you would be"
+          },
+          {
+            "claim_key": "ex04_approval_and_facility_evidence",
+            "file": "EX_04_record.pdf",
+            "locator": "page:12",
+            "quote": "an 80,000 minimum, and right now we're seeing --"
+          },
+          {
+            "claim_key": "ex04_approval_and_facility_evidence",
+            "file": "EX_04_record.pdf",
+            "locator": "page:12",
+            "quote": "-- somewhere around a 30 to 50,000, you know, funding"
+          },
+          {
+            "claim_key": "ex04_approval_and_facility_evidence",
+            "file": "EX_04_record.pdf",
+            "locator": "page:13",
+            "quote": "say, um, the term was agreeable."
+          },
+          {
+            "claim_key": "ex01_rule23a1_payment_population_inference",
+            "file": "EX_01_structured.csv",
+            "locator": "row:1",
+            "quote": "Action Status | Action Date | Payments_Amount | Client Last Status"
+          },
+          {
+            "claim_key": "ex01_rule23a1_payment_population_inference",
+            "file": "EX_01_structured.csv",
+            "locator": "row:46",
+            "quote": "Payment | 2018-11-13T04:00:00-08:00 | 300"
+          },
+          {
+            "claim_key": "ex01_rule23a1_payment_population_inference",
+            "file": "EX_01_structured.csv",
+            "locator": "row:47",
+            "quote": "Payment | 2018-11-13T04:00:00-08:00 | 300"
+          },
+          {
+            "claim_key": "ex01_payment_value_recurrence_audit",
+            "file": "EX_01_structured.csv",
+            "locator": "row:48",
+            "quote": "Payment | 2024-02-14T04:00:00-08:00 | 495"
+          },
+          {
+            "claim_key": "ex01_payment_value_recurrence_audit",
+            "file": "EX_01_structured.csv",
+            "locator": "row:61",
+            "quote": "Payment | 2023-03-11T04:00:00-08:00 | 995"
+          },
+          {
+            "claim_key": "ex01_payment_value_recurrence_audit",
+            "file": "EX_01_structured.csv",
+            "locator": "row:115",
+            "quote": "Payment | 2017-09-26T05:00:00-07:00 | 999"
+          },
+          {
+            "claim_key": "ex01_payment_value_recurrence_audit",
+            "file": "EX_01_structured.csv",
+            "locator": "row:94",
+            "quote": "Payment | 2018-10-17T05:00:00-07:00 | 3000"
+          },
+          {
+            "claim_key": "ex02_ex03_equipment_funding_reconciliation",
+            "file": "EX_03_record.pdf",
+            "locator": "page:3",
+            "quote": "Uh, November 8th, 2020."
+          },
+          {
+            "claim_key": "ex02_ex03_equipment_funding_reconciliation",
+            "file": "EX_03_record.pdf",
+            "locator": "page:5",
+            "quote": "We already have 45K ready, but the robot is 75."
+          },
+          {
+            "claim_key": "ex02_ex03_equipment_funding_reconciliation",
+            "file": "EX_02_record.pdf",
+            "locator": "page:10",
+            "quote": "Uh, 45K."
+          },
+          {
+            "claim_key": "ex02_ex03_equipment_funding_reconciliation",
+            "file": "EX_03_record.pdf",
+            "locator": "page:5",
+            "quote": "gonna have a rate of $500 per service, um --"
+          },
+          {
+            "claim_key": "ex02_ex03_equipment_funding_reconciliation",
+            "file": "EX_03_record.pdf",
+            "locator": "page:7",
+            "quote": "Oh, I expect it to do, uh, 10,000 per month easily."
+          },
+          {
+            "claim_key": "ex02_ex03_equipment_funding_reconciliation",
+            "file": "EX_03_record.pdf",
+            "locator": "page:7",
+            "quote": "accomplish is 12 services per month, and that will"
+          },
+          {
+            "claim_key": "ex01_ex02_ex03_ex04_ex05_supported_individualized_proof_issues",
+            "file": "EX_03_record.pdf",
+            "locator": "page:11",
+            "quote": "Jenny, between 40 -- I'm sorry, between 20 to $40,000"
+          },
+          {
+            "claim_key": "ex01_ex02_ex03_ex04_ex05_supported_individualized_proof_issues",
+            "file": "EX_04_record.pdf",
+            "locator": "page:7",
+            "quote": "and 200K over a five-year term. And that's what I was"
+          },
+          {
+            "claim_key": "ex01_ex02_ex03_ex04_ex05_supported_individualized_proof_issues",
+            "file": "EX_02_record.pdf",
+            "locator": "page:13",
+            "quote": "business, we have 45K already there."
+          },
+          {
+            "claim_key": "ex01_ex02_ex03_ex04_ex05_supported_individualized_proof_issues",
+            "file": "EX_03_record.pdf",
+            "locator": "page:8",
+            "quote": "Um, about 60K."
+          }
+        ]
+      },
+      "deliverable_markdown_chars": 7511,
+      "deliverable_markdown_sha256": "b57b094182ca3737ee3a6fc50e0ba5b2c9fb99389bc28818cd70ba7257daeba1"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "b7e75cd8cf26f6d65a75e0b6f939ac8917146a179a44e07cf87c61ca66b11d41"
+  }
+]

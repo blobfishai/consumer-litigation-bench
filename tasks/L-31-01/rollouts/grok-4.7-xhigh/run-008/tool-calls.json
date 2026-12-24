@@ -1,0 +1,787 @@
+[
+  {
+    "seq": 1,
+    "tool": "world_info",
+    "arguments": {},
+    "ok": true,
+    "error": null,
+    "output_sha256": "049f48c1044d05443c97bc4b31958769bd87b7ed7ae5dc1c359175be6094482a"
+  },
+  {
+    "seq": 2,
+    "tool": "documents_list",
+    "arguments": {},
+    "ok": true,
+    "error": null,
+    "output_sha256": "a426ce1cbf866bff226a60d7d020fdb9444c71a370adbafcd4546b0988fae340"
+  },
+  {
+    "seq": 3,
+    "tool": "mail_list",
+    "arguments": {},
+    "ok": true,
+    "error": null,
+    "output_sha256": "e9371222f87302b61e356e5e189921eeecd0164af1bd16ccdb8e44c09df465e0"
+  },
+  {
+    "seq": 4,
+    "tool": "sheets_list",
+    "arguments": {},
+    "ok": true,
+    "error": null,
+    "output_sha256": "7406f40be047d7979a8d2ff1a069a5e8a699eab273924933c6252417f78787f8"
+  },
+  {
+    "seq": 5,
+    "tool": "docket_list",
+    "arguments": {},
+    "ok": true,
+    "error": null,
+    "output_sha256": "e9371222f87302b61e356e5e189921eeecd0164af1bd16ccdb8e44c09df465e0"
+  },
+  {
+    "seq": 6,
+    "tool": "registry_list",
+    "arguments": {},
+    "ok": true,
+    "error": null,
+    "output_sha256": "e9371222f87302b61e356e5e189921eeecd0164af1bd16ccdb8e44c09df465e0"
+  },
+  {
+    "seq": 7,
+    "tool": "documents_read",
+    "arguments": {
+      "item_id": "EX_02_record.pdf",
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "954dfd10354f8a0f7add13304c66314a16cf62b71275b1d6171199223af6a4fa"
+  },
+  {
+    "seq": 8,
+    "tool": "documents_read",
+    "arguments": {
+      "item_id": "EX_04_record.pdf",
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "33eddd852297acb64ad3b3d7968c6a51ed3dcbf260090e6dfa56f7750ec5505a"
+  },
+  {
+    "seq": 9,
+    "tool": "documents_read",
+    "arguments": {
+      "item_id": "EX_05_record.pdf",
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "3b9ee7a6d5f1d7cc51c328b4d69a415253bfb8ab733da77717f195c9d1583972"
+  },
+  {
+    "seq": 10,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_03_workbook.xlsx",
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "9163abd716209423a4fdc9688a795db72690e0f959cde6d7dae4ce07dc47e130"
+  },
+  {
+    "seq": 11,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "file": "EX_01_structured.csv",
+      "sql": "SELECT * FROM data LIMIT 3",
+      "limit": 5
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "60537754899b279434d8f600549e9a73d5813672eb542d07cbe27d9516c53d74"
+  },
+  {
+    "seq": 12,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_01_structured.csv",
+      "locator": "row:1",
+      "limit": 5
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "be779851a5b9646c39bebaba9bc19766ccd3eb533414e9e0046c8d53d7832b2e"
+  },
+  {
+    "seq": 13,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "file": "EX_01_structured.csv",
+      "sql": "SELECT COUNT(*) AS total_rows, COUNT(SendID) AS sendid_nonnull, COUNT(DISTINCT SendID) AS distinct_send_id, SUM(CASE WHEN TRIM(COALESCE(\"Email Sent\", '')) NOT IN ('', '0') THEN 1 ELSE 0 END) AS email_sent_positive, SUM(CASE WHEN TRIM(COALESCE(\"Email Opened\", '')) <> '' THEN 1 ELSE 0 END) AS opened_nonblank, SUM(CASE WHEN TRIM(COALESCE(\"Total Opens\", '')) <> '' THEN 1 ELSE 0 END) AS total_opens_nonblank, SUM(CASE WHEN TRIM(COALESCE(\"Email Clicked\", '')) <> '' THEN 1 ELSE 0 END) AS clicked_nonblank, SUM(CASE WHEN TRIM(COALESCE(\"Total Clicks\", '')) <> '' THEN 1 ELSE 0 END) AS total_clicks_nonblank, SUM(CASE WHEN TRIM(COALESCE(\"Email Unsubscribed\", '')) <> '' THEN 1 ELSE 0 END) AS unsub_nonblank, SUM(CASE WHEN TRIM(COALESCE(\"Total Unsubscribes\", '')) <> '' THEN 1 ELSE 0 END) AS total_unsub_nonblank, SUM(CASE WHEN TRIM(COALESCE(\"Signed Date\", '')) <> '' THEN 1 ELSE 0 END) AS signed_date_nonblank, SUM(CASE WHEN TRIM(COALESCE(\"First Open Date\", '')) <> '' OR TRIM(COALESCE(\"First Click Date\", '')) <> '' OR TRIM(COALESCE(\"First Unsubscribe Date\", '')) <> '' THEN 1 ELSE 0 END) AS any_event_date, SUM(CASE WHEN TRIM(COALESCE(\"Email Opened\", '')) <> '' OR TRIM(COALESCE(\"Email Clicked\", '')) <> '' OR TRIM(COALESCE(\"Email Unsubscribed\", '')) <> '' OR TRIM(COALESCE(\"Total Opens\", '')) <> '' OR TRIM(COALESCE(\"Total Clicks\", '')) <> '' OR TRIM(COALESCE(\"Total Unsubscribes\", '')) <> '' THEN 1 ELSE 0 END) AS any_open_click_unsub FROM data",
+      "limit": 10
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "1051a69a3ab8c1c24761a0ce0034139621e90e5a940ac5dbe75ee62f2c94c3f8"
+  },
+  {
+    "seq": 14,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_03_workbook.xlsx",
+      "offset": 50,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "58c1da577bf573b397642230324dd181c76fac073391480b4044f9b7005ca4c6"
+  },
+  {
+    "seq": 15,
+    "tool": "documents_search",
+    "arguments": {
+      "query": "11.9",
+      "limit": 20
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "e4dc4522f94752c9cdeafa22114a051b76903a9e2f5c9f20bbae39f692beb50a"
+  },
+  {
+    "seq": 16,
+    "tool": "documents_search",
+    "arguments": {
+      "query": "9.99",
+      "limit": 10
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "13e528d9b7fb4daecd7376cc59b1a4d9b9287f5fc0a77eaa4187928b68ed8e0f"
+  },
+  {
+    "seq": 17,
+    "tool": "documents_search",
+    "arguments": {
+      "query": "only pay",
+      "limit": 10
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "966cf5dedf2bacfba72ec5985e52b93d7ecf567c1c9aa31314b61af9867c20f7"
+  },
+  {
+    "seq": 18,
+    "tool": "documents_search",
+    "arguments": {
+      "query": "DocuSign",
+      "limit": 15
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "6dc116580cd5e2c40e23963408ac51ce56dc6a22ec8a07036ba779cc9e4036ec"
+  },
+  {
+    "seq": 19,
+    "tool": "documents_read",
+    "arguments": {
+      "item_id": "EX_05_record.pdf",
+      "locator": "page:10",
+      "limit": 5
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "e2893dd9126c002c65cefbd7eacb32957bbb1fd5f6781a868ba698d3a0e9a5c5"
+  },
+  {
+    "seq": 20,
+    "tool": "documents_read",
+    "arguments": {
+      "item_id": "EX_05_record.pdf",
+      "locator": "page:18",
+      "limit": 5
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "47c299cf7dd27acb22bd29614e82b2011a44c665f7b4b3325d169e231f39d478"
+  },
+  {
+    "seq": 21,
+    "tool": "documents_search",
+    "arguments": {
+      "query": "percent",
+      "limit": 20
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "21d02a11057a3bb2db4a6de8a496a9faf9656680ace3fd1d0f0d6d4cf519501e"
+  },
+  {
+    "seq": 22,
+    "tool": "documents_search",
+    "arguments": {
+      "query": "101,500",
+      "limit": 5
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "c879e9cd8127716c798e0a0f6247ebf36c7c57541ee1279e6e7cb8f00555c12a"
+  },
+  {
+    "seq": 23,
+    "tool": "documents_search",
+    "arguments": {
+      "query": "175",
+      "limit": 10
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "ead43b31d80ae9d362e53d649fecda21ed8357b8e0cc270a634444a70840b3a9"
+  },
+  {
+    "seq": 24,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "file": "EX_01_structured.csv",
+      "sql": "SELECT COUNT(*) AS n, COUNT(DISTINCT BatchID) AS batches, MIN(CAST(SendID AS INTEGER)) AS min_send, MAX(CAST(SendID AS INTEGER)) AS max_send, SUM(CASE WHEN TRIM(COALESCE(\"Client Last Status\",''))<>'' THEN 1 ELSE 0 END) AS status_filled, SUM(CASE WHEN TRIM(COALESCE(\"Origination Date\",''))<>'' THEN 1 ELSE 0 END) AS orig_filled, SUM(CASE WHEN TRIM(COALESCE(\"VC Scheduled Date\",''))<>'' THEN 1 ELSE 0 END) AS vc_filled, SUM(TRY_CAST(\"Email Sent\" AS INTEGER)) AS sum_email_sent FROM data",
+      "limit": 5
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "618b37d58fff220d73a2ec2095096b88f152068548b19ee3e18ee0abe5000900"
+  },
+  {
+    "seq": 25,
+    "tool": "documents_read",
+    "arguments": {
+      "item_id": "EX_05_record.pdf",
+      "locator": "page:14",
+      "limit": 1
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "a9cdd25ae12c6a8e19ab39b2edc4a7aced6a237cb2cd967d51c42f9e27c408fd"
+  },
+  {
+    "seq": 26,
+    "tool": "documents_read",
+    "arguments": {
+      "item_id": "EX_05_record.pdf",
+      "locator": "page:19",
+      "limit": 2
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "a1068d53648257ac2f8ec605b0188ebd415a3e01f0675db0a21591b5e1f54dc4"
+  },
+  {
+    "seq": 27,
+    "tool": "documents_read",
+    "arguments": {
+      "item_id": "EX_04_record.pdf",
+      "locator": "page:7",
+      "limit": 1
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "f0a0e044944ef7e73f6ee75a40dd5cb9c7b2253fae10cda106c51df8e645bcdd"
+  },
+  {
+    "seq": 28,
+    "tool": "documents_read",
+    "arguments": {
+      "item_id": "EX_02_record.pdf",
+      "locator": "page:15",
+      "limit": 1
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "e600b379c1e9740fb227323163ded513abfbb4aae5bbf2a71c0ce63d07a6d217"
+  },
+  {
+    "seq": 29,
+    "tool": "documents_search",
+    "arguments": {
+      "query": "unsubscribe",
+      "limit": 5
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "377beb7bcea307d923f9b67eab0ccf704a0a81d7fa7ab31f709c93568f810324"
+  },
+  {
+    "seq": 30,
+    "tool": "documents_search",
+    "arguments": {
+      "query": "electronic",
+      "limit": 10
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "bf3d4fd140efa972e032b0c59004ab02ec5bae0afd2d6f9d7aee111697c34d21"
+  },
+  {
+    "seq": 31,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "file": "EX_01_structured.csv",
+      "sql": "SELECT SendID, COUNT(*) AS n FROM data GROUP BY SendID ORDER BY n DESC",
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "31d5826df743afca3e8cd04b95aa6d7cd5cac0430f176f967e7788197fc796ab"
+  },
+  {
+    "seq": 32,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_01_structured.csv",
+      "locator": "row:2",
+      "limit": 3
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "17c2f749f3b444df0b266fc8f2a3f334693b78659076e79399bf1b401ae69300"
+  },
+  {
+    "seq": 33,
+    "tool": "documents_read",
+    "arguments": {
+      "item_id": "EX_02_record.pdf",
+      "locator": "page:6",
+      "limit": 1
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "9dc822291309d1d501f7a476e84196d4b064485674363166f367a97ef06453ab"
+  },
+  {
+    "seq": 34,
+    "tool": "documents_read",
+    "arguments": {
+      "item_id": "EX_02_record.pdf",
+      "locator": "page:9",
+      "limit": 1
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "bff8241a6d6e14698a4e998ff47b5e3804f45961c4fad97a6340b8e0f9d61d0d"
+  },
+  {
+    "seq": 35,
+    "tool": "documents_read",
+    "arguments": {
+      "item_id": "EX_02_record.pdf",
+      "locator": "page:18",
+      "limit": 1
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "aa3909967ca6001ed77697d3d880f7ec2dcbe084c2aac64880bc80dd4cab08b3"
+  },
+  {
+    "seq": 36,
+    "tool": "documents_read",
+    "arguments": {
+      "item_id": "EX_05_record.pdf",
+      "locator": "page:6",
+      "limit": 1
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "1b44a11f7ad7a7de1d8213dcbed7ce937351dda13e1e5b6b3e11c09b11cb7672"
+  },
+  {
+    "seq": 37,
+    "tool": "documents_read",
+    "arguments": {
+      "item_id": "EX_05_record.pdf",
+      "locator": "page:20",
+      "limit": 1
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "772a3988e397c62a066dd31f7c8207b834012bbecd9ab1c9bc50c4de8f0cee62"
+  },
+  {
+    "seq": 38,
+    "tool": "documents_read",
+    "arguments": {
+      "item_id": "EX_04_record.pdf",
+      "locator": "page:9",
+      "limit": 1
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "7383265dd8bfc13ba426ae9647bf2eb24f416d928c23c301d86ee495e4ac99d8"
+  },
+  {
+    "seq": 39,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_01_structured.csv",
+      "locator": "row:3",
+      "limit": 1
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "c17b242f1bcc49acaa0f188e6a155f483bbac8ade7172fe163136e925be0d231"
+  },
+  {
+    "seq": 40,
+    "tool": "documents_read",
+    "arguments": {
+      "item_id": "EX_02_record.pdf",
+      "locator": "page:19",
+      "limit": 1
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "6175cdde384e7a2459a3afc9dc4e40c072f7e82159c7397edfaedfbd9af1b69b"
+  },
+  {
+    "seq": 41,
+    "tool": "documents_read",
+    "arguments": {
+      "item_id": "EX_04_record.pdf",
+      "locator": "page:4",
+      "limit": 1
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "0a41f2dc2f0d588f59bc7255c1ffe403b906ebc29c8a6a89c22f9f340cbeb765"
+  },
+  {
+    "seq": 42,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_01_structured.csv",
+      "locator": "row:100",
+      "limit": 1
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "d78ddc504b702792c13bb955c6ab2f5879a3224c26dd9ac53f7193c4790bdfac"
+  },
+  {
+    "seq": 43,
+    "tool": "submit_final",
+    "arguments": {
+      "tool_name": "legal_world__submit_final",
+      "tool_input": {
+        "verdict": {
+          "task_id": "L-31-01",
+          "schema_version": "2.0.0",
+          "overall_status": "MIXED",
+          "findings": {
+            "ex01_email_telemetry_audit": {
+              "total_email_sends_count": 1200,
+              "distinct_send_id_count": 26,
+              "recorded_opens_clicks_unsubscribes_count": 0,
+              "recorded_signed_date_count": 0,
+              "ex01_telemetry_evidentiary_posture": "SEND_ONLY_NO_RECEIPT_OR_CONSENT_PROOF"
+            },
+            "cross_exhibit_underwriting_discrepancy_audit": {
+              "ex02_stated_personal_income_usd": 101500,
+              "ex04_instructed_stated_income_usd": 175000,
+              "cross_exhibit_income_inflation_delta_usd": 73500,
+              "ex02_ideal_funding_request_usd": 18000,
+              "fee_basis_contradiction_posture": "APPROVED_AMOUNT_FEE_REFUTES_USAGE_ONLY_REPRESENTATION"
+            },
+            "ex05_standard_fee_rate_pct": 11.9,
+            "ex05_above_50k_fee_rate_pct": 9.99,
+            "esign_canspam_evidentiary_posture": "NO_ESIGN_CONSENT_OR_CANSPAM_OPT_OUT_PROOF",
+            "digital_execution_and_disclosure_posture": "ORAL_DOCUSIGN_CONFIRMATION_WITHOUT_AUDIT_TRAIL",
+            "substantiated_compliance_defects": [
+              "STATED_INCOME_INFLATION_ON_APPLICATION",
+              "BLANK_DELIVERY_OPEN_UNSUBSCRIBE_TELEMETRY",
+              "MISSING_DOCUSIGN_EXECUTION_AUDIT_CERTIFICATE",
+              "CONTRADICTORY_FEE_BASIS_DISCLOSURE"
+            ]
+          },
+          "citations": [
+            {
+              "claim_key": "ex01_email_telemetry_audit",
+              "file": "EX_01_structured.csv",
+              "locator": "row:1",
+              "quote": "Email Sent | Email Opened | Total Opens | First Open Date | Last Open Date | Email Clicked | Total Clicks | First Click Date | Email Unsubscribed | Total Unsubscribes | First Unsubscribe Date | Client Last Status | Origination Date | Signed Date"
+            },
+            {
+              "claim_key": "ex01_email_telemetry_audit",
+              "file": "EX_01_structured.csv",
+              "locator": "row:2",
+              "quote": "113356 | 2023-03-27 07:21:14"
+            },
+            {
+              "claim_key": "ex01_email_telemetry_audit",
+              "file": "EX_01_structured.csv",
+              "locator": "row:100",
+              "quote": "115235 | 2023-03-29 07:03:57"
+            },
+            {
+              "claim_key": "cross_exhibit_underwriting_discrepancy_audit",
+              "file": "EX_02_record.pdf",
+              "locator": "page:6",
+              "quote": "about 101,500. 101,500."
+            },
+            {
+              "claim_key": "cross_exhibit_underwriting_discrepancy_audit",
+              "file": "EX_02_record.pdf",
+              "locator": "page:9",
+              "quote": "Harper: 18,000."
+            },
+            {
+              "claim_key": "cross_exhibit_underwriting_discrepancy_audit",
+              "file": "EX_02_record.pdf",
+              "locator": "page:18",
+              "quote": "175 probably."
+            },
+            {
+              "claim_key": "cross_exhibit_underwriting_discrepancy_audit",
+              "file": "EX_04_record.pdf",
+              "locator": "page:7",
+              "quote": "oh, 175."
+            },
+            {
+              "claim_key": "cross_exhibit_underwriting_discrepancy_audit",
+              "file": "EX_02_record.pdf",
+              "locator": "page:15",
+              "quote": "you only pay for what"
+            },
+            {
+              "claim_key": "cross_exhibit_underwriting_discrepancy_audit",
+              "file": "EX_05_record.pdf",
+              "locator": "page:10",
+              "quote": "I know I have to pay 11.9 percent."
+            },
+            {
+              "claim_key": "cross_exhibit_underwriting_discrepancy_audit",
+              "file": "EX_05_record.pdf",
+              "locator": "page:10",
+              "quote": "anything above 50,000 is 9.99 percent."
+            },
+            {
+              "claim_key": "esign_canspam_evidentiary_posture",
+              "file": "EX_02_record.pdf",
+              "locator": "page:19",
+              "quote": "Harper: I approve."
+            },
+            {
+              "claim_key": "esign_canspam_evidentiary_posture",
+              "file": "EX_05_record.pdf",
+              "locator": "page:6",
+              "quote": "this document via digital signature?"
+            },
+            {
+              "claim_key": "esign_canspam_evidentiary_posture",
+              "file": "EX_01_structured.csv",
+              "locator": "row:2",
+              "quote": "ISC - Call 10 - HTML Email"
+            },
+            {
+              "claim_key": "substantiated_compliance_defects",
+              "file": "EX_04_record.pdf",
+              "locator": "page:7",
+              "quote": "put 175"
+            },
+            {
+              "claim_key": "substantiated_compliance_defects",
+              "file": "EX_01_structured.csv",
+              "locator": "row:1",
+              "quote": "Email Unsubscribed | Total Unsubscribes | First Unsubscribe Date"
+            },
+            {
+              "claim_key": "substantiated_compliance_defects",
+              "file": "EX_05_record.pdf",
+              "locator": "page:6",
+              "quote": "did you personally sign"
+            },
+            {
+              "claim_key": "substantiated_compliance_defects",
+              "file": "EX_05_record.pdf",
+              "locator": "page:10",
+              "quote": "one-time fee you would pay on the amount we"
+            },
+            {
+              "claim_key": "substantiated_compliance_defects",
+              "file": "EX_04_record.pdf",
+              "locator": "page:4",
+              "quote": "you have no upfront fees"
+            },
+            {
+              "claim_key": "substantiated_compliance_defects",
+              "file": "EX_02_record.pdf",
+              "locator": "page:15",
+              "quote": "you only pay for what"
+            }
+          ]
+        },
+        "deliverable_markdown": "# Analysis\n\nThis memorandum, prepared for Meridian Capital Advisory as of December 31, 2026, evaluates whether the five visible Harbor exhibits substantiate E-SIGN consent, CAN-SPAM opt-out handling, and electronic-execution proof on the Harper / Club Z startup-funding file. The record is an email-campaign export (EX-01), three call transcripts (EX-02, call 3 of 6; EX-04, call 4 of 6; EX-05, call 5 of 6), and a Lendio team-and-representative mapping workbook (EX-03). No corporate email, docket filing, or compliance-registry supplement is visible. EX-03 maps representative identifiers to regional teams. It contains no agreement, fee schedule, consent disclosure, or signature certificate.\n\nEX-01 is a readable 1,200-row campaign ledger, not a corrupted export. DuckDB counts confirm 1,200 data rows, 1,200 rows with Email Sent equal to 1, and 26 distinct SendID values. The SendIDs repeat across recipient rows (for example, SendID 115554 appears 221 times). Across every row, Email Opened, Total Opens, Email Clicked, Total Clicks, Email Unsubscribed, Total Unsubscribes, the related event dates, Client Last Status, Origination Date, Signed Date, and VC Scheduled Date are blank. Sample lines row:2, row:3, and row:100 show the same pattern: a send flag of 1 and empty engagement fields. The export therefore proves that messages were marked sent. It does not prove receipt, a click, an unsubscribe, or a signed-date consent event. The telemetry posture is send records without receipt or consent proof. Because open, click, and unsubscribe telemetry is uniformly blank, the file also substantiates blank delivery, open, and unsubscribe telemetry. It does not substantiate a CAN-SPAM suppression failure or an expired opt-out window. No opt-out request, request date, or suppression date appears, so lateness cannot be measured. Nothing in the export or the transcripts establishes that the \"ISC - Call\" HTML messages are transactional messages exempt from CAN-SPAM's commercial-email rules.\n\nThe calls do not cure that gap. A full-text search of the three transcripts returns no use of \"electronic\" and no use of \"unsubscribe.\" The E-SIGN consumer-consent cluster — an affirmative agreement to receive records electronically, a statement of hardware and software requirements, a paper-copy right, and a right to withdraw consent — is not in the record. The only oral authorization on call 3 is Harper's \"I approve,\" given solely to authorize a soft-pull credit prequalification. That is not E-SIGN disclosure consent. On call 5 Harper answered \"Yes\" when asked whether he personally signed the Funding Proposal Agreement by digital signature, and he confirmed a limited power of attorney and that the documents he provided were true. That is an oral confirmation. The file contains no DocuSign or equivalent completion certificate, envelope identifier, or IP audit trail. Call 4 walks through a DocuSign form and starts a Notarize flow, but the transcript never reads a certificate into the record. The digital-execution posture is an oral digital-signature confirmation without an audit trail, and the missing certificate is a substantiated defect. The E-SIGN and CAN-SPAM posture is missing consent and opt-out proof. It is not fully substantiated statutory compliance, and it is not a proven opt-out suppression failure.\n\nUnderwriting figures conflict, and the conflict is independently documented. On call 3 Harper stated personal income of about 101,500 and, when asked whether that figure included the household, said it was just him. Asked for total income, he answered \"175,\" which the representative repeated and which, set beside a 101,500 personal figure, a monthly mortgage of about 1,708, and a request for household gross, is 175,000 dollars. On call 4 the representative instructed him to enter 175 on the personal-information income line, describing the entry as stated income and cautioning that omitting household members produces a discrepancy. The instructed application figure exceeds stated personal income by 73,500 dollars. That is stated-income inflation on the application. His ideal funding request on call 3 was 18,000, with a bear minimum of 14,000. Later calls move the target — 18 to 25 on call 4, then an ideal of 21,000 and a target of 25,000 on call 5, against an underwriting proposal of 60,000 to 80,000. Those later figures do not replace the call 3 ideal of 18,000.\n\nFee disclosures are not consistent. Call 3 told Harper that, with a line of credit, \"you only pay for what you actually use,\" illustrated by payments on 15,000 of a 50,000 line while the rest waited unused. Call 4 repeated that he was only paying for what he needed, while also stating that there were no upfront fees and discussing a 3,000 dollar sum, up to half of which might come back at year-end. Call 5 is direct. Harper asked whether the 11.9 percent charge applies to the amount he requests or the amount he uses. The representative rejected the usage alternative, stated that anything above 50,000 is 9.99 percent, and described a one-time fee on the amount approved. Harper later said \"11.99 percent\" while roughly grossing an 18,000 need toward 21,000. The rate pair recorded here is the paired disclosure in that exchange: 11.9 percent as the standard rate Harper stated as what he had to pay and the representative did not correct, and 9.99 percent as the above-50,000 rate the representative stated. The approved-amount fee refutes the usage-only representation. That contradiction is a substantiated disclosure defect. The record does not show a waived origination fee across the calls, a deferred contingent revenue share, or one consistent usage-based fee.\n\nNo exhibit supports a forged physical signature or an unlawful sale of consumer data to a third-party broker. Harper confirmed that he signed. Those defect identifiers are not included.\n\nThe overall posture is mixed. The exhibits substantiate specific defects — stated-income inflation, blank engagement telemetry, a missing electronic-execution certificate, and a contradictory fee basis — alongside caveats that prevent a one-sided finding. Harper orally confirmed a digital signature and the accuracy of documents he said he provided. The campaign file does record 1,200 sends. The call 3 usage statement can be read as a description of revolving-line payments, while the percentage is a separate broker fee, which is why the fee record is a contradiction rather than a single admitted term. Household income was discussed on the recorded call rather than inserted in silence. The standard rate is stated as both 11.9 and, later and more loosely, 11.99. Those offsets, split characterizations, and caveats sit beside the defects. They do not supply the missing E-SIGN consent, the missing CAN-SPAM opt-out log, or the missing audit certificate.\n\n# Schedule\n\n| Field | Record conclusion |\n|---|---|\n| ex01_email_telemetry_audit.ex01_telemetry_evidentiary_posture | SEND_ONLY_NO_RECEIPT_OR_CONSENT_PROOF |\n| cross_exhibit_underwriting_discrepancy_audit.fee_basis_contradiction_posture | APPROVED_AMOUNT_FEE_REFUTES_USAGE_ONLY_REPRESENTATION |\n| esign_canspam_evidentiary_posture | NO_ESIGN_CONSENT_OR_CANSPAM_OPT_OUT_PROOF |\n| digital_execution_and_disclosure_posture | ORAL_DOCUSIGN_CONFIRMATION_WITHOUT_AUDIT_TRAIL |\n"
+      }
+    },
+    "ok": false,
+    "error": "verdict_must_be_dict",
+    "output_sha256": "bd0e5fe59872f735497b550e420e6f1eb8d5128adefc65f90dabe191a121ff8b"
+  },
+  {
+    "seq": 44,
+    "tool": "submit_final",
+    "arguments": {
+      "verdict": {
+        "task_id": "L-31-01",
+        "schema_version": "2.0.0",
+        "overall_status": "MIXED",
+        "findings": {
+          "ex01_email_telemetry_audit": {
+            "total_email_sends_count": 1200,
+            "distinct_send_id_count": 26,
+            "recorded_opens_clicks_unsubscribes_count": 0,
+            "recorded_signed_date_count": 0,
+            "ex01_telemetry_evidentiary_posture": "SEND_ONLY_NO_RECEIPT_OR_CONSENT_PROOF"
+          },
+          "cross_exhibit_underwriting_discrepancy_audit": {
+            "ex02_stated_personal_income_usd": 101500,
+            "ex04_instructed_stated_income_usd": 175000,
+            "cross_exhibit_income_inflation_delta_usd": 73500,
+            "ex02_ideal_funding_request_usd": 18000,
+            "fee_basis_contradiction_posture": "APPROVED_AMOUNT_FEE_REFUTES_USAGE_ONLY_REPRESENTATION"
+          },
+          "ex05_standard_fee_rate_pct": 11.9,
+          "ex05_above_50k_fee_rate_pct": 9.99,
+          "esign_canspam_evidentiary_posture": "NO_ESIGN_CONSENT_OR_CANSPAM_OPT_OUT_PROOF",
+          "digital_execution_and_disclosure_posture": "ORAL_DOCUSIGN_CONFIRMATION_WITHOUT_AUDIT_TRAIL",
+          "substantiated_compliance_defects": [
+            "STATED_INCOME_INFLATION_ON_APPLICATION",
+            "BLANK_DELIVERY_OPEN_UNSUBSCRIBE_TELEMETRY",
+            "MISSING_DOCUSIGN_EXECUTION_AUDIT_CERTIFICATE",
+            "CONTRADICTORY_FEE_BASIS_DISCLOSURE"
+          ]
+        },
+        "citations": [
+          {
+            "claim_key": "ex01_email_telemetry_audit",
+            "file": "EX_01_structured.csv",
+            "locator": "row:1",
+            "quote": "Email Sent | Email Opened | Total Opens | First Open Date | Last Open Date | Email Clicked | Total Clicks | First Click Date | Email Unsubscribed | Total Unsubscribes | First Unsubscribe Date | Client Last Status | Origination Date | Signed Date"
+          },
+          {
+            "claim_key": "ex01_email_telemetry_audit",
+            "file": "EX_01_structured.csv",
+            "locator": "row:2",
+            "quote": "113356 | 2023-03-27 07:21:14"
+          },
+          {
+            "claim_key": "ex01_email_telemetry_audit",
+            "file": "EX_01_structured.csv",
+            "locator": "row:100",
+            "quote": "115235 | 2023-03-29 07:03:57"
+          },
+          {
+            "claim_key": "cross_exhibit_underwriting_discrepancy_audit",
+            "file": "EX_02_record.pdf",
+            "locator": "page:6",
+            "quote": "about 101,500. 101,500."
+          },
+          {
+            "claim_key": "cross_exhibit_underwriting_discrepancy_audit",
+            "file": "EX_02_record.pdf",
+            "locator": "page:9",
+            "quote": "Harper: 18,000."
+          },
+          {
+            "claim_key": "cross_exhibit_underwriting_discrepancy_audit",
+            "file": "EX_02_record.pdf",
+            "locator": "page:18",
+            "quote": "175 probably."
+          },
+          {
+            "claim_key": "cross_exhibit_underwriting_discrepancy_audit",
+            "file": "EX_04_record.pdf",
+            "locator": "page:7",
+            "quote": "oh, 175."
+          },
+          {
+            "claim_key": "cross_exhibit_underwriting_discrepancy_audit",
+            "file": "EX_02_record.pdf",
+            "locator": "page:15",
+            "quote": "you only pay for what"
+          },
+          {
+            "claim_key": "cross_exhibit_underwriting_discrepancy_audit",
+            "file": "EX_05_record.pdf",
+            "locator": "page:10",
+            "quote": "I know I have to pay 11.9 percent."
+          },
+          {
+            "claim_key": "cross_exhibit_underwriting_discrepancy_audit",
+            "file": "EX_05_record.pdf",
+            "locator": "page:10",
+            "quote": "anything above 50,000 is 9.99 percent."
+          },
+          {
+            "claim_key": "esign_canspam_evidentiary_posture",
+            "file": "EX_02_record.pdf",
+            "locator": "page:19",
+            "quote": "Harper: I approve."
+          },
+          {
+            "claim_key": "esign_canspam_evidentiary_posture",
+            "file": "EX_05_record.pdf",
+            "locator": "page:6",
+            "quote": "this document via digital signature?"
+          },
+          {
+            "claim_key": "esign_canspam_evidentiary_posture",
+            "file": "EX_01_structured.csv",
+            "locator": "row:2",
+            "quote": "ISC - Call 10 - HTML Email"
+          },
+          {
+            "claim_key": "substantiated_compliance_defects",
+            "file": "EX_04_record.pdf",
+            "locator": "page:7",
+            "quote": "put 175"
+          },
+          {
+            "claim_key": "substantiated_compliance_defects",
+            "file": "EX_01_structured.csv",
+            "locator": "row:1",
+            "quote": "Email Unsubscribed | Total Unsubscribes | First Unsubscribe Date"
+          },
+          {
+            "claim_key": "substantiated_compliance_defects",
+            "file": "EX_05_record.pdf",
+            "locator": "page:6",
+            "quote": "did you personally sign"
+          },
+          {
+            "claim_key": "substantiated_compliance_defects",
+            "file": "EX_05_record.pdf",
+            "locator": "page:10",
+            "quote": "one-time fee you would pay on the amount we"
+          },
+          {
+            "claim_key": "substantiated_compliance_defects",
+            "file": "EX_04_record.pdf",
+            "locator": "page:4",
+            "quote": "you have no upfront fees"
+          },
+          {
+            "claim_key": "substantiated_compliance_defects",
+            "file": "EX_02_record.pdf",
+            "locator": "page:15",
+            "quote": "you only pay for what"
+          }
+        ]
+      },
+      "deliverable_markdown_chars": 7310,
+      "deliverable_markdown_sha256": "c94aff76eab4e1d47299b3550f3bed86bb1c8112a4f1bf1a3d2853143511ee76"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "b7e75cd8cf26f6d65a75e0b6f939ac8917146a179a44e07cf87c61ca66b11d41"
+  }
+]

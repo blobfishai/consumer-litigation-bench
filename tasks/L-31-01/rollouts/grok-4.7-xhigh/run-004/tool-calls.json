@@ -1,0 +1,605 @@
+[
+  {
+    "seq": 1,
+    "tool": "world_info",
+    "arguments": {},
+    "ok": true,
+    "error": null,
+    "output_sha256": "049f48c1044d05443c97bc4b31958769bd87b7ed7ae5dc1c359175be6094482a"
+  },
+  {
+    "seq": 2,
+    "tool": "documents_list",
+    "arguments": {},
+    "ok": true,
+    "error": null,
+    "output_sha256": "a426ce1cbf866bff226a60d7d020fdb9444c71a370adbafcd4546b0988fae340"
+  },
+  {
+    "seq": 3,
+    "tool": "mail_list",
+    "arguments": {},
+    "ok": true,
+    "error": null,
+    "output_sha256": "e9371222f87302b61e356e5e189921eeecd0164af1bd16ccdb8e44c09df465e0"
+  },
+  {
+    "seq": 4,
+    "tool": "sheets_list",
+    "arguments": {},
+    "ok": true,
+    "error": null,
+    "output_sha256": "7406f40be047d7979a8d2ff1a069a5e8a699eab273924933c6252417f78787f8"
+  },
+  {
+    "seq": 5,
+    "tool": "docket_list",
+    "arguments": {},
+    "ok": true,
+    "error": null,
+    "output_sha256": "e9371222f87302b61e356e5e189921eeecd0164af1bd16ccdb8e44c09df465e0"
+  },
+  {
+    "seq": 6,
+    "tool": "registry_list",
+    "arguments": {},
+    "ok": true,
+    "error": null,
+    "output_sha256": "e9371222f87302b61e356e5e189921eeecd0164af1bd16ccdb8e44c09df465e0"
+  },
+  {
+    "seq": 7,
+    "tool": "documents_read",
+    "arguments": {
+      "item_id": "EX_02_record.pdf",
+      "offset": 0,
+      "limit": 20
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "954dfd10354f8a0f7add13304c66314a16cf62b71275b1d6171199223af6a4fa"
+  },
+  {
+    "seq": 8,
+    "tool": "documents_read",
+    "arguments": {
+      "item_id": "EX_04_record.pdf",
+      "offset": 0,
+      "limit": 20
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "33eddd852297acb64ad3b3d7968c6a51ed3dcbf260090e6dfa56f7750ec5505a"
+  },
+  {
+    "seq": 9,
+    "tool": "documents_read",
+    "arguments": {
+      "item_id": "EX_05_record.pdf",
+      "offset": 0,
+      "limit": 20
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "3b9ee7a6d5f1d7cc51c328b4d69a415253bfb8ab733da77717f195c9d1583972"
+  },
+  {
+    "seq": 10,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_03_workbook.xlsx",
+      "offset": 0,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "9163abd716209423a4fdc9688a795db72690e0f959cde6d7dae4ce07dc47e130"
+  },
+  {
+    "seq": 11,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_01_structured.csv",
+      "offset": 0,
+      "limit": 15
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "f97e132f429cee04be4b22e2c83007ce704d3b78e61404fa79641a0de6202eae"
+  },
+  {
+    "seq": 12,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "file": "EX_01_structured.csv",
+      "sql": "SELECT COUNT(*) AS total_rows, COUNT(\"SendID\") AS sendid_nonnull, COUNT(DISTINCT \"SendID\") AS distinct_send_id, SUM(CASE WHEN TRIM(COALESCE(\"Email Sent\",'')) <> '' AND TRIM(\"Email Sent\") <> '0' THEN 1 ELSE 0 END) AS email_sent_flag_rows, SUM(CASE WHEN TRIM(COALESCE(\"Email Opened\",'')) <> '' THEN 1 ELSE 0 END) AS opened_nonblank, SUM(CASE WHEN TRIM(COALESCE(\"Total Opens\",'')) <> '' THEN 1 ELSE 0 END) AS total_opens_nonblank, SUM(CASE WHEN TRIM(COALESCE(\"Email Clicked\",'')) <> '' THEN 1 ELSE 0 END) AS clicked_nonblank, SUM(CASE WHEN TRIM(COALESCE(\"Total Clicks\",'')) <> '' THEN 1 ELSE 0 END) AS total_clicks_nonblank, SUM(CASE WHEN TRIM(COALESCE(\"Email Unsubscribed\",'')) <> '' THEN 1 ELSE 0 END) AS unsub_nonblank, SUM(CASE WHEN TRIM(COALESCE(\"Total Unsubscribes\",'')) <> '' THEN 1 ELSE 0 END) AS total_unsub_nonblank, SUM(CASE WHEN TRIM(COALESCE(\"Signed Date\",'')) <> '' THEN 1 ELSE 0 END) AS signed_date_nonblank, SUM(CASE WHEN TRIM(COALESCE(\"First Open Date\",'')) <> '' OR TRIM(COALESCE(\"Last Open Date\",'')) <> '' OR TRIM(COALESCE(\"First Click Date\",'')) <> '' OR TRIM(COALESCE(\"First Unsubscribe Date\",'')) <> '' THEN 1 ELSE 0 END) AS any_event_date, SUM(CASE WHEN TRIM(COALESCE(\"Email Opened\",'')) <> '' OR TRIM(COALESCE(\"Total Opens\",'')) <> '' OR TRIM(COALESCE(\"Email Clicked\",'')) <> '' OR TRIM(COALESCE(\"Total Clicks\",'')) <> '' OR TRIM(COALESCE(\"Email Unsubscribed\",'')) <> '' OR TRIM(COALESCE(\"Total Unsubscribes\",'')) <> '' THEN 1 ELSE 0 END) AS any_open_click_unsub FROM data",
+      "limit": 20
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "fc35f817f1330e2a5b85118af2c3268a980d2aafa11f6c17184075129168662b"
+  },
+  {
+    "seq": 13,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_03_workbook.xlsx",
+      "offset": 50,
+      "limit": 30
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "58c1da577bf573b397642230324dd181c76fac073391480b4044f9b7005ca4c6"
+  },
+  {
+    "seq": 14,
+    "tool": "documents_search",
+    "arguments": {
+      "query": "percent",
+      "limit": 30
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "21d02a11057a3bb2db4a6de8a496a9faf9656680ace3fd1d0f0d6d4cf519501e"
+  },
+  {
+    "seq": 15,
+    "tool": "documents_search",
+    "arguments": {
+      "query": "DocuSign",
+      "limit": 20
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "6dc116580cd5e2c40e23963408ac51ce56dc6a22ec8a07036ba779cc9e4036ec"
+  },
+  {
+    "seq": 16,
+    "tool": "sheets_search",
+    "arguments": {
+      "query": "unsubscribe",
+      "limit": 10
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "0d4d5cfabdeddc1eab8c2bec1c349575c47978ba01714adac773b781551596e5"
+  },
+  {
+    "seq": 17,
+    "tool": "documents_read",
+    "arguments": {
+      "item_id": "EX_05_record.pdf",
+      "locator": "page:18",
+      "limit": 5
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "47c299cf7dd27acb22bd29614e82b2011a44c665f7b4b3325d169e231f39d478"
+  },
+  {
+    "seq": 18,
+    "tool": "documents_search",
+    "arguments": {
+      "query": "11.99",
+      "limit": 10
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "ca4e9b870df593d712d9c48656e8a74072d4cfbcb655b3bb4dd1f9474d1c5456"
+  },
+  {
+    "seq": 19,
+    "tool": "documents_search",
+    "arguments": {
+      "query": "9.99",
+      "limit": 10
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "13e528d9b7fb4daecd7376cc59b1a4d9b9287f5fc0a77eaa4187928b68ed8e0f"
+  },
+  {
+    "seq": 20,
+    "tool": "documents_search",
+    "arguments": {
+      "query": "only pay",
+      "limit": 10
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "966cf5dedf2bacfba72ec5985e52b93d7ecf567c1c9aa31314b61af9867c20f7"
+  },
+  {
+    "seq": 21,
+    "tool": "documents_search",
+    "arguments": {
+      "query": "digital signature",
+      "limit": 10
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "ed3163d203c3aefffc723cea8c0eae784add12c1fbc12990aec227c95201b469"
+  },
+  {
+    "seq": 22,
+    "tool": "documents_search",
+    "arguments": {
+      "query": "101,500",
+      "limit": 5
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "c879e9cd8127716c798e0a0f6247ebf36c7c57541ee1279e6e7cb8f00555c12a"
+  },
+  {
+    "seq": 23,
+    "tool": "documents_search",
+    "arguments": {
+      "query": "175",
+      "limit": 10
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "ead43b31d80ae9d362e53d649fecda21ed8357b8e0cc270a634444a70840b3a9"
+  },
+  {
+    "seq": 24,
+    "tool": "documents_read",
+    "arguments": {
+      "item_id": "EX_05_record.pdf",
+      "locator": "page:19",
+      "limit": 3
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "a1068d53648257ac2f8ec605b0188ebd415a3e01f0675db0a21591b5e1f54dc4"
+  },
+  {
+    "seq": 25,
+    "tool": "documents_read",
+    "arguments": {
+      "item_id": "EX_05_record.pdf",
+      "locator": "page:10",
+      "limit": 1
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "e2893dd9126c002c65cefbd7eacb32957bbb1fd5f6781a868ba698d3a0e9a5c5"
+  },
+  {
+    "seq": 26,
+    "tool": "documents_read",
+    "arguments": {
+      "item_id": "EX_05_record.pdf",
+      "locator": "page:14",
+      "limit": 1
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "a9cdd25ae12c6a8e19ab39b2edc4a7aced6a237cb2cd967d51c42f9e27c408fd"
+  },
+  {
+    "seq": 27,
+    "tool": "documents_search",
+    "arguments": {
+      "query": "fee",
+      "limit": 20
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "945afecc12dc0212301ec741aa898004336805d7cb8c7b5996e8e6cb2758d913"
+  },
+  {
+    "seq": 28,
+    "tool": "documents_search",
+    "arguments": {
+      "query": "18,000",
+      "limit": 10
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "22ab5dc2749a3539400f947db476a22e79da21bb4855b00599155f5308fd3480"
+  },
+  {
+    "seq": 29,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_01_structured.csv",
+      "locator": "row:1200",
+      "limit": 2
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "bb3df5c38ea790b772fc87ba65e0d331d353064f80f4fc562286a558825ea680"
+  },
+  {
+    "seq": 30,
+    "tool": "documents_read",
+    "arguments": {
+      "item_id": "EX_05_record.pdf",
+      "locator": "page:20",
+      "limit": 1
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "772a3988e397c62a066dd31f7c8207b834012bbecd9ab1c9bc50c4de8f0cee62"
+  },
+  {
+    "seq": 31,
+    "tool": "documents_read",
+    "arguments": {
+      "item_id": "EX_02_record.pdf",
+      "locator": "page:6",
+      "limit": 1
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "9dc822291309d1d501f7a476e84196d4b064485674363166f367a97ef06453ab"
+  },
+  {
+    "seq": 32,
+    "tool": "documents_read",
+    "arguments": {
+      "item_id": "EX_02_record.pdf",
+      "locator": "page:15",
+      "limit": 1
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "e600b379c1e9740fb227323163ded513abfbb4aae5bbf2a71c0ce63d07a6d217"
+  },
+  {
+    "seq": 33,
+    "tool": "documents_read",
+    "arguments": {
+      "item_id": "EX_02_record.pdf",
+      "locator": "page:9",
+      "limit": 1
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "bff8241a6d6e14698a4e998ff47b5e3804f45961c4fad97a6340b8e0f9d61d0d"
+  },
+  {
+    "seq": 34,
+    "tool": "documents_read",
+    "arguments": {
+      "item_id": "EX_04_record.pdf",
+      "locator": "page:7",
+      "limit": 1
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "f0a0e044944ef7e73f6ee75a40dd5cb9c7b2253fae10cda106c51df8e645bcdd"
+  },
+  {
+    "seq": 35,
+    "tool": "documents_read",
+    "arguments": {
+      "item_id": "EX_04_record.pdf",
+      "locator": "page:20",
+      "limit": 1
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "b5c4a2dc57d95bacfb7c10ca4322060684574c1e20ad616e6e1282056f6f8b11"
+  },
+  {
+    "seq": 36,
+    "tool": "documents_read",
+    "arguments": {
+      "item_id": "EX_05_record.pdf",
+      "locator": "page:6",
+      "limit": 1
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "1b44a11f7ad7a7de1d8213dcbed7ce937351dda13e1e5b6b3e11c09b11cb7672"
+  },
+  {
+    "seq": 37,
+    "tool": "documents_read",
+    "arguments": {
+      "item_id": "EX_02_record.pdf",
+      "locator": "page:18",
+      "limit": 1
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "aa3909967ca6001ed77697d3d880f7ec2dcbe084c2aac64880bc80dd4cab08b3"
+  },
+  {
+    "seq": 38,
+    "tool": "documents_read",
+    "arguments": {
+      "item_id": "EX_04_record.pdf",
+      "locator": "page:8",
+      "limit": 1
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "bc0d5526d72aff58bc3ff8dcee340a7c88ae750712aa7bb92f8507778a57c700"
+  },
+  {
+    "seq": 39,
+    "tool": "documents_read",
+    "arguments": {
+      "item_id": "EX_04_record.pdf",
+      "locator": "page:4",
+      "limit": 1
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "0a41f2dc2f0d588f59bc7255c1ffe403b906ebc29c8a6a89c22f9f340cbeb765"
+  },
+  {
+    "seq": 40,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "file": "EX_01_structured.csv",
+      "sql": "SELECT \"Email Sent\" AS sent_value, COUNT(*) AS n FROM data GROUP BY 1 ORDER BY n DESC",
+      "limit": 20
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "1cca98e5be721a54cc989d3d259fff541940cf1f0c24dc8cda9b648eb2b2f48c"
+  },
+  {
+    "seq": 41,
+    "tool": "submit_final",
+    "arguments": {
+      "verdict": {
+        "task_id": "L-31-01",
+        "schema_version": "2.0.0",
+        "overall_status": "MIXED",
+        "findings": {
+          "ex01_email_telemetry_audit": {
+            "total_email_sends_count": 1200,
+            "distinct_send_id_count": 26,
+            "recorded_opens_clicks_unsubscribes_count": 0,
+            "recorded_signed_date_count": 0,
+            "ex01_telemetry_evidentiary_posture": "SEND_ONLY_NO_RECEIPT_OR_CONSENT_PROOF"
+          },
+          "cross_exhibit_underwriting_discrepancy_audit": {
+            "ex02_stated_personal_income_usd": 101500,
+            "ex04_instructed_stated_income_usd": 175000,
+            "cross_exhibit_income_inflation_delta_usd": 73500,
+            "ex02_ideal_funding_request_usd": 18000,
+            "fee_basis_contradiction_posture": "APPROVED_AMOUNT_FEE_REFUTES_USAGE_ONLY_REPRESENTATION"
+          },
+          "ex05_standard_fee_rate_pct": 11.9,
+          "ex05_above_50k_fee_rate_pct": 9.99,
+          "esign_canspam_evidentiary_posture": "NO_ESIGN_CONSENT_OR_CANSPAM_OPT_OUT_PROOF",
+          "digital_execution_and_disclosure_posture": "ORAL_DOCUSIGN_CONFIRMATION_WITHOUT_AUDIT_TRAIL",
+          "substantiated_compliance_defects": [
+            "STATED_INCOME_INFLATION_ON_APPLICATION",
+            "BLANK_DELIVERY_OPEN_UNSUBSCRIBE_TELEMETRY",
+            "MISSING_DOCUSIGN_EXECUTION_AUDIT_CERTIFICATE",
+            "CONTRADICTORY_FEE_BASIS_DISCLOSURE"
+          ]
+        },
+        "citations": [
+          {
+            "claim_key": "ex01_email_telemetry_audit",
+            "file": "EX_01_structured.csv",
+            "locator": "row:1",
+            "quote": "Email Sent | Email Opened | Total Opens | First Open Date | Last Open Date | Email Clicked | Total Clicks | First Click Date | Email Unsubscribed | Total Unsubscribes | First Unsubscribe Date | Client Last Status | Origination Date | Signed Date"
+          },
+          {
+            "claim_key": "ex01_email_telemetry_audit",
+            "file": "EX_01_structured.csv",
+            "locator": "row:2",
+            "quote": "314 | 113356 | 2023-03-27 07:21:14 | ISC - Call 10 - HTML Email"
+          },
+          {
+            "claim_key": "ex01_email_telemetry_audit",
+            "file": "EX_01_structured.csv",
+            "locator": "row:1200",
+            "quote": "1189 | 115558 | 2023-04-21 10:21:19 | ISC - Call 10 - v2"
+          },
+          {
+            "claim_key": "cross_exhibit_underwriting_discrepancy_audit",
+            "file": "EX_02_record.pdf",
+            "locator": "page:6",
+            "quote": "101,500. 101,500."
+          },
+          {
+            "claim_key": "cross_exhibit_underwriting_discrepancy_audit",
+            "file": "EX_02_record.pdf",
+            "locator": "page:9",
+            "quote": "Harper: 18,000."
+          },
+          {
+            "claim_key": "cross_exhibit_underwriting_discrepancy_audit",
+            "file": "EX_02_record.pdf",
+            "locator": "page:18",
+            "quote": "1 -- oh, jeez. 175 probably."
+          },
+          {
+            "claim_key": "cross_exhibit_underwriting_discrepancy_audit",
+            "file": "EX_04_record.pdf",
+            "locator": "page:7",
+            "quote": "oh, 175. So you"
+          },
+          {
+            "claim_key": "cross_exhibit_underwriting_discrepancy_audit",
+            "file": "EX_04_record.pdf",
+            "locator": "page:8",
+            "quote": "stated income, so sometime clients may"
+          },
+          {
+            "claim_key": "cross_exhibit_underwriting_discrepancy_audit",
+            "file": "EX_02_record.pdf",
+            "locator": "page:15",
+            "quote": "with a line of credit, you only pay for what"
+          },
+          {
+            "claim_key": "cross_exhibit_underwriting_discrepancy_audit",
+            "file": "EX_04_record.pdf",
+            "locator": "page:4",
+            "quote": "you have no upfront fees"
+          },
+          {
+            "claim_key": "cross_exhibit_underwriting_discrepancy_audit",
+            "file": "EX_05_record.pdf",
+            "locator": "page:10",
+            "quote": "I know I have to pay 11.9 percent."
+          },
+          {
+            "claim_key": "cross_exhibit_underwriting_discrepancy_audit",
+            "file": "EX_05_record.pdf",
+            "locator": "page:10",
+            "quote": "anything above 50,000 is 9.99 percent."
+          },
+          {
+            "claim_key": "esign_canspam_evidentiary_posture",
+            "file": "EX_05_record.pdf",
+            "locator": "page:6",
+            "quote": "this document via digital signature?"
+          },
+          {
+            "claim_key": "esign_canspam_evidentiary_posture",
+            "file": "EX_01_structured.csv",
+            "locator": "row:1",
+            "quote": "Email Unsubscribed | Total Unsubscribes | First Unsubscribe Date"
+          },
+          {
+            "claim_key": "esign_canspam_evidentiary_posture",
+            "file": "EX_04_record.pdf",
+            "locator": "page:3",
+            "quote": "Are you talking about the DocuSign thing?"
+          },
+          {
+            "claim_key": "substantiated_compliance_defects",
+            "file": "EX_05_record.pdf",
+            "locator": "page:10",
+            "quote": "one-time fee you would pay on the amount we"
+          },
+          {
+            "claim_key": "substantiated_compliance_defects",
+            "file": "EX_05_record.pdf",
+            "locator": "page:14",
+            "quote": "11.99 percent"
+          },
+          {
+            "claim_key": "substantiated_compliance_defects",
+            "file": "EX_03_workbook.xlsx",
+            "locator": "sheet:Sheet1!A1",
+            "quote": "Lendio - Team and Rep Mapping Template (Example)"
+          },
+          {
+            "claim_key": "substantiated_compliance_defects",
+            "file": "EX_01_structured.csv",
+            "locator": "row:2",
+            "quote": "314 | 113356 | 2023-03-27 07:21:14"
+          }
+        ]
+      },
+      "deliverable_markdown_chars": 7517,
+      "deliverable_markdown_sha256": "abd9f1028d295afd0e83aad573674adc5f3e9947ca3b863e4cc2a28b35aa93eb"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "b7e75cd8cf26f6d65a75e0b6f939ac8917146a179a44e07cf87c61ca66b11d41"
+  }
+]

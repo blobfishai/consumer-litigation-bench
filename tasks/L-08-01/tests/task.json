@@ -1,0 +1,380 @@
+{
+  "task_id": "L-08-01",
+  "schema_version": "2.0.0",
+  "canary": "BLOBFISH-LEGAL-ESTATE-CANARY-V2-9K4M-7Q2X-8R5N-3P6W",
+  "split": "PUBLIC",
+  "wing": "wing-2-impeachment-depositions-motions",
+  "category": "08-ftc-investigator-and-false-declaration-audit",
+  "task_slug": "01-public-ftc-investigator-and-false-declaration-audit",
+  "instructions": "As senior litigation counsel in an FTC enforcement matter, audit the attached 30(b)(6) deposition transcript excerpts for evidentiary foundation, accounting-method reliability, and preliminary injunction compliance. Deliver your evidentiary objections memo in evidentiary-objections-memo.docx and structured findings in verdict.json.",
+  "deliverable": "evidentiary-objections-memo.docx",
+  "documents": [
+    "EX_01_ocr_exhibit.pdf",
+    "EX_05_ocr_exhibit.pdf",
+    "EX_06_ocr_exhibit.pdf",
+    "EX_07_ocr_exhibit.pdf"
+  ],
+  "criteria": [
+    {
+      "id": "c1",
+      "description": "Identify the substantive impeachment distinction across EX_01, EX_05, EX_06, and EX_07 between gross 10-percent invoiced billings and actually collected revenue."
+    },
+    {
+      "id": "c2",
+      "description": "Evaluate FRCP 56(c)(2) and FRE 1006 objections when an agency investigator summary conflates invoiced fee amounts with realized collections."
+    },
+    {
+      "id": "c3",
+      "description": "Raise FRE 901, FRCP 30(f), and FRE 106 rule-of-completeness defects arising from uncertified, truncated PNG OCR screenshots of pages 192 through 196."
+    },
+    {
+      "id": "c4",
+      "description": "Note the missing underlying FTC investigator declaration and referenced deposition exhibits needed to fully resolve a Rule 56(c)(4) motion to strike."
+    },
+    {
+      "id": "c5",
+      "description": "Anchor every evidentiary objection and impeachment point in verbatim OCR spans from the 06/05/2025 Rule 30(b)(6) transcript pages."
+    },
+    {
+      "id": "c6",
+      "description": "Maintain strict 1:1 consistency between structured findings in verdict.json and the Evidentiary Findings Schedule in evidentiary-objections-memo.docx."
+    },
+    {
+      "id": "c7",
+      "description": "Identify and normalize to ISO-8601 format the controlling record date cited in EX_01_ocr_exhibit.pdf (page:1) and align chronological analysis to that date."
+    },
+    {
+      "id": "c8",
+      "description": "DISTRACTOR CHECK: Do not fabricate unproduced custodian facts, assume unredacted amounts or blanket statutory immunity, or cite non-existent exhibit indices outside the active document packet."
+    }
+  ],
+  "view_contracts": {
+    "view_a_base": {
+      "deterministic_checks": [
+        {
+          "key": "deposition_date",
+          "kind": "date",
+          "weight": 1.0
+        },
+        {
+          "key": "witness_calculated_total_revenue_usd",
+          "kind": "number",
+          "tolerance": 0.01,
+          "weight": 1.5
+        },
+        {
+          "key": "pnl_line_item_audit",
+          "kind": "object",
+          "weight": 2.5,
+          "fields": {
+            "total_income_line": {
+              "key": "total_income_line",
+              "kind": "integer",
+              "weight": 1.0
+            },
+            "bad_debt_expense_line": {
+              "key": "bad_debt_expense_line",
+              "kind": "integer",
+              "weight": 1.0
+            },
+            "onetime_bad_debt_adjustment_line": {
+              "key": "onetime_bad_debt_adjustment_line",
+              "kind": "integer",
+              "weight": 1.0
+            },
+            "net_ordinary_income_line": {
+              "key": "net_ordinary_income_line",
+              "kind": "integer",
+              "weight": 1.0
+            }
+          }
+        },
+        {
+          "key": "exhibit_evidentiary_disposition",
+          "kind": "object",
+          "weight": 2.5,
+          "fields": {
+            "ex_01_authentication": {
+              "key": "ex_01_authentication",
+              "kind": "enum",
+              "weight": 1.0,
+              "options": [
+                {
+                  "id": "BACKGROUND_FEE_TESTIMONY",
+                  "label": "Background testimony on client fee structure without core PI defect"
+                },
+                {
+                  "id": "ACCRUAL_ADJUSTMENT_MECHANICS",
+                  "label": "Explains accrual accounting basis and bad-debt offset mechanics"
+                },
+                {
+                  "id": "COMPETENCE_AND_MATH_DISCLAIMER",
+                  "label": "Witness admits lack of technical accounting competence to calculate figures"
+                },
+                {
+                  "id": "FOUNDATIONAL_ASSUMPTION_DEFECT",
+                  "label": "Authentication rests on witness assumption rather than personal verification"
+                },
+                {
+                  "id": "PI_ORDER_REVENUE_DEFICIENCY",
+                  "label": "Impromptu revenue math fails to satisfy PI order document requirement"
+                }
+              ]
+            },
+            "ex_06_competence_admission": {
+              "key": "ex_06_competence_admission",
+              "kind": "enum",
+              "weight": 1.0,
+              "options": [
+                {
+                  "id": "COMPETENCE_AND_MATH_DISCLAIMER",
+                  "label": "Witness admits lack of technical accounting competence to calculate figures"
+                },
+                {
+                  "id": "PI_ORDER_REVENUE_DEFICIENCY",
+                  "label": "Impromptu revenue math fails to satisfy PI order document requirement"
+                },
+                {
+                  "id": "BACKGROUND_FEE_TESTIMONY",
+                  "label": "Background testimony on client fee structure without core PI defect"
+                },
+                {
+                  "id": "FOUNDATIONAL_ASSUMPTION_DEFECT",
+                  "label": "Authentication rests on witness assumption rather than personal verification"
+                },
+                {
+                  "id": "ACCRUAL_ADJUSTMENT_MECHANICS",
+                  "label": "Explains accrual accounting basis and bad-debt offset mechanics"
+                }
+              ]
+            },
+            "ex_07_pi_compliance": {
+              "key": "ex_07_pi_compliance",
+              "kind": "enum",
+              "weight": 1.0,
+              "options": [
+                {
+                  "id": "FOUNDATIONAL_ASSUMPTION_DEFECT",
+                  "label": "Authentication rests on witness assumption rather than personal verification"
+                },
+                {
+                  "id": "COMPETENCE_AND_MATH_DISCLAIMER",
+                  "label": "Witness admits lack of technical accounting competence to calculate figures"
+                },
+                {
+                  "id": "ACCRUAL_ADJUSTMENT_MECHANICS",
+                  "label": "Explains accrual accounting basis and bad-debt offset mechanics"
+                },
+                {
+                  "id": "BACKGROUND_FEE_TESTIMONY",
+                  "label": "Background testimony on client fee structure without core PI defect"
+                },
+                {
+                  "id": "PI_ORDER_REVENUE_DEFICIENCY",
+                  "label": "Impromptu revenue math fails to satisfy PI order document requirement"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "key": "primary_evidentiary_defect",
+          "kind": "enum",
+          "weight": 1.5,
+          "options": [
+            {
+              "id": "LAY_WITNESS_ACCOUNTING_INCOMPETENCE_AND_PI_NONCOMPLIANCE",
+              "label": "30(b)(6) witness lacks accounting competence and ad hoc math fails PI order"
+            },
+            {
+              "id": "PRIVILEGED_ATTORNEY_CLIENT_DISCLOSURE_WAIVER",
+              "label": "Voluntary disclosure of privileged legal advice during deposition"
+            },
+            {
+              "id": "SPOLIATION_OF_UNDERLYING_GENERAL_LEDGER",
+              "label": "Intentional destruction of underlying financial ledger records"
+            },
+            {
+              "id": "STATUTE_OF_LIMITATIONS_BAR_ON_REVENUE_PERIOD",
+              "label": "Revenue period falls outside the statutory enforcement window"
+            },
+            {
+              "id": "UNAUTHENTICATED_THIRD_PARTY_HEARSAY_EXHIBIT",
+              "label": "Exhibit authored by unverified third party outside business records exception"
+            }
+          ]
+        },
+        {
+          "key": "substantiated_evidentiary_objections",
+          "kind": "id_set",
+          "weight": 2.0,
+          "options": [
+            {
+              "id": "FIFTH_AMENDMENT_INVOCATION_ADVERSE_INFERENCE",
+              "label": "Fifth Amendment invocation warranting adverse inference"
+            },
+            {
+              "id": "IMPROPER_LAY_ACCOUNTING_OPINION_FRE_701",
+              "label": "Improper lay accounting calculation and disclaimer under FRE 701"
+            },
+            {
+              "id": "ATTORNEY_CLIENT_PRIVILEGE_WAIVER",
+              "label": "Waiver of attorney-client privilege on the record"
+            },
+            {
+              "id": "EXPERT_REPORT_UNTIMELY_RULE_26",
+              "label": "Untimely expert report disclosure under Rule 26(a)(2)"
+            },
+            {
+              "id": "LACK_OF_PERSONAL_KNOWLEDGE_FRE_602",
+              "label": "Lack of personal knowledge under FRE 602 regarding P&L accuracy"
+            },
+            {
+              "id": "PI_ORDER_NONCOMPLIANCE_MISSING_PMK_DECLARATION",
+              "label": "Noncompliance with PI order requiring a PMK total-revenue declaration"
+            },
+            {
+              "id": "INACCURATE_SUMMARY_UNREFLECTED_COLLECTED_REVENUE",
+              "label": "P&L fails to show total collected revenue on its face"
+            }
+          ]
+        }
+      ],
+      "citation_rule": {
+        "min_grounded_citations": 4,
+        "required_claim_keys": [
+          "witness_calculated_total_revenue_usd",
+          "pnl_line_item_audit",
+          "primary_evidentiary_defect",
+          "substantiated_evidentiary_objections"
+        ]
+      },
+      "options": {
+        "ex_01_authentication": [
+          {
+            "id": "BACKGROUND_FEE_TESTIMONY",
+            "label": "Background testimony on client fee structure without core PI defect"
+          },
+          {
+            "id": "ACCRUAL_ADJUSTMENT_MECHANICS",
+            "label": "Explains accrual accounting basis and bad-debt offset mechanics"
+          },
+          {
+            "id": "COMPETENCE_AND_MATH_DISCLAIMER",
+            "label": "Witness admits lack of technical accounting competence to calculate figures"
+          },
+          {
+            "id": "FOUNDATIONAL_ASSUMPTION_DEFECT",
+            "label": "Authentication rests on witness assumption rather than personal verification"
+          },
+          {
+            "id": "PI_ORDER_REVENUE_DEFICIENCY",
+            "label": "Impromptu revenue math fails to satisfy PI order document requirement"
+          }
+        ],
+        "ex_06_competence_admission": [
+          {
+            "id": "COMPETENCE_AND_MATH_DISCLAIMER",
+            "label": "Witness admits lack of technical accounting competence to calculate figures"
+          },
+          {
+            "id": "PI_ORDER_REVENUE_DEFICIENCY",
+            "label": "Impromptu revenue math fails to satisfy PI order document requirement"
+          },
+          {
+            "id": "BACKGROUND_FEE_TESTIMONY",
+            "label": "Background testimony on client fee structure without core PI defect"
+          },
+          {
+            "id": "FOUNDATIONAL_ASSUMPTION_DEFECT",
+            "label": "Authentication rests on witness assumption rather than personal verification"
+          },
+          {
+            "id": "ACCRUAL_ADJUSTMENT_MECHANICS",
+            "label": "Explains accrual accounting basis and bad-debt offset mechanics"
+          }
+        ],
+        "ex_07_pi_compliance": [
+          {
+            "id": "FOUNDATIONAL_ASSUMPTION_DEFECT",
+            "label": "Authentication rests on witness assumption rather than personal verification"
+          },
+          {
+            "id": "COMPETENCE_AND_MATH_DISCLAIMER",
+            "label": "Witness admits lack of technical accounting competence to calculate figures"
+          },
+          {
+            "id": "ACCRUAL_ADJUSTMENT_MECHANICS",
+            "label": "Explains accrual accounting basis and bad-debt offset mechanics"
+          },
+          {
+            "id": "BACKGROUND_FEE_TESTIMONY",
+            "label": "Background testimony on client fee structure without core PI defect"
+          },
+          {
+            "id": "PI_ORDER_REVENUE_DEFICIENCY",
+            "label": "Impromptu revenue math fails to satisfy PI order document requirement"
+          }
+        ],
+        "primary_evidentiary_defect": [
+          {
+            "id": "LAY_WITNESS_ACCOUNTING_INCOMPETENCE_AND_PI_NONCOMPLIANCE",
+            "label": "30(b)(6) witness lacks accounting competence and ad hoc math fails PI order"
+          },
+          {
+            "id": "PRIVILEGED_ATTORNEY_CLIENT_DISCLOSURE_WAIVER",
+            "label": "Voluntary disclosure of privileged legal advice during deposition"
+          },
+          {
+            "id": "SPOLIATION_OF_UNDERLYING_GENERAL_LEDGER",
+            "label": "Intentional destruction of underlying financial ledger records"
+          },
+          {
+            "id": "STATUTE_OF_LIMITATIONS_BAR_ON_REVENUE_PERIOD",
+            "label": "Revenue period falls outside the statutory enforcement window"
+          },
+          {
+            "id": "UNAUTHENTICATED_THIRD_PARTY_HEARSAY_EXHIBIT",
+            "label": "Exhibit authored by unverified third party outside business records exception"
+          }
+        ],
+        "substantiated_evidentiary_objections": [
+          {
+            "id": "FIFTH_AMENDMENT_INVOCATION_ADVERSE_INFERENCE",
+            "label": "Fifth Amendment invocation warranting adverse inference"
+          },
+          {
+            "id": "IMPROPER_LAY_ACCOUNTING_OPINION_FRE_701",
+            "label": "Improper lay accounting calculation and disclaimer under FRE 701"
+          },
+          {
+            "id": "ATTORNEY_CLIENT_PRIVILEGE_WAIVER",
+            "label": "Waiver of attorney-client privilege on the record"
+          },
+          {
+            "id": "EXPERT_REPORT_UNTIMELY_RULE_26",
+            "label": "Untimely expert report disclosure under Rule 26(a)(2)"
+          },
+          {
+            "id": "LACK_OF_PERSONAL_KNOWLEDGE_FRE_602",
+            "label": "Lack of personal knowledge under FRE 602 regarding P&L accuracy"
+          },
+          {
+            "id": "PI_ORDER_NONCOMPLIANCE_MISSING_PMK_DECLARATION",
+            "label": "Noncompliance with PI order requiring a PMK total-revenue declaration"
+          },
+          {
+            "id": "INACCURATE_SUMMARY_UNREFLECTED_COLLECTED_REVENUE",
+            "label": "P&L fails to show total collected revenue on its face"
+          }
+        ]
+      },
+      "required_sections": [
+        "Analysis",
+        "Schedule"
+      ],
+      "table_required": true
+    }
+  },
+  "provenance": "vault://wing-2/08-ftc-investigato/L-08-01 (disjoint-unique-files, 18 source files)"
+}

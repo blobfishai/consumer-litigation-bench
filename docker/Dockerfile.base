@@ -1,0 +1,22 @@
+# Shared offline base image for all 50 Harbor 1.0 tasks (`legal-estate-python:3.12`).
+# Build once from repository root:
+#   docker build -t legal-estate-python:3.12 -f docker/Dockerfile.base .
+FROM python:3.12-slim
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    PIP_NO_CACHE_DIR=1
+
+WORKDIR /opt/legal-estate
+
+COPY pyproject.toml README.md LICENSE ./
+COPY lab_core ./lab_core
+
+RUN pip install --upgrade pip \
+    && pip install --no-cache-dir . \
+    && printf '#!/bin/sh\nexec python -I -m lab_core.tools.inspect_cli "$@"\n' > /usr/local/bin/lab-inspect \
+    && chmod 0755 /usr/local/bin/lab-inspect \
+    && python -c "import pydantic, pdfplumber, pypdf, openpyxl, docx, duckdb, yaml, lxml, lab_core"
+
+WORKDIR /app
+RUN mkdir -p /app/documents /app/output

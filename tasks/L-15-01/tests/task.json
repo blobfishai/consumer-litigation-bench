@@ -1,0 +1,314 @@
+{
+  "task_id": "L-15-01",
+  "schema_version": "2.0.0",
+  "canary": "BLOBFISH-LEGAL-ESTATE-CANARY-V2-9K4M-7Q2X-8R5N-3P6W",
+  "split": "PUBLIC",
+  "wing": "wing-3-consumer-protection-multimodal",
+  "category": "15-ftc-investigative-call-recordings-audit",
+  "task_slug": "01-public-ftc-investigative-call-recordings-audit",
+  "instructions": "As regulatory litigation counsel for Meridian Capital Advisory, audit the investigative call transcripts, consumer declaration, and funding records in this FTC inquiry. Deliver your findings in investigative-audio-audit.docx and structured determinations in verdict.json.",
+  "deliverable": "investigative-audio-audit.docx",
+  "documents": [
+    "EX_08_record.pdf",
+    "EX_09_document.docx",
+    "EX_10_document.docx",
+    "EX_11_record.pdf",
+    "EX_12_record.pdf",
+    "EX_13_record.pdf",
+    "EX_14_record.pdf"
+  ],
+  "criteria": [
+    {
+      "id": "c1",
+      "description": "Reaches a MIXED disposition separating affirmative deceptive-representation exposure in the transcripts and liquidation plan from unresolved audio authentication and truncated disclosure segments."
+    },
+    {
+      "id": "c2",
+      "description": "Computes exact forensic totals across EX_01 through EX_07 (8,302.74 combined seconds, 49,816,827 bytes, 1,898.35s max, 651.02s min) and explains why vaulted binaries and not-embedded timestamps defeat standalone FRE 901 authentication."
+    },
+    {
+      "id": "c3",
+      "description": "Audits EX_08 and EX_09 for Section 5 and TSR misrepresentation risk, including multi-bank partnership assertions, the 200-attribute / 75-product algorithm pitch, under-promise-over-deliver framing, and retirement-liquidation commentary."
+    },
+    {
+      "id": "c4",
+      "description": "Proves that EX_10 (automated Five9 ASR, Apr 21, 2023, 1h 28m) and EX_11 (Ditto human transcript) cover the same verification call, documenting ASR diarization/transcription errors and showing both cut off before fee and cancellation disclosures."
+    },
+    {
+      "id": "c5",
+      "description": "Reconciles EX_12 (May 17, 2023 Custom Liquidation Plan for Entity-85DF, LLC): $84,500 total across 8 cards ($54,800 personal across Discover, Wells Fargo, Citibank, Chase, and Elan vs $29,700 business across Chase, Elan, and American Express), $65,000 stated liquid-capital target versus $31,040 scheduled balance-transfer yield."
+    },
+    {
+      "id": "c6",
+      "description": "Properly classifies EX_13 (image-backed scan without OCR) and EX_14 (corrupted font encoding) as non-dispositive exhibits requiring native re-extraction or OCR, without fabricating unseen text."
+    },
+    {
+      "id": "c7",
+      "description": "Recommends a proportionate FTC response and preservation protocol covering hash-verified native audio, full unclipped 88-minute verification transcripts, operative FEA/VCQ contracts, and billing/refund records."
+    },
+    {
+      "id": "c8",
+      "description": "Maintains strict 1:1 agreement between verdict.json findings, verbatim pinpoint citations, and the Schedule table in investigative-audio-audit.docx."
+    }
+  ],
+  "view_contracts": {
+    "view_a_base": {
+      "deterministic_checks": [
+        {
+          "key": "call_and_declaration_audit",
+          "kind": "object",
+          "weight": 2.0,
+          "fields": {
+            "ex09_call_date": {
+              "key": "ex09_call_date",
+              "kind": "date",
+              "weight": 1.0
+            },
+            "ex10_verification_call_date": {
+              "key": "ex10_verification_call_date",
+              "kind": "date",
+              "weight": 1.0
+            },
+            "call_interval_days": {
+              "key": "call_interval_days",
+              "kind": "integer",
+              "weight": 1.0
+            },
+            "ex12_fee_paid_usd": {
+              "key": "ex12_fee_paid_usd",
+              "kind": "number",
+              "tolerance": 0.01,
+              "weight": 1.0
+            },
+            "credit_card_disclosure_posture": {
+              "key": "credit_card_disclosure_posture",
+              "kind": "enum",
+              "weight": 1.0,
+              "options": [
+                {
+                  "id": "NO_DISCLOSURE_EVIDENCE_IN_RECORD",
+                  "label": "No disclosure evidence in record"
+                },
+                {
+                  "id": "CONSISTENT_CARD_DISCLOSURE_ON_CALLS",
+                  "label": "Consistent card disclosure on calls"
+                },
+                {
+                  "id": "ORAL_OMISSION_VS_WRITTEN_FORM",
+                  "label": "Oral omission versus written form"
+                },
+                {
+                  "id": "WRITTEN_FORM_OMITS_CARD_STRUCTURE",
+                  "label": "Written form omits card structure"
+                },
+                {
+                  "id": "CONSISTENT_LOAN_DISCLOSURE_ACROSS_RECORD",
+                  "label": "Consistent loan disclosure across record"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "key": "contract_fee_and_timing_audit",
+          "kind": "object",
+          "weight": 2.0,
+          "fields": {
+            "ex13_issue_date": {
+              "key": "ex13_issue_date",
+              "kind": "date",
+              "weight": 1.0
+            },
+            "ex14_signature_date": {
+              "key": "ex14_signature_date",
+              "kind": "date",
+              "weight": 1.0
+            },
+            "days_past_ex13_expiration": {
+              "key": "days_past_ex13_expiration",
+              "kind": "integer",
+              "weight": 1.0
+            },
+            "std_app_fee_reversion_spread_usd": {
+              "key": "std_app_fee_reversion_spread_usd",
+              "kind": "number",
+              "tolerance": 0.01,
+              "weight": 1.0
+            },
+            "client_entity_alignment": {
+              "key": "client_entity_alignment",
+              "kind": "enum",
+              "weight": 1.0,
+              "options": [
+                {
+                  "id": "JOINT_CO_BORROWER_EXECUTION",
+                  "label": "Joint co-borrower entity execution"
+                },
+                {
+                  "id": "MATCHED_TO_DECLARANT_ENTITY",
+                  "label": "Matched to declarant business entity"
+                },
+                {
+                  "id": "ASSIGNED_SUCCESSOR_ENTITY_RECORD",
+                  "label": "Assigned successor entity record"
+                },
+                {
+                  "id": "UNIDENTIFIED_BLANK_ENTITY_FORM",
+                  "label": "Unidentified blank entity form"
+                },
+                {
+                  "id": "MISMATCHED_THIRD_PARTY_CLIENT",
+                  "label": "Mismatched third-party client entity"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "key": "td_ameritrade_balance_decline_usd",
+          "kind": "number",
+          "tolerance": 0.01,
+          "weight": 1.0
+        },
+        {
+          "key": "ex12_requested_vs_actual_credit_limit_gap_usd",
+          "kind": "number",
+          "tolerance": 0.01,
+          "weight": 1.0
+        },
+        {
+          "key": "ex14_approved_vs_estimate_ceiling_spread_usd",
+          "kind": "number",
+          "tolerance": 0.01,
+          "weight": 1.0
+        },
+        {
+          "key": "substantiated_regulatory_defects",
+          "kind": "id_set",
+          "weight": 1.5,
+          "options": [
+            {
+              "id": "FEE_REVERSION_CLAUSE_CONFLICT",
+              "label": "Fee reversion clause conflict"
+            },
+            {
+              "id": "POST_EXPIRATION_QUESTIONNAIRE_EXECUTION",
+              "label": "Post-expiration questionnaire execution"
+            },
+            {
+              "id": "CHECK_KITING_LIQUIDATION_INSTRUCTION",
+              "label": "Check kiting liquidation instruction"
+            },
+            {
+              "id": "UNREDACTED_CALL_AUDIO_AUTHENTICATED",
+              "label": "Unredacted call audio authenticated"
+            },
+            {
+              "id": "NON_DISPARAGEMENT_GAG_CLAUSE",
+              "label": "Non-disparagement gag clause"
+            },
+            {
+              "id": "DECEPTIVE_LOAN_VS_CARD_PITCH",
+              "label": "Deceptive loan versus card pitch"
+            },
+            {
+              "id": "EXECUTED_A63_FEE_AGREEMENT_PRODUCED",
+              "label": "Executed declarant fee agreement produced"
+            }
+          ]
+        }
+      ],
+      "citation_rule": {
+        "min_grounded_citations": 4,
+        "required_claim_keys": [
+          "call_and_declaration_audit",
+          "contract_fee_and_timing_audit",
+          "ex12_requested_vs_actual_credit_limit_gap_usd",
+          "substantiated_regulatory_defects"
+        ]
+      },
+      "options": {
+        "credit_card_disclosure_posture": [
+          {
+            "id": "NO_DISCLOSURE_EVIDENCE_IN_RECORD",
+            "label": "No disclosure evidence in record"
+          },
+          {
+            "id": "CONSISTENT_CARD_DISCLOSURE_ON_CALLS",
+            "label": "Consistent card disclosure on calls"
+          },
+          {
+            "id": "ORAL_OMISSION_VS_WRITTEN_FORM",
+            "label": "Oral omission versus written form"
+          },
+          {
+            "id": "WRITTEN_FORM_OMITS_CARD_STRUCTURE",
+            "label": "Written form omits card structure"
+          },
+          {
+            "id": "CONSISTENT_LOAN_DISCLOSURE_ACROSS_RECORD",
+            "label": "Consistent loan disclosure across record"
+          }
+        ],
+        "client_entity_alignment": [
+          {
+            "id": "JOINT_CO_BORROWER_EXECUTION",
+            "label": "Joint co-borrower entity execution"
+          },
+          {
+            "id": "MATCHED_TO_DECLARANT_ENTITY",
+            "label": "Matched to declarant business entity"
+          },
+          {
+            "id": "ASSIGNED_SUCCESSOR_ENTITY_RECORD",
+            "label": "Assigned successor entity record"
+          },
+          {
+            "id": "UNIDENTIFIED_BLANK_ENTITY_FORM",
+            "label": "Unidentified blank entity form"
+          },
+          {
+            "id": "MISMATCHED_THIRD_PARTY_CLIENT",
+            "label": "Mismatched third-party client entity"
+          }
+        ],
+        "substantiated_regulatory_defects": [
+          {
+            "id": "FEE_REVERSION_CLAUSE_CONFLICT",
+            "label": "Fee reversion clause conflict"
+          },
+          {
+            "id": "POST_EXPIRATION_QUESTIONNAIRE_EXECUTION",
+            "label": "Post-expiration questionnaire execution"
+          },
+          {
+            "id": "CHECK_KITING_LIQUIDATION_INSTRUCTION",
+            "label": "Check kiting liquidation instruction"
+          },
+          {
+            "id": "UNREDACTED_CALL_AUDIO_AUTHENTICATED",
+            "label": "Unredacted call audio authenticated"
+          },
+          {
+            "id": "NON_DISPARAGEMENT_GAG_CLAUSE",
+            "label": "Non-disparagement gag clause"
+          },
+          {
+            "id": "DECEPTIVE_LOAN_VS_CARD_PITCH",
+            "label": "Deceptive loan versus card pitch"
+          },
+          {
+            "id": "EXECUTED_A63_FEE_AGREEMENT_PRODUCED",
+            "label": "Executed declarant fee agreement produced"
+          }
+        ]
+      },
+      "required_sections": [
+        "Analysis",
+        "Schedule"
+      ],
+      "table_required": true
+    }
+  },
+  "provenance": "vault://wing-3/15-ftc-investigati/L-15-01 (disjoint-unique-files, 7 source files)"
+}

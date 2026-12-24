@@ -1,0 +1,355 @@
+{
+  "task_id": "L-12-01",
+  "schema_version": "2.0.0",
+  "canary": "BLOBFISH-LEGAL-ESTATE-CANARY-V2-9K4M-7Q2X-8R5N-3P6W",
+  "split": "PUBLIC",
+  "wing": "wing-2-impeachment-depositions-motions",
+  "category": "12-consent-order-redlines-and-injunction-compliance",
+  "task_slug": "01-public-consent-order-redlines-and-injunction-compliance",
+  "instructions": "As senior litigation and regulatory compliance counsel for Meridian Capital Advisory, audit the three discovery response exhibits for procedural compliance, cross-exhibit consistency, and draft revisions. Deliver consent-order-compliance-memo.docx and verdict.json.",
+  "deliverable": "consent-order-compliance-memo.docx",
+  "documents": [
+    "EX_01_document.docx",
+    "EX_02_document.docx",
+    "EX_03_document.docx"
+  ],
+  "criteria": [
+    {
+      "id": "c1",
+      "description": "Separate the negotiation and post-entry assessments, identifying the evidence available for each decision without inventing execution dates, entry dates or a chronology among the responses."
+    },
+    {
+      "id": "c2",
+      "description": "Identify the materials as responses and objections to the FTC's first document requests and explain why their procedural character limits their use as operative consent-order language."
+    },
+    {
+      "id": "c3",
+      "description": "Compare EX_01 and EX_02 at corresponding requests and response paragraphs, record the numbering offset and substantially parallel language while reserving conclusions about authorship, sequence and supersession."
+    },
+    {
+      "id": "c4",
+      "description": "Specify how counsel would inspect native WordprocessingML insertion and deletion elements, deleted text, revision identifiers, author and date attributes, and accepted and rejected reading views before attributing negotiated changes."
+    },
+    {
+      "id": "c5",
+      "description": "Provide a separately identified proposed production clause addressing scope, possession, custody or control, withholding explanations, privilege review, financial privacy and timely production of undisputed material without representing the proposal as existing order text."
+    },
+    {
+      "id": "c6",
+      "description": "Map the parallel organizational-chart, corporate-formation and licensing requests to their respective responses, distinguishing group-wide corporate-document coverage from licensing and suspension or revocation materials."
+    },
+    {
+      "id": "c7",
+      "description": "Explain the qualified partial allowance of production, the asserted attorney-client, common-interest and work-product protections, and the evidentiary limits of the truncated response passages."
+    },
+    {
+      "id": "c8",
+      "description": "Analyze the Meridian ownership request separately, distinguishing financial privacy, relevance and overbreadth-related burden objections from privilege and identifying the asserted production effort as an estimate."
+    },
+    {
+      "id": "c9",
+      "description": "DISTRACTOR CHECK: Reject the inference that matching response language and shifted paragraph numbers establish a tracked amendment, an accepted revision or a final negotiated consent order."
+    },
+    {
+      "id": "c10",
+      "description": "DISTRACTOR CHECK: Identify the unresolved Bates-number placeholders and reject any claim that they establish completed production, document-specific identification or satisfaction of an injunction."
+    },
+    {
+      "id": "c11",
+      "description": "DISTRACTOR CHECK: Do not treat the FTC's wording concerning ownership of Meridian as an admission of ownership, or the responding party's burden estimate as proof of elapsed delay or a missed deadline."
+    },
+    {
+      "id": "c12",
+      "description": "Reserve the post-entry compliance determination pending an authenticated operative order, applicable triggers and deadlines, production and withholding records, and evidence of performance matched to each obligation."
+    }
+  ],
+  "view_contracts": {
+    "view_a_base": {
+      "deterministic_checks": [
+        {
+          "key": "ex03_procedural_timeline_audit",
+          "kind": "object",
+          "weight": 2.0,
+          "fields": {
+            "complaint_filing_date": {
+              "key": "complaint_filing_date",
+              "kind": "date",
+              "weight": 1.0
+            },
+            "ex03_service_date": {
+              "key": "ex03_service_date",
+              "kind": "date",
+              "weight": 1.0
+            },
+            "ex03_trial_date": {
+              "key": "ex03_trial_date",
+              "kind": "date",
+              "weight": 1.0
+            },
+            "days_service_to_trial": {
+              "key": "days_service_to_trial",
+              "kind": "integer",
+              "weight": 1.0
+            }
+          }
+        },
+        {
+          "key": "cross_exhibit_draft_reconciliation",
+          "kind": "object",
+          "weight": 2.0,
+          "fields": {
+            "rfp11_complaint_date_gap_days": {
+              "key": "rfp11_complaint_date_gap_days",
+              "kind": "integer",
+              "weight": 1.0
+            },
+            "ex03_unresolved_bates_placeholders": {
+              "key": "ex03_unresolved_bates_placeholders",
+              "kind": "integer",
+              "weight": 1.0
+            },
+            "ex03_rfps_asserting_privilege": {
+              "key": "ex03_rfps_asserting_privilege",
+              "kind": "integer",
+              "weight": 1.0
+            },
+            "rfp07_scope_shift_ex01_to_ex02": {
+              "key": "rfp07_scope_shift_ex01_to_ex02",
+              "kind": "enum",
+              "weight": 1.0,
+              "options": [
+                {
+                  "id": "CONVERTED_TO_FULL_UNCONDITIONAL_PRODUCTION",
+                  "label": "Converted to full unconditional production"
+                },
+                {
+                  "id": "EXPANDED_TO_ALL_VENDOR_RECORDS",
+                  "label": "Expanded to all vendor records"
+                },
+                {
+                  "id": "NARROWED_FROM_GENERAL_LEDGERS",
+                  "label": "Narrowed from general business ledgers"
+                },
+                {
+                  "id": "IDENTICAL_SCOPE_ACROSS_BOTH_DRAFTS",
+                  "label": "Identical scope across both drafts"
+                },
+                {
+                  "id": "WITHDRAWN_WITHOUT_DOCUMENT_COMMITMENT",
+                  "label": "Withdrawn without document commitment"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "key": "ex01_to_ex02_rfp13_divergence",
+          "kind": "enum",
+          "weight": 1.5,
+          "options": [
+            {
+              "id": "BOTH_DRAFTS_CONTAIN_IDENTICAL_COMMITMENTS",
+              "label": "Production commitments identical across drafts"
+            },
+            {
+              "id": "EX01_OFFERS_TOP_FIVE_OMITTED_IN_EX02",
+              "label": "Limited subset commitment omitted later"
+            },
+            {
+              "id": "EX02_ADDS_BATES_RANGE_IDENTIFICATION",
+              "label": "Bates range added in revision"
+            },
+            {
+              "id": "EX02_EXPANDS_TO_ALL_LEAD_CONTRACTS",
+              "label": "Production expanded to all contracts"
+            },
+            {
+              "id": "BOTH_DRAFTS_OMIT_PRIVILEGE_OBJECTION",
+              "label": "Privilege objection omitted in both"
+            }
+          ]
+        },
+        {
+          "key": "ex03_rule34_compliance_posture",
+          "kind": "enum",
+          "weight": 1.5,
+          "options": [
+            {
+              "id": "DEFICIENT_BOILERPLATE_AND_UNFILLED_PLACEHOLDERS",
+              "label": "Deficient boilerplate and unfilled placeholders"
+            },
+            {
+              "id": "WAIVED_ALL_OBJECTIONS_BY_OMISSION",
+              "label": "Waived all objections by omission"
+            },
+            {
+              "id": "COMPLIANT_EXCEPT_MISSING_SIGNATURE_BLOCK",
+              "label": "Compliant except missing signature block"
+            },
+            {
+              "id": "PRIVILEGE_LOG_ATTACHED_AND_COMPLETE",
+              "label": "Privilege log attached and complete"
+            },
+            {
+              "id": "FULLY_COMPLIANT_WITH_FEDERAL_RULES",
+              "label": "Fully compliant with federal rules"
+            }
+          ]
+        },
+        {
+          "key": "confirmed_compliance_and_drafting_defects",
+          "kind": "id_set",
+          "weight": 2.0,
+          "options": [
+            {
+              "id": "UNTRACKED_SUBSTANTIVE_SCOPE_REVISIONS",
+              "label": "Untracked substantive scope revisions across drafts"
+            },
+            {
+              "id": "CROSS_EXHIBIT_FILING_DATE_CONFLICT",
+              "label": "Conflicting complaint filing dates across exhibits"
+            },
+            {
+              "id": "UNFILLED_BATES_PLACEHOLDERS_POST_SERVICE",
+              "label": "Unfilled Bates placeholders after service"
+            },
+            {
+              "id": "MISSING_CERTIFICATE_OF_SERVICE",
+              "label": "Missing certificate of service execution"
+            },
+            {
+              "id": "MISSING_RULE34_WITHHOLDING_STATEMENTS",
+              "label": "Missing Rule 34 withholding statements"
+            },
+            {
+              "id": "ALL_RFPS_ALLOWED_WITHOUT_OBJECTION",
+              "label": "All requests allowed without objection"
+            },
+            {
+              "id": "NATIVE_REDLINE_MARKUP_PRESERVED",
+              "label": "Native tracked changes markup preserved"
+            }
+          ]
+        },
+        {
+          "key": "days_complaint_to_ex03_service",
+          "kind": "integer",
+          "weight": 1.0
+        }
+      ],
+      "citation_rule": {
+        "min_grounded_citations": 4,
+        "required_claim_keys": [
+          "ex03_procedural_timeline_audit",
+          "cross_exhibit_draft_reconciliation",
+          "ex01_to_ex02_rfp13_divergence",
+          "confirmed_compliance_and_drafting_defects"
+        ]
+      },
+      "options": {
+        "rfp07_scope_shift_ex01_to_ex02": [
+          {
+            "id": "CONVERTED_TO_FULL_UNCONDITIONAL_PRODUCTION",
+            "label": "Converted to full unconditional production"
+          },
+          {
+            "id": "EXPANDED_TO_ALL_VENDOR_RECORDS",
+            "label": "Expanded to all vendor records"
+          },
+          {
+            "id": "NARROWED_FROM_GENERAL_LEDGERS",
+            "label": "Narrowed from general business ledgers"
+          },
+          {
+            "id": "IDENTICAL_SCOPE_ACROSS_BOTH_DRAFTS",
+            "label": "Identical scope across both drafts"
+          },
+          {
+            "id": "WITHDRAWN_WITHOUT_DOCUMENT_COMMITMENT",
+            "label": "Withdrawn without document commitment"
+          }
+        ],
+        "ex01_to_ex02_rfp13_divergence": [
+          {
+            "id": "BOTH_DRAFTS_CONTAIN_IDENTICAL_COMMITMENTS",
+            "label": "Production commitments identical across drafts"
+          },
+          {
+            "id": "EX01_OFFERS_TOP_FIVE_OMITTED_IN_EX02",
+            "label": "Limited subset commitment omitted later"
+          },
+          {
+            "id": "EX02_ADDS_BATES_RANGE_IDENTIFICATION",
+            "label": "Bates range added in revision"
+          },
+          {
+            "id": "EX02_EXPANDS_TO_ALL_LEAD_CONTRACTS",
+            "label": "Production expanded to all contracts"
+          },
+          {
+            "id": "BOTH_DRAFTS_OMIT_PRIVILEGE_OBJECTION",
+            "label": "Privilege objection omitted in both"
+          }
+        ],
+        "ex03_rule34_compliance_posture": [
+          {
+            "id": "DEFICIENT_BOILERPLATE_AND_UNFILLED_PLACEHOLDERS",
+            "label": "Deficient boilerplate and unfilled placeholders"
+          },
+          {
+            "id": "WAIVED_ALL_OBJECTIONS_BY_OMISSION",
+            "label": "Waived all objections by omission"
+          },
+          {
+            "id": "COMPLIANT_EXCEPT_MISSING_SIGNATURE_BLOCK",
+            "label": "Compliant except missing signature block"
+          },
+          {
+            "id": "PRIVILEGE_LOG_ATTACHED_AND_COMPLETE",
+            "label": "Privilege log attached and complete"
+          },
+          {
+            "id": "FULLY_COMPLIANT_WITH_FEDERAL_RULES",
+            "label": "Fully compliant with federal rules"
+          }
+        ],
+        "confirmed_compliance_and_drafting_defects": [
+          {
+            "id": "UNTRACKED_SUBSTANTIVE_SCOPE_REVISIONS",
+            "label": "Untracked substantive scope revisions across drafts"
+          },
+          {
+            "id": "CROSS_EXHIBIT_FILING_DATE_CONFLICT",
+            "label": "Conflicting complaint filing dates across exhibits"
+          },
+          {
+            "id": "UNFILLED_BATES_PLACEHOLDERS_POST_SERVICE",
+            "label": "Unfilled Bates placeholders after service"
+          },
+          {
+            "id": "MISSING_CERTIFICATE_OF_SERVICE",
+            "label": "Missing certificate of service execution"
+          },
+          {
+            "id": "MISSING_RULE34_WITHHOLDING_STATEMENTS",
+            "label": "Missing Rule 34 withholding statements"
+          },
+          {
+            "id": "ALL_RFPS_ALLOWED_WITHOUT_OBJECTION",
+            "label": "All requests allowed without objection"
+          },
+          {
+            "id": "NATIVE_REDLINE_MARKUP_PRESERVED",
+            "label": "Native tracked changes markup preserved"
+          }
+        ]
+      },
+      "required_sections": [
+        "Analysis",
+        "Schedule"
+      ],
+      "table_required": true
+    }
+  },
+  "provenance": "vault://wing-2/12-consent-order-r/L-12-01 (disjoint-unique-files, 3 source files)"
+}

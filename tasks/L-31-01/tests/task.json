@@ -1,0 +1,406 @@
+{
+  "task_id": "L-31-01",
+  "schema_version": "2.0.0",
+  "canary": "BLOBFISH-LEGAL-ESTATE-CANARY-V2-9K4M-7Q2X-8R5N-3P6W",
+  "split": "PUBLIC",
+  "wing": "wing-5-structured-esi-tcpa-class",
+  "category": "31-esign-canspam-email-disclosure-proof",
+  "task_slug": "01-public-esign-canspam-email-disclosure-proof",
+  "instructions": "As regulatory and commercial litigation counsel for Meridian Capital Advisory, review the five attached exhibits to evaluate E-SIGN, CAN-SPAM, and electronic disclosure proof. Deliver your analysis in esign-email-notice-proof.docx and verdict.json.",
+  "deliverable": "esign-email-notice-proof.docx",
+  "documents": [
+    "EX_01_structured.csv",
+    "EX_02_record.pdf",
+    "EX_03_workbook.xlsx",
+    "EX_04_record.pdf",
+    "EX_05_record.pdf"
+  ],
+  "criteria": [
+    {
+      "id": "c1",
+      "description": "Quantifies the full 1,200-row EX_01_structured.csv population via exact aggregation: 1,200 Email Sent=1 dispatches across 955 distinct BatchIDs, 26 distinct SendIDs, 21 distinct trimmed Email Name templates, spanning 2023-03-27 through 2023-04-21 (278 March / 922 April sends)."
+    },
+    {
+      "id": "c2",
+      "description": "Proves that 100% of all 1,200 rows carry 'ISC - Call <N>' Initial Sales Call follow-up templates (zero contract/disclosure templates) and that all 14 downstream open, click, unsubscribe, status, origination, signing, and VC columns contain 0 populated rows, with no consumer recipient ID column."
+    },
+    {
+      "id": "c3",
+      "description": "Applies E-SIGN (15 U.S.C. § 7001(c)) and CAN-SPAM (15 U.S.C. §§ 7702(2), 7702(17), 7704) to demonstrate why unattributed ISC sales-call logs neither prove pre-payment disclosure delivery/receipt nor qualify as exempt transactional notices."
+    },
+    {
+      "id": "c4",
+      "description": "Distinguishes non-dispositive third-party Lendio discovery noise (EX_02 ACH/wire sheet, EX_03 sales team/rep mapping workbook, EX_04 stale Q4 2016 sales-incentive contest) from EX_05 (Feb 3, 2022 signed DocuSign VCQ Version 6.0 for Koa Party-77EE LLC)."
+    },
+    {
+      "id": "c5",
+      "description": "Explains why EX_05 cannot cure EX_01's population-wide gaps (single client signed 13+ months before the 2023 send window, redacted Envelope ID, no DocuSign Certificate of Completion or E-SIGN § 7001(c) consent/withdrawal log) and identifies its included clauses (3-year non-disparagement under § 16, no further applications, 30-day final settlement, 7-day unresponsive cancellation) versus absent arbitration/jury/E-SIGN withdrawal provisions."
+    },
+    {
+      "id": "c6",
+      "description": "Avoids conflating blank engagement columns with affirmative proof that zero consumers opened emails, and avoids invoking a mailbox-rule presumption from Email Sent=1 alone."
+    },
+    {
+      "id": "c7",
+      "description": "Prescribes concrete FRE 803(6)/902(13) evidentiary remediation: native ESP/SMTP delivery and bounce logs, recipient-linked subscriber keys, unredacted template HTML bodies, DocuSign Certificates of Completion, and E-SIGN consent audit trails."
+    },
+    {
+      "id": "c8",
+      "description": "Maintains strict 1:1 agreement between verdict.json findings, verbatim pinpoint citations, and the Schedule table in esign-email-notice-proof.docx."
+    }
+  ],
+  "view_contracts": {
+    "view_a_base": {
+      "deterministic_checks": [
+        {
+          "key": "ex01_email_telemetry_audit",
+          "kind": "object",
+          "weight": 2.0,
+          "fields": {
+            "total_email_sends_count": {
+              "key": "total_email_sends_count",
+              "kind": "integer",
+              "weight": 1.0
+            },
+            "distinct_send_id_count": {
+              "key": "distinct_send_id_count",
+              "kind": "integer",
+              "weight": 1.0
+            },
+            "recorded_opens_clicks_unsubscribes_count": {
+              "key": "recorded_opens_clicks_unsubscribes_count",
+              "kind": "integer",
+              "weight": 1.0
+            },
+            "recorded_signed_date_count": {
+              "key": "recorded_signed_date_count",
+              "kind": "integer",
+              "weight": 1.0
+            },
+            "ex01_telemetry_evidentiary_posture": {
+              "key": "ex01_telemetry_evidentiary_posture",
+              "kind": "enum",
+              "weight": 1.0,
+              "options": [
+                {
+                  "id": "CORRUPTED_UNREADABLE_EXPORT_FILE",
+                  "label": "Corrupted unreadable export file"
+                },
+                {
+                  "id": "PARTIAL_OPEN_AND_OPT_OUT_TELEMETRY",
+                  "label": "Partial open and opt-out telemetry"
+                },
+                {
+                  "id": "VERIFIED_CLICK_WRAP_EXECUTION_LEDGER",
+                  "label": "Verified click-wrap execution ledger"
+                },
+                {
+                  "id": "SEND_ONLY_NO_RECEIPT_OR_CONSENT_PROOF",
+                  "label": "Send records without receipt proof"
+                },
+                {
+                  "id": "COMPLETE_DELIVERY_AND_CONSENT_LOG",
+                  "label": "Complete delivery and consent log"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "key": "cross_exhibit_underwriting_discrepancy_audit",
+          "kind": "object",
+          "weight": 2.0,
+          "fields": {
+            "ex02_stated_personal_income_usd": {
+              "key": "ex02_stated_personal_income_usd",
+              "kind": "number",
+              "tolerance": 0.01,
+              "weight": 1.0
+            },
+            "ex04_instructed_stated_income_usd": {
+              "key": "ex04_instructed_stated_income_usd",
+              "kind": "number",
+              "tolerance": 0.01,
+              "weight": 1.0
+            },
+            "cross_exhibit_income_inflation_delta_usd": {
+              "key": "cross_exhibit_income_inflation_delta_usd",
+              "kind": "number",
+              "tolerance": 0.01,
+              "weight": 1.0
+            },
+            "ex02_ideal_funding_request_usd": {
+              "key": "ex02_ideal_funding_request_usd",
+              "kind": "number",
+              "tolerance": 0.01,
+              "weight": 1.0
+            },
+            "fee_basis_contradiction_posture": {
+              "key": "fee_basis_contradiction_posture",
+              "kind": "enum",
+              "weight": 1.0,
+              "options": [
+                {
+                  "id": "WAIVED_ORIGINATION_FEE_ACROSS_CALLS",
+                  "label": "Waived origination fee across calls"
+                },
+                {
+                  "id": "APPROVED_AMOUNT_FEE_REFUTES_USAGE_ONLY_REPRESENTATION",
+                  "label": "Approved-amount fee refutes usage-only claim"
+                },
+                {
+                  "id": "DEFERRED_CONTINGENT_REVENUE_SHARE_FEE",
+                  "label": "Deferred contingent revenue share fee"
+                },
+                {
+                  "id": "CONSISTENT_USAGE_BASED_FEE_DISCLOSURE",
+                  "label": "Consistent usage-based fee disclosure"
+                },
+                {
+                  "id": "NO_FEE_STRUCTURE_DISCUSSED_IN_RECORD",
+                  "label": "No fee structure discussed in record"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "key": "ex05_standard_fee_rate_pct",
+          "kind": "number",
+          "tolerance": 0.01,
+          "weight": 1.0
+        },
+        {
+          "key": "ex05_above_50k_fee_rate_pct",
+          "kind": "number",
+          "tolerance": 0.01,
+          "weight": 1.0
+        },
+        {
+          "key": "esign_canspam_evidentiary_posture",
+          "kind": "enum",
+          "weight": 1.5,
+          "options": [
+            {
+              "id": "EXEMPT_TRANSACTIONAL_MESSAGES_ONLY",
+              "label": "Exempt transactional messages only"
+            },
+            {
+              "id": "NO_ESIGN_CONSENT_OR_CANSPAM_OPT_OUT_PROOF",
+              "label": "Missing E-SIGN consent and opt-out proof"
+            },
+            {
+              "id": "FULLY_SUBSTANTIATED_ESIGN_AND_CANSPAM_COMPLIANCE",
+              "label": "Fully substantiated statutory compliance"
+            },
+            {
+              "id": "PROVEN_CANSPAM_OPT_OUT_SUPPRESSION_FAILURE",
+              "label": "Proven opt-out suppression failure"
+            },
+            {
+              "id": "VALID_ESIGN_CONSENT_WITH_OPT_OUT_DELAY",
+              "label": "Valid E-SIGN consent with opt-out delay"
+            }
+          ]
+        },
+        {
+          "key": "digital_execution_and_disclosure_posture",
+          "kind": "enum",
+          "weight": 1.5,
+          "options": [
+            {
+              "id": "COMPLETE_SIGNED_AGREEMENT_AND_AUDIT_CERTIFICATE",
+              "label": "Complete signed agreement and audit certificate"
+            },
+            {
+              "id": "BORROWER_DENIED_ELECTRONIC_EXECUTION",
+              "label": "Borrower denied electronic execution"
+            },
+            {
+              "id": "WET_INK_EXECUTION_SUPERSEDED_ELECTRONIC_COPY",
+              "label": "Wet-ink execution superseded electronic copy"
+            },
+            {
+              "id": "UNEXECUTED_DRAFT_PROPOSAL_ONLY",
+              "label": "Unexecuted draft proposal only"
+            },
+            {
+              "id": "ORAL_DOCUSIGN_CONFIRMATION_WITHOUT_AUDIT_TRAIL",
+              "label": "Oral digital signature confirmation without audit trail"
+            }
+          ]
+        },
+        {
+          "key": "substantiated_compliance_defects",
+          "kind": "id_set",
+          "weight": 2.0,
+          "options": [
+            {
+              "id": "STATED_INCOME_INFLATION_ON_APPLICATION",
+              "label": "Stated income inflation on application"
+            },
+            {
+              "id": "FORGED_PHYSICAL_SIGNATURE_ON_AGREEMENT",
+              "label": "Forged physical signature on agreement"
+            },
+            {
+              "id": "UNLAWFUL_THIRD_PARTY_DATA_BROKER_SALE",
+              "label": "Unlawful third-party data broker sale"
+            },
+            {
+              "id": "BLANK_DELIVERY_OPEN_UNSUBSCRIBE_TELEMETRY",
+              "label": "Blank delivery open and unsubscribe telemetry"
+            },
+            {
+              "id": "EXPIRED_CANSPAM_OPT_OUT_PROCESSING_WINDOW",
+              "label": "Expired opt-out processing window"
+            },
+            {
+              "id": "MISSING_DOCUSIGN_EXECUTION_AUDIT_CERTIFICATE",
+              "label": "Missing electronic execution audit certificate"
+            },
+            {
+              "id": "CONTRADICTORY_FEE_BASIS_DISCLOSURE",
+              "label": "Contradictory fee basis oral disclosure"
+            }
+          ]
+        }
+      ],
+      "citation_rule": {
+        "min_grounded_citations": 4,
+        "required_claim_keys": [
+          "ex01_email_telemetry_audit",
+          "cross_exhibit_underwriting_discrepancy_audit",
+          "esign_canspam_evidentiary_posture",
+          "substantiated_compliance_defects"
+        ]
+      },
+      "options": {
+        "ex01_telemetry_evidentiary_posture": [
+          {
+            "id": "CORRUPTED_UNREADABLE_EXPORT_FILE",
+            "label": "Corrupted unreadable export file"
+          },
+          {
+            "id": "PARTIAL_OPEN_AND_OPT_OUT_TELEMETRY",
+            "label": "Partial open and opt-out telemetry"
+          },
+          {
+            "id": "VERIFIED_CLICK_WRAP_EXECUTION_LEDGER",
+            "label": "Verified click-wrap execution ledger"
+          },
+          {
+            "id": "SEND_ONLY_NO_RECEIPT_OR_CONSENT_PROOF",
+            "label": "Send records without receipt proof"
+          },
+          {
+            "id": "COMPLETE_DELIVERY_AND_CONSENT_LOG",
+            "label": "Complete delivery and consent log"
+          }
+        ],
+        "fee_basis_contradiction_posture": [
+          {
+            "id": "WAIVED_ORIGINATION_FEE_ACROSS_CALLS",
+            "label": "Waived origination fee across calls"
+          },
+          {
+            "id": "APPROVED_AMOUNT_FEE_REFUTES_USAGE_ONLY_REPRESENTATION",
+            "label": "Approved-amount fee refutes usage-only claim"
+          },
+          {
+            "id": "DEFERRED_CONTINGENT_REVENUE_SHARE_FEE",
+            "label": "Deferred contingent revenue share fee"
+          },
+          {
+            "id": "CONSISTENT_USAGE_BASED_FEE_DISCLOSURE",
+            "label": "Consistent usage-based fee disclosure"
+          },
+          {
+            "id": "NO_FEE_STRUCTURE_DISCUSSED_IN_RECORD",
+            "label": "No fee structure discussed in record"
+          }
+        ],
+        "esign_canspam_evidentiary_posture": [
+          {
+            "id": "EXEMPT_TRANSACTIONAL_MESSAGES_ONLY",
+            "label": "Exempt transactional messages only"
+          },
+          {
+            "id": "NO_ESIGN_CONSENT_OR_CANSPAM_OPT_OUT_PROOF",
+            "label": "Missing E-SIGN consent and opt-out proof"
+          },
+          {
+            "id": "FULLY_SUBSTANTIATED_ESIGN_AND_CANSPAM_COMPLIANCE",
+            "label": "Fully substantiated statutory compliance"
+          },
+          {
+            "id": "PROVEN_CANSPAM_OPT_OUT_SUPPRESSION_FAILURE",
+            "label": "Proven opt-out suppression failure"
+          },
+          {
+            "id": "VALID_ESIGN_CONSENT_WITH_OPT_OUT_DELAY",
+            "label": "Valid E-SIGN consent with opt-out delay"
+          }
+        ],
+        "digital_execution_and_disclosure_posture": [
+          {
+            "id": "COMPLETE_SIGNED_AGREEMENT_AND_AUDIT_CERTIFICATE",
+            "label": "Complete signed agreement and audit certificate"
+          },
+          {
+            "id": "BORROWER_DENIED_ELECTRONIC_EXECUTION",
+            "label": "Borrower denied electronic execution"
+          },
+          {
+            "id": "WET_INK_EXECUTION_SUPERSEDED_ELECTRONIC_COPY",
+            "label": "Wet-ink execution superseded electronic copy"
+          },
+          {
+            "id": "UNEXECUTED_DRAFT_PROPOSAL_ONLY",
+            "label": "Unexecuted draft proposal only"
+          },
+          {
+            "id": "ORAL_DOCUSIGN_CONFIRMATION_WITHOUT_AUDIT_TRAIL",
+            "label": "Oral digital signature confirmation without audit trail"
+          }
+        ],
+        "substantiated_compliance_defects": [
+          {
+            "id": "STATED_INCOME_INFLATION_ON_APPLICATION",
+            "label": "Stated income inflation on application"
+          },
+          {
+            "id": "FORGED_PHYSICAL_SIGNATURE_ON_AGREEMENT",
+            "label": "Forged physical signature on agreement"
+          },
+          {
+            "id": "UNLAWFUL_THIRD_PARTY_DATA_BROKER_SALE",
+            "label": "Unlawful third-party data broker sale"
+          },
+          {
+            "id": "BLANK_DELIVERY_OPEN_UNSUBSCRIBE_TELEMETRY",
+            "label": "Blank delivery open and unsubscribe telemetry"
+          },
+          {
+            "id": "EXPIRED_CANSPAM_OPT_OUT_PROCESSING_WINDOW",
+            "label": "Expired opt-out processing window"
+          },
+          {
+            "id": "MISSING_DOCUSIGN_EXECUTION_AUDIT_CERTIFICATE",
+            "label": "Missing electronic execution audit certificate"
+          },
+          {
+            "id": "CONTRADICTORY_FEE_BASIS_DISCLOSURE",
+            "label": "Contradictory fee basis oral disclosure"
+          }
+        ]
+      },
+      "required_sections": [
+        "Analysis",
+        "Schedule"
+      ],
+      "table_required": true
+    }
+  },
+  "provenance": "vault://wing-5/31-esign-canspam-e/L-31-01 (disjoint-container-shard, 1 source files)"
+}

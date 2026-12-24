@@ -1,0 +1,349 @@
+{
+  "task_id": "L-29-01",
+  "schema_version": "2.0.0",
+  "canary": "BLOBFISH-LEGAL-ESTATE-CANARY-V2-9K4M-7Q2X-8R5N-3P6W",
+  "split": "PUBLIC",
+  "wing": "wing-5-structured-esi-tcpa-class",
+  "category": "29-tcpa-sms-automated-text-consent-audit",
+  "task_slug": "01-public-tcpa-sms-automated-text-consent-audit",
+  "instructions": "As TCPA regulatory and litigation counsel for Meridian Capital Advisory, audit the produced SMS messaging records for automated-texting compliance and statutory exposure. Deliver your legal analysis in tcpa-sms-exposure-memo.docx and structured findings in verdict.json. Earliest burst launch date for ex01_burst_campaign_launch_date.",
+  "deliverable": "tcpa-sms-exposure-memo.docx",
+  "documents": [
+    "EX_01_structured.csv"
+  ],
+  "criteria": [
+    {
+      "id": "c1",
+      "description": "Identify third-party lead-aggregator origination (Lending Tree, Small Broker, Lead Gen) across EX_01_structured.csv rows 2 through 8 heightening 47 C.F.R. § 64.1200(f)(9) PEWC scrutiny."
+    },
+    {
+      "id": "c2",
+      "description": "Flag the 2018-05-15 to 2018-06-06 creation and modification timestamps triggering a strong four-year statute-of-limitations defense under 28 U.S.C. § 1658 in post-2022 suits."
+    },
+    {
+      "id": "c3",
+      "description": "Document that Last Incoming Record.Last Outgoing SMS is blank across sampled rows 2 through 8 and no STOP opt-out or delivery confirmation logs appear."
+    },
+    {
+      "id": "c4",
+      "description": "Apply Facebook, Inc. v. Duguid, 592 U.S. 395 (2021), requiring proof of a random or sequential number generator for ATDS liability alongside DNC § 227(c) alternatives."
+    },
+    {
+      "id": "c5",
+      "description": "Distinguish shard-level cohort sizing (Matched=3000 in shard 0 of a 1.72 GB CSV) from verified statutory-damages exposure ($500 to $1,500 per unlawful text)."
+    },
+    {
+      "id": "c6",
+      "description": "Maintain strict 1:1 parity between deterministic findings in verdict.json and the Evidentiary Findings Schedule in tcpa-sms-exposure-memo.docx."
+    },
+    {
+      "id": "c7",
+      "description": "Identify and normalize to ISO-8601 format the controlling record date cited in EX_01_structured.csv (row:2) and align chronological analysis to that date."
+    },
+    {
+      "id": "c8",
+      "description": "DISTRACTOR CHECK: Do not fabricate unproduced custodian facts, assume unredacted amounts or blanket statutory immunity, or cite non-existent exhibit indices outside the active document packet."
+    }
+  ],
+  "view_contracts": {
+    "view_a_base": {
+      "deterministic_checks": [
+        {
+          "key": "ex01_delivery_reconciliation",
+          "kind": "object",
+          "weight": 0.25,
+          "fields": {
+            "delivered_sms_count": {
+              "key": "delivered_sms_count",
+              "kind": "integer",
+              "weight": 0.25
+            },
+            "blank_delivery_status_count": {
+              "key": "blank_delivery_status_count",
+              "kind": "integer",
+              "weight": 0.2
+            },
+            "hard_error_status_count": {
+              "key": "hard_error_status_count",
+              "kind": "integer",
+              "weight": 0.15
+            },
+            "delivery_log_integrity_posture": {
+              "key": "delivery_log_integrity_posture",
+              "kind": "enum",
+              "weight": 0.15,
+              "options": [
+                {
+                  "id": "MIXED_STATUS_WITH_BLANK_GAPS",
+                  "label": "Mixed statuses with blank gaps"
+                },
+                {
+                  "id": "UNIFORM_CARRIER_REJECTION_PATTERN",
+                  "label": "Uniform carrier rejection pattern"
+                },
+                {
+                  "id": "COMPLETE_CONSISTENT_DELIVERY_LOG",
+                  "label": "Complete consistent delivery log"
+                },
+                {
+                  "id": "CORRUPTED_UNREADABLE_DELIVERY_FIELDS",
+                  "label": "Corrupted unreadable delivery fields"
+                },
+                {
+                  "id": "PENDING_QUEUE_ONLY_NO_DELIVERY",
+                  "label": "Pending queue without confirmed delivery"
+                }
+              ]
+            },
+            "success_error_msg_non_delivered_incl_waiting_count": {
+              "key": "success_error_msg_non_delivered_incl_waiting_count",
+              "kind": "integer",
+              "weight": 0.25
+            }
+          }
+        },
+        {
+          "key": "ex01_tcpa_statutory_exposure",
+          "kind": "object",
+          "weight": 0.25,
+          "fields": {
+            "delivered_base_statutory_exposure_usd": {
+              "key": "delivered_base_statutory_exposure_usd",
+              "kind": "number",
+              "tolerance": 0.01,
+              "weight": 0.3
+            },
+            "delivered_willful_statutory_exposure_usd": {
+              "key": "delivered_willful_statutory_exposure_usd",
+              "kind": "number",
+              "tolerance": 0.01,
+              "weight": 0.3
+            },
+            "unattributed_campaign_row_count": {
+              "key": "unattributed_campaign_row_count",
+              "kind": "integer",
+              "weight": 0.2
+            },
+            "unlinked_lead_id_row_count": {
+              "key": "unlinked_lead_id_row_count",
+              "kind": "integer",
+              "weight": 0.2
+            }
+          }
+        },
+        {
+          "key": "ex01_burst_campaign_launch_date",
+          "kind": "date",
+          "weight": 0.1
+        },
+        {
+          "key": "ex01_top_three_broker_aggregator_lead_count",
+          "kind": "integer",
+          "weight": 0.1
+        },
+        {
+          "key": "tcpa_consent_evidentiary_posture",
+          "kind": "enum",
+          "weight": 0.1,
+          "options": [
+            {
+              "id": "REVOKED_CONSENT_DOCUMENTED_IN_LOG",
+              "label": "Revoked consent documented in log"
+            },
+            {
+              "id": "EXEMPT_TRANSACTIONAL_ALERTS_ONLY",
+              "label": "Exempt transactional alerts only"
+            },
+            {
+              "id": "PARTIAL_PEWC_WITH_OPTOUT_LOG",
+              "label": "Partial consent with opt-out log"
+            },
+            {
+              "id": "NO_PEWC_OR_OPTOUT_PROOF",
+              "label": "No written consent or opt-out proof"
+            },
+            {
+              "id": "VERIFIED_PEWC_FOR_ALL_LEADS",
+              "label": "Verified written consent throughout"
+            }
+          ]
+        },
+        {
+          "key": "atds_liability_risk_posture",
+          "kind": "enum",
+          "weight": 0.1,
+          "options": [
+            {
+              "id": "LOW_RISK_SINGLE_RECIPIENT_REPLIES",
+              "label": "Low risk single recipient replies"
+            },
+            {
+              "id": "HIGH_RISK_AUTOMATED_BURST_CADENCE",
+              "label": "High risk automated burst cadence"
+            },
+            {
+              "id": "MODERATE_RISK_SCHEDULED_REMINDERS",
+              "label": "Moderate risk scheduled reminders"
+            },
+            {
+              "id": "NEGLIGIBLE_MANUAL_AGENT_TEXTING",
+              "label": "Negligible manual agent texting"
+            },
+            {
+              "id": "IMMUNE_UNDER_SAFE_HARBOR_PROOF",
+              "label": "Immune under safe harbor proof"
+            }
+          ]
+        },
+        {
+          "key": "material_compliance_deficiencies",
+          "kind": "id_set",
+          "weight": 0.1,
+          "options": [
+            {
+              "id": "UNATTRIBUTED_CAMPAIGN_ROWS",
+              "label": "Unattributed campaign message rows"
+            },
+            {
+              "id": "MISSING_DELIVERY_STATUS_ROWS",
+              "label": "Missing delivery status rows"
+            },
+            {
+              "id": "EMPTY_INBOUND_OPTOUT_LOG",
+              "label": "Empty inbound opt-out log"
+            },
+            {
+              "id": "AUTOMATED_MULTI_PER_SECOND_DISPATCH",
+              "label": "Automated multi-per-second dispatch"
+            },
+            {
+              "id": "CONFIRMED_DNC_REGISTRY_SCRUB_FAILURE",
+              "label": "Confirmed DNC registry scrub failure"
+            },
+            {
+              "id": "MISSING_PEWC_CONSENT_RECORDS",
+              "label": "Missing written consent records"
+            },
+            {
+              "id": "UNLICENSED_SHORTCODE_CARRIER_BLOCK",
+              "label": "Unlicensed shortcode carrier block"
+            }
+          ]
+        }
+      ],
+      "citation_rule": {
+        "min_grounded_citations": 4,
+        "required_claim_keys": [
+          "ex01_delivery_reconciliation",
+          "ex01_burst_campaign_launch_date",
+          "tcpa_consent_evidentiary_posture",
+          "atds_liability_risk_posture"
+        ]
+      },
+      "options": {
+        "delivery_log_integrity_posture": [
+          {
+            "id": "MIXED_STATUS_WITH_BLANK_GAPS",
+            "label": "Mixed statuses with blank gaps"
+          },
+          {
+            "id": "UNIFORM_CARRIER_REJECTION_PATTERN",
+            "label": "Uniform carrier rejection pattern"
+          },
+          {
+            "id": "COMPLETE_CONSISTENT_DELIVERY_LOG",
+            "label": "Complete consistent delivery log"
+          },
+          {
+            "id": "CORRUPTED_UNREADABLE_DELIVERY_FIELDS",
+            "label": "Corrupted unreadable delivery fields"
+          },
+          {
+            "id": "PENDING_QUEUE_ONLY_NO_DELIVERY",
+            "label": "Pending queue without confirmed delivery"
+          }
+        ],
+        "tcpa_consent_evidentiary_posture": [
+          {
+            "id": "REVOKED_CONSENT_DOCUMENTED_IN_LOG",
+            "label": "Revoked consent documented in log"
+          },
+          {
+            "id": "EXEMPT_TRANSACTIONAL_ALERTS_ONLY",
+            "label": "Exempt transactional alerts only"
+          },
+          {
+            "id": "PARTIAL_PEWC_WITH_OPTOUT_LOG",
+            "label": "Partial consent with opt-out log"
+          },
+          {
+            "id": "NO_PEWC_OR_OPTOUT_PROOF",
+            "label": "No written consent or opt-out proof"
+          },
+          {
+            "id": "VERIFIED_PEWC_FOR_ALL_LEADS",
+            "label": "Verified written consent throughout"
+          }
+        ],
+        "atds_liability_risk_posture": [
+          {
+            "id": "LOW_RISK_SINGLE_RECIPIENT_REPLIES",
+            "label": "Low risk single recipient replies"
+          },
+          {
+            "id": "HIGH_RISK_AUTOMATED_BURST_CADENCE",
+            "label": "High risk automated burst cadence"
+          },
+          {
+            "id": "MODERATE_RISK_SCHEDULED_REMINDERS",
+            "label": "Moderate risk scheduled reminders"
+          },
+          {
+            "id": "NEGLIGIBLE_MANUAL_AGENT_TEXTING",
+            "label": "Negligible manual agent texting"
+          },
+          {
+            "id": "IMMUNE_UNDER_SAFE_HARBOR_PROOF",
+            "label": "Immune under safe harbor proof"
+          }
+        ],
+        "material_compliance_deficiencies": [
+          {
+            "id": "UNATTRIBUTED_CAMPAIGN_ROWS",
+            "label": "Unattributed campaign message rows"
+          },
+          {
+            "id": "MISSING_DELIVERY_STATUS_ROWS",
+            "label": "Missing delivery status rows"
+          },
+          {
+            "id": "EMPTY_INBOUND_OPTOUT_LOG",
+            "label": "Empty inbound opt-out log"
+          },
+          {
+            "id": "AUTOMATED_MULTI_PER_SECOND_DISPATCH",
+            "label": "Automated multi-per-second dispatch"
+          },
+          {
+            "id": "CONFIRMED_DNC_REGISTRY_SCRUB_FAILURE",
+            "label": "Confirmed DNC registry scrub failure"
+          },
+          {
+            "id": "MISSING_PEWC_CONSENT_RECORDS",
+            "label": "Missing written consent records"
+          },
+          {
+            "id": "UNLICENSED_SHORTCODE_CARRIER_BLOCK",
+            "label": "Unlicensed shortcode carrier block"
+          }
+        ]
+      },
+      "required_sections": [
+        "Analysis",
+        "Schedule"
+      ],
+      "table_required": true
+    }
+  },
+  "provenance": "vault://wing-5/29-tcpa-sms-automa/L-29-01 (disjoint-container-shard, 1 source files)"
+}

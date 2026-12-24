@@ -1,0 +1,311 @@
+{
+  "task_id": "L-21-01",
+  "schema_version": "2.0.0",
+  "canary": "BLOBFISH-LEGAL-ESTATE-CANARY-V2-9K4M-7Q2X-8R5N-3P6W",
+  "split": "PUBLIC",
+  "wing": "wing-3-consumer-protection-multimodal",
+  "category": "21-advertising-reviews-and-consumer-bbb-complaints",
+  "task_slug": "01-public-advertising-reviews-and-consumer-bbb-complaints",
+  "instructions": "You are outside regulatory and consumer-protection counsel for Meridian Capital Advisory reviewing advertising claims, review-tracking records, and client onboarding files. Deliver ad-review-bbb-compliance-memo.docx and verdict.json.",
+  "deliverable": "ad-review-bbb-compliance-memo.docx",
+  "documents": [
+    "EX_01_workbook.xlsx",
+    "EX_02_ocr_exhibit.pdf",
+    "EX_03_record.pdf",
+    "EX_04_ocr_exhibit.pdf",
+    "EX_05_record.pdf",
+    "EX_07_record.pdf"
+  ],
+  "criteria": [
+    {
+      "id": "c1",
+      "description": "Apply FTC Act § 5 to the reasonable consumer’s net impression of EX_04, distinguishing promotional language from measurable funding representations."
+    },
+    {
+      "id": "c2",
+      "description": "Identify the substantiation required before dissemination of any objective funding claim and explain why EX_02 and EX_04 cannot establish its adequacy."
+    },
+    {
+      "id": "c3",
+      "description": "Apply the Endorsement Guides to potential five-star solicitations, unexpected material connections, review distortion and representative consumer results without presuming misconduct."
+    },
+    {
+      "id": "c4",
+      "description": "Distinguish EX_01’s dated client entries from evidence of review authorship, star ratings, incentives or disclosure practices."
+    },
+    {
+      "id": "c5",
+      "description": "Reconcile the 45-member EX_03 archive and single-member EX_05 archive with their displayed file types without inferring inaccessible contents."
+    },
+    {
+      "id": "c6",
+      "description": "Specify how to authenticate complaint recordings, match them to BBB allegations and evaluate completeness before attributing statements to Meridian Capital Advisory, LLC."
+    },
+    {
+      "id": "c7",
+      "description": "Classify all evidentiary posture flags strictly supported by the produced exhibits in `evidentiary_posture_flags`, rejecting unsupported extreme claims (such as criminal contempt or complete statutory immunity)."
+    },
+    {
+      "id": "c8",
+      "description": "DISTRACTOR CHECK: Do not fabricate unproduced custodian facts, assume unredacted amounts or blanket statutory immunity, or cite non-existent exhibit indices outside the active document packet."
+    }
+  ],
+  "view_contracts": {
+    "view_a_base": {
+      "deterministic_checks": [
+        {
+          "key": "longevity_onboarding_chronology_and_financial_audit",
+          "kind": "object",
+          "weight": 2.0,
+          "fields": {
+            "ex03_ein_notice_date": {
+              "key": "ex03_ein_notice_date",
+              "kind": "date",
+              "weight": 1.0
+            },
+            "ex07_stated_business_start_date": {
+              "key": "ex07_stated_business_start_date",
+              "kind": "date",
+              "weight": 1.0
+            },
+            "formation_to_ein_notice_lag_days": {
+              "key": "formation_to_ein_notice_lag_days",
+              "kind": "integer",
+              "weight": 1.0
+            },
+            "ex05_lpoa_effective_term_days": {
+              "key": "ex05_lpoa_effective_term_days",
+              "kind": "integer",
+              "weight": 1.0
+            },
+            "ex07_requested_trailer_price_usd": {
+              "key": "ex07_requested_trailer_price_usd",
+              "kind": "number",
+              "tolerance": 10.0,
+              "weight": 1.0
+            }
+          }
+        },
+        {
+          "key": "marketing_claims_and_review_log_audit",
+          "kind": "object",
+          "weight": 2.0,
+          "fields": {
+            "ex01_review_log_start_date": {
+              "key": "ex01_review_log_start_date",
+              "kind": "date",
+              "weight": 1.0
+            },
+            "ex01_review_log_end_date": {
+              "key": "ex01_review_log_end_date",
+              "kind": "date",
+              "weight": 1.0
+            },
+            "ex01_review_log_span_days": {
+              "key": "ex01_review_log_span_days",
+              "kind": "integer",
+              "weight": 1.0
+            },
+            "ex02_advertised_approved_funding_millions_usd": {
+              "key": "ex02_advertised_approved_funding_millions_usd",
+              "kind": "number",
+              "tolerance": 0.5,
+              "weight": 1.0
+            }
+          }
+        },
+        {
+          "key": "ex01_total_logged_review_rows",
+          "kind": "integer",
+          "weight": 1.5
+        },
+        {
+          "key": "ex07_itemized_truck_insurance_and_load_board_monthly_cost_usd",
+          "kind": "number",
+          "tolerance": 10.0,
+          "weight": 1.5
+        },
+        {
+          "key": "credit_product_alignment_assessment",
+          "kind": "enum",
+          "weight": 1.5,
+          "options": [
+            {
+              "id": "LIMITED_TO_SECURED_EQUIPMENT_LOANS",
+              "label": "Limited to secured equipment loans"
+            },
+            {
+              "id": "CONFLICTS_WITH_PERSONAL_GUARANTEE_AUTHORITY",
+              "label": "Conflicts with personal-guarantee authority"
+            },
+            {
+              "id": "UNVERIFIABLE_DUE_TO_REDACTED_TERM",
+              "label": "Unverifiable due to redacted term"
+            },
+            {
+              "id": "ALIGNED_BUSINESS_CREDIT_ONLY",
+              "label": "Aligned with business-only credit"
+            },
+            {
+              "id": "SUPERSEDED_BY_SUBSEQUENT_WRITTEN_WAIVER",
+              "label": "Superseded by subsequent written waiver"
+            }
+          ]
+        },
+        {
+          "key": "advertising_substantiation_posture",
+          "kind": "enum",
+          "weight": 1.5,
+          "options": [
+            {
+              "id": "EXEMPT_AS_NON_ACTIONABLE_PUFFERY",
+              "label": "Exempt as non-actionable puffery"
+            },
+            {
+              "id": "CONTRADICTED_BY_AUDITED_FINANCIALS",
+              "label": "Contradicted by audited financials"
+            },
+            {
+              "id": "VERIFIED_BY_REGULATORY_FILINGS",
+              "label": "Verified by regulatory filings"
+            },
+            {
+              "id": "FULLY_SUBSTANTIATED_BY_REVIEW_LEDGER",
+              "label": "Fully substantiated by review ledger"
+            },
+            {
+              "id": "UNSUBSTANTIATED_HEADLINE_FUNDING_CLAIMS",
+              "label": "Unsubstantiated headline funding claims"
+            }
+          ]
+        },
+        {
+          "key": "substantiated_compliance_and_record_deficiencies",
+          "kind": "id_set",
+          "weight": 2.0,
+          "options": [
+            {
+              "id": "UNDISCLOSED_CALL_RECORDING_NOTICE",
+              "label": "Undisclosed call recording notice"
+            },
+            {
+              "id": "PERSONAL_VS_BUSINESS_CREDIT_MISMATCH",
+              "label": "Personal versus business credit mismatch"
+            },
+            {
+              "id": "INCOMPLETE_REVIEW_LOG_CLIENT_FIELDS",
+              "label": "Incomplete review log client fields"
+            },
+            {
+              "id": "UNSUBSTANTIATED_AGGREGATE_FUNDING_CLAIMS",
+              "label": "Unsubstantiated aggregate funding claims"
+            },
+            {
+              "id": "FORGED_NOTARY_COMMISSION_SEAL",
+              "label": "Forged notary commission seal"
+            },
+            {
+              "id": "EXPIRED_FEDERAL_EIN_REGISTRATION",
+              "label": "Expired federal EIN registration"
+            },
+            {
+              "id": "UNEXECUTED_OR_INCOMPLETE_LPOA_FORM",
+              "label": "Unexecuted or incomplete LPOA form"
+            }
+          ]
+        }
+      ],
+      "citation_rule": {
+        "min_grounded_citations": 4,
+        "required_claim_keys": [
+          "longevity_onboarding_chronology_and_financial_audit",
+          "marketing_claims_and_review_log_audit",
+          "credit_product_alignment_assessment",
+          "advertising_substantiation_posture"
+        ]
+      },
+      "options": {
+        "credit_product_alignment_assessment": [
+          {
+            "id": "LIMITED_TO_SECURED_EQUIPMENT_LOANS",
+            "label": "Limited to secured equipment loans"
+          },
+          {
+            "id": "CONFLICTS_WITH_PERSONAL_GUARANTEE_AUTHORITY",
+            "label": "Conflicts with personal-guarantee authority"
+          },
+          {
+            "id": "UNVERIFIABLE_DUE_TO_REDACTED_TERM",
+            "label": "Unverifiable due to redacted term"
+          },
+          {
+            "id": "ALIGNED_BUSINESS_CREDIT_ONLY",
+            "label": "Aligned with business-only credit"
+          },
+          {
+            "id": "SUPERSEDED_BY_SUBSEQUENT_WRITTEN_WAIVER",
+            "label": "Superseded by subsequent written waiver"
+          }
+        ],
+        "advertising_substantiation_posture": [
+          {
+            "id": "EXEMPT_AS_NON_ACTIONABLE_PUFFERY",
+            "label": "Exempt as non-actionable puffery"
+          },
+          {
+            "id": "CONTRADICTED_BY_AUDITED_FINANCIALS",
+            "label": "Contradicted by audited financials"
+          },
+          {
+            "id": "VERIFIED_BY_REGULATORY_FILINGS",
+            "label": "Verified by regulatory filings"
+          },
+          {
+            "id": "FULLY_SUBSTANTIATED_BY_REVIEW_LEDGER",
+            "label": "Fully substantiated by review ledger"
+          },
+          {
+            "id": "UNSUBSTANTIATED_HEADLINE_FUNDING_CLAIMS",
+            "label": "Unsubstantiated headline funding claims"
+          }
+        ],
+        "substantiated_compliance_and_record_deficiencies": [
+          {
+            "id": "UNDISCLOSED_CALL_RECORDING_NOTICE",
+            "label": "Undisclosed call recording notice"
+          },
+          {
+            "id": "PERSONAL_VS_BUSINESS_CREDIT_MISMATCH",
+            "label": "Personal versus business credit mismatch"
+          },
+          {
+            "id": "INCOMPLETE_REVIEW_LOG_CLIENT_FIELDS",
+            "label": "Incomplete review log client fields"
+          },
+          {
+            "id": "UNSUBSTANTIATED_AGGREGATE_FUNDING_CLAIMS",
+            "label": "Unsubstantiated aggregate funding claims"
+          },
+          {
+            "id": "FORGED_NOTARY_COMMISSION_SEAL",
+            "label": "Forged notary commission seal"
+          },
+          {
+            "id": "EXPIRED_FEDERAL_EIN_REGISTRATION",
+            "label": "Expired federal EIN registration"
+          },
+          {
+            "id": "UNEXECUTED_OR_INCOMPLETE_LPOA_FORM",
+            "label": "Unexecuted or incomplete LPOA form"
+          }
+        ]
+      },
+      "required_sections": [
+        "Analysis",
+        "Schedule"
+      ],
+      "table_required": true
+    }
+  },
+  "provenance": "vault://wing-3/21-advertising-rev/L-21-01 (disjoint-unique-files, 20 source files)"
+}

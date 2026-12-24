@@ -1,0 +1,998 @@
+[
+  {
+    "seq": 1,
+    "tool": "world_info",
+    "arguments": {},
+    "ok": true,
+    "error": null,
+    "output_sha256": "51e2e32e98c79896ca01d6ce6fd136061f829cfe77c7b8bb4ae41383810bc728"
+  },
+  {
+    "seq": 2,
+    "tool": "documents_list",
+    "arguments": {},
+    "ok": true,
+    "error": null,
+    "output_sha256": "279d6c147e853e728b501eb6825f70e4c845418f32ddb9b630ce9699c6ad62d4"
+  },
+  {
+    "seq": 3,
+    "tool": "sheets_list",
+    "arguments": {},
+    "ok": true,
+    "error": null,
+    "output_sha256": "ea291d4e069a664db1735130f674caa6453be283195602d6be5ea98380a41853"
+  },
+  {
+    "seq": 4,
+    "tool": "documents_read",
+    "arguments": {
+      "item_id": "EX_01_document.docx",
+      "offset": 0,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "530d72228fb28b00557d10e37e2f1ef54fd269d89b3b1f2abec40c58a4f5f603"
+  },
+  {
+    "seq": 5,
+    "tool": "documents_read",
+    "arguments": {
+      "item_id": "EX_04_ocr_exhibit.pdf",
+      "offset": 0,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "003abeaa73f7bfb8eb370a83eafd36e915b56cd47408180f46a18cc57886a53b"
+  },
+  {
+    "seq": 6,
+    "tool": "documents_read",
+    "arguments": {
+      "item_id": "EX_05_media_audit.txt",
+      "offset": 0,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "eb47aec007cc512dfc54af68f29fc5a344e72e9db6e47cab296296988f6f1f63"
+  },
+  {
+    "seq": 7,
+    "tool": "documents_read",
+    "arguments": {
+      "item_id": "EX_06_document.docx",
+      "offset": 0,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "8ad2f9b0efd81f8aa7f8c7d2ca892994121a0bcdbdf3a41959c3ac20863beee8"
+  },
+  {
+    "seq": 8,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_03_structured.csv",
+      "offset": 0,
+      "limit": 18
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "57b113f4e13ccf7ddbeddfccd01d165187396aefa7db186ac9edc7c2b2e3963f"
+  },
+  {
+    "seq": 9,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_02_workbook.xlsx",
+      "offset": 0,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "148db725827c7a1597bc2beae83cd8c08458eb718c17deaf5091872e30f5c027"
+  },
+  {
+    "seq": 10,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_07_workbook.xlsx",
+      "offset": 0,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "126b2bae2547f7341fe3456d0fde2fb11496be0a176d398fc5fcc2753f1fc750"
+  },
+  {
+    "seq": 11,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "file": "EX_03_structured.csv",
+      "sql": "SELECT count(*) AS n, count_if(\"Transfer to Credit Repair\"='1') AS transferred,count_if(\"Signed Credit Repair\"='1') AS signed_n, count_if(\"Signed Credit Repair\"='0') AS unsigned_n, count_if(trim(\"Cake ID\")<>'') AS cake, count_if(trim(\"Lead Source\")<>'') AS sourced, count_if(trim(\"Qualified Lead Status\")='Qualified') AS qualified_n, count_if(trim(\"Signed Credit Conversion Date\")<>'') AS dated, count(try_cast(\"Signed Credit Conversion Date\" AS timestamp)) AS ts, count(DISTINCT try_cast(\"Signed Credit Conversion Date\" AS timestamp)) AS distinct_ts, count(DISTINCT \"Lead ID\") AS distinct_leads, count_if(\"Party-7D64\"='Yes') AS matches FROM data"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "8ea8653dbed91874a612174fa4ea1889c44bd4627e8551ce42715159e45ea705"
+  },
+  {
+    "seq": 12,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "file": "EX_03_structured.csv",
+      "sql": "WITH w AS (SELECT row_number() OVER ()+1 rn, \"Sort by Date\" AS seq, \"Signed Credit Repair\"='1' s, coalesce(trim(\"Lead Source\"),'')<>'' src, \"Qualified Lead Status\"='Qualified' q, trim(\"Cake ID\")<>'' cake, try_cast(\"Origination Date\" AS date) orig, try_cast(\"Signed Credit Conversion Date\" AS date) conv FROM data) SELECT rn,seq,s,src,q,cake,orig,conv,orig-conv AS lag_days FROM w WHERE rn BETWEEN 2 AND 18 ORDER BY rn"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "d1421d06d196f044128d08d4e0a3758b5a297b1eade256b49fa97f0e5e072898"
+  },
+  {
+    "seq": 13,
+    "tool": "sheets_search",
+    "arguments": {
+      "query": "Active PAs",
+      "limit": 30
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "503e7b3f08c3ef0ac73e6782a484270b23a41a8deee35a743efee1a79f47166b"
+  },
+  {
+    "seq": 14,
+    "tool": "sheets_search",
+    "arguments": {
+      "query": "Last PA",
+      "limit": 15
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "ec68bb12da84e4b3756ca0787828a9e48d9dd031245d78b514705cb55b2e0442"
+  },
+  {
+    "seq": 15,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_07_workbook.xlsx",
+      "offset": 300,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "93699804f98ada6531acc2fc658ed52d037a58a407c247c7f97294519fa21f24"
+  },
+  {
+    "seq": 16,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_07_workbook.xlsx",
+      "offset": 900,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "bf779a17a91a490fb319d8c5f4b640de3a3678ca3d1425988d6f60cf609c62ec"
+  },
+  {
+    "seq": 17,
+    "tool": "sheets_search",
+    "arguments": {
+      "query": "July",
+      "limit": 8
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "2568366864e21fbb826d074195e752494941ee42338829a3d4147d50ce184509"
+  },
+  {
+    "seq": 18,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_07_workbook.xlsx",
+      "offset": 6024,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "37f7c96e84404e2524fd71aeed606b5ac25e44f87a24c03837d78933908a42cf"
+  },
+  {
+    "seq": 19,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_02_workbook.xlsx",
+      "offset": 50,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "7c6e013998f7cfc2c767c6ee33fc21c30090533315503da42e600616dbf47bb9"
+  },
+  {
+    "seq": 20,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_02_workbook.xlsx",
+      "offset": 100,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "dfc896654f8ac8cebe00c1cd75dfa727759173455b6c6443ff390ae8a10e26bc"
+  },
+  {
+    "seq": 21,
+    "tool": "sheets_search",
+    "arguments": {
+      "query": "2024-07-",
+      "limit": 300
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "620870c67047ed5c11b187fdef2bceb4a66f058d546d80c5c8b8096fcb621866"
+  },
+  {
+    "seq": 22,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_07_workbook.xlsx",
+      "offset": 5000,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "cdd65f85d42518175ccc22a9be3f916a3708f3d519db7930d188a93b2ad3f147"
+  },
+  {
+    "seq": 23,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_07_workbook.xlsx",
+      "offset": 50,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "08462d643c349ce0c0579bdcf79732f98882d9c1eee8662eeeb6211c441cd958"
+  },
+  {
+    "seq": 24,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_07_workbook.xlsx",
+      "offset": 200,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "b3805b74cdca0eb9a46eb062ffad63282031aa4b904ac061d027d8d54898f2a8"
+  },
+  {
+    "seq": 25,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_07_workbook.xlsx",
+      "offset": 250,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "ea9e6819f385e3275b9f45e002dd17c8bcbb7c242f854285b04dbdc6c2cf2c09"
+  },
+  {
+    "seq": 26,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_07_workbook.xlsx",
+      "offset": 350,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "a164def9ab7fdeed968d61f53074fa399b0942be5d1401ff83612132870e62d0"
+  },
+  {
+    "seq": 27,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_07_workbook.xlsx",
+      "offset": 400,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "91b118f1f47b120a11bcd3e245a18cbd9e9fd94eb16b9c9ffc65cd042d1a9933"
+  },
+  {
+    "seq": 28,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_07_workbook.xlsx",
+      "offset": 450,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "0af50c9105c26ed75530648881933c26845ff69e29c8558379fcfa9975a3f875"
+  },
+  {
+    "seq": 29,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_07_workbook.xlsx",
+      "offset": 500,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "47f955dd8baae2b478ecde483e7ad1dd6ec0434312e358b44daecc0d3f84f8e2"
+  },
+  {
+    "seq": 30,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_07_workbook.xlsx",
+      "offset": 550,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "d676d67c9a648ef8d97883a5836ce86beb785e5a88d78b7936be49c3ef1d53fc"
+  },
+  {
+    "seq": 31,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_07_workbook.xlsx",
+      "offset": 600,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "fe21377a020f1676ff72eb4d7d17d2e1c504912dadcafc3cda0894d850babdeb"
+  },
+  {
+    "seq": 32,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_07_workbook.xlsx",
+      "offset": 650,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "75ab871029ef25f6c29710c26225a4eac19959f80f93ea11a3f4818a062ccf09"
+  },
+  {
+    "seq": 33,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_07_workbook.xlsx",
+      "offset": 700,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "3c7d5987efd3521440472f605ed0b4865338d505c081c47e781b3610c35663fa"
+  },
+  {
+    "seq": 34,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_07_workbook.xlsx",
+      "offset": 750,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "bcf5a2a21ebf4272505a3a4531ad4367087497e3981a04c738efb8ba24788e0e"
+  },
+  {
+    "seq": 35,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_02_workbook.xlsx",
+      "offset": 150,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "564250d8a6dfe1b347a28180c962b92a504873470dc2591efefd54f87951c4a7"
+  },
+  {
+    "seq": 36,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_02_workbook.xlsx",
+      "offset": 200,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "876845c73443be1f2a2ddae1159a0c3b26f3c5efe9fca03ad4a4420babd1a3bf"
+  },
+  {
+    "seq": 37,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_02_workbook.xlsx",
+      "offset": 250,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "7db616938165546dc859cb60221b2d22c70e33ac7704e7728e61d99010b86f49"
+  },
+  {
+    "seq": 38,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_02_workbook.xlsx",
+      "offset": 300,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "99525aa3951671207d37aed203befcac9971265506a5d2efb2defa263f0175bf"
+  },
+  {
+    "seq": 39,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_02_workbook.xlsx",
+      "offset": 350,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "413b650658d22e54a941629853cb81456369b373a94188d8833290101921131a"
+  },
+  {
+    "seq": 40,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_02_workbook.xlsx",
+      "offset": 400,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "15d3519e8782ed4591dfa24f18f9b077b5c0a2e79b59999b8ed496ca5edcd0e8"
+  },
+  {
+    "seq": 41,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_02_workbook.xlsx",
+      "offset": 450,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "2004d2a05a202132ac68f4efd33fe241ad643ca2a50f75d99263dc5600425259"
+  },
+  {
+    "seq": 42,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_02_workbook.xlsx",
+      "offset": 500,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "9b5a8e8e2ac1979955d790783744b902e7944c7740218ad19de6cc9866439f9e"
+  },
+  {
+    "seq": 43,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_02_workbook.xlsx",
+      "offset": 550,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "a91cd2fe6242fdfcc48b5735ddeedbb8575f0117c1bf4fdb4b631423c3255960"
+  },
+  {
+    "seq": 44,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_02_workbook.xlsx",
+      "offset": 600,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "01af757e691f3fb0b092152c51121e267a4c01aa5ae2c61c34adcff2873af4dc"
+  },
+  {
+    "seq": 45,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "file": "EX_03_structured.csv",
+      "sql": "WITH d AS (SELECT row_number() OVER ()+1 rn, cast(\"Signed Credit Repair\" AS int) s, coalesce(trim(\"Lead Source\"), '')<>'' src, trim(\"Qualified Lead Status\")='Qualified' q, trim(\"Cake ID\")<>'' cake, try_cast(\"Origination Date\" AS date) orig, try_cast(\"Signed Credit Conversion Date\" AS timestamp) conv FROM data),\nt AS (SELECT count(*) n, sum(s) sn, count_if(s=0) un, count_if(src) sources, count_if(q) qn, count_if(cake) cn, count(conv)-count(distinct conv) excess FROM d),\nw AS (SELECT count(*) k,sum(s) ks,count_if(s=0) ku,count_if(src) ksrc,count_if(q) kq,count_if(cake) kc,count_if(s=1 AND src) kss, count_if(s=0 AND q AND cake) kuqc, max(conv::date) filter(s=1) latest, min(orig) filter(s=1) earliest, min(orig-conv::date) filter(s=1) mindays,count_if(s=1 AND cake AND NOT src AND conv::date<orig) n_early FROM d WHERE rn BETWEEN 2 AND 18)\nSELECT *, greatest(sn+cn-n,0) min_scake, kss+least(sn-ks,sources-ksrc) max_ssrc, kuqc+greatest(0,(un-ku)+(qn-kq)+(cn-kc)-2*(n-k)) min_uqc, 100.0*(kss+least(sn-ks,sources-ksrc))/n max_pct,earliest-date '2024-07-13' july_gap FROM t CROSS JOIN w"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "f2fc19333cf9cf4a8038362e0279230da7ea90fcb7df9653a30ada21ebb7f8c4"
+  },
+  {
+    "seq": 46,
+    "tool": "sheets_search",
+    "arguments": {
+      "query": "SFID-58848B"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "cf7e0519cf26a8b6687fe9df36876a1044ae4e9b83b8be5df9ee8dcecb657304"
+  },
+  {
+    "seq": 47,
+    "tool": "sheets_search",
+    "arguments": {
+      "query": "SFID-40CF00"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "ec5f4ef67248a67e175ea8e46bba41923970160f2308c4576b51f43f55194964"
+  },
+  {
+    "seq": 48,
+    "tool": "sheets_search",
+    "arguments": {
+      "query": "ref-u-38e60b"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "1f41b54d3ffd77cb7cceef1427b403e6ee3b7c9849bb8a960a5ec4f7c1cd92be"
+  },
+  {
+    "seq": 49,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_07_workbook.xlsx",
+      "offset": 150,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "8441f11ca8ba61d0785e3bbed9bff3be5b8862f379f4e9adb0729708c6a30785"
+  },
+  {
+    "seq": 50,
+    "tool": "sheets_search",
+    "arguments": {
+      "query": "ref-u-",
+      "limit": 300
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "b237f36a5ed3792118d3c196569bf5ffee584548407040a07bc4cfdc05e807c5"
+  },
+  {
+    "seq": 51,
+    "tool": "sheets_search",
+    "arguments": {
+      "query": "SFID-",
+      "limit": 650
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "3644b8bb30de4c1ceb899f8881f473a9a4fc9aea704711af536f49c80899d1f6"
+  },
+  {
+    "seq": 52,
+    "tool": "sheets_search",
+    "arguments": {
+      "query": "SFID-77D5EB",
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "4fe6243055a63b684f4ac43b747808b6da2a07351fe208667fc4e7573747cd10"
+  },
+  {
+    "seq": 53,
+    "tool": "sheets_search",
+    "arguments": {
+      "query": "SFID-6D106B",
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "1d2e8181116a91c2b74160479e1bbc282defc5928ed292839156fd91fcd119a4"
+  },
+  {
+    "seq": 54,
+    "tool": "sheets_search",
+    "arguments": {
+      "query": "SFID-2B7F47",
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "cfb02637e751ce1432219a3aeae20b7f085e6be986e1047853c02642887d323b"
+  },
+  {
+    "seq": 55,
+    "tool": "sheets_search",
+    "arguments": {
+      "query": "SFID-7AB857",
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "fdf27a7dfcc85c0f7755b916da4b14067401b9ac321213524ac2c2d9cc94599d"
+  },
+  {
+    "seq": 56,
+    "tool": "sheets_search",
+    "arguments": {
+      "query": "SFID-981096",
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "3d5d0ccc1329a8fc433123ce9be0c2f3d5bf42222d792d54afda88ec81627970"
+  },
+  {
+    "seq": 57,
+    "tool": "sheets_search",
+    "arguments": {
+      "query": "SFID-3613FB",
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "8bf7b83d6424a669456e6f293251d3ceef37248561268130eabc60846fb782ea"
+  },
+  {
+    "seq": 58,
+    "tool": "submit_final",
+    "arguments": {
+      "verdict": {
+        "task_id": "L-34-01",
+        "schema_version": "2.0.0",
+        "overall_status": "MIXED",
+        "findings": {
+          "ex03_attribution_population_bounds": {
+            "ex03_min_signed_with_cake": 118,
+            "ex03_max_signed_with_source_given_rows_2_to_18": 113,
+            "ex03_min_unsigned_qualified_with_cake_given_rows_2_to_18": 63,
+            "ex03_excess_dated_conversions_over_distinct_conversion_timestamps": 18,
+            "ex03_max_signed_sourced_pct_of_all_transfers_given_rows_2_to_18": 31.38888889
+          },
+          "ex03_ex07_conversion_chronology": {
+            "ex03_rows_2_to_18_latest_signed_conversion_date": "2022-11-26",
+            "ex03_rows_2_to_18_earliest_origination_among_signed": "2025-01-24",
+            "ex03_rows_2_to_18_min_signed_origination_minus_conversion_calendar_days": 790,
+            "ex07_july_last_pa_to_ex03_rows_2_to_18_earliest_signed_origination_calendar_days": 195,
+            "ex03_rows_2_to_18_signed_with_cake_blank_source_and_conversion_before_origination": 6
+          },
+          "ex07_april_rows_21_to_82_distinct_opportunity_ids_after_excluding_url_mismatches_then_all_ids_with_multiple_client_names": 58,
+          "ex02_sergio_jose_haddon_rows_3_to_7_plus_ex07_april_rows_3_to_7_named_opportunities_outside_respective_active_pa_formula_ranges": 5,
+          "ex04_standalone_builder_price_minus_incremental_discounted_builder_package_cost_over_discounted_complete_package_usd": 300,
+          "ex01_ex06_unsigned_offer_without_hard_appointment_after_offer_stage_deadline_specific_routing_rule": "MANDATORY_REASSIGNMENT",
+          "ex01_ex03_ex05_ex06_ex07_supported_scope_of_affiliate_attribution": "TRANSFER_LEVEL_CORRELATION",
+          "ex01_ex04_ex06_express_qualifications_on_performance_and_redistribution": [
+            "CONFLICT_LIMITED_PRIORITY",
+            "CONJUNCTIVE_RETENTION_EXCEPTION",
+            "INSTITUTIONAL_TIMING_RESERVATION",
+            "SERVICE_SPECIFIC_FEE_RELIEF"
+          ]
+        },
+        "citations": [
+          {
+            "claim_key": "ex01_ex06_unsigned_offer_without_hard_appointment_after_offer_stage_deadline_specific_routing_rule",
+            "file": "EX_06_document.docx",
+            "locator": "paragraph:20",
+            "quote": "If after 72 hours the file is not signed and the SFA does not have a hard scheduled appointment the file is to be immediately ReDistrod."
+          },
+          {
+            "claim_key": "ex01_ex06_unsigned_offer_without_hard_appointment_after_offer_stage_deadline_specific_routing_rule",
+            "file": "EX_06_document.docx",
+            "locator": "paragraph:18",
+            "quote": "If an SFA sends out an offer and does not get a signed FEA on the original call, they are too hard schedule a follow-up within 72 hours."
+          },
+          {
+            "claim_key": "ex01_ex06_unsigned_offer_without_hard_appointment_after_offer_stage_deadline_specific_routing_rule",
+            "file": "EX_06_document.docx",
+            "locator": "paragraph:19",
+            "quote": "No hard schedule – files is to be immediately OTTd"
+          },
+          {
+            "claim_key": "ex01_ex04_ex06_express_qualifications_on_performance_and_redistribution",
+            "file": "EX_06_document.docx",
+            "locator": "paragraph:30",
+            "quote": "Redistribution Policy:  Any active file under Agreement Party-E083 or Pending Signature that is more than 48 business hours (2 business days) is subject to be removed and redistributed to a new Senior funding Advisor. Unless there is a sufficient note and hard follow up schedule on file."
+          },
+          {
+            "claim_key": "ex01_ex04_ex06_express_qualifications_on_performance_and_redistribution",
+            "file": "EX_06_document.docx",
+            "locator": "paragraph:16",
+            "quote": "OTT/ReDistro is automatic if the SFA fails to leave proper notes and a hard follow up."
+          },
+          {
+            "claim_key": "ex01_ex04_ex06_express_qualifications_on_performance_and_redistribution",
+            "file": "EX_01_document.docx",
+            "locator": "paragraph:40",
+            "quote": "Passing the Mini VC ensures that we as a sales department have properly instructed the client on our services and their commitment to getting funding. Simply put we are handing the file off to our CS department for completion."
+          },
+          {
+            "claim_key": "ex01_ex04_ex06_express_qualifications_on_performance_and_redistribution",
+            "file": "EX_04_ocr_exhibit.pdf",
+            "locator": "page:1",
+            "quote": "Except as otherwise expressly provided in this Addendum, all of the terms of the Agreement shall remain\nin place.\nIf there is 9 conflict between the Agreement snd the Addendum, the Addendum shsil supersede the\nAgreement"
+          },
+          {
+            "claim_key": "ex01_ex04_ex06_express_qualifications_on_performance_and_redistribution",
+            "file": "EX_04_ocr_exhibit.pdf",
+            "locator": "page:1",
+            "quote": "Client must provide appropriate documents and be available for calls with staff in a\ntimely manner. Please note, are submitted Same Day, timing of receipt of funds is\nexclusively based on each individual bank's"
+          },
+          {
+            "claim_key": "ex01_ex04_ex06_express_qualifications_on_performance_and_redistribution",
+            "file": "EX_04_ocr_exhibit.pdf",
+            "locator": "page:1",
+            "quote": "MONEY BACK GUARANTEE: If efforts do NOT yield an increase of at least 3x in\ncredit line provided than the fee for this service, this service shall be provided at no charge."
+          },
+          {
+            "claim_key": "ex04_standalone_builder_price_minus_incremental_discounted_builder_package_cost_over_discounted_complete_package_usd",
+            "file": "EX_04_ocr_exhibit.pdf",
+            "locator": "page:1",
+            "quote": "Business Receive significant credit lines with NO PERSONAL GUARANTEE. Typical funding $2,495\nCredit Builder expectation is $50,000- $100,000 within 6 months for Clients who follow the coaching"
+          },
+          {
+            "claim_key": "ex04_standalone_builder_price_minus_incremental_discounted_builder_package_cost_over_discounted_complete_package_usd",
+            "file": "EX_04_ocr_exhibit.pdf",
+            "locator": "page:1",
+            "quote": "Package 2felooking to also build business credit. $1,785"
+          },
+          {
+            "claim_key": "ex04_standalone_builder_price_minus_incremental_discounted_builder_package_cost_over_discounted_complete_package_usd",
+            "file": "EX_04_ocr_exhibit.pdf",
+            "locator": "page:1",
+            "quote": "Business are looking to also build business credit. $3,980"
+          },
+          {
+            "claim_key": "ex04_standalone_builder_price_minus_incremental_discounted_builder_package_cost_over_discounted_complete_package_usd",
+            "file": "EX_04_ocr_exhibit.pdf",
+            "locator": "page:1",
+            "quote": "Bonus Discount: Regular price: $2,080. Discount of $295"
+          },
+          {
+            "claim_key": "ex04_standalone_builder_price_minus_incremental_discounted_builder_package_cost_over_discounted_complete_package_usd",
+            "file": "EX_04_ocr_exhibit.pdf",
+            "locator": "page:1",
+            "quote": "Bonus Discount: Regular price: $4,575. Discount of $595"
+          },
+          {
+            "claim_key": "ex03_ex07_conversion_chronology",
+            "file": "EX_03_structured.csv",
+            "locator": "row:18",
+            "quote": "SFID-3613FB | 2025-01-24 08:32:09 |  |  |  | 1EE88AAC | Yes | 1 | Transferred to Credit Repair | 1 | 2022-11-26 04:58:00 | Signed Credit Repair"
+          },
+          {
+            "claim_key": "ex03_ex07_conversion_chronology",
+            "file": "EX_03_structured.csv",
+            "locator": "row:2",
+            "quote": "SFID-77D5EB | 2025-02-17 21:28:47 |  |  |  | 598EC393 | Yes | 1 | Transferred to Credit Repair | 1 | 2022-01-21 10:09:00 | Signed Credit Repair"
+          },
+          {
+            "claim_key": "ex03_ex07_conversion_chronology",
+            "file": "EX_03_structured.csv",
+            "locator": "row:6",
+            "quote": "SFID-6D106B | 2025-02-05 05:45:27 |  |  |  | E973A680 | Yes | 1 | Transferred to Credit Repair | 1 | 2022-09-15 05:33:00 | Signed Credit Repair"
+          },
+          {
+            "claim_key": "ex03_ex07_conversion_chronology",
+            "file": "EX_03_structured.csv",
+            "locator": "row:8",
+            "quote": "SFID-2B7F47 | 2025-02-03 21:02:39 |  |  |  | C070C0CA | Yes | 1 | Transferred to Credit Repair | 1 | 2022-05-24 01:54:00 | Signed Credit Repair"
+          },
+          {
+            "claim_key": "ex03_ex07_conversion_chronology",
+            "file": "EX_03_structured.csv",
+            "locator": "row:9",
+            "quote": "SFID-7AB857 | 2025-01-31 13:29:19 |  |  |  | 5826B82A | Yes | 1 | Transferred to Credit Repair | 1 | 2022-01-25 00:48:00 | Signed Credit Repair"
+          },
+          {
+            "claim_key": "ex03_ex07_conversion_chronology",
+            "file": "EX_03_structured.csv",
+            "locator": "row:13",
+            "quote": "SFID-981096 | 2025-01-29 21:53:13 |  |  |  | CF6C02FB | Yes | 1 | Transferred to Credit Repair | 1 | 2022-01-31 07:21:00 | Signed Credit Repair"
+          },
+          {
+            "claim_key": "ex03_ex07_conversion_chronology",
+            "file": "EX_07_workbook.xlsx",
+            "locator": "sheet:July Tracker!C117",
+            "quote": "2024-07-13 16:31:18"
+          },
+          {
+            "claim_key": "ex03_attribution_population_bounds",
+            "file": "EX_03_structured.csv",
+            "locator": "row:1",
+            "quote": "Lead ID | Origination Date | Lead Source | Channel | Qualified Lead Status | Cake ID | Party-7D64 | Transfer to Credit Repair | Transfer to Credit Repair Status | Signed Credit Repair | Signed Credit Conversion Date"
+          },
+          {
+            "claim_key": "ex03_attribution_population_bounds",
+            "file": "EX_03_structured.csv",
+            "locator": "row:3",
+            "quote": "SFID-0437D0 | 2025-02-13 01:34:13 | Party-14A2 | Lead Generation Partners | Qualified | 7543E2C1 | Yes | 1 | Transferred to Credit Repair | 0 |  | "
+          },
+          {
+            "claim_key": "ex03_attribution_population_bounds",
+            "file": "EX_03_structured.csv",
+            "locator": "row:11",
+            "quote": "SFID-EE3E33 | 2025-01-31 02:57:57 | Kolmind LTD. | Small Broker | Not Qualified | 49A6C23B | Yes | 1 | Transferred to Credit Repair | 0 |  | "
+          },
+          {
+            "claim_key": "ex07_april_rows_21_to_82_distinct_opportunity_ids_after_excluding_url_mismatches_then_all_ids_with_multiple_client_names",
+            "file": "EX_07_workbook.xlsx",
+            "locator": "sheet:April Tracker!J76",
+            "quote": "SFID-58848B"
+          },
+          {
+            "claim_key": "ex07_april_rows_21_to_82_distinct_opportunity_ids_after_excluding_url_mismatches_then_all_ids_with_multiple_client_names",
+            "file": "EX_07_workbook.xlsx",
+            "locator": "sheet:April Tracker!K76",
+            "quote": "https://portal.meridiancap-example.test/ref-u-38e60b"
+          },
+          {
+            "claim_key": "ex07_april_rows_21_to_82_distinct_opportunity_ids_after_excluding_url_mismatches_then_all_ids_with_multiple_client_names",
+            "file": "EX_07_workbook.xlsx",
+            "locator": "sheet:April Tracker!J77",
+            "quote": "SFID-40CF00"
+          },
+          {
+            "claim_key": "ex07_april_rows_21_to_82_distinct_opportunity_ids_after_excluding_url_mismatches_then_all_ids_with_multiple_client_names",
+            "file": "EX_07_workbook.xlsx",
+            "locator": "sheet:April Tracker!K77",
+            "quote": "https://portal.meridiancap-example.test/ref-u-38e60b"
+          },
+          {
+            "claim_key": "ex07_april_rows_21_to_82_distinct_opportunity_ids_after_excluding_url_mismatches_then_all_ids_with_multiple_client_names",
+            "file": "EX_07_workbook.xlsx",
+            "locator": "sheet:April Tracker!H39",
+            "quote": "Client-BE3C"
+          },
+          {
+            "claim_key": "ex07_april_rows_21_to_82_distinct_opportunity_ids_after_excluding_url_mismatches_then_all_ids_with_multiple_client_names",
+            "file": "EX_07_workbook.xlsx",
+            "locator": "sheet:April Tracker!J39",
+            "quote": "SFID-A72A94"
+          },
+          {
+            "claim_key": "ex07_april_rows_21_to_82_distinct_opportunity_ids_after_excluding_url_mismatches_then_all_ids_with_multiple_client_names",
+            "file": "EX_07_workbook.xlsx",
+            "locator": "sheet:April Tracker!H60",
+            "quote": "Client-95FE"
+          },
+          {
+            "claim_key": "ex07_april_rows_21_to_82_distinct_opportunity_ids_after_excluding_url_mismatches_then_all_ids_with_multiple_client_names",
+            "file": "EX_07_workbook.xlsx",
+            "locator": "sheet:April Tracker!J60",
+            "quote": "SFID-A72A94"
+          },
+          {
+            "claim_key": "ex07_april_rows_21_to_82_distinct_opportunity_ids_after_excluding_url_mismatches_then_all_ids_with_multiple_client_names",
+            "file": "EX_07_workbook.xlsx",
+            "locator": "sheet:April Tracker!J58",
+            "quote": "SFID-5FB485"
+          },
+          {
+            "claim_key": "ex07_april_rows_21_to_82_distinct_opportunity_ids_after_excluding_url_mismatches_then_all_ids_with_multiple_client_names",
+            "file": "EX_07_workbook.xlsx",
+            "locator": "sheet:April Tracker!J59",
+            "quote": "SFID-5FB485"
+          },
+          {
+            "claim_key": "ex07_april_rows_21_to_82_distinct_opportunity_ids_after_excluding_url_mismatches_then_all_ids_with_multiple_client_names",
+            "file": "EX_07_workbook.xlsx",
+            "locator": "sheet:April Tracker!H58",
+            "quote": "Client-B953"
+          },
+          {
+            "claim_key": "ex07_april_rows_21_to_82_distinct_opportunity_ids_after_excluding_url_mismatches_then_all_ids_with_multiple_client_names",
+            "file": "EX_07_workbook.xlsx",
+            "locator": "sheet:April Tracker!H59",
+            "quote": "Client-B953"
+          },
+          {
+            "claim_key": "ex02_sergio_jose_haddon_rows_3_to_7_plus_ex07_april_rows_3_to_7_named_opportunities_outside_respective_active_pa_formula_ranges",
+            "file": "EX_02_workbook.xlsx",
+            "locator": "sheet:Rep-3603!C1",
+            "quote": "=COUNTA(F4:F44) 5"
+          },
+          {
+            "claim_key": "ex02_sergio_jose_haddon_rows_3_to_7_plus_ex07_april_rows_3_to_7_named_opportunities_outside_respective_active_pa_formula_ranges",
+            "file": "EX_02_workbook.xlsx",
+            "locator": "sheet:Rep-3603!F3",
+            "quote": "4D Solutions Logistics"
+          },
+          {
+            "claim_key": "ex02_sergio_jose_haddon_rows_3_to_7_plus_ex07_april_rows_3_to_7_named_opportunities_outside_respective_active_pa_formula_ranges",
+            "file": "EX_02_workbook.xlsx",
+            "locator": "sheet:Rep-1EC4!C1",
+            "quote": "=COUNTA(F4:F44) 5"
+          },
+          {
+            "claim_key": "ex02_sergio_jose_haddon_rows_3_to_7_plus_ex07_april_rows_3_to_7_named_opportunities_outside_respective_active_pa_formula_ranges",
+            "file": "EX_02_workbook.xlsx",
+            "locator": "sheet:Rep-1EC4!F3",
+            "quote": "NBN"
+          },
+          {
+            "claim_key": "ex02_sergio_jose_haddon_rows_3_to_7_plus_ex07_april_rows_3_to_7_named_opportunities_outside_respective_active_pa_formula_ranges",
+            "file": "EX_02_workbook.xlsx",
+            "locator": "sheet:Rep-BDAB!C1",
+            "quote": "=COUNTA(F4:F44) 5"
+          },
+          {
+            "claim_key": "ex02_sergio_jose_haddon_rows_3_to_7_plus_ex07_april_rows_3_to_7_named_opportunities_outside_respective_active_pa_formula_ranges",
+            "file": "EX_02_workbook.xlsx",
+            "locator": "sheet:Rep-BDAB!F3",
+            "quote": "Entity-6BFA LLC"
+          },
+          {
+            "claim_key": "ex02_sergio_jose_haddon_rows_3_to_7_plus_ex07_april_rows_3_to_7_named_opportunities_outside_respective_active_pa_formula_ranges",
+            "file": "EX_07_workbook.xlsx",
+            "locator": "sheet:April Tracker!C1",
+            "quote": "=COUNTA(I5:I1141) 235"
+          },
+          {
+            "claim_key": "ex02_sergio_jose_haddon_rows_3_to_7_plus_ex07_april_rows_3_to_7_named_opportunities_outside_respective_active_pa_formula_ranges",
+            "file": "EX_07_workbook.xlsx",
+            "locator": "sheet:April Tracker!I3",
+            "quote": "Business-7ED3"
+          },
+          {
+            "claim_key": "ex02_sergio_jose_haddon_rows_3_to_7_plus_ex07_april_rows_3_to_7_named_opportunities_outside_respective_active_pa_formula_ranges",
+            "file": "EX_07_workbook.xlsx",
+            "locator": "sheet:April Tracker!I4",
+            "quote": "Business-27B3"
+          },
+          {
+            "claim_key": "ex01_ex03_ex05_ex06_ex07_supported_scope_of_affiliate_attribution",
+            "file": "EX_05_media_audit.txt",
+            "locator": "line:1",
+            "quote": "Redacted forensic exhibit record (EX_05_media_audit)."
+          },
+          {
+            "claim_key": "ex01_ex03_ex05_ex06_ex07_supported_scope_of_affiliate_attribution",
+            "file": "EX_01_document.docx",
+            "locator": "paragraph:3",
+            "quote": "This role is designed to facilitate the process and workflow of PA(s) to Mini VC for Entity-03A3 in a timely manner, whereby increasing overall revenue."
+          },
+          {
+            "claim_key": "ex01_ex03_ex05_ex06_ex07_supported_scope_of_affiliate_attribution",
+            "file": "EX_06_document.docx",
+            "locator": "paragraph:5",
+            "quote": "The SFA should work with the prospect by pitching our program, sending out the FEA, and retaining a Signed agreement."
+          },
+          {
+            "claim_key": "ex01_ex03_ex05_ex06_ex07_supported_scope_of_affiliate_attribution",
+            "file": "EX_03_structured.csv",
+            "locator": "row:10",
+            "quote": "SFID-3C1EBA | 2025-01-31 10:58:37 | American Business Capital | Lead Generation Partners | Qualified | 17ED6AE6 | Yes | 1 | Transferred to Credit Repair | 0 |  | "
+          },
+          {
+            "claim_key": "ex01_ex03_ex05_ex06_ex07_supported_scope_of_affiliate_attribution",
+            "file": "EX_07_workbook.xlsx",
+            "locator": "sheet:July Tracker!F1",
+            "quote": "Opportunity ID"
+          }
+        ]
+      },
+      "deliverable_markdown_chars": 4714,
+      "deliverable_markdown_sha256": "1dcf454030e20b8da2232be3be763b30faf10aa4da558fcfdb29b79f1bcae870"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "239167138f9aa0a7f54e9ec42a7cc117a175e4a7a9eccfb814caa12f858fa440"
+  }
+]

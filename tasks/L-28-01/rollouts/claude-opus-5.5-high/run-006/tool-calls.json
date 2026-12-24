@@ -1,0 +1,714 @@
+[
+  {
+    "seq": 1,
+    "tool": "world_info",
+    "arguments": {},
+    "ok": true,
+    "error": null,
+    "output_sha256": "1b932fb856986694fd454845584a877d51aead7a1197c86277431f431a5db4f4"
+  },
+  {
+    "seq": 2,
+    "tool": "sheets_list",
+    "arguments": {},
+    "ok": true,
+    "error": null,
+    "output_sha256": "b6d5982bfd0a3b9e7bc86be90a418a2544ac6790b205c2c3d6fb04352cba7b18"
+  },
+  {
+    "seq": 3,
+    "tool": "documents_list",
+    "arguments": {},
+    "ok": true,
+    "error": null,
+    "output_sha256": "e9371222f87302b61e356e5e189921eeecd0164af1bd16ccdb8e44c09df465e0"
+  },
+  {
+    "seq": 4,
+    "tool": "mail_list",
+    "arguments": {},
+    "ok": true,
+    "error": null,
+    "output_sha256": "e9371222f87302b61e356e5e189921eeecd0164af1bd16ccdb8e44c09df465e0"
+  },
+  {
+    "seq": 5,
+    "tool": "docket_list",
+    "arguments": {},
+    "ok": true,
+    "error": null,
+    "output_sha256": "e9371222f87302b61e356e5e189921eeecd0164af1bd16ccdb8e44c09df465e0"
+  },
+  {
+    "seq": 6,
+    "tool": "registry_list",
+    "arguments": {},
+    "ok": true,
+    "error": null,
+    "output_sha256": "e9371222f87302b61e356e5e189921eeecd0164af1bd16ccdb8e44c09df465e0"
+  },
+  {
+    "seq": 7,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "ESI_01_dialer_2019_07.csv",
+      "limit": 10
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "69c1eee0e2c4d10458cc78c170d33ec4dde1be951f911b65bdd2913b7d654078"
+  },
+  {
+    "seq": 8,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "file": "ESI_01_dialer_2019_07.csv",
+      "sql": "SELECT column_name, column_type FROM (DESCRIBE SELECT * FROM data)"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "7b3754f091019639daae9844fbe252e91ed0d663955cf6af38c66cb558a800f4"
+  },
+  {
+    "seq": 9,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "file": "ESI_01_dialer_2019_07.csv",
+      "sql": "SELECT COUNT(*) AS total_rows, COUNT(DISTINCT \"CALL ID\") AS distinct_call_ids, MIN(\"TIMESTAMP\") AS min_ts, MAX(\"TIMESTAMP\") AS max_ts, COUNT(DISTINCT substr(\"TIMESTAMP\",1,10)) AS distinct_days FROM data"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "3bc07b0a9314992f9670b348c905d4d4cbca15ece15dcea3fb586fa5b6b2dcf5"
+  },
+  {
+    "seq": 10,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "file": "ESI_01_dialer_2019_07.csv",
+      "sql": "SELECT \"CALL TYPE\", COUNT(*) AS n FROM data GROUP BY 1 ORDER BY 2 DESC"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "2dc1ea4a375a3e1a9831c9811c6aedecf53b02ef8ca93a70a7b3dbf8d1bf6692"
+  },
+  {
+    "seq": 11,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "file": "ESI_01_dialer_2019_07.csv",
+      "sql": "SELECT \"DISPOSITION\", COUNT(*) AS n FROM data GROUP BY 1 ORDER BY 2 DESC",
+      "limit": 500
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "87fa1ad7ddfa3cab68da615ffe679fb33627fb6e1761aa9db8f195108a41a931"
+  },
+  {
+    "seq": 12,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "file": "ESI_01_dialer_2019_07.csv",
+      "sql": "SELECT \"CAMPAIGN\", COUNT(*) AS n FROM data GROUP BY 1 ORDER BY 2 DESC",
+      "limit": 500
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "b95038044ae594ea1c7b26e9803c3137d7c95b4fd621fa9888b7e22f13182c7b"
+  },
+  {
+    "seq": 13,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "file": "ESI_01_dialer_2019_07.csv",
+      "sql": "SELECT \"CAMPAIGN\", \"CALL TYPE\", \"DISPOSITION\", \"AGENT\", COUNT(*) AS n, MIN(\"TIMESTAMP\") AS min_ts, MAX(\"TIMESTAMP\") AS max_ts, COUNT(DISTINCT \"ANI\") AS ani_distinct, MIN(\"ANI\") AS ani_min, MAX(\"ANI\") AS ani_max, SUM(CASE WHEN \"DNIS\" <> '' THEN 1 ELSE 0 END) AS dnis_pop FROM data WHERE \"CAMPAIGN\" LIKE 'zz%' OR \"CALL TYPE\"='Autodial' OR \"DISPOSITION\" LIKE 'z_%' GROUP BY 1,2,3,4 ORDER BY 1,2,3"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "60425020c6371e4fd359608fb0e35558dd59e8137aa5962d8dbc4f115ecb2df7"
+  },
+  {
+    "seq": 14,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "file": "ESI_01_dialer_2019_07.csv",
+      "sql": "SELECT \"CALL TYPE\", CASE WHEN \"AGENT\" IN ('[None]','') OR \"AGENT\" IS NULL THEN 'no_agent' ELSE 'agent' END AS agent_flag, COUNT(*) AS n FROM data GROUP BY 1,2 ORDER BY 1,2"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "f7215524364eea815a507bd11bb49d8cf1ecf41e41bf4746c4cbb0722f296543"
+  },
+  {
+    "seq": 15,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "file": "ESI_01_dialer_2019_07.csv",
+      "sql": "SELECT \"CALL TYPE\",\n COUNT(*) AS n,\n SUM(CASE WHEN trim(coalesce(\"DNIS\",'')) <> '' THEN 1 ELSE 0 END) AS dnis_pop,\n SUM(CASE WHEN trim(coalesce(\"ANI\",'')) <> '' THEN 1 ELSE 0 END) AS ani_pop,\n SUM(CASE WHEN trim(coalesce(\"Lead ID\",'')) <> '' THEN 1 ELSE 0 END) AS lead_pop,\n SUM(CASE WHEN trim(coalesce(\"salesforce_id\",'')) <> '' THEN 1 ELSE 0 END) AS sf_pop,\n SUM(CASE WHEN trim(coalesce(\"Signed Date\",'')) <> '' THEN 1 ELSE 0 END) AS signed_pop,\n SUM(CASE WHEN trim(coalesce(\"CALL ID\",'')) <> '' THEN 1 ELSE 0 END) AS callid_pop,\n SUM(CASE WHEN trim(coalesce(\"CUSTOMER NAME\",'')) <> '' THEN 1 ELSE 0 END) AS cust_pop,\n SUM(CASE WHEN trim(coalesce(\"ABANDONED\",'')) <> '' THEN 1 ELSE 0 END) AS aband_pop,\n SUM(CASE WHEN trim(coalesce(\"RECORDINGS\",'')) <> '' THEN 1 ELSE 0 END) AS rec_pop,\n SUM(CASE WHEN trim(coalesce(\"Channel\",'')) <> '' THEN 1 ELSE 0 END) AS channel_pop,\n SUM(CASE WHEN trim(coalesce(\"Lead Source\",'')) <> '' THEN 1 ELSE 0 END) AS leadsrc_pop\nFROM data GROUP BY 1 ORDER BY 2 DESC"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "74eb089fb4d71a5575c4ae6af28c8d605dccfb0d0368fccb66eb8e51b10bd28e"
+  },
+  {
+    "seq": 16,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "file": "ESI_01_dialer_2019_07.csv",
+      "sql": "SELECT \"AGENT\", COUNT(*) AS n FROM data GROUP BY 1 ORDER BY 2 DESC",
+      "limit": 500
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "ea88fc576b34c881207a0a4ae8956b575b1717e0ee19741eef788bde3859e0f7"
+  },
+  {
+    "seq": 17,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "file": "ESI_01_dialer_2019_07.csv",
+      "sql": "SELECT \"CALL TYPE\", COUNT(*) AS n, COUNT(DISTINCT \"ANI\") AS distinct_ani, COUNT(DISTINCT substr(\"ANI\",1,3)) AS distinct_npa, COUNT(DISTINCT \"salesforce_id\") AS distinct_sf, COUNT(DISTINCT \"CUSTOMER NAME\") AS distinct_cust FROM data GROUP BY 1 ORDER BY 2 DESC"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "41364952b41d9cb46ce9f920d18edf874bbd9b9410b60cf59a6913cca61c2a54"
+  },
+  {
+    "seq": 18,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "file": "ESI_01_dialer_2019_07.csv",
+      "sql": "SELECT \"ANI\", COUNT(*) AS n FROM data WHERE \"CALL TYPE\" IN ('Outbound','Manual') GROUP BY 1 ORDER BY 2 DESC LIMIT 25"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "3de0fc72b2b6adffd3c6a8e36a6879f47bfee6b5d51f0c9243715a30bf101926"
+  },
+  {
+    "seq": 19,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "file": "ESI_01_dialer_2019_07.csv",
+      "sql": "SELECT substr(\"TIMESTAMP\",12,2) AS hr,\n SUM(CASE WHEN \"CALL TYPE\"='Outbound' AND \"AGENT\"<>'[None]' THEN 1 ELSE 0 END) AS ob_agent,\n SUM(CASE WHEN \"CALL TYPE\"='Outbound' AND \"AGENT\"='[None]' THEN 1 ELSE 0 END) AS ob_noagent,\n SUM(CASE WHEN \"CALL TYPE\"='Manual' AND \"AGENT\"<>'[None]' THEN 1 ELSE 0 END) AS man_agent,\n SUM(CASE WHEN \"CALL TYPE\"='Manual' AND \"AGENT\"='[None]' THEN 1 ELSE 0 END) AS man_noagent,\n SUM(CASE WHEN \"CALL TYPE\"='Autodial' THEN 1 ELSE 0 END) AS autodial,\n SUM(CASE WHEN \"CALL TYPE\" LIKE 'Inbound%' THEN 1 ELSE 0 END) AS inbound_all,\n SUM(CASE WHEN \"CALL TYPE\" IN ('Internal','3rd party conference') THEN 1 ELSE 0 END) AS other,\n SUM(CASE WHEN \"CAMPAIGN\" LIKE 'zz_Auto Dialer%' THEN 1 ELSE 0 END) AS sys_dummy,\n COUNT(*) AS all_rows\nFROM data GROUP BY 1 ORDER BY 1"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "e42e0752705616be4592e221789dfbbb11b046c1180211f485a0e7b0b414d664"
+  },
+  {
+    "seq": 20,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "file": "ESI_01_dialer_2019_07.csv",
+      "sql": "SELECT SUM(CASE WHEN regexp_matches(\"TIMESTAMP\", '^\\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2}:\\d{2}$') THEN 1 ELSE 0 END) AS well_formed, SUM(CASE WHEN NOT regexp_matches(\"TIMESTAMP\", '^\\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2}:\\d{2}$') THEN 1 ELSE 0 END) AS malformed, COUNT(*) AS n FROM data"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "a0850bf4483c3f0f7ae5aaa1e1a8d30d08702a7262c0b4d0907e923e8ff74ed8"
+  },
+  {
+    "seq": 21,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "file": "ESI_01_dialer_2019_07.csv",
+      "sql": "WITH s AS (\n SELECT *, CAST(substr(\"TIMESTAMP\",12,2) AS INTEGER) AS hr,\n   (\"CAMPAIGN\" LIKE 'zz_Auto Dialer%' OR \"DISPOSITION\" LIKE 'z\\_AutoDialer%' ESCAPE '\\') AS is_dummy,\n   (\"AGENT\" <> '[None]') AS has_agent\n FROM data)\nSELECT\n SUM(CASE WHEN is_dummy THEN 1 ELSE 0 END) AS system_dummy_rows,\n SUM(CASE WHEN NOT is_dummy AND has_agent THEN 1 ELSE 0 END) AS agent_handled_non_dummy,\n SUM(CASE WHEN NOT is_dummy AND NOT has_agent THEN 1 ELSE 0 END) AS agentless_non_dummy,\n SUM(CASE WHEN \"CALL TYPE\"='Autodial' AND is_dummy THEN 1 ELSE 0 END) AS autodial_system,\n SUM(CASE WHEN \"CALL TYPE\"='Autodial' AND NOT is_dummy THEN 1 ELSE 0 END) AS autodial_non_dummy,\n SUM(CASE WHEN NOT is_dummy AND \"CALL TYPE\" IN ('Outbound','Manual') AND hr < 8 THEN 1 ELSE 0 END) AS pre08_total,\n SUM(CASE WHEN NOT is_dummy AND \"CALL TYPE\" IN ('Outbound','Manual') AND hr < 8 AND has_agent THEN 1 ELSE 0 END) AS pre08_agent,\n SUM(CASE WHEN NOT is_dummy AND \"CALL TYPE\"='Outbound' AND hr < 8 AND NOT has_agent THEN 1 ELSE 0 END) AS pre08_agentless_ob,\n SUM(CASE WHEN NOT is_dummy AND \"CALL TYPE\"='Manual' AND hr < 8 AND NOT has_agent THEN 1 ELSE 0 END) AS pre08_agentless_manual,\n SUM(CASE WHEN NOT is_dummy AND \"CALL TYPE\" IN ('Outbound','Manual') AND hr <= 4 THEN 1 ELSE 0 END) AS ob_hr_le_04,\n SUM(CASE WHEN NOT is_dummy AND \"CALL TYPE\" IN ('Outbound','Manual') AND hr >= 21 THEN 1 ELSE 0 END) AS ob_hr_ge_21,\n SUM(CASE WHEN NOT is_dummy AND \"CALL TYPE\" IN ('Outbound','Manual') AND hr < 8 AND trim(coalesce(\"DNIS\",''))<>'' THEN 1 ELSE 0 END) AS pre08_dnis_pop,\n SUM(CASE WHEN NOT is_dummy AND \"CALL TYPE\" IN ('Outbound','Manual') AND hr < 8 AND trim(coalesce(\"salesforce_id\",''))<>'' THEN 1 ELSE 0 END) AS pre08_sf_pop,\n COUNT(DISTINCT CASE WHEN NOT is_dummy AND \"CALL TYPE\" IN ('Outbound','Manual') AND hr < 8 THEN \"salesforce_id\" END) AS pre08_distinct_sf,\n SUM(CASE WHEN trim(coalesce(\"Lead ID\",''))<>'' THEN 1 ELSE 0 END) AS lead_id_pop,\n COUNT(*) AS total_rows\nFROM s"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "c8656faa9d85ac33e207b7bd4ba49e94016cd8b23eec5af70eeabed8d6e6c31f"
+  },
+  {
+    "seq": 22,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "file": "ESI_01_dialer_2019_07.csv",
+      "sql": "WITH s AS (\n SELECT *, CAST(substr(\"TIMESTAMP\",12,2) AS INTEGER) AS hr, substr(\"TIMESTAMP\",1,10) AS d,\n   (\"CAMPAIGN\" LIKE 'zz_Auto Dialer%') AS is_dummy, (\"AGENT\" <> '[None]') AS has_agent\n FROM data)\nSELECT d, \"CALL TYPE\", has_agent, hr, COUNT(*) AS n, MIN(\"TIMESTAMP\") AS first_ts, MAX(\"TIMESTAMP\") AS last_ts\nFROM s WHERE NOT is_dummy AND \"CALL TYPE\" IN ('Outbound','Manual') AND hr < 8\nGROUP BY 1,2,3,4 ORDER BY 1,2,3,4"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "5a0984595fe78986ef9888ca5e4c0b43d018273a2e872bce39e39fe1a8817f24"
+  },
+  {
+    "seq": 23,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "file": "ESI_01_dialer_2019_07.csv",
+      "sql": "WITH s AS (\n SELECT *, CAST(substr(\"TIMESTAMP\",12,2) AS INTEGER) AS hr,\n   (\"CAMPAIGN\" LIKE 'zz_Auto Dialer%') AS is_dummy, (\"AGENT\" <> '[None]') AS has_agent\n FROM data)\nSELECT \"CAMPAIGN\", \"CALL TYPE\", has_agent, \"DISPOSITION\", COUNT(*) AS n\nFROM s WHERE NOT is_dummy AND \"CALL TYPE\" IN ('Outbound','Manual') AND hr < 8\nGROUP BY 1,2,3,4 ORDER BY 5 DESC",
+      "limit": 200
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "a0dea8ffbe5d02aee0f0f719bfc5f2fb55353c6526c281530fc4027a5dc0de3b"
+  },
+  {
+    "seq": 24,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "file": "ESI_01_dialer_2019_07.csv",
+      "sql": "WITH s AS (SELECT row_number() OVER () + 1 AS rownum, * FROM data)\nSELECT rownum, \"CALL ID\", \"TIMESTAMP\", \"CAMPAIGN\", \"CALL TYPE\", \"AGENT\", \"DISPOSITION\", \"ANI\", \"DNIS\", \"salesforce_id\", \"Lead ID\"\nFROM s WHERE \"TIMESTAMP\" IN ('2019-07-10 05:58:29','2019-07-09 06:00:34','2019-07-09 06:20:39','2019-07-09 06:19:50','2019-07-09 08:00:00','2019-07-12 21:19:13') OR rownum IN (2,3,27827)\nORDER BY rownum"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "8829472303eed3ee8f5c14195f337e7870b183b24695ba2016f9d9d0a30c53ad"
+  },
+  {
+    "seq": 25,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "file": "ESI_01_dialer_2019_07.csv",
+      "sql": "WITH s AS (SELECT row_number() OVER () + 1 AS rownum, * FROM data)\nSELECT rownum, \"CALL ID\", \"TIMESTAMP\", \"CAMPAIGN\", \"CALL TYPE\", \"AGENT\", \"DISPOSITION\" FROM s\nWHERE \"CAMPAIGN\" = 'zz_Auto Dialer_Remove Skill from Campaign' ORDER BY rownum LIMIT 3"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "41b6aadf88e9340fa35e4640f74c6f4fc61c022b58fdaf5b5b94c0425266eccd"
+  },
+  {
+    "seq": 26,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "ESI_01_dialer_2019_07.csv",
+      "locator": "row:24157"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "b12fc3ed628ddc3f506de9535e69ebe4e2e7639025c92d8967bf6d1d1ad3f967"
+  },
+  {
+    "seq": 27,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "ESI_01_dialer_2019_07.csv",
+      "locator": "row:22173"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "8742034390e65f7155c4c97bc66cb19d7b86bcfe2f15c1894ce2649f7460db4f"
+  },
+  {
+    "seq": 28,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "ESI_01_dialer_2019_07.csv",
+      "locator": "row:21950"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "a901619f1fbf99a33dc3bce849f82b5090c4927768aaf9f766dea6c135ca0e22"
+  },
+  {
+    "seq": 29,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "ESI_01_dialer_2019_07.csv",
+      "locator": "row:21953"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "ca5d74bc21787a3131485c112e9205d296e52d491632ec80a601967d717d43f5"
+  },
+  {
+    "seq": 30,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "ESI_01_dialer_2019_07.csv",
+      "locator": "row:46"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "aa08414f4280d3d0e0b50a37fd84bad36c7ff7a8e868ee07f4ba265ca3c05b1c"
+  },
+  {
+    "seq": 31,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "ESI_01_dialer_2019_07.csv",
+      "locator": "row:27827"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "6340a3c56942e7d10ab3416d732bbc520bd44723db61482823e44dc723fd5a08"
+  },
+  {
+    "seq": 32,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "file": "ESI_01_dialer_2019_07.csv",
+      "sql": "WITH ob AS (\n  SELECT \"salesforce_id\" AS sf, substr(\"TIMESTAMP\",1,10) AS d FROM data\n  WHERE \"CALL TYPE\" IN ('Outbound','Manual') AND \"CAMPAIGN\" NOT LIKE 'zz_Auto Dialer%' AND trim(coalesce(\"salesforce_id\",''))<>''),\nper_day AS (SELECT sf, d, COUNT(*) AS n FROM ob GROUP BY 1,2),\nper_window AS (SELECT sf, COUNT(*) AS n FROM ob GROUP BY 1)\nSELECT\n (SELECT COUNT(*) FROM ob) AS ob_attempts_with_sf,\n (SELECT COUNT(DISTINCT sf) FROM ob) AS distinct_sf,\n (SELECT MAX(n) FROM per_day) AS max_attempts_one_sf_one_day,\n (SELECT COUNT(*) FROM per_day WHERE n >= 3) AS sf_days_ge3,\n (SELECT COUNT(*) FROM per_day WHERE n >= 5) AS sf_days_ge5,\n (SELECT COUNT(*) FROM per_day WHERE n >= 10) AS sf_days_ge10,\n (SELECT MAX(n) FROM per_window) AS max_attempts_one_sf_4days,\n (SELECT COUNT(*) FROM per_window WHERE n >= 7) AS sf_ge7_in_window,\n (SELECT COUNT(*) FROM per_window WHERE n >= 10) AS sf_ge10_in_window,\n (SELECT COUNT(*) FROM per_window WHERE n >= 20) AS sf_ge20_in_window,\n (SELECT ROUND(AVG(n),2) FROM per_window) AS avg_attempts_per_sf"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "ef88e42968c5500fb50d51440f690623b54d8535e7c4a0873863bdbe70d75aea"
+  },
+  {
+    "seq": 33,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "file": "ESI_01_dialer_2019_07.csv",
+      "sql": "SELECT \"CALL TYPE\", (\"AGENT\"<>'[None]') AS has_agent, COUNT(*) AS n,\n SUM(CASE WHEN \"DISPOSITION\"='Abandon' THEN 1 ELSE 0 END) AS abandon_dispo,\n SUM(CASE WHEN \"DISPOSITION\" IN ('No Answer','Busy','Operator Intercept','Dial Error','Timeout') THEN 1 ELSE 0 END) AS not_live_dispo,\n SUM(CASE WHEN \"DISPOSITION\"='Sent To Voicemail' THEN 1 ELSE 0 END) AS sent_vm,\n SUM(CASE WHEN trim(coalesce(\"ABANDONED\",''))<>'' THEN 1 ELSE 0 END) AS abandoned_flag_pop,\n SUM(CASE WHEN trim(coalesce(\"RING TIME\",''))<>'' THEN 1 ELSE 0 END) AS ring_time_pop,\n SUM(CASE WHEN trim(coalesce(\"RECORDINGS\",''))<>'' THEN 1 ELSE 0 END) AS recordings_pop\nFROM data WHERE \"CAMPAIGN\" NOT LIKE 'zz_Auto Dialer%' GROUP BY 1,2 ORDER BY 3 DESC"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "0cf68885caa5178744246ddbb9af35c2c7d0eb37c1e46eb34c9d972385fbb041"
+  },
+  {
+    "seq": 34,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "file": "ESI_01_dialer_2019_07.csv",
+      "sql": "SELECT \"CAMPAIGN\",\n SUM(CASE WHEN \"CALL TYPE\"='Outbound' THEN 1 ELSE 0 END) AS ob_rows,\n SUM(CASE WHEN \"CALL TYPE\"='Outbound' AND \"AGENT\"<>'[None]' THEN 1 ELSE 0 END) AS ob_agent_connected,\n SUM(CASE WHEN \"CALL TYPE\"='Outbound' AND \"DISPOSITION\"='Abandon' THEN 1 ELSE 0 END) AS ob_abandon,\n ROUND(100.0*SUM(CASE WHEN \"CALL TYPE\"='Outbound' AND \"DISPOSITION\"='Abandon' THEN 1 ELSE 0 END)/NULLIF(SUM(CASE WHEN \"CALL TYPE\"='Outbound' AND (\"AGENT\"<>'[None]' OR \"DISPOSITION\"='Abandon') THEN 1 ELSE 0 END),0),2) AS abandon_pct_proxy\nFROM data WHERE \"CALL TYPE\"='Outbound' GROUP BY 1 ORDER BY 2 DESC"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "daab677de42dadb8115c507cd43489868c35d8b86455ca3d974d51dae26b7369"
+  },
+  {
+    "seq": 35,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "file": "ESI_01_dialer_2019_07.csv",
+      "sql": "SELECT CAST(substr(\"TIMESTAMP\",12,2) AS INTEGER) AS hr, \"CALL TYPE\", (\"AGENT\"<>'[None]') AS has_agent, COUNT(*) AS n\nFROM data WHERE \"CALL TYPE\" IN ('Outbound','Manual') AND CAST(substr(\"TIMESTAMP\",12,2) AS INTEGER) BETWEEN 17 AND 23\nGROUP BY 1,2,3 ORDER BY 1,2,3"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "7348c1c35e4b54496165230953dc90683db92e9ccbea3d197957ec1f088affda"
+  },
+  {
+    "seq": 36,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "file": "ESI_01_dialer_2019_07.csv",
+      "sql": "WITH p AS (\n  SELECT * FROM data WHERE \"CALL TYPE\" IN ('Outbound','Manual') AND \"CAMPAIGN\" NOT LIKE 'zz_Auto Dialer%' AND CAST(substr(\"TIMESTAMP\",12,2) AS INTEGER) < 8),\nper_sf AS (SELECT \"salesforce_id\" AS sf, COUNT(*) AS n FROM p WHERE trim(coalesce(\"salesforce_id\",''))<>'' GROUP BY 1)\nSELECT\n (SELECT COUNT(*) FROM per_sf WHERE n >= 2) AS sf_with_2plus_pre08,\n (SELECT SUM(n) FROM per_sf WHERE n >= 2) AS attempts_on_repeat_sf,\n (SELECT MAX(n) FROM per_sf) AS max_pre08_attempts_one_sf,\n (SELECT COUNT(*) FROM p WHERE trim(coalesce(\"salesforce_id\",''))='') AS pre08_no_sf,\n (SELECT string_agg(DISTINCT \"CALL TYPE\", ',') FROM p WHERE trim(coalesce(\"salesforce_id\",''))='') AS no_sf_call_types,\n (SELECT COUNT(*) FROM p WHERE \"DISPOSITION\"='Abandon') AS pre08_abandon,\n (SELECT COUNT(DISTINCT \"ANI\") FROM p) AS pre08_distinct_ani,\n (SELECT COUNT(DISTINCT \"CAMPAIGN\") FROM p) AS pre08_campaigns"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "db0a43124a2e03db39723d2d068cdf51cc22b72bf31d0ae6ee3730d018eb7273"
+  },
+  {
+    "seq": 37,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "ESI_01_dialer_2019_07.csv",
+      "locator": "row:2376"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "6b8e556d778ba97487a64b6a297f68e570daf3eab2cecf3d084cc4beadbdc501"
+  },
+  {
+    "seq": 38,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "ESI_01_dialer_2019_07.csv",
+      "locator": "row:1"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "0b6a0e553ac40a0b894f2c75ca41150ffb9039b6cadeb660953a62432dfb0071"
+  },
+  {
+    "seq": 39,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "file": "ESI_01_dialer_2019_07.csv",
+      "sql": "WITH s AS (SELECT row_number() OVER () + 1 AS rownum, * FROM data)\n(SELECT 'pre08_abandon' AS tag, rownum, \"CALL ID\", \"TIMESTAMP\", \"CAMPAIGN\", \"CALL TYPE\", \"AGENT\", \"DISPOSITION\", \"salesforce_id\" FROM s\n WHERE \"CALL TYPE\"='Outbound' AND \"DISPOSITION\"='Abandon' AND CAST(substr(\"TIMESTAMP\",12,2) AS INTEGER) < 8 ORDER BY \"TIMESTAMP\" LIMIT 1)\nUNION ALL\n(SELECT 'evening_20' AS tag, rownum, \"CALL ID\", \"TIMESTAMP\", \"CAMPAIGN\", \"CALL TYPE\", \"AGENT\", \"DISPOSITION\", \"salesforce_id\" FROM s\n WHERE \"CALL TYPE\" IN ('Outbound','Manual') AND CAST(substr(\"TIMESTAMP\",12,2) AS INTEGER) = 20 ORDER BY \"TIMESTAMP\" DESC LIMIT 1)\nUNION ALL\n(SELECT 'ch60_abandon' AS tag, rownum, \"CALL ID\", \"TIMESTAMP\", \"CAMPAIGN\", \"CALL TYPE\", \"AGENT\", \"DISPOSITION\", \"salesforce_id\" FROM s\n WHERE \"CAMPAIGN\"='OB_CHANNEL_00060' AND \"DISPOSITION\"='Abandon' ORDER BY \"TIMESTAMP\" LIMIT 1)"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "1117ed9c1936803374c5a51e70243f2ef0b254b7d9c2326cc53fbc5c3b5758be"
+  },
+  {
+    "seq": 40,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "ESI_01_dialer_2019_07.csv",
+      "locator": "row:16616"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "ab010be044354a8d42d5998d4182b7cd6d335de6b44149fa3fdf7f4a9a8c41ca"
+  },
+  {
+    "seq": 41,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "ESI_01_dialer_2019_07.csv",
+      "locator": "row:6710"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "91f592214285215a89143e016f7d7942da8d230e4eefb117797587cea8b50eb9"
+  },
+  {
+    "seq": 42,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "ESI_01_dialer_2019_07.csv",
+      "locator": "row:2459"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "64d1615dbb743e99b65b08426814e2282d8be455469249f2f11c3fb5fb28166c"
+  },
+  {
+    "seq": 43,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "file": "ESI_01_dialer_2019_07.csv",
+      "sql": "SELECT \"CAMPAIGN\", COUNT(*) AS n,\n SUM(CASE WHEN trim(coalesce(\"salesforce_id\",''))<>'' THEN 1 ELSE 0 END) AS sf_pop,\n SUM(CASE WHEN trim(coalesce(\"CUSTOMER NAME\",''))<>'' THEN 1 ELSE 0 END) AS cust_pop,\n SUM(CASE WHEN \"AGENT\"<>'[None]' THEN 1 ELSE 0 END) AS agent_pop,\n MAX(\"CALL TIME\") AS max_call_time, MAX(\"TALK TIME\") AS max_talk\nFROM data WHERE \"CAMPAIGN\" LIKE 'zz_Auto Dialer%' GROUP BY 1 ORDER BY 1"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "07fdefeb7aba7ef46a9bdc66711dcd83ae0b326a003ce45e8e467b88205f27a5"
+  },
+  {
+    "seq": 44,
+    "tool": "submit_final",
+    "arguments": {
+      "verdict": {
+        "task_id": "L-28-01",
+        "schema_version": "2.0.0",
+        "overall_status": "INSUFFICIENT_EVIDENCE",
+        "findings": {
+          "total_rows": 27826,
+          "system_dummy_rows": 90,
+          "agent_handled_non_dummy_rows": 21544,
+          "agentless_non_dummy_rows": 6192,
+          "autodial_system_rows": 42,
+          "autodial_non_dummy_rows": 0,
+          "pre_0800_pt_screened_attempts": {
+            "total": 1190,
+            "agent_handled_total": 1038,
+            "agentless_outbound_total": 152,
+            "agent_outbound_05": 1,
+            "agent_outbound_06": 302,
+            "agent_outbound_07": 651,
+            "agent_manual_06": 11,
+            "agent_manual_07": 73,
+            "agentless_outbound_06": 37,
+            "agentless_outbound_07": 115,
+            "hour_04_or_earlier": 0,
+            "hour_21_or_later": 0
+          },
+          "dnis_populated_on_pre_0800_attempts": 0,
+          "lead_id_populated_rows": 0,
+          "available_follow_up_join_keys": [
+            "CALL ID",
+            "salesforce_id"
+          ],
+          "called_party_clock_screen_status": "INSUFFICIENT_EVIDENCE",
+          "pre_0800_called_party_local_attempts": 0,
+          "unconditional_statutory_violation_status": "INSUFFICIENT_EVIDENCE"
+        },
+        "citations": [
+          {
+            "claim_key": "total_rows",
+            "file": "ESI_01_dialer_2019_07.csv",
+            "locator": "row:1",
+            "quote": "CALL ID | TIMESTAMP | CAMPAIGN | CALL TYPE | AGENT"
+          },
+          {
+            "claim_key": "total_rows",
+            "file": "ESI_01_dialer_2019_07.csv",
+            "locator": "row:2",
+            "quote": "2019-07-09 02:30:25 | zz_Auto Dialer_Add Skill to Campaign | Autodial | [None]"
+          },
+          {
+            "claim_key": "total_rows",
+            "file": "ESI_01_dialer_2019_07.csv",
+            "locator": "row:27827",
+            "quote": "498338 | 2019-07-12 16:44:21 | OB_CHANNEL_00017 | Outbound | [None]"
+          },
+          {
+            "claim_key": "system_dummy_rows",
+            "file": "ESI_01_dialer_2019_07.csv",
+            "locator": "row:3",
+            "quote": "zz_Auto Dialer_QueueCall | Inbound | [None]"
+          },
+          {
+            "claim_key": "system_dummy_rows",
+            "file": "ESI_01_dialer_2019_07.csv",
+            "locator": "row:3",
+            "quote": "z_AutoDialer Dummy Call | 343-555-0120"
+          },
+          {
+            "claim_key": "system_dummy_rows",
+            "file": "ESI_01_dialer_2019_07.csv",
+            "locator": "row:46",
+            "quote": "zz_Auto Dialer_Remove Skill from Campaign | Autodial | [None]"
+          },
+          {
+            "claim_key": "agent_handled_non_dummy_rows",
+            "file": "ESI_01_dialer_2019_07.csv",
+            "locator": "row:22173",
+            "quote": "470451 | 2019-07-09 06:00:34 | OB_CHANNEL_00081 | Outbound | AGENT_00026@meridiancap-example.test | AGENT_00026 | ACW Limit Reached"
+          },
+          {
+            "claim_key": "agent_handled_non_dummy_rows",
+            "file": "ESI_01_dialer_2019_07.csv",
+            "locator": "row:21953",
+            "quote": "470465 | 2019-07-09 06:19:50 | DID_CHANNEL_00069 | Manual | AGENT_00007@meridiancap-example.test"
+          },
+          {
+            "claim_key": "agentless_non_dummy_rows",
+            "file": "ESI_01_dialer_2019_07.csv",
+            "locator": "row:21950",
+            "quote": "470468 | 2019-07-09 06:20:39 | OB_CHANNEL_00037 | Outbound | [None]"
+          },
+          {
+            "claim_key": "agentless_non_dummy_rows",
+            "file": "ESI_01_dialer_2019_07.csv",
+            "locator": "row:2376",
+            "quote": "498709 | 2019-07-12 21:19:13 | IB_Billing Local ANI | Inbound"
+          },
+          {
+            "claim_key": "autodial_system_rows",
+            "file": "ESI_01_dialer_2019_07.csv",
+            "locator": "row:2",
+            "quote": "2019-07-09 02:30:25 | zz_Auto Dialer_Add Skill to Campaign | Autodial | [None]"
+          },
+          {
+            "claim_key": "autodial_system_rows",
+            "file": "ESI_01_dialer_2019_07.csv",
+            "locator": "row:46",
+            "quote": "zz_Auto Dialer_Remove Skill from Campaign | Autodial | [None]"
+          },
+          {
+            "claim_key": "autodial_non_dummy_rows",
+            "file": "ESI_01_dialer_2019_07.csv",
+            "locator": "row:2",
+            "quote": "z_AutoDialer Data Update Success | 343-555-0120"
+          },
+          {
+            "claim_key": "autodial_non_dummy_rows",
+            "file": "ESI_01_dialer_2019_07.csv",
+            "locator": "row:46",
+            "quote": "z_AutoDialer Data Update Success | 343-555-0120"
+          },
+          {
+            "claim_key": "pre_0800_pt_screened_attempts",
+            "file": "ESI_01_dialer_2019_07.csv",
+            "locator": "row:24157",
+            "quote": "477234 | 2019-07-10 05:58:29 | OB_Sales PARTNER_44F91C0968B1 - V4.0 | Outbound | AGENT_00007@meridiancap-example.test"
+          },
+          {
+            "claim_key": "pre_0800_pt_screened_attempts",
+            "file": "ESI_01_dialer_2019_07.csv",
+            "locator": "row:22173",
+            "quote": "470451 | 2019-07-09 06:00:34 | OB_CHANNEL_00081 | Outbound"
+          },
+          {
+            "claim_key": "pre_0800_pt_screened_attempts",
+            "file": "ESI_01_dialer_2019_07.csv",
+            "locator": "row:21953",
+            "quote": "470465 | 2019-07-09 06:19:50 | DID_CHANNEL_00069 | Manual"
+          },
+          {
+            "claim_key": "pre_0800_pt_screened_attempts",
+            "file": "ESI_01_dialer_2019_07.csv",
+            "locator": "row:16616",
+            "quote": "470520 | 2019-07-09 06:40:28 | OB_CHANNEL_00037 | Outbound | [None]"
+          },
+          {
+            "claim_key": "dnis_populated_on_pre_0800_attempts",
+            "file": "ESI_01_dialer_2019_07.csv",
+            "locator": "row:1",
+            "quote": "DISPOSITION | ANI | DNIS | CALL TIME"
+          },
+          {
+            "claim_key": "dnis_populated_on_pre_0800_attempts",
+            "file": "ESI_01_dialer_2019_07.csv",
+            "locator": "row:24157",
+            "quote": "ACW Limit Reached | 340-555-0125 |  | 0:04:50"
+          },
+          {
+            "claim_key": "dnis_populated_on_pre_0800_attempts",
+            "file": "ESI_01_dialer_2019_07.csv",
+            "locator": "row:21950",
+            "quote": "No Answer | 570-555-0105 |  | 0:00:00"
+          },
+          {
+            "claim_key": "lead_id_populated_rows",
+            "file": "ESI_01_dialer_2019_07.csv",
+            "locator": "row:1",
+            "quote": "SFA Department | Lead ID | Signed Date | Channel | Lead Source"
+          },
+          {
+            "claim_key": "available_follow_up_join_keys",
+            "file": "ESI_01_dialer_2019_07.csv",
+            "locator": "row:1",
+            "quote": "RECORDINGS | salesforce_id | CUSTOMER NAME"
+          },
+          {
+            "claim_key": "available_follow_up_join_keys",
+            "file": "ESI_01_dialer_2019_07.csv",
+            "locator": "row:24157",
+            "quote": "SF_00361 | CUST_01321"
+          },
+          {
+            "claim_key": "available_follow_up_join_keys",
+            "file": "ESI_01_dialer_2019_07.csv",
+            "locator": "row:24157",
+            "quote": "477234 | 2019-07-10 05:58:29"
+          },
+          {
+            "claim_key": "called_party_clock_screen_status",
+            "file": "ESI_01_dialer_2019_07.csv",
+            "locator": "row:1",
+            "quote": "DISPOSITION | ANI | DNIS | CALL TIME"
+          },
+          {
+            "claim_key": "called_party_clock_screen_status",
+            "file": "ESI_01_dialer_2019_07.csv",
+            "locator": "row:21953",
+            "quote": "No Disposition | 432-555-0144 |  | 0:00:17"
+          },
+          {
+            "claim_key": "pre_0800_called_party_local_attempts",
+            "file": "ESI_01_dialer_2019_07.csv",
+            "locator": "row:24157",
+            "quote": "ACW Limit Reached | 340-555-0125 |  | 0:04:50"
+          },
+          {
+            "claim_key": "pre_0800_called_party_local_attempts",
+            "file": "ESI_01_dialer_2019_07.csv",
+            "locator": "row:16616",
+            "quote": "470520 | 2019-07-09 06:40:28 | OB_CHANNEL_00037 | Outbound | [None]"
+          },
+          {
+            "claim_key": "unconditional_statutory_violation_status",
+            "file": "ESI_01_dialer_2019_07.csv",
+            "locator": "row:24157",
+            "quote": "477234 | 2019-07-10 05:58:29"
+          },
+          {
+            "claim_key": "unconditional_statutory_violation_status",
+            "file": "ESI_01_dialer_2019_07.csv",
+            "locator": "row:8",
+            "quote": "470447 | 2019-07-09 03:41:18 | IB_Sales Local ANI | Inbound"
+          },
+          {
+            "claim_key": "unconditional_statutory_violation_status",
+            "file": "ESI_01_dialer_2019_07.csv",
+            "locator": "row:2376",
+            "quote": "498709 | 2019-07-12 21:19:13 | IB_Billing Local ANI | Inbound"
+          },
+          {
+            "claim_key": "unconditional_statutory_violation_status",
+            "file": "ESI_01_dialer_2019_07.csv",
+            "locator": "row:6710",
+            "quote": "477223 | 2019-07-09 20:33:29 | OB_CHANNEL_00017 | Outbound"
+          },
+          {
+            "claim_key": "unconditional_statutory_violation_status",
+            "file": "ESI_01_dialer_2019_07.csv",
+            "locator": "row:2459",
+            "quote": "472459 | 2019-07-09 11:02:50 | OB_CHANNEL_00060 | Outbound | [None]"
+          }
+        ]
+      },
+      "deliverable_markdown_chars": 10725,
+      "deliverable_markdown_sha256": "91dc8417492ec861dc5fc390fae29a26ea2c05a0d31f7c96febd86c48148f9fb"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "e3440852f668ee8561bd04fad8f3bed3aabcaab08c5e1ec4b953fb59334e6504"
+  }
+]

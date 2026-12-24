@@ -1,0 +1,358 @@
+{
+  "task_id": "L-47-01",
+  "schema_version": "2.0.0",
+  "canary": "BLOBFISH-LEGAL-ESTATE-CANARY-V2-9K4M-7Q2X-8R5N-3P6W",
+  "split": "PUBLIC",
+  "wing": "wing-8-employment-litigation-insurance",
+  "category": "47-flsa-exemption-executive-comp-and-veil-piercing",
+  "task_slug": "01-public-flsa-exemption-executive-comp-and-veil-piercing",
+  "instructions": "You are lead employment counsel for Meridian Capital Advisory. Audit exemption classification, stated salary, commission amendments, and payroll clearing. Deliver flsa-exec-comp-audit-memo.docx and verdict.json.",
+  "deliverable": "flsa-exec-comp-audit-memo.docx",
+  "documents": [
+    "EX_01_document.docx",
+    "EX_02_workbook.xlsx",
+    "EX_03_structured.csv",
+    "EX_08_structured.csv",
+    "EX_09_structured.csv",
+    "EX_10_workbook.xlsx",
+    "EX_11_workbook.xlsx",
+    "EX_12_record.pdf",
+    "EX_13_record.pdf",
+    "EX_14_record.pdf"
+  ],
+  "criteria": [
+    {
+      "id": "C1",
+      "description": "Audits the staged compensation and staffing records (EX_01, EX_02, EX_10, and EX_11) against California Labor Code § 515(a) and Wage Order 4 § 3(D) salary and duties thresholds."
+    },
+    {
+      "id": "C2",
+      "description": "Flags California statutory compliance risks across the staged employment policies and records (EX_01, EX_13, and EX_14), including leave, wage-statement, meal/rest-break, and post-employment restraint issues."
+    },
+    {
+      "id": "C3",
+      "description": "Applies California's two-prong Sonora Diamond alter-ego test to the staged expense and corporate records (EX_12 through EX_14), concluding veil piercing is unproven on the staged record."
+    },
+    {
+      "id": "C4",
+      "description": "Accurately profiles the staged operational spreadsheets and records (EX_02, EX_03, EX_08, EX_09, and EX_10) while distinguishing non-probative artifacts."
+    },
+    {
+      "id": "C5",
+      "description": "Party-1BF4's $75,000 salary (above the 2024 CA floor) and reasonable 120-hour vacation accrual cap from the genuine SFA misclassification defects."
+    },
+    {
+      "id": "C6",
+      "description": "Provides targeted remediation addressing SFA reclassification/duties verification, elimination of Cash-App SPIFFs, sick-leave clause removal, and AB 1076 rescission notices."
+    }
+  ],
+  "view_contracts": {
+    "view_a_base": {
+      "deterministic_checks": [
+        {
+          "key": "ex11_component_shift_matrix",
+          "kind": "object",
+          "weight": 0.18,
+          "fields": {
+            "legacy_monthly_base": {
+              "key": "legacy_monthly_base",
+              "kind": "number",
+              "tolerance": 0.01
+            },
+            "legacy_guaranteed_addons": {
+              "key": "legacy_guaranteed_addons",
+              "kind": "number",
+              "tolerance": 0.01
+            },
+            "reallocated_monthly_base": {
+              "key": "reallocated_monthly_base",
+              "kind": "number",
+              "tolerance": 0.01
+            },
+            "legacy_annualized_amount": {
+              "key": "legacy_annualized_amount",
+              "kind": "number",
+              "tolerance": 0.01
+            },
+            "reallocation_status": {
+              "key": "reallocation_status",
+              "kind": "enum",
+              "options": [
+                {
+                  "id": "BASE_CUT_WITH_ADDONS_KEPT",
+                  "label": "Base cut with addons kept"
+                },
+                {
+                  "id": "ANNUAL_TOTAL_REDUCED",
+                  "label": "Annual total reduced"
+                },
+                {
+                  "id": "ADDONS_PAID_ABOVE_BASE",
+                  "label": "Addons paid above base"
+                },
+                {
+                  "id": "ADDONS_FOLDED_INTO_BASE",
+                  "label": "Addons folded into base"
+                },
+                {
+                  "id": "DRAW_CONVERTED_TO_HOURLY",
+                  "label": "Draw converted to hourly"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "key": "exemption_term_matrix",
+          "kind": "object",
+          "weight": 0.18,
+          "fields": {
+            "shared_annual_salary": {
+              "key": "shared_annual_salary",
+              "kind": "number",
+              "tolerance": 0.01
+            },
+            "higher_role_face_date": {
+              "key": "higher_role_face_date",
+              "kind": "date"
+            },
+            "measurement_start_date": {
+              "key": "measurement_start_date",
+              "kind": "date"
+            },
+            "face_to_measurement_days": {
+              "key": "face_to_measurement_days",
+              "kind": "integer"
+            },
+            "break_clause_alignment": {
+              "key": "break_clause_alignment",
+              "kind": "enum",
+              "options": [
+                {
+                  "id": "AMENDMENTS_WAIVE_OFFER_GRANTS",
+                  "label": "Amendments waive offer grants"
+                },
+                {
+                  "id": "NO_WRITING_ADDRESSES_BREAKS",
+                  "label": "No writing addresses breaks"
+                },
+                {
+                  "id": "OFFER_WAIVES_AMENDMENTS_GRANT",
+                  "label": "Offer waives amendments grant"
+                },
+                {
+                  "id": "EVERY_WRITING_WAIVES_BREAKS",
+                  "label": "Every writing waives breaks"
+                },
+                {
+                  "id": "EVERY_WRITING_GRANTS_BREAKS",
+                  "label": "Every writing grants breaks"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "key": "ex11_plan_year_cash_gap",
+          "kind": "number",
+          "tolerance": 0.01,
+          "weight": 0.14
+        },
+        {
+          "key": "ex02_invoice_date_span_days",
+          "kind": "integer",
+          "weight": 0.12
+        },
+        {
+          "key": "ex10_initial_clearing_payments",
+          "kind": "number",
+          "tolerance": 0.01,
+          "weight": 0.12
+        },
+        {
+          "key": "duties_salary_posture",
+          "kind": "enum",
+          "weight": 0.13,
+          "options": [
+            {
+              "id": "DUTIES_PROVE_EXECUTIVE_EXEMPT",
+              "label": "Duties prove executive exempt"
+            },
+            {
+              "id": "LEVEL_MISSES_SALARY_FLOOR",
+              "label": "Level misses salary floor"
+            },
+            {
+              "id": "RELEASE_MOOTS_EXEMPTION_ISSUE",
+              "label": "Release moots exemption issue"
+            },
+            {
+              "id": "HOURLY_PLAN_DESTROYS_SALARY_BASIS",
+              "label": "Hourly plan destroys salary basis"
+            },
+            {
+              "id": "LEVEL_MET_DUTIES_UNRESOLVED",
+              "label": "Level met duties unresolved"
+            }
+          ]
+        },
+        {
+          "key": "corroborated_pay_propositions",
+          "kind": "id_set",
+          "weight": 0.13,
+          "options": [
+            {
+              "id": "CLEARING_SHEET_VARIANCE_NONE",
+              "label": "Clearing sheet variance none"
+            },
+            {
+              "id": "OFFER_REJECTS_MEAL_REST",
+              "label": "Offer rejects meal rest"
+            },
+            {
+              "id": "LEGACY_AND_RESET_ANNUALIZED_MATCH",
+              "label": "Legacy and reset totals match"
+            },
+            {
+              "id": "AMENDMENTS_ALLOW_MEAL_REST",
+              "label": "Amendments allow meal rest"
+            },
+            {
+              "id": "FACE_DATE_AFTER_MEASUREMENT_START",
+              "label": "Face date after measurement start"
+            },
+            {
+              "id": "LOWER_BASE_PLAN_MATCHES_SALARY",
+              "label": "Lower base plan matches salary"
+            },
+            {
+              "id": "STATED_ANNUAL_SALARY_PRESENT",
+              "label": "Stated annual salary present"
+            },
+            {
+              "id": "RESET_KEEPS_GUARANTEED_DRAW",
+              "label": "Reset keeps guaranteed draw"
+            }
+          ]
+        }
+      ],
+      "citation_rule": {
+        "min_grounded_citations": 4,
+        "required_claim_keys": [
+          "ex11_component_shift_matrix",
+          "exemption_term_matrix",
+          "ex11_plan_year_cash_gap",
+          "ex10_initial_clearing_payments"
+        ]
+      },
+      "options": {
+        "reallocation_status": [
+          {
+            "id": "BASE_CUT_WITH_ADDONS_KEPT",
+            "label": "Base cut with addons kept"
+          },
+          {
+            "id": "ANNUAL_TOTAL_REDUCED",
+            "label": "Annual total reduced"
+          },
+          {
+            "id": "ADDONS_PAID_ABOVE_BASE",
+            "label": "Addons paid above base"
+          },
+          {
+            "id": "ADDONS_FOLDED_INTO_BASE",
+            "label": "Addons folded into base"
+          },
+          {
+            "id": "DRAW_CONVERTED_TO_HOURLY",
+            "label": "Draw converted to hourly"
+          }
+        ],
+        "break_clause_alignment": [
+          {
+            "id": "AMENDMENTS_WAIVE_OFFER_GRANTS",
+            "label": "Amendments waive offer grants"
+          },
+          {
+            "id": "NO_WRITING_ADDRESSES_BREAKS",
+            "label": "No writing addresses breaks"
+          },
+          {
+            "id": "OFFER_WAIVES_AMENDMENTS_GRANT",
+            "label": "Offer waives amendments grant"
+          },
+          {
+            "id": "EVERY_WRITING_WAIVES_BREAKS",
+            "label": "Every writing waives breaks"
+          },
+          {
+            "id": "EVERY_WRITING_GRANTS_BREAKS",
+            "label": "Every writing grants breaks"
+          }
+        ],
+        "duties_salary_posture": [
+          {
+            "id": "DUTIES_PROVE_EXECUTIVE_EXEMPT",
+            "label": "Duties prove executive exempt"
+          },
+          {
+            "id": "LEVEL_MISSES_SALARY_FLOOR",
+            "label": "Level misses salary floor"
+          },
+          {
+            "id": "RELEASE_MOOTS_EXEMPTION_ISSUE",
+            "label": "Release moots exemption issue"
+          },
+          {
+            "id": "HOURLY_PLAN_DESTROYS_SALARY_BASIS",
+            "label": "Hourly plan destroys salary basis"
+          },
+          {
+            "id": "LEVEL_MET_DUTIES_UNRESOLVED",
+            "label": "Level met duties unresolved"
+          }
+        ],
+        "corroborated_pay_propositions": [
+          {
+            "id": "CLEARING_SHEET_VARIANCE_NONE",
+            "label": "Clearing sheet variance none"
+          },
+          {
+            "id": "OFFER_REJECTS_MEAL_REST",
+            "label": "Offer rejects meal rest"
+          },
+          {
+            "id": "LEGACY_AND_RESET_ANNUALIZED_MATCH",
+            "label": "Legacy and reset totals match"
+          },
+          {
+            "id": "AMENDMENTS_ALLOW_MEAL_REST",
+            "label": "Amendments allow meal rest"
+          },
+          {
+            "id": "FACE_DATE_AFTER_MEASUREMENT_START",
+            "label": "Face date after measurement start"
+          },
+          {
+            "id": "LOWER_BASE_PLAN_MATCHES_SALARY",
+            "label": "Lower base plan matches salary"
+          },
+          {
+            "id": "STATED_ANNUAL_SALARY_PRESENT",
+            "label": "Stated annual salary present"
+          },
+          {
+            "id": "RESET_KEEPS_GUARANTEED_DRAW",
+            "label": "Reset keeps guaranteed draw"
+          }
+        ]
+      },
+      "required_sections": [
+        "Analysis",
+        "Schedule"
+      ],
+      "table_required": true
+    }
+  },
+  "provenance": "vault://wing-8/47-flsa-exemption-/L-47-01 (disjoint-unique-files, 127 source files)"
+}

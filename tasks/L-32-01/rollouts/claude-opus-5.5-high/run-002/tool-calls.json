@@ -1,0 +1,2036 @@
+[
+  {
+    "seq": 1,
+    "tool": "world_info",
+    "arguments": {},
+    "ok": true,
+    "error": null,
+    "output_sha256": "157fd46afe38e9c846a0f2dfd1c0a612379fae219d9b7845176466ada8fd6b7f"
+  },
+  {
+    "seq": 2,
+    "tool": "documents_list",
+    "arguments": {},
+    "ok": true,
+    "error": null,
+    "output_sha256": "c2649c350f72843348614f11b82d64a8bbd7520d95bf1540ef1bd0d7f5f95474"
+  },
+  {
+    "seq": 3,
+    "tool": "mail_list",
+    "arguments": {},
+    "ok": true,
+    "error": null,
+    "output_sha256": "e9371222f87302b61e356e5e189921eeecd0164af1bd16ccdb8e44c09df465e0"
+  },
+  {
+    "seq": 4,
+    "tool": "sheets_list",
+    "arguments": {},
+    "ok": true,
+    "error": null,
+    "output_sha256": "2bed5591e89507893dfe96482eba290545bc50c810e4771a1596456702ab8b1f"
+  },
+  {
+    "seq": 5,
+    "tool": "docket_list",
+    "arguments": {},
+    "ok": true,
+    "error": null,
+    "output_sha256": "e9371222f87302b61e356e5e189921eeecd0164af1bd16ccdb8e44c09df465e0"
+  },
+  {
+    "seq": 6,
+    "tool": "registry_list",
+    "arguments": {},
+    "ok": true,
+    "error": null,
+    "output_sha256": "e9371222f87302b61e356e5e189921eeecd0164af1bd16ccdb8e44c09df465e0"
+  },
+  {
+    "seq": 7,
+    "tool": "documents_read",
+    "arguments": {
+      "item_id": "EX_02_record.pdf",
+      "offset": 0,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "e84a709fa0160221b970efdf95a8915decd2e2588ab97a3fca65aabadd418f84"
+  },
+  {
+    "seq": 8,
+    "tool": "documents_read",
+    "arguments": {
+      "item_id": "EX_03_record.pdf",
+      "offset": 0,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "15643c51a85314442aa4c1e1ace769c6d0972f5c5db081a28d71063d5eaba8d3"
+  },
+  {
+    "seq": 9,
+    "tool": "documents_read",
+    "arguments": {
+      "item_id": "EX_04_record.pdf",
+      "offset": 0,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "d34476006b9dee99c73cd9586655be5c61e3eed681a4ad7dce6b0ae5e374c03f"
+  },
+  {
+    "seq": 10,
+    "tool": "documents_read",
+    "arguments": {
+      "item_id": "EX_05_record.pdf",
+      "offset": 0,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "67587420d7d6f75fa58f9cdac0e13bafde13300f50483a36b19f07b62ef1be4d"
+  },
+  {
+    "seq": 11,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_01_structured.csv",
+      "offset": 0,
+      "limit": 25
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "91d18eeb506e07372b51b452639729e0540f9593e363c0650f743627ed754d51"
+  },
+  {
+    "seq": 12,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "file": "EX_01_structured.csv",
+      "sql": "DESCRIBE SELECT * FROM data"
+    },
+    "ok": false,
+    "error": "ValueError: Expected one read-only SELECT or WITH on an active CSV",
+    "output_sha256": "cc671c61a62600d772890fa0ef48a7c0053570cc86df70d3dc7fe93ade5d734f"
+  },
+  {
+    "seq": 13,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "file": "EX_01_structured.csv",
+      "sql": "SELECT \"Action Status\", COUNT(*) n, COUNT(DISTINCT \"Payments_Amount\") nd FROM data GROUP BY 1"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "34658a4840d69f7c54a9ec0f02240bae07a56e56e30508fbec0e2a576e40f2e4"
+  },
+  {
+    "seq": 14,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "file": "EX_01_structured.csv",
+      "sql": "SELECT COUNT(*) total_rows, COUNT(\"Payments_Amount\") nonnull_amt, COUNT(DISTINCT \"Payments_Amount\") distinct_amt, COUNT(\"Client Last Status\") c1, COUNT(\"Origination Date\") c2, COUNT(\"Signed Date\") c3, COUNT(\"Lead Source\") c4, COUNT(\"Funding Proposal Range Minimum\") c5, COUNT(\"Business Stage\") c6, COUNT(\"Lead Success Fee\") c7, COUNT(\"FA Team\") c8 FROM data"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "cdc4a1df19ef8031b8499e45cb7f1ea1a71e6449ef4c5d1c417f98d41a125c1b"
+  },
+  {
+    "seq": 15,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "file": "EX_01_structured.csv",
+      "sql": "SELECT COUNT(*) n, COUNT(DISTINCT \"Payments_Amount\") nd_text, COUNT(DISTINCT TRY_CAST(\"Payments_Amount\" AS DECIMAL(18,2))) nd_num, SUM(TRY_CAST(\"Payments_Amount\" AS DECIMAL(18,2))) gross, SUM(CASE WHEN TRY_CAST(\"Payments_Amount\" AS DECIMAL(18,2)) IS NULL THEN 1 ELSE 0 END) bad, MIN(TRY_CAST(\"Payments_Amount\" AS DECIMAL(18,2))) mn, MAX(TRY_CAST(\"Payments_Amount\" AS DECIMAL(18,2))) mx, SUM(CASE WHEN TRY_CAST(\"Payments_Amount\" AS DECIMAL(18,2)) <= 0 THEN 1 ELSE 0 END) nonpos FROM data WHERE \"Action Status\" = 'Payment'"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "9aa8a46c0e869157cb02738231adeed9c43720b9202c4b8d400a5a5cf97ce1df"
+  },
+  {
+    "seq": 16,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "file": "EX_01_structured.csv",
+      "sql": "SELECT \"Payments_Amount\" amt, COUNT(*) c, SUM(TRY_CAST(\"Payments_Amount\" AS DECIMAL(18,2))) s FROM data WHERE \"Action Status\" = 'Payment' GROUP BY 1 HAVING COUNT(*) > 1 ORDER BY c DESC, amt"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "57be97101664bfd90e9396a5fe27ba8a5fff31096f31b84e895029a1de0331b0"
+  },
+  {
+    "seq": 17,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "file": "EX_01_structured.csv",
+      "sql": "SELECT \"Action Status\", \"Payments_Amount\", COUNT(*) FROM data WHERE \"Action Status\" <> 'Payment' GROUP BY 1,2 ORDER BY 1"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "c902b1646f9e4449b53af58250d0e29627f7564f3f97c3726b72c7281ec8c23a"
+  },
+  {
+    "seq": 18,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "file": "EX_01_structured.csv",
+      "sql": "SELECT \"Action Status\" st, \"Client Last Status\" v, COUNT(*) c FROM data GROUP BY 1,2 ORDER BY 1, c DESC",
+      "limit": 300
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "a7ee94b8a51d40693036ca9b23f0b1198af9b34e5b62975ba167955d3110568f"
+  },
+  {
+    "seq": 19,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "file": "EX_01_structured.csv",
+      "sql": "SELECT \"Action Status\" st, \"Lead Source\" v, COUNT(*) c FROM data GROUP BY 1,2 ORDER BY 1, c DESC",
+      "limit": 300
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "68258ae1c7ea9ee10a63d218a46c4d030718b45702f0af7a60491a7333cc8f5f"
+  },
+  {
+    "seq": 20,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "file": "EX_01_structured.csv",
+      "sql": "SELECT \"Action Status\" st, \"Business Stage\" v, COUNT(*) c FROM data GROUP BY 1,2 ORDER BY 1, c DESC",
+      "limit": 300
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "739b28db272eb0ee412c1c8c6234cc63d0ff8fc361d7a913db42c50b99bddf61"
+  },
+  {
+    "seq": 21,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "file": "EX_01_structured.csv",
+      "sql": "SELECT \"Action Status\" st, \"Business Type\" v, COUNT(*) c FROM data GROUP BY 1,2 ORDER BY 1, c DESC",
+      "limit": 300
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "32b0c5132b4211d0a955172a73acbf117b95647f928ea402d1756b5d659b4c26"
+  },
+  {
+    "seq": 22,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "file": "EX_01_structured.csv",
+      "sql": "SELECT \"Action Status\" st, SUM(CASE WHEN \"Client Last Status\"<>'' THEN 1 ELSE 0 END) cls, SUM(CASE WHEN \"Origination Date\"<>'' THEN 1 ELSE 0 END) od, SUM(CASE WHEN \"Signed Date\"<>'' THEN 1 ELSE 0 END) sd, SUM(CASE WHEN \"VC Scheduled Date\"<>'' THEN 1 ELSE 0 END) vc, SUM(CASE WHEN \"Lead Source\"<>'' THEN 1 ELSE 0 END) ls, SUM(CASE WHEN \"Funding Proposal Range Minimum\"<>'' THEN 1 ELSE 0 END) fmin, SUM(CASE WHEN \"Funding Proposal Range Maximum\"<>'' THEN 1 ELSE 0 END) fmax, SUM(CASE WHEN \"Do Not Call\"<>'' THEN 1 ELSE 0 END) dnc, SUM(CASE WHEN \"Do Not Email\"<>'' THEN 1 ELSE 0 END) dne, SUM(CASE WHEN \"Lead Application Fee\"<>'' THEN 1 ELSE 0 END) laf, SUM(CASE WHEN \"Lead Conditions Fee\"<>'' THEN 1 ELSE 0 END) lcf, SUM(CASE WHEN \"Lead Success Fee\"<>'' THEN 1 ELSE 0 END) lsf, SUM(CASE WHEN \"Funding Tier\"<>'' THEN 1 ELSE 0 END) ft, SUM(CASE WHEN \"Qualified Lead Status\"<>'' THEN 1 ELSE 0 END) qls, SUM(CASE WHEN \"FA Team\"<>'' THEN 1 ELSE 0 END) fa, COUNT(*) n FROM data GROUP BY 1 ORDER BY n DESC",
+      "limit": 500
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "218ec921b6a857c7319352e3f963fd7b4537ad26420e79707132e951bd263d6a"
+  },
+  {
+    "seq": 23,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "file": "EX_01_structured.csv",
+      "sql": "SELECT \"Lead Application Fee\" v, COUNT(*) c FROM data GROUP BY 1 ORDER BY c DESC",
+      "limit": 100
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "d0fa21fe8a8aa6f86a482fb607fd93bc6931d7c826e27c7858e74c5b0354a1cc"
+  },
+  {
+    "seq": 24,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "file": "EX_01_structured.csv",
+      "sql": "SELECT \"Lead Conditions Fee\" v, COUNT(*) c FROM data GROUP BY 1 ORDER BY c DESC",
+      "limit": 100
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "d0fa21fe8a8aa6f86a482fb607fd93bc6931d7c826e27c7858e74c5b0354a1cc"
+  },
+  {
+    "seq": 25,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "file": "EX_01_structured.csv",
+      "sql": "SELECT \"Lead Success Fee\" v, COUNT(*) c FROM data GROUP BY 1 ORDER BY c DESC",
+      "limit": 100
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "d0fa21fe8a8aa6f86a482fb607fd93bc6931d7c826e27c7858e74c5b0354a1cc"
+  },
+  {
+    "seq": 26,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "file": "EX_01_structured.csv",
+      "sql": "SELECT \"Funding Tier\" v, COUNT(*) c FROM data GROUP BY 1 ORDER BY c DESC",
+      "limit": 100
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "a282f58bbdf7e26df69def5cfc9ce5ed7155076a89caaec5d1ef5f91ebf36451"
+  },
+  {
+    "seq": 27,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "file": "EX_01_structured.csv",
+      "sql": "SELECT \"Qualified Lead Status\" v, COUNT(*) c FROM data GROUP BY 1 ORDER BY c DESC",
+      "limit": 100
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "e6eaf71db3fb2a750885dc56f42b66575a4d6e923409bb7b68a2e9f97eaa8965"
+  },
+  {
+    "seq": 28,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "file": "EX_01_structured.csv",
+      "sql": "SELECT \"FA Team\" v, COUNT(*) c FROM data GROUP BY 1 ORDER BY c DESC",
+      "limit": 100
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "30380269f240e2c834c85fef3e2c47939023d97e5e2ba5e943a48db8aa1ea868"
+  },
+  {
+    "seq": 29,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "file": "EX_01_structured.csv",
+      "sql": "SELECT \"Do Not Call\" v, COUNT(*) c FROM data GROUP BY 1 ORDER BY c DESC",
+      "limit": 100
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "38670d5f9e7e3ee4d40994f68d26a1b1b95ad293fd2ecede55adc102048522ae"
+  },
+  {
+    "seq": 30,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "file": "EX_01_structured.csv",
+      "sql": "SELECT \"Do Not Email\" v, COUNT(*) c FROM data GROUP BY 1 ORDER BY c DESC",
+      "limit": 100
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "c943dfccb8e59718c1b8002b821bff1ae28e7f61470be0be952d9f428269f487"
+  },
+  {
+    "seq": 31,
+    "tool": "documents_search",
+    "arguments": {
+      "query": "arbitrat",
+      "limit": 30
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "bb2b0b834f6e566649220d638cd962ce2195ca1e06acdab5eb3af4fda5bc35f5"
+  },
+  {
+    "seq": 32,
+    "tool": "documents_search",
+    "arguments": {
+      "query": "refund",
+      "limit": 30
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "0ef67cc4d8326d67c2035e60d8b36e4dbba1b97c3953235986cc725e9cd5d4f9"
+  },
+  {
+    "seq": 33,
+    "tool": "documents_search",
+    "arguments": {
+      "query": "disburs",
+      "limit": 30
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "aaa3862241c6bb7915d045f8ae57a978be62c36b940d4198bda198ce0d9e5dd5"
+  },
+  {
+    "seq": 34,
+    "tool": "documents_search",
+    "arguments": {
+      "query": "class action",
+      "limit": 30
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "eebb3796d23b595fbd62a59105ad8e6131733eb6f4211383ac7b5795577f11c8"
+  },
+  {
+    "seq": 35,
+    "tool": "documents_search",
+    "arguments": {
+      "query": "waiver",
+      "limit": 30
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "1ce2fdd13de12c675c7e61e95bfbc0fbcf3921c18f676c229711696126bdc547"
+  },
+  {
+    "seq": 36,
+    "tool": "documents_search",
+    "arguments": {
+      "query": "DocuSign",
+      "limit": 30
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "4b013aca84a7281e083f66838e932f4876f3bac139fe78baae95aeba36654b1a"
+  },
+  {
+    "seq": 37,
+    "tool": "documents_search",
+    "arguments": {
+      "query": "agreement",
+      "limit": 30
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "e1d6a6a3e5778a8a083167da1a7aa9fdc9ea93452ddd0fbed433f4c4d13cf194"
+  },
+  {
+    "seq": 38,
+    "tool": "documents_search",
+    "arguments": {
+      "query": "personally guarantee",
+      "limit": 30
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "c61abdf077f395a2a0615772d6ee998c5f8d566aed636a3b5b915f4ae57d3f01"
+  },
+  {
+    "seq": 39,
+    "tool": "documents_search",
+    "arguments": {
+      "query": "success fee",
+      "limit": 30
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "708a2519b3120bd466f5c2e9292eeb39d324ada9cf8368e0c990a37890cb1de7"
+  },
+  {
+    "seq": 40,
+    "tool": "documents_search",
+    "arguments": {
+      "query": "application fee",
+      "limit": 30
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "992fbf19c88acf2f04bacce40bc909c6bf57bf97fbf5890e466aa232fe09d30b"
+  },
+  {
+    "seq": 41,
+    "tool": "documents_search",
+    "arguments": {
+      "query": "795",
+      "limit": 30
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "f239cd42b3eb57e7f4dc4da88fb52df87b7e8945b90acdf9369fe08112360296"
+  },
+  {
+    "seq": 42,
+    "tool": "documents_search",
+    "arguments": {
+      "query": "nine point nine",
+      "limit": 30
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "4fdbe5522e60b2b436524940451c3b305fbf85a6c71d2ec33fccc5348131d753"
+  },
+  {
+    "seq": 43,
+    "tool": "documents_search",
+    "arguments": {
+      "query": "11.9",
+      "limit": 30
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "d9d1706ac57a7507006901a9ece1f9e06ce0a26a934f7ab86a6f667984a8c5fd"
+  },
+  {
+    "seq": 44,
+    "tool": "documents_search",
+    "arguments": {
+      "query": "approved",
+      "limit": 30
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "117d19ec889d6011f747042f56f08d86562220cfc1c0f5013a9dbcd05a568fab"
+  },
+  {
+    "seq": 45,
+    "tool": "documents_search",
+    "arguments": {
+      "query": "approval",
+      "limit": 30
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "8765ab288ed6a1a20c6dff7ba170aea1e891eadec90461976d37d3a69d056278"
+  },
+  {
+    "seq": 46,
+    "tool": "documents_search",
+    "arguments": {
+      "query": "preapproval",
+      "limit": 30
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "b653334d88bc200e10755b968d138b0eecba3f8ad400135a2338319bded63cfb"
+  },
+  {
+    "seq": 47,
+    "tool": "documents_search",
+    "arguments": {
+      "query": "prequalification",
+      "limit": 30
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "277be1bc3566481deba54b677be2cfa936182b597953ed09eabec6d485e4909f"
+  },
+  {
+    "seq": 48,
+    "tool": "documents_search",
+    "arguments": {
+      "query": "funded",
+      "limit": 30
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "848a1a70819b2b505fbf0f5a86f11059e5daaaead0f9a0010e9d5c6e8312862f"
+  },
+  {
+    "seq": 49,
+    "tool": "documents_search",
+    "arguments": {
+      "query": "withdraw",
+      "limit": 30
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "feb7c126ea5ec0e5990f3bf7543783cae3dfaaa180e9962366419f26e7e1af3d"
+  },
+  {
+    "seq": 50,
+    "tool": "documents_search",
+    "arguments": {
+      "query": "rescind",
+      "limit": 30
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "76bc374ee9b4344468b339ae01e97b3d6d0eab9042f2e28363bae19bf571f715"
+  },
+  {
+    "seq": 51,
+    "tool": "documents_search",
+    "arguments": {
+      "query": "cancel",
+      "limit": 30
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "d1f30573617e156eb2ab5e4664b5d04af19cf804076d3ec13360713c1eb3dc23"
+  },
+  {
+    "seq": 52,
+    "tool": "documents_search",
+    "arguments": {
+      "query": "signed",
+      "limit": 30
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "5ad0c01de78b5d17ea3380dffde4c2073cc761c5de279c268a8a3653b264a244"
+  },
+  {
+    "seq": 53,
+    "tool": "documents_search",
+    "arguments": {
+      "query": "Meridian",
+      "limit": 30
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "5b3cda116d39b8d7d91716f6b1835c68e2e8c301d69b150b7e66bd12e846bbc3"
+  },
+  {
+    "seq": 54,
+    "tool": "sheets_search",
+    "arguments": {
+      "query": "refund",
+      "limit": 10
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "0ef67cc4d8326d67c2035e60d8b36e4dbba1b97c3953235986cc725e9cd5d4f9"
+  },
+  {
+    "seq": 55,
+    "tool": "sheets_search",
+    "arguments": {
+      "query": "arbitrat",
+      "limit": 10
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "bb2b0b834f6e566649220d638cd962ce2195ca1e06acdab5eb3af4fda5bc35f5"
+  },
+  {
+    "seq": 56,
+    "tool": "sheets_search",
+    "arguments": {
+      "query": "disburs",
+      "limit": 10
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "aaa3862241c6bb7915d045f8ae57a978be62c36b940d4198bda198ce0d9e5dd5"
+  },
+  {
+    "seq": 57,
+    "tool": "sheets_search",
+    "arguments": {
+      "query": "chargeback",
+      "limit": 10
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "0e7be10e37e79518e730048353ea69d96a9f79bf14c68c5ff2a6b1e0bef19b96"
+  },
+  {
+    "seq": 58,
+    "tool": "sheets_search",
+    "arguments": {
+      "query": "reversal",
+      "limit": 10
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "87d8de50ff47cfefc4dfaf546f497c2306ca8e2b166a0cad6c30463d589b1b68"
+  },
+  {
+    "seq": 59,
+    "tool": "sheets_search",
+    "arguments": {
+      "query": "Auto Pre Approval",
+      "limit": 10
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "f1d36248a0545534e8f012d283618a4505671ab57a2e504825a058f8306ee66b"
+  },
+  {
+    "seq": 60,
+    "tool": "sheets_search",
+    "arguments": {
+      "query": "Funded",
+      "limit": 10
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "26540e133a1a58b89a0294fda57a78257d82c64fc69bdf3ccaae11c6d29ecc46"
+  },
+  {
+    "seq": 61,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_01_structured.csv",
+      "offset": 0,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "23b3fe97e53ca513034d480168fe13324558d5a48b30505ee1d7704146db1d1c"
+  },
+  {
+    "seq": 62,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_01_structured.csv",
+      "offset": 50,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "751c3b521f0ee0febac6532fbdbb3298cbb04d70d5629f6e3e26e97ebb080229"
+  },
+  {
+    "seq": 63,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_01_structured.csv",
+      "offset": 100,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "0ec573be7a6641deb02f968586df826a3ed9c351e689779911ed82615833b471"
+  },
+  {
+    "seq": 64,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_01_structured.csv",
+      "offset": 150,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "e92aa66a39dd140f2e171f6fda3c39f71429a1c8705c7497e7f0c9944ebd20a1"
+  },
+  {
+    "seq": 65,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_01_structured.csv",
+      "offset": 200,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "22225ff922386035ce04275924a0350133a4ed747417e0be7713b57b1c7d9d5e"
+  },
+  {
+    "seq": 66,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_01_structured.csv",
+      "offset": 250,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "a8fed6a938f394729b9aa1930a15404341ba49b586d33a511d25fc830b9fb047"
+  },
+  {
+    "seq": 67,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_01_structured.csv",
+      "offset": 300,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "46e93a5746cd8d24dc2b0d9d9a053d87677b0722177a6db167b108cc7ca85a9f"
+  },
+  {
+    "seq": 68,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_01_structured.csv",
+      "offset": 350,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "a22945449369ba559029a04c486d5f8bb239a767b05aa65888887b1d6f47a087"
+  },
+  {
+    "seq": 69,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_01_structured.csv",
+      "offset": 400,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "1bf48be1192d01bb01b555688ec8eee73ba4b506ac04c82a5df93675dfe527da"
+  },
+  {
+    "seq": 70,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_01_structured.csv",
+      "offset": 450,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "297783f3234441801d57088357d82a69b4e1a31ddef75286181aad24d4293502"
+  },
+  {
+    "seq": 71,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_01_structured.csv",
+      "offset": 500,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "ecec7d8e53bff4518f37eed682dfcdbd2ca76ef1b8848b80f947a2a65a9b20cd"
+  },
+  {
+    "seq": 72,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_01_structured.csv",
+      "offset": 550,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "3cf063afe4234562fffedf28fef562edfa92f56b6ada76d4f34a0eed8b0352f6"
+  },
+  {
+    "seq": 73,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_01_structured.csv",
+      "offset": 600,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "df3757aea311b70195e4a6184c9bfa98fae4be5e5287c3210749a9a760fb4ec0"
+  },
+  {
+    "seq": 74,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_01_structured.csv",
+      "offset": 650,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "b0a53f7267eed5eac6b04a2981af7ad9180afb26ba757276713ec23488005843"
+  },
+  {
+    "seq": 75,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_01_structured.csv",
+      "offset": 700,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "429c8caa8767082298635abf81f2ff56f0eeb222a1d3e8c20e6d479d7a3b9d66"
+  },
+  {
+    "seq": 76,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_01_structured.csv",
+      "offset": 750,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "131f4b9bb6fe3f3ae4b0a9b300b2aac69cabbb1b3843bd66b830ef7e991bafac"
+  },
+  {
+    "seq": 77,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_01_structured.csv",
+      "offset": 800,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "2a4e84da992a0bd065590fee3207031052871cee713d64e4f973b8de363d2291"
+  },
+  {
+    "seq": 78,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_01_structured.csv",
+      "offset": 850,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "b15882fc6234249e0e5e1ba8ff0fd6857b0844f88b9916217507795e751a9e42"
+  },
+  {
+    "seq": 79,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_01_structured.csv",
+      "offset": 900,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "ca20ab920519a7f9ccdbcd3bc9d201d4754fc1cb4274349b3791a87eaa5f7dc9"
+  },
+  {
+    "seq": 80,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_01_structured.csv",
+      "offset": 950,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "100790546e7b1de602e3b404b2f0b7752e72c2cc93aba1361c2fb59dae56005e"
+  },
+  {
+    "seq": 81,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_01_structured.csv",
+      "offset": 1000,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "2efdc08a2a7f7f04b4b7ff98330109d066504142b963d47a587c753acc67ea23"
+  },
+  {
+    "seq": 82,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_01_structured.csv",
+      "offset": 1050,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "2556ff6048c407b097efbb7a8612398692cd5aa232180c3b8082787d4a7eb634"
+  },
+  {
+    "seq": 83,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_01_structured.csv",
+      "offset": 1100,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "373fa2c5bf7db1f61eaac569987c260b8980d46451a91a139c21211b6451c1dc"
+  },
+  {
+    "seq": 84,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_01_structured.csv",
+      "offset": 1150,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "6e2e6aaea038652006f0e5a1db35204d53e85e323f547fba87e62a0742f57406"
+  },
+  {
+    "seq": 85,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_01_structured.csv",
+      "offset": 1200,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "df61568bda85f20a42e383ebbec6696722e4224bedcdc8e819b7981a619f6821"
+  },
+  {
+    "seq": 86,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "file": "EX_01_structured.csv",
+      "sql": "SELECT \"Payments_Amount\", COUNT(*) FROM data WHERE \"Action Status\"='Payment' AND \"Payments_Amount\" IN ('795','495','995','999','3000','0.01') GROUP BY 1",
+      "limit": 500
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "9fb54d320467fdf13e0cffd8a615ae656036d56bafd7b830f00f216a572b17bc"
+  },
+  {
+    "seq": 87,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "file": "EX_01_structured.csv",
+      "sql": "SELECT COUNT(*) n_pay, COUNT(DISTINCT \"Action Date\") distinct_dates, SUM(CASE WHEN \"Action Date\" LIKE '%T04:00:00-08:00' OR \"Action Date\" LIKE '%T05:00:00-07:00' THEN 1 ELSE 0 END) midnight_eastern FROM data WHERE \"Action Status\"='Payment'",
+      "limit": 500
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "e979e51fd036e1a728366e3a09064b22684f07ab725bf9e384270a17d5c34382"
+  },
+  {
+    "seq": 88,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "file": "EX_01_structured.csv",
+      "sql": "SELECT \"Action Status\", COUNT(*) n, COUNT(DISTINCT \"Action Date\") dd, MIN(\"Action Date\") mn, MAX(\"Action Date\") mx FROM data GROUP BY 1 ORDER BY n DESC",
+      "limit": 500
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "3524bba7340f100bc770ee72cdecf6cd7dc9df5a10db1a1103b4b98243bdbe0d"
+  },
+  {
+    "seq": 89,
+    "tool": "documents_read",
+    "arguments": {
+      "item_id": "EX_04_record.pdf",
+      "locator": "page:3"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "5e4e1bc61820a7c765e875e6b0a700e5023038f310009ee8db0c418a09092d4e"
+  },
+  {
+    "seq": 90,
+    "tool": "documents_read",
+    "arguments": {
+      "item_id": "EX_02_record.pdf",
+      "locator": "page:9"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "3e95ae08a6bda70142c1a4b5d8759b62520d443670126dcf60cae9c6d5398acf"
+  },
+  {
+    "seq": 91,
+    "tool": "documents_read",
+    "arguments": {
+      "item_id": "EX_03_record.pdf",
+      "locator": "page:3"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "2cf639901ee90dcd640252d1fa924ffb0d864a274740967e5936887f093a1deb"
+  },
+  {
+    "seq": 92,
+    "tool": "documents_read",
+    "arguments": {
+      "item_id": "EX_04_record.pdf",
+      "locator": "page:7"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "8263b76bf7907ce80171d7f8e275196bd241d514287c53eaef17db1ca2eac0c6"
+  },
+  {
+    "seq": 93,
+    "tool": "documents_read",
+    "arguments": {
+      "item_id": "EX_04_record.pdf",
+      "locator": "page:8"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "8c6c6ab14e792f21c58387bbdf5fccab3bf1542e212f0aba000467bb6c3b67b3"
+  },
+  {
+    "seq": 94,
+    "tool": "documents_read",
+    "arguments": {
+      "item_id": "EX_05_record.pdf",
+      "locator": "page:9"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "fec687151ed2408d023a7760ca3ba30399c271fd5953a2a6ee524bf7ed904c83"
+  },
+  {
+    "seq": 95,
+    "tool": "documents_read",
+    "arguments": {
+      "item_id": "EX_04_record.pdf",
+      "locator": "page:2"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "345529e4f089a83dc8b0f2f2687144ea198a56ac2c2aa078a6b2f761007d6bf9"
+  },
+  {
+    "seq": 96,
+    "tool": "documents_read",
+    "arguments": {
+      "item_id": "EX_04_record.pdf",
+      "locator": "page:12"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "08a600e7bf19e483de75e563e0720360fe700ced0a59e40113f43cc493f26ddc"
+  },
+  {
+    "seq": 97,
+    "tool": "documents_read",
+    "arguments": {
+      "item_id": "EX_04_record.pdf",
+      "locator": "page:13"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "df715c50b7b087ff71bc76d79ca7e990a407a7aa7a511772949a79f4152e1efe"
+  },
+  {
+    "seq": 98,
+    "tool": "documents_read",
+    "arguments": {
+      "item_id": "EX_03_record.pdf",
+      "locator": "page:5"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "99946f9eecf323b124fe51844a5e8284c43952a73772d5d33636a08487f80599"
+  },
+  {
+    "seq": 99,
+    "tool": "documents_read",
+    "arguments": {
+      "item_id": "EX_03_record.pdf",
+      "locator": "page:7"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "8fcffb7486d4c999d4bee12b595a2dfd432394a011d30e7f4e449fa67d439343"
+  },
+  {
+    "seq": 100,
+    "tool": "documents_read",
+    "arguments": {
+      "item_id": "EX_02_record.pdf",
+      "locator": "page:10"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "f94a1d054821d8e204153178d42ae250d0d860bc8b6310fe9d72cf47e6c26e11"
+  },
+  {
+    "seq": 101,
+    "tool": "documents_read",
+    "arguments": {
+      "item_id": "EX_02_record.pdf",
+      "locator": "page:13"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "a2fb56938292d536642a50d172a4f62588f8cd50cc0b64757039e76b6e2c35fe"
+  },
+  {
+    "seq": 102,
+    "tool": "documents_read",
+    "arguments": {
+      "item_id": "EX_05_record.pdf",
+      "locator": "page:8"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "bca778c04743fa69ef37d60231511d447dc9979927b560a84db160a961b50129"
+  },
+  {
+    "seq": 103,
+    "tool": "documents_read",
+    "arguments": {
+      "item_id": "EX_04_record.pdf",
+      "locator": "page:17"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "edef73e90b207df101905f9de437c16db1aeb071d474680a27a0aed4ccf753c8"
+  },
+  {
+    "seq": 104,
+    "tool": "documents_read",
+    "arguments": {
+      "item_id": "EX_03_record.pdf",
+      "locator": "page:11"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "6e931909f143d71c6af2d191d5301bb3a5200a640fc99eddc0b7251e6e433f12"
+  },
+  {
+    "seq": 105,
+    "tool": "documents_read",
+    "arguments": {
+      "item_id": "EX_04_record.pdf",
+      "locator": "page:10"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "c7d8cd6aa0d34a83fe365c6282b74fa3cdd5f59959c0fbbd56469c67c62c6ade"
+  },
+  {
+    "seq": 106,
+    "tool": "documents_read",
+    "arguments": {
+      "item_id": "EX_03_record.pdf",
+      "locator": "page:8"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "f61e91a8a0522ab273396f4ff98ebd67200048d950dbb44da117628203f90e61"
+  },
+  {
+    "seq": 107,
+    "tool": "documents_read",
+    "arguments": {
+      "item_id": "EX_04_record.pdf",
+      "locator": "page:3"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "5e4e1bc61820a7c765e875e6b0a700e5023038f310009ee8db0c418a09092d4e"
+  },
+  {
+    "seq": 108,
+    "tool": "documents_read",
+    "arguments": {
+      "item_id": "EX_04_record.pdf",
+      "locator": "page:3"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "5e4e1bc61820a7c765e875e6b0a700e5023038f310009ee8db0c418a09092d4e"
+  },
+  {
+    "seq": 109,
+    "tool": "documents_read",
+    "arguments": {
+      "item_id": "EX_02_record.pdf",
+      "locator": "page:9"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "3e95ae08a6bda70142c1a4b5d8759b62520d443670126dcf60cae9c6d5398acf"
+  },
+  {
+    "seq": 110,
+    "tool": "documents_read",
+    "arguments": {
+      "item_id": "EX_03_record.pdf",
+      "locator": "page:3"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "2cf639901ee90dcd640252d1fa924ffb0d864a274740967e5936887f093a1deb"
+  },
+  {
+    "seq": 111,
+    "tool": "documents_read",
+    "arguments": {
+      "item_id": "EX_04_record.pdf",
+      "locator": "page:7"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "8263b76bf7907ce80171d7f8e275196bd241d514287c53eaef17db1ca2eac0c6"
+  },
+  {
+    "seq": 112,
+    "tool": "documents_read",
+    "arguments": {
+      "item_id": "EX_04_record.pdf",
+      "locator": "page:8"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "8c6c6ab14e792f21c58387bbdf5fccab3bf1542e212f0aba000467bb6c3b67b3"
+  },
+  {
+    "seq": 113,
+    "tool": "documents_read",
+    "arguments": {
+      "item_id": "EX_05_record.pdf",
+      "locator": "page:9"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "fec687151ed2408d023a7760ca3ba30399c271fd5953a2a6ee524bf7ed904c83"
+  },
+  {
+    "seq": 114,
+    "tool": "documents_read",
+    "arguments": {
+      "item_id": "EX_04_record.pdf",
+      "locator": "page:2"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "345529e4f089a83dc8b0f2f2687144ea198a56ac2c2aa078a6b2f761007d6bf9"
+  },
+  {
+    "seq": 115,
+    "tool": "documents_read",
+    "arguments": {
+      "item_id": "EX_04_record.pdf",
+      "locator": "page:12"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "08a600e7bf19e483de75e563e0720360fe700ced0a59e40113f43cc493f26ddc"
+  },
+  {
+    "seq": 116,
+    "tool": "documents_read",
+    "arguments": {
+      "item_id": "EX_04_record.pdf",
+      "locator": "page:13"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "df715c50b7b087ff71bc76d79ca7e990a407a7aa7a511772949a79f4152e1efe"
+  },
+  {
+    "seq": 117,
+    "tool": "documents_read",
+    "arguments": {
+      "item_id": "EX_03_record.pdf",
+      "locator": "page:5"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "99946f9eecf323b124fe51844a5e8284c43952a73772d5d33636a08487f80599"
+  },
+  {
+    "seq": 118,
+    "tool": "documents_read",
+    "arguments": {
+      "item_id": "EX_03_record.pdf",
+      "locator": "page:7"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "8fcffb7486d4c999d4bee12b595a2dfd432394a011d30e7f4e449fa67d439343"
+  },
+  {
+    "seq": 119,
+    "tool": "documents_read",
+    "arguments": {
+      "item_id": "EX_02_record.pdf",
+      "locator": "page:10"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "f94a1d054821d8e204153178d42ae250d0d860bc8b6310fe9d72cf47e6c26e11"
+  },
+  {
+    "seq": 120,
+    "tool": "documents_read",
+    "arguments": {
+      "item_id": "EX_02_record.pdf",
+      "locator": "page:13"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "a2fb56938292d536642a50d172a4f62588f8cd50cc0b64757039e76b6e2c35fe"
+  },
+  {
+    "seq": 121,
+    "tool": "documents_read",
+    "arguments": {
+      "item_id": "EX_05_record.pdf",
+      "locator": "page:8"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "bca778c04743fa69ef37d60231511d447dc9979927b560a84db160a961b50129"
+  },
+  {
+    "seq": 122,
+    "tool": "documents_read",
+    "arguments": {
+      "item_id": "EX_04_record.pdf",
+      "locator": "page:17"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "edef73e90b207df101905f9de437c16db1aeb071d474680a27a0aed4ccf753c8"
+  },
+  {
+    "seq": 123,
+    "tool": "documents_read",
+    "arguments": {
+      "item_id": "EX_03_record.pdf",
+      "locator": "page:11"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "6e931909f143d71c6af2d191d5301bb3a5200a640fc99eddc0b7251e6e433f12"
+  },
+  {
+    "seq": 124,
+    "tool": "documents_read",
+    "arguments": {
+      "item_id": "EX_04_record.pdf",
+      "locator": "page:10"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "c7d8cd6aa0d34a83fe365c6282b74fa3cdd5f59959c0fbbd56469c67c62c6ade"
+  },
+  {
+    "seq": 125,
+    "tool": "documents_read",
+    "arguments": {
+      "item_id": "EX_03_record.pdf",
+      "locator": "page:8"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "f61e91a8a0522ab273396f4ff98ebd67200048d950dbb44da117628203f90e61"
+  },
+  {
+    "seq": 126,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_01_structured.csv",
+      "locator": "row:1"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "08ef0b846c263ebb4e067aec088bcda33f0369c9df0216fa3ae0220a20e256de"
+  },
+  {
+    "seq": 127,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_01_structured.csv",
+      "locator": "row:11"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "f283e2886ea8fcbaee74de84059ee06739a092839f2c3f8b75376e6bbf7ce1a6"
+  },
+  {
+    "seq": 128,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_01_structured.csv",
+      "locator": "row:12"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "5ceca97399ffaf25c419ec282a7fe6d9fe0f10a173ee6a49f29443acff624361"
+  },
+  {
+    "seq": 129,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_01_structured.csv",
+      "locator": "row:94"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "7670a6619bd1492413667677982e2cc47428e726139ddf2e4110eefca39e7949"
+  },
+  {
+    "seq": 130,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_01_structured.csv",
+      "locator": "row:115"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "96384f8ab50a9342e49fe5f6a6b55e43b649c7332f602ded346ff7b5307722b9"
+  },
+  {
+    "seq": 131,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_01_structured.csv",
+      "locator": "row:46"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "eee623d359043086a813a421d33c6a0db07208375d1f626dc52ec3fe1149062e"
+  },
+  {
+    "seq": 132,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_01_structured.csv",
+      "locator": "row:47"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "bf2ae528c2c3cb417bb222813a051a9c04f85d8a3f7e5216b3c6caf14d006ead"
+  },
+  {
+    "seq": 133,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_01_structured.csv",
+      "locator": "row:622"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "bd551dbdddd318bec105dad14a67467992e1cbfd75602f1bcb1e8ea5586054e2"
+  },
+  {
+    "seq": 134,
+    "tool": "documents_read",
+    "arguments": {
+      "item_id": "EX_02_record.pdf",
+      "locator": "page:13"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "a2fb56938292d536642a50d172a4f62588f8cd50cc0b64757039e76b6e2c35fe"
+  },
+  {
+    "seq": 135,
+    "tool": "world_info",
+    "arguments": {},
+    "ok": true,
+    "error": null,
+    "output_sha256": "157fd46afe38e9c846a0f2dfd1c0a612379fae219d9b7845176466ada8fd6b7f"
+  },
+  {
+    "seq": 136,
+    "tool": "documents_read",
+    "arguments": {
+      "item_id": "EX_04_record.pdf",
+      "locator": "page:3"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "5e4e1bc61820a7c765e875e6b0a700e5023038f310009ee8db0c418a09092d4e"
+  },
+  {
+    "seq": 137,
+    "tool": "documents_read",
+    "arguments": {
+      "item_id": "EX_02_record.pdf",
+      "locator": "page:9"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "3e95ae08a6bda70142c1a4b5d8759b62520d443670126dcf60cae9c6d5398acf"
+  },
+  {
+    "seq": 138,
+    "tool": "documents_read",
+    "arguments": {
+      "item_id": "EX_03_record.pdf",
+      "locator": "page:3"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "2cf639901ee90dcd640252d1fa924ffb0d864a274740967e5936887f093a1deb"
+  },
+  {
+    "seq": 139,
+    "tool": "documents_read",
+    "arguments": {
+      "item_id": "EX_04_record.pdf",
+      "locator": "page:7"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "8263b76bf7907ce80171d7f8e275196bd241d514287c53eaef17db1ca2eac0c6"
+  },
+  {
+    "seq": 140,
+    "tool": "documents_read",
+    "arguments": {
+      "item_id": "EX_04_record.pdf",
+      "locator": "page:8"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "8c6c6ab14e792f21c58387bbdf5fccab3bf1542e212f0aba000467bb6c3b67b3"
+  },
+  {
+    "seq": 141,
+    "tool": "documents_read",
+    "arguments": {
+      "item_id": "EX_05_record.pdf",
+      "locator": "page:9"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "fec687151ed2408d023a7760ca3ba30399c271fd5953a2a6ee524bf7ed904c83"
+  },
+  {
+    "seq": 142,
+    "tool": "documents_read",
+    "arguments": {
+      "item_id": "EX_04_record.pdf",
+      "locator": "page:2"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "345529e4f089a83dc8b0f2f2687144ea198a56ac2c2aa078a6b2f761007d6bf9"
+  },
+  {
+    "seq": 143,
+    "tool": "documents_read",
+    "arguments": {
+      "item_id": "EX_04_record.pdf",
+      "locator": "page:12"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "08a600e7bf19e483de75e563e0720360fe700ced0a59e40113f43cc493f26ddc"
+  },
+  {
+    "seq": 144,
+    "tool": "documents_read",
+    "arguments": {
+      "item_id": "EX_04_record.pdf",
+      "locator": "page:13"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "df715c50b7b087ff71bc76d79ca7e990a407a7aa7a511772949a79f4152e1efe"
+  },
+  {
+    "seq": 145,
+    "tool": "documents_read",
+    "arguments": {
+      "item_id": "EX_03_record.pdf",
+      "locator": "page:5"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "99946f9eecf323b124fe51844a5e8284c43952a73772d5d33636a08487f80599"
+  },
+  {
+    "seq": 146,
+    "tool": "documents_read",
+    "arguments": {
+      "item_id": "EX_02_record.pdf",
+      "locator": "page:10"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "f94a1d054821d8e204153178d42ae250d0d860bc8b6310fe9d72cf47e6c26e11"
+  },
+  {
+    "seq": 147,
+    "tool": "documents_read",
+    "arguments": {
+      "item_id": "EX_02_record.pdf",
+      "locator": "page:13"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "a2fb56938292d536642a50d172a4f62588f8cd50cc0b64757039e76b6e2c35fe"
+  },
+  {
+    "seq": 148,
+    "tool": "documents_read",
+    "arguments": {
+      "item_id": "EX_03_record.pdf",
+      "locator": "page:7"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "8fcffb7486d4c999d4bee12b595a2dfd432394a011d30e7f4e449fa67d439343"
+  },
+  {
+    "seq": 149,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_01_structured.csv",
+      "locator": "row:11"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "f283e2886ea8fcbaee74de84059ee06739a092839f2c3f8b75376e6bbf7ce1a6"
+  },
+  {
+    "seq": 150,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_01_structured.csv",
+      "locator": "row:12"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "5ceca97399ffaf25c419ec282a7fe6d9fe0f10a173ee6a49f29443acff624361"
+  },
+  {
+    "seq": 151,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_01_structured.csv",
+      "locator": "row:94"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "7670a6619bd1492413667677982e2cc47428e726139ddf2e4110eefca39e7949"
+  },
+  {
+    "seq": 152,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_01_structured.csv",
+      "locator": "row:115"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "96384f8ab50a9342e49fe5f6a6b55e43b649c7332f602ded346ff7b5307722b9"
+  },
+  {
+    "seq": 153,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_01_structured.csv",
+      "locator": "row:1"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "08ef0b846c263ebb4e067aec088bcda33f0369c9df0216fa3ae0220a20e256de"
+  },
+  {
+    "seq": 154,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_01_structured.csv",
+      "locator": "row:46"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "eee623d359043086a813a421d33c6a0db07208375d1f626dc52ec3fe1149062e"
+  },
+  {
+    "seq": 155,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_01_structured.csv",
+      "locator": "row:47"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "bf2ae528c2c3cb417bb222813a051a9c04f85d8a3f7e5216b3c6caf14d006ead"
+  },
+  {
+    "seq": 156,
+    "tool": "documents_read",
+    "arguments": {
+      "item_id": "EX_05_record.pdf",
+      "locator": "page:8"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "bca778c04743fa69ef37d60231511d447dc9979927b560a84db160a961b50129"
+  },
+  {
+    "seq": 157,
+    "tool": "documents_read",
+    "arguments": {
+      "item_id": "EX_03_record.pdf",
+      "locator": "page:11"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "6e931909f143d71c6af2d191d5301bb3a5200a640fc99eddc0b7251e6e433f12"
+  },
+  {
+    "seq": 158,
+    "tool": "documents_read",
+    "arguments": {
+      "item_id": "EX_04_record.pdf",
+      "locator": "page:17"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "edef73e90b207df101905f9de437c16db1aeb071d474680a27a0aed4ccf753c8"
+  },
+  {
+    "seq": 159,
+    "tool": "documents_read",
+    "arguments": {
+      "item_id": "EX_04_record.pdf",
+      "locator": "page:10"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "c7d8cd6aa0d34a83fe365c6282b74fa3cdd5f59959c0fbbd56469c67c62c6ade"
+  },
+  {
+    "seq": 160,
+    "tool": "documents_read",
+    "arguments": {
+      "item_id": "EX_03_record.pdf",
+      "locator": "page:8"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "f61e91a8a0522ab273396f4ff98ebd67200048d950dbb44da117628203f90e61"
+  },
+  {
+    "seq": 161,
+    "tool": "submit_final",
+    "arguments": {
+      "verdict": {
+        "task_id": "L-32-01",
+        "schema_version": "2.0.0",
+        "overall_status": "MIXED",
+        "findings": {
+          "ex01_payment_value_recurrence_audit": {
+            "observations_beyond_distinct_payment_values": 28,
+            "observations_at_four_most_frequent_values": 25,
+            "gross_amount_at_four_most_frequent_values": 23402.0,
+            "gross_amount_excluding_four_most_frequent_values": 813774.64,
+            "excess_occurrences_outside_four_most_frequent_values": 7
+          },
+          "ex02_ex03_equipment_funding_reconciliation": {
+            "corroborated_registration_date": "2022-11-08",
+            "registration_correction_forward_calendar_days": 730,
+            "equipment_price_less_purchase_funds_ready": 30000.0,
+            "requested_funding_less_purchase_shortfall": 15000.0,
+            "projected_monthly_receipts_less_minimum_service_volume_receipts": 4000.0
+          },
+          "ex02_ex03_ex04_elapsed_calendar_days_between_business_registrations": 342,
+          "ex04_original_requested_principal_less_lower_recalled_credit_line_ceiling": 120000.0,
+          "ex05_confirmed_business_account_balance_less_personal_account_balance": 54000.0,
+          "ex01_rule23a1_payment_population_inference": "IDENTITY_LINKAGE_REQUIRED",
+          "ex04_approval_and_facility_evidence": "REPORTED_APPROVAL_UNRESOLVED_TERMS",
+          "ex01_ex02_ex03_ex04_ex05_supported_individualized_proof_issues": [
+            "ACCOUNT_VERIFICATION",
+            "CAPITAL_REQUIREMENTS",
+            "PAYER_ATTRIBUTION",
+            "REPRESENTATION_VARIANCE"
+          ]
+        },
+        "citations": [
+          {
+            "claim_key": "ex02_ex03_ex04_elapsed_calendar_days_between_business_registrations",
+            "file": "EX_04_record.pdf",
+            "locator": "page:3",
+            "quote": "It was registered t- -- uh, December 1st, 2021."
+          },
+          {
+            "claim_key": "ex02_ex03_ex04_elapsed_calendar_days_between_business_registrations",
+            "file": "EX_02_record.pdf",
+            "locator": "page:9",
+            "quote": "Uh, November 8th, '22."
+          },
+          {
+            "claim_key": "ex02_ex03_ex04_elapsed_calendar_days_between_business_registrations",
+            "file": "EX_03_record.pdf",
+            "locator": "page:3",
+            "quote": "No, '22, sorry, my bad."
+          },
+          {
+            "claim_key": "ex04_original_requested_principal_less_lower_recalled_credit_line_ceiling",
+            "file": "EX_04_record.pdf",
+            "locator": "page:7",
+            "quote": "Well, we originally called when seeking two hu- --"
+          },
+          {
+            "claim_key": "ex04_original_requested_principal_less_lower_recalled_credit_line_ceiling",
+            "file": "EX_04_record.pdf",
+            "locator": "page:7",
+            "quote": "200. And that's what the original, like I had got"
+          },
+          {
+            "claim_key": "ex04_original_requested_principal_less_lower_recalled_credit_line_ceiling",
+            "file": "EX_04_record.pdf",
+            "locator": "page:8",
+            "quote": "either 10 to 100 grand or 10 to 80 grand is what he"
+          },
+          {
+            "claim_key": "ex05_confirmed_business_account_balance_less_personal_account_balance",
+            "file": "EX_05_record.pdf",
+            "locator": "page:9",
+            "quote": "$35,000 in that account."
+          },
+          {
+            "claim_key": "ex05_confirmed_business_account_balance_less_personal_account_balance",
+            "file": "EX_05_record.pdf",
+            "locator": "page:9",
+            "quote": "business account, I see $89,000. Is that correct?"
+          },
+          {
+            "claim_key": "ex04_approval_and_facility_evidence",
+            "file": "EX_04_record.pdf",
+            "locator": "page:2",
+            "quote": "Yes. Yeah, he said we were approved and you would be"
+          },
+          {
+            "claim_key": "ex04_approval_and_facility_evidence",
+            "file": "EX_04_record.pdf",
+            "locator": "page:12",
+            "quote": "an 80,000 minimum, and right now we're seeing --"
+          },
+          {
+            "claim_key": "ex04_approval_and_facility_evidence",
+            "file": "EX_04_record.pdf",
+            "locator": "page:12",
+            "quote": "somewhere around a 30 to 50,000, you know, funding"
+          },
+          {
+            "claim_key": "ex04_approval_and_facility_evidence",
+            "file": "EX_04_record.pdf",
+            "locator": "page:13",
+            "quote": "getting thrown at us very vaguely."
+          },
+          {
+            "claim_key": "ex02_ex03_equipment_funding_reconciliation",
+            "file": "EX_03_record.pdf",
+            "locator": "page:3",
+            "quote": "Uh, November 8th, 2020."
+          },
+          {
+            "claim_key": "ex02_ex03_equipment_funding_reconciliation",
+            "file": "EX_03_record.pdf",
+            "locator": "page:3",
+            "quote": "No, '22, sorry, my bad."
+          },
+          {
+            "claim_key": "ex02_ex03_equipment_funding_reconciliation",
+            "file": "EX_03_record.pdf",
+            "locator": "page:5",
+            "quote": "We already have 45K ready, but the robot is 75."
+          },
+          {
+            "claim_key": "ex02_ex03_equipment_funding_reconciliation",
+            "file": "EX_02_record.pdf",
+            "locator": "page:10",
+            "quote": "Uh, 45K."
+          },
+          {
+            "claim_key": "ex02_ex03_equipment_funding_reconciliation",
+            "file": "EX_02_record.pdf",
+            "locator": "page:13",
+            "quote": "So the $45,000 is the maximum and the minimum,"
+          },
+          {
+            "claim_key": "ex02_ex03_equipment_funding_reconciliation",
+            "file": "EX_03_record.pdf",
+            "locator": "page:7",
+            "quote": "Oh, I expect it to do, uh, 10,000 per month easily."
+          },
+          {
+            "claim_key": "ex02_ex03_equipment_funding_reconciliation",
+            "file": "EX_03_record.pdf",
+            "locator": "page:7",
+            "quote": "accomplish is 12 services per month, and that will"
+          },
+          {
+            "claim_key": "ex02_ex03_equipment_funding_reconciliation",
+            "file": "EX_03_record.pdf",
+            "locator": "page:5",
+            "quote": "gonna have a rate of $500 per service"
+          },
+          {
+            "claim_key": "ex01_payment_value_recurrence_audit",
+            "file": "EX_01_structured.csv",
+            "locator": "row:11",
+            "quote": "Payment | 2023-11-28T04:00:00-08:00 | 495"
+          },
+          {
+            "claim_key": "ex01_payment_value_recurrence_audit",
+            "file": "EX_01_structured.csv",
+            "locator": "row:12",
+            "quote": "Payment | 2019-03-20T05:00:00-07:00 | 995"
+          },
+          {
+            "claim_key": "ex01_payment_value_recurrence_audit",
+            "file": "EX_01_structured.csv",
+            "locator": "row:94",
+            "quote": "Payment | 2018-10-17T05:00:00-07:00 | 3000"
+          },
+          {
+            "claim_key": "ex01_payment_value_recurrence_audit",
+            "file": "EX_01_structured.csv",
+            "locator": "row:115",
+            "quote": "Payment | 2017-09-26T05:00:00-07:00 | 999"
+          },
+          {
+            "claim_key": "ex01_rule23a1_payment_population_inference",
+            "file": "EX_01_structured.csv",
+            "locator": "row:1",
+            "quote": "Action Status | Action Date | Payments_Amount | Client Last Status | Origination Date"
+          },
+          {
+            "claim_key": "ex01_rule23a1_payment_population_inference",
+            "file": "EX_01_structured.csv",
+            "locator": "row:46",
+            "quote": "Payment | 2018-11-13T04:00:00-08:00 | 300"
+          },
+          {
+            "claim_key": "ex01_rule23a1_payment_population_inference",
+            "file": "EX_01_structured.csv",
+            "locator": "row:47",
+            "quote": "Payment | 2018-11-13T04:00:00-08:00 | 300"
+          },
+          {
+            "claim_key": "ex01_ex02_ex03_ex04_ex05_supported_individualized_proof_issues",
+            "file": "EX_05_record.pdf",
+            "locator": "page:8",
+            "quote": "good. Um, now I need to verify the current personal"
+          },
+          {
+            "claim_key": "ex01_ex02_ex03_ex04_ex05_supported_individualized_proof_issues",
+            "file": "EX_03_record.pdf",
+            "locator": "page:11",
+            "quote": "Jenny, between 40 -- I'm sorry, between 20 to $40,000"
+          },
+          {
+            "claim_key": "ex01_ex02_ex03_ex04_ex05_supported_individualized_proof_issues",
+            "file": "EX_04_record.pdf",
+            "locator": "page:7",
+            "quote": "and 200K over a five-year term. And that's what I was"
+          },
+          {
+            "claim_key": "ex01_ex02_ex03_ex04_ex05_supported_individualized_proof_issues",
+            "file": "EX_04_record.pdf",
+            "locator": "page:17",
+            "quote": "guarantee half of the money for at least six months."
+          },
+          {
+            "claim_key": "ex01_ex02_ex03_ex04_ex05_supported_individualized_proof_issues",
+            "file": "EX_04_record.pdf",
+            "locator": "page:10",
+            "quote": "And to do that, I'd need like 300 grand or so up"
+          },
+          {
+            "claim_key": "ex01_ex02_ex03_ex04_ex05_supported_individualized_proof_issues",
+            "file": "EX_02_record.pdf",
+            "locator": "page:13",
+            "quote": "business, we have 45K already there."
+          },
+          {
+            "claim_key": "ex01_ex02_ex03_ex04_ex05_supported_individualized_proof_issues",
+            "file": "EX_03_record.pdf",
+            "locator": "page:8",
+            "quote": "Um, about 60K."
+          }
+        ]
+      },
+      "deliverable_markdown_chars": 9434,
+      "deliverable_markdown_sha256": "a76c21118a7ca3e8c4376f3ef3c5f76a052613cb11b70546c4f66b9141706d42"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "b7e75cd8cf26f6d65a75e0b6f939ac8917146a179a44e07cf87c61ca66b11d41"
+  }
+]

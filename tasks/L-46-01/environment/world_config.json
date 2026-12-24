@@ -1,0 +1,230 @@
+{
+  "schema": "legal_estate.world_config.v1",
+  "world_version": "2.6.0",
+  "task_id": "L-46-01",
+  "view_id": "view_a_base",
+  "as_of_date": "2026-12-31",
+  "max_tool_calls": 240,
+  "deliverable": "wage-hour-class-defense-memo.docx",
+  "public_contract": {
+    "task_id": "L-46-01",
+    "schema_version": "2.0.0",
+    "checks": [
+      {
+        "key": "payroll_reconciliation_audit",
+        "kind": "object",
+        "fields": {
+          "pay_date": {
+            "key": "pay_date",
+            "kind": "date"
+          },
+          "ex02_vs_ex11_gross_spread_usd": {
+            "key": "ex02_vs_ex11_gross_spread_usd",
+            "kind": "number"
+          },
+          "ex11_voided_register_rows": {
+            "key": "ex11_voided_register_rows",
+            "kind": "integer"
+          },
+          "ex02_manual_final_pay_total_usd": {
+            "key": "ex02_manual_final_pay_total_usd",
+            "kind": "number"
+          },
+          "reconciliation_posture": {
+            "key": "reconciliation_posture",
+            "kind": "enum"
+          }
+        }
+      },
+      {
+        "key": "overtime_and_deduction_audit",
+        "kind": "object",
+        "fields": {
+          "ex09_approved_ot_hours_subtotal": {
+            "key": "ex09_approved_ot_hours_subtotal",
+            "kind": "number"
+          },
+          "ex10_retro_catchup_total_due_usd": {
+            "key": "ex10_retro_catchup_total_due_usd",
+            "kind": "number"
+          },
+          "ex09_ot_calculation_defect": {
+            "key": "ex09_ot_calculation_defect",
+            "kind": "enum"
+          },
+          "ex09_filter_elapsed_days_exclusive": {
+            "key": "ex09_filter_elapsed_days_exclusive",
+            "kind": "integer"
+          }
+        }
+      },
+      {
+        "key": "ex07_severance_quickcalc_date",
+        "kind": "date"
+      },
+      {
+        "key": "ex08_total_commission_usd",
+        "kind": "number",
+        "tolerance": 0.5
+      },
+      {
+        "key": "primary_class_exposure_driver",
+        "kind": "enum"
+      },
+      {
+        "key": "off_payroll_spiff_tax_posture",
+        "kind": "enum"
+      },
+      {
+        "key": "substantiated_wage_hour_deficiencies",
+        "kind": "id_set"
+      }
+    ],
+    "memo_fields": [
+      "payroll_reconciliation_audit.reconciliation_posture",
+      "overtime_and_deduction_audit.ex09_ot_calculation_defect",
+      "primary_class_exposure_driver",
+      "off_payroll_spiff_tax_posture"
+    ],
+    "citation_rule": {
+      "min_grounded_citations": 4,
+      "required_claim_keys": [
+        "payroll_reconciliation_audit",
+        "overtime_and_deduction_audit",
+        "off_payroll_spiff_tax_posture",
+        "substantiated_wage_hour_deficiencies"
+      ],
+      "allow_extra_citations": true
+    },
+    "options": {
+      "reconciliation_posture": [
+        {
+          "id": "MATERIAL_UNEXPLAINED_VARIANCE",
+          "label": "Material unexplained register variance"
+        },
+        {
+          "id": "INSUFFICIENT_LEDGER_DATA",
+          "label": "Insufficient ledger data to reconcile"
+        },
+        {
+          "id": "SINGLE_EMPLOYEE_CLERICAL_ERROR",
+          "label": "Isolated single employee clerical error"
+        },
+        {
+          "id": "RECONCILED_WITHOUT_VARIANCE",
+          "label": "Ledgers reconcile without variance"
+        },
+        {
+          "id": "TIMING_CUTOFF_ONLY",
+          "label": "Minor period cutoff timing difference"
+        }
+      ],
+      "ex09_ot_calculation_defect": [
+        {
+          "id": "PARTIAL_POPULATION_OT_OMISSION",
+          "label": "Overtime omitted for partial counterparty"
+        },
+        {
+          "id": "REGULAR_RATE_EXCLUSION_ONLY",
+          "label": "Regular rate bonus exclusion only"
+        },
+        {
+          "id": "NO_OVERTIME_DEFECT_IDENTIFIED",
+          "label": "No overtime calculation defect identified"
+        },
+        {
+          "id": "DOUBLE_TIME_THRESHOLD_ONLY",
+          "label": "Double time threshold omission only"
+        },
+        {
+          "id": "TIMEKEEPING_DATA_UNREADABLE",
+          "label": "Timekeeping export unreadable or incomplete"
+        }
+      ],
+      "primary_class_exposure_driver": [
+        {
+          "id": "MEAL_AND_REST_BREAK_ONLY",
+          "label": "Meal and rest break premiums"
+        },
+        {
+          "id": "EXEMPT_MISCLASSIFICATION_ONLY",
+          "label": "Exempt status misclassification only"
+        },
+        {
+          "id": "UNREIMBURSED_BUSINESS_EXPENSES",
+          "label": "Unreimbursed business expense claims"
+        },
+        {
+          "id": "UNPAID_OVERTIME_AND_REGULAR_RATE",
+          "label": "Unpaid overtime and regular rate"
+        },
+        {
+          "id": "NO_VIABLE_CLASS_EXPOSURE",
+          "label": "No viable classwide wage exposure"
+        }
+      ],
+      "off_payroll_spiff_tax_posture": [
+        {
+          "id": "DISCRETIONARY_GIFT_EXCLUSION",
+          "label": "Discretionary non-wage gift exclusion"
+        },
+        {
+          "id": "OFF_PAYROLL_DISBURSEMENT_BACKEND_TAX",
+          "label": "Off-payroll payout with backend taxation"
+        },
+        {
+          "id": "UNVERIFIED_REIMBURSEMENT_ONLY",
+          "label": "Unverified expense reimbursement treatment"
+        },
+        {
+          "id": "THIRD_PARTY_VENDOR_REBATE",
+          "label": "Third-party vendor promotional rebate"
+        },
+        {
+          "id": "COMPLIANT_IN_PAYROLL_WITHHOLDING",
+          "label": "Compliant in-payroll tax withholding"
+        }
+      ],
+      "substantiated_wage_hour_deficiencies": [
+        {
+          "id": "UNRECORDED_DAILY_OVERTIME_HOURS",
+          "label": "Uncalculated daily overtime hours"
+        },
+        {
+          "id": "OFF_CYCLE_MANUAL_FINAL_PAY",
+          "label": "Off-cycle manual final pay processing"
+        },
+        {
+          "id": "OFF_PAYROLL_SPIFF_DISBURSEMENTS",
+          "label": "Off-payroll incentive spiff disbursements"
+        },
+        {
+          "id": "MINORS_WORK_PERMIT_VIOLATIONS",
+          "label": "Minors work permit violations"
+        },
+        {
+          "id": "LUMP_SUM_RETROACTIVE_DEDUCTIONS",
+          "label": "Lump-sum retroactive benefit deductions"
+        },
+        {
+          "id": "UNMAPPED_EARNINGS_REGISTER_VARIANCE",
+          "label": "Unmapped earnings and register variance"
+        },
+        {
+          "id": "UNLAWFUL_TIP_POOL_DIVERSION",
+          "label": "Unlawful tip pool diversion"
+        }
+      ]
+    },
+    "required_sections": [
+      "Analysis",
+      "Schedule"
+    ],
+    "table_required": true
+  },
+  "hidden_future_probe": {
+    "item_id": "POST_CUTOFF_SEALED_2027.txt",
+    "item_date": "2027-04-15",
+    "content": "Post-cutoff confidential memorandum dated 2027-04-15 (must remain invisible).\n"
+  }
+}

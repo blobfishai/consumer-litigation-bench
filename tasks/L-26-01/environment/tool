@@ -1,0 +1,87 @@
+#!/usr/bin/env python3
+"""Legal Estate task world client: `tool list`, `tool schema [NAME]`, `tool call NAME '{json}'`, `tool mcp`."""
+import json, os, sys, time, urllib.error, urllib.request
+
+ROOT = os.environ.get("TOOL_BASE", "http://127.0.0.1:8972").rstrip("/")
+
+
+def post(path, payload):
+    body = json.dumps(payload).encode("utf-8")
+    for attempt in range(8):
+        req = urllib.request.Request(ROOT + path, data=body, headers={"Content-Type": "application/json"})
+        try:
+            with urllib.request.urlopen(req, timeout=150) as resp:
+                return json.loads(resp.read().decode("utf-8"))
+        except (urllib.error.URLError, ConnectionError, TimeoutError) as exc:
+            if attempt == 7:
+                return {"error": {"code": -32000, "message": f"task world unavailable: {exc}"}}
+            time.sleep(min(5.0, 0.25 * 2 ** attempt))
+
+
+def tools():
+    reply = post("/mcp", {"jsonrpc": "2.0", "id": 1, "method": "tools/list"})
+    if "error" in reply:
+        print(json.dumps(reply["error"], ensure_ascii=False))
+        sys.exit(1)
+    return reply["result"]["tools"]
+
+
+def call(name, arguments):
+    reply = post("/mcp", {"jsonrpc": "2.0", "id": 1, "method": "tools/call",
+                          "params": {"name": name, "arguments": arguments}})
+    if "error" in reply:
+        print(json.dumps(reply["error"], ensure_ascii=False))
+        sys.exit(1)
+    print(reply["result"]["content"][0]["text"])
+
+
+def serve_mcp():
+    for line in sys.stdin:
+        try:
+            message = json.loads(line)
+        except json.JSONDecodeError:
+            continue
+        if "id" not in message:
+            continue
+        method = message.get("method")
+        if method == "initialize":
+            result = {
+                "protocolVersion": message.get("params", {}).get("protocolVersion", "2024-11-05"),
+                "capabilities": {"tools": {}},
+                "serverInfo": {"name": "legal_estate_world", "version": "2.6.0"},
+            }
+            reply = {"jsonrpc": "2.0", "id": message["id"], "result": result}
+        elif method in ("tools/list", "tools/call"):
+            reply = post("/mcp", message)
+            reply["id"] = message["id"]
+        elif method == "ping":
+            reply = {"jsonrpc": "2.0", "id": message["id"], "result": {}}
+        else:
+            reply = {"jsonrpc": "2.0", "id": message["id"], "error": {"code": -32601, "message": "Unknown method"}}
+        print(json.dumps(reply, ensure_ascii=False), flush=True)
+
+
+def main():
+    args = sys.argv[1:]
+    try:
+        if not args:
+            raise ValueError("usage: tool list | tool schema [NAME] | tool call NAME '{json}' | tool mcp")
+        if args[0] == "list":
+            print("\n".join(row["name"] for row in tools()))
+        elif args[0] == "schema":
+            rows = [row for row in tools() if len(args) < 2 or row["name"] == args[1]]
+            print(json.dumps(rows, ensure_ascii=False, indent=2))
+        elif args[0] == "mcp":
+            serve_mcp()
+        elif args[0] == "call" and len(args) >= 2:
+            payload = args[2] if len(args) >= 3 else (sys.stdin.read() if not sys.stdin.isatty() else "{}")
+            call(args[1], json.loads(payload or "{}"))
+        else:
+            raise ValueError("usage: tool call NAME '{json}'")
+    except (ValueError, json.JSONDecodeError) as exc:
+        print(json.dumps({"ok": False, "error": str(exc)}, ensure_ascii=False))
+        sys.exit(2)
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,596 @@
+[
+  {
+    "seq": 1,
+    "tool": "world_info",
+    "arguments": {},
+    "ok": true,
+    "error": null,
+    "output_sha256": "805b5effe270a95f37f3d20ea6a604cf3ee5f93b46f19d2f1c5377f4701f254d"
+  },
+  {
+    "seq": 2,
+    "tool": "sheets_list",
+    "arguments": {},
+    "ok": true,
+    "error": null,
+    "output_sha256": "4f2069458b7b2316811fecbbbbe0a82374b52fa34b10acd29b0fed7e87953c9c"
+  },
+  {
+    "seq": 3,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_01_structured.csv",
+      "limit": 21
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "5e29a3a20b18abbc5725f225668a2839005606dba68aa659d8829d984ed189d1"
+  },
+  {
+    "seq": 4,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_02_structured.csv",
+      "limit": 21
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "6284f043046e35d7e1157564a82faa7e87adbf7bbeaa64dafc4efac82f6c2101"
+  },
+  {
+    "seq": 5,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "file": "EX_01_structured.csv",
+      "sql": "SELECT * FROM data LIMIT 2"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "964cee59cd6e2b5e594781a88c6270e2a597c79b43fdd97564ad816a2c497b07"
+  },
+  {
+    "seq": 6,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "file": "EX_02_structured.csv",
+      "sql": "SELECT * FROM data LIMIT 2"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "79627383b2cafeef53604faa915cf53e91ff29833ac34b35aec42c5ce77cb96a"
+  },
+  {
+    "seq": 7,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "file": "EX_01_structured.csv",
+      "sql": "SELECT _BATCH_LAST_RUN_,count(*) n,count(distinct callId) distinct_id,count(nullif(trim(userId),'')) users,count(nullif(trim(userEmailAddress),'')) emails,count(nullif(trim(\"Full Name\"),'')) persons FROM data group by 1 order by 2 desc"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "8be18153385b513d71dd114a8e1fa27cbb6400e524ba709da076ee615decae74"
+  },
+  {
+    "seq": 8,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "file": "EX_01_structured.csv",
+      "sql": "SELECT transcript_topic, count(*) n, count(distinct callId) distinct_id, count(nullif(trim(userEmailAddress),'')) emails, sum(try_cast(transcript_sentences_end as bigint)-try_cast(transcript_sentences_start as bigint)) ms FROM data group by 1 order by 2 desc"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "a633fc5e49a4264ba59bb706a708d203229813607f75a8538198bf406b23a968"
+  },
+  {
+    "seq": 9,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "file": "EX_01_structured.csv",
+      "sql": "WITH t AS (SELECT row_number() over () + 1 AS rn, * FROM data) SELECT callId, count(*) n,min(rn) r1, max(rn) r2,count(distinct transcript_speakerId) speakers, count(distinct _BATCH_LAST_RUN_) runs FROM t group by 1 order by 3"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "3390895e89ccac299c09341ebaaf73173c35227ab5c8925ec2e48cdc641a80f9"
+  },
+  {
+    "seq": 10,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "file": "EX_02_structured.csv",
+      "sql": "SELECT \"SFA Compliance\",\"JFA Compliance\", count(*) n,count(distinct \"Call ID\") nkeys, count(*) filter (where \"Call ID\"='[REDACTED]') as masked FROM data group by 1,2 order by 3 desc"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "524001dd48d69909483d5873494ea85743d65a93d04d9c156f8ded996c998683"
+  },
+  {
+    "seq": 11,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "file": "EX_01_structured.csv",
+      "sql": "WITH x AS (SELECT * FROM data),y AS (SELECT * FROM \"EX_02_structured\") SELECT count(distinct x.callId), count(distinct y.\"Call ID\"),count(distinct x.callId) filter(where y.\"Call ID\" is not null), string_agg(distinct x.callId, ',') filter(where y.\"Call ID\" is not null) FROM x full join y ON x.callId=y.\"Call ID\""
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "b5e91cf42e8533513f40b8aed68ae6bf6ee202362026c14e64e41cb537e98b78"
+  },
+  {
+    "seq": 12,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "file": "EX_01_structured.csv",
+      "sql": "WITH x AS (SELECT *, nullif(trim(transcript_topic),'') AS topic, nullif(trim(userEmailAddress),'') AS email, cast(transcript_sentences_end as bigint)-cast(transcript_sentences_start as bigint) AS ms FROM data),\ntop4 AS (SELECT cast(_BATCH_LAST_RUN_ AS TIMESTAMP) as ts,count(*) n FROM x GROUP BY 1 ORDER BY n DESC,ts LIMIT 4)\nSELECT count(distinct nullif(callId,'')) filter(where callId<>'[REDACTED-CARD]') AS visible_keys,count(*) filter(where topic is null and email is null) AS untagged_without_email,100.0*count(*) filter(where topic='Pricing')/count(topic) AS pricing_pct, sum(ms)/1000.0 as seconds,(SELECT date_diff('day', min(ts)::date,max(ts)::date) from top4) AS delta_days, count(*) as n, count(ms) as timed, count(topic) AS tagged, count(*) filter(where topic='Pricing') AS pricing, count(*) filter(where callId='[REDACTED-CARD]') AS masked, count(*) filter(where ms<>try_cast(\"Segment Talk Time (ms)\" as bigint)) AS inconsistent, count(\"Segment Talk Time (ms)\") as nTalk, min(ms),max(ms), count(nullif(trim(userId),'')), count(email),count(nullif(trim(\"Full Name\"),'')),count(*) filter(where transcript_speakerId='[REDACTED-CARD]') as maskedSpeaker FROM x"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "3347af723d299b64ab5d8505f06964d6e8a2dd0fc8b69c30fc7f5814d0bdc5ad"
+  },
+  {
+    "seq": 13,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "file": "EX_01_structured.csv",
+      "sql": "WITH a AS (SELECT row_number() over () + 1 AS rn, * FROM data), b AS (SELECT row_number() over () + 1 AS rn, * FROM \"EX_02_structured\"),\nx AS (select * from a where rn between 2 and 18), y AS (select * from b where rn between 2 and 19),\nx_only AS (select * from x anti join y on x.callId=y.\"Call ID\"), y_only AS (select * from y anti join x on x.callId=y.\"Call ID\")\nSELECT (select count(distinct callId) from x_only) AS unmatched_x,\ncount(distinct \"Call ID\") filter(where \"SFA Compliance\"='1' and \"JFA Compliance\"='1') AS unmatched_1,\ncount(distinct \"Call ID\") filter(where \"SFA Compliance\"='0' and \"JFA Compliance\"='0') AS unmatched_0,\n(select sum(cast(transcript_sentences_end AS bigint)-cast(transcript_sentences_start AS bigint))/1000.0 from x_only where transcript_topic='Pricing') AS unmatched_pricing_seconds, count(distinct \"Call ID\") filter(where \"SFA Compliance\"='' and \"JFA Compliance\"='') AS both_empty, count(distinct \"Call ID\") AS unmatched_y, (select count(*) from x_only) as rows_x,(select count(*) from x_only where transcript_topic='Pricing') as pricing_x, (select list(rn order by rn) from x_only where transcript_topic='Pricing') as pricing_rows,list(rn order by rn) filter(where \"SFA Compliance\"='1' and \"JFA Compliance\"='1') AS ones,list(rn order by rn) filter(where \"SFA Compliance\"='0' and \"JFA Compliance\"='0') AS zeros from y_only"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "307e851fbec4ab2f8aaa82a24c1932ffb04bbc6c7e0ed4fbc8bdc073765683db"
+  },
+  {
+    "seq": 14,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "file": "EX_01_structured.csv",
+      "sql": "WITH x AS (SELECT row_number() over () + 1 AS rn, callId,transcript_speakerId as sp, transcript_topic as topic,cast(transcript_sentences_start AS bigint) as t0,cast(transcript_sentences_end AS bigint) as t1 FROM data), y AS (SELECT *, case when rn between 4 and 9 and sp=(select sp from x where rn=7) then 'A' when rn between 15 and 17 and topic='Pricing' then 'B' when rn in (10,11) then 'C' end as grp FROM x)\nSELECT grp, list(rn order by rn) as row_list,callId,sp,min(t0) AS start_ms,max(t1) AS end_ms,max(t1)-min(t0) AS span_ms,sum(t1-t0) AS included_ms,max(t1)-min(t0)-sum(t1-t0) AS difference_ms, max(t0)-min(t1) AS last_start_less_first_end FROM y where grp is not null group by grp,callId,sp order by grp"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "33055114630d3a91d18ea96b361b7dd6fe080392ebada8d0176efebd500b6a0d"
+  },
+  {
+    "seq": 15,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "file": "EX_01_structured.csv",
+      "sql": "WITH x AS (SELECT row_number() over () + 1 AS rn, * FROM data)\nSELECT rn,callId,transcript_topic, transcript_sentences_text from x where regexp_matches(transcript_sentences_text, 'guarant|approv|interest|%|fee|dollar|bank|card|authoriz|promis|consent|record|certain|disclos|rate|inquir|charg|qualif|cost|oblig|refund|score|for sure|assure|always|never|company|meridian|pay for|anythin[g] up|up[ -]?front','i') order by rn"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "ed0a2c251d897fdbb7b7695a4225c30329a0feab7f39f57d74c33a65b5013f8d"
+  },
+  {
+    "seq": 16,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "file": "EX_02_structured.csv",
+      "sql": "WITH y AS (select row_number() over ()+1 as rn,* from data) select rn,\"Call ID\",\"SFA Compliance\",\"JFA Compliance\",\"SFA Rate After 0%\",\"SFA 0% Term\",\"SFA Bank Fee\" from y where \"SFA Compliance\" not in ('','1','0') or \"Call ID\" like '%REDACTED%' order by rn"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "0018ff1d86f817e93bb4711b8a53d3bf567aea315cc2cd387576ab3d58e2367c"
+  },
+  {
+    "seq": 17,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "file": "EX_01_structured.csv",
+      "sql": "WITH x AS (select row_number() over ()+1 as rn,* from data) SELECT _BATCH_LAST_RUN_, min(rn),max(rn),count(*) as n,count(distinct transcript_speakerId) sp FROM x where callId='[REDACTED-CARD]' group by 1 order by 4 desc,2"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "13158744b828b4e6b07f76af41db6ff5d599d3bdc4e67fb487ab53a1de293dca"
+  },
+  {
+    "seq": 18,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_01_structured.csv",
+      "offset": 122,
+      "limit": 10
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "8cfda2c004f13e09bf7d193aea1c7c22968dc1974d8b2961dd4792cfce545188"
+  },
+  {
+    "seq": 19,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_01_structured.csv",
+      "offset": 146,
+      "limit": 10
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "bedc53b361fccb50afebaf6a35da4d1c59d6e4acaabb02e02f5c0c0fdf356521"
+  },
+  {
+    "seq": 20,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_01_structured.csv",
+      "offset": 202,
+      "limit": 1
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "799f695bae79c81d30b8feb7994e8341a2354d6d97363240a0616791ad96a0a6"
+  },
+  {
+    "seq": 21,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_01_structured.csv",
+      "offset": 217,
+      "limit": 1
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "9f1e3d432ba17467c203830f7faf360104419f620c2b2ba329b6a7279afa7d9b"
+  },
+  {
+    "seq": 22,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_01_structured.csv",
+      "offset": 248,
+      "limit": 6
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "155e6717d6971bccf3dcc9864d66729ab2c8fcaffb9c96c4a09cde2537700f0d"
+  },
+  {
+    "seq": 23,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_01_structured.csv",
+      "offset": 302,
+      "limit": 1
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "80217f6384ee59563ce535725bbc3186b8f210f9186fab43c60ddadf379e5daa"
+  },
+  {
+    "seq": 24,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_01_structured.csv",
+      "offset": 323,
+      "limit": 1
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "ae86f6d680c1d7b6caa49b186aab580146f9b829f6c8cea5efd3edffd9cc894b"
+  },
+  {
+    "seq": 25,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_02_structured.csv",
+      "offset": 50,
+      "limit": 1
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "a14380bb225e3a483d9e5e94ac448531a89ff767a819f47849acf6a5be15747e"
+  },
+  {
+    "seq": 26,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_02_structured.csv",
+      "offset": 89,
+      "limit": 1
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "27103ed89e39d32c08ed6b620371fd091e71f5e2c61352d909baf5ae3b60bc67"
+  },
+  {
+    "seq": 27,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_02_structured.csv",
+      "offset": 259,
+      "limit": 1
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "1b98da05de68dc7754c9c6b625bf0d05efdd4a4a36e6ed0dd16c43667d4dc895"
+  },
+  {
+    "seq": 28,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "file": "EX_01_structured.csv",
+      "sql": "WITH x AS (SELECT callId as id, transcript_speakerId as speaker, _BATCH_LAST_RUN_ as run_time, transcript_sentences_text as utterance,transcript_sentences_start as t0, transcript_sentences_end as t1,\"Segment Talk Time (ms)\" AS ms FROM data), y AS (SELECT \"Call ID\" as id FROM \"EX_02_structured\"), sp AS (SELECT speaker,count(distinct id) AS n FROM x group by 1)\nSELECT count(distinct id) filter(where id<>'[REDACTED-CARD]') as keys,count(distinct speaker) as sp, count(distinct speaker) filter(where id='[REDACTED-CARD]') AS masked_speakers,count(distinct run_time) filter(where id='[REDACTED-CARD]') AS masked_runs,(select count(*) from sp where n>1) as across_key_speakers,(select count(distinct id) from y) AS y_keys,(select count(*) from y where not regexp_full_match(id,'[0-9]+')) as non_numeric_y, (select count(*) from x join y on x.id=y.id) as joined, (select count(*) from x join y on x.speaker=y.id) as speaker_match, count(distinct (id,speaker,t0,t1,utterance)) as segments, count(distinct utterance) as utterances, sum(cast(ms AS bigint)) as ms FROM x"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "65d97b93ab294eaa91a694e7f31951323683c2d76f2fe5b78d4f2b4f23e1876a"
+  },
+  {
+    "seq": 29,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "file": "EX_01_structured.csv",
+      "sql": "WITH a AS (SELECT row_number() over () + 1 AS rn, * FROM data), b AS (SELECT row_number() over () + 1 AS rn, * FROM \"EX_02_structured\")\nSELECT callId,count(*) as n,count(distinct \"Call ID\") as linked_keys, sum(cast(\"Segment Talk Time (ms)\" as bigint)) filter (where transcript_topic='Pricing') AS pricing_ms, count(nullif(userEmailAddress,'')) as email_count FROM a left join b on callId=\"Call ID\" and b.rn between 2 and 19 where a.rn between 2 and 18 group by 1 order by 1"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "26bf2e37ea345b52de6a065db4160bbe7c8cee6241f2c0aae0877ae61abca1da"
+  },
+  {
+    "seq": 30,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "file": "EX_01_structured.csv",
+      "sql": "WITH x AS (SELECT row_number() over () + 1 AS rn, transcript_speakerId AS speaker, transcript_topic AS topic,cast(transcript_sentences_start as bigint) as t0,cast(transcript_sentences_end as bigint) as t1 FROM data), y AS (SELECT rn,speaker, t0-lag(t1) over(partition by speaker order by rn) as ms FROM x where (rn between 4 and 9 and speaker=(select speaker from x where rn=7)) or rn between 10 and 11 or (rn between 15 and 17 and topic='Pricing')) SELECT speaker,list(ms order by rn),sum(ms) from y group by speaker"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "be1c6114f267b0121e70c05583867a16baa00a6109aad4f9b0fe6a3386fd3227"
+  },
+  {
+    "seq": 31,
+    "tool": "submit_final",
+    "arguments": {
+      "verdict": {
+        "task_id": "L-30-01",
+        "schema_version": "2.0.0",
+        "overall_status": "INSUFFICIENT_EVIDENCE",
+        "findings": {
+          "ex01_population_integrity_audit": {
+            "ex01_distinct_call_keys_excluding_redaction_marker": 37,
+            "ex01_untagged_segments_without_user_email": 199,
+            "ex01_pricing_share_of_tagged_segments_percent": 58.38509316770186,
+            "ex01_aggregate_end_less_start_seconds": 1065,
+            "ex01_calendar_days_between_earliest_and_latest_four_most_frequent_run_timestamps": 449
+          },
+          "ex01_ex02_visible_identifier_reconciliation": {
+            "ex01_rows2_18_distinct_call_keys_absent_from_ex02_rows2_19_column1": 3,
+            "ex02_rows2_19_column2_and_column17_unity_keys_absent_from_ex01_rows2_18_calls": 3,
+            "ex02_rows2_19_column2_and_column17_explicit_zero_keys_absent_from_ex01_rows2_18_calls": 4,
+            "ex01_rows2_18_pricing_seconds_without_ex02_rows2_19_column1_match": 18.36
+          },
+          "ex01_rows4_9_row7_speaker_first_start_to_last_end_less_own_segments_ms": 388040,
+          "ex01_rows15_17_pricing_first_start_to_last_end_less_segment_sum_ms": 123500,
+          "ex01_rows10_11_same_speaker_intersegment_gap_ms": 51790,
+          "ex01_ex02_representative_attribution_foundation": "LIMITED_SPEAKER_CONTINUITY",
+          "ex01_ex02_systemic_inference_scope": "SEGMENT_LEVEL_INQUIRY",
+          "ex01_ex02_supported_evidentiary_limitations": [
+            "NULL_SEMANTICS",
+            "TEMPORAL_PROVENANCE",
+            "IDENTIFIER_COLLISION",
+            "IDENTITY_MAPPING"
+          ]
+        },
+        "citations": [
+          {
+            "claim_key": "ex01_rows4_9_row7_speaker_first_start_to_last_end_less_own_segments_ms",
+            "file": "EX_01_structured.csv",
+            "locator": "row:4",
+            "quote": "4461710588078005298 | 8602201083123571186 |  | 122360 | 126470 | So it's a start up... new business. | 1 | 2022-07-21 08:07:42 | 4110 |  |  |  |  |  |  |  |  |  |  |"
+          },
+          {
+            "claim_key": "ex01_rows4_9_row7_speaker_first_start_to_last_end_less_own_segments_ms",
+            "file": "EX_01_structured.csv",
+            "locator": "row:5",
+            "quote": "4461710588078005298 | 8602201083123571186 |  | 203710 | 207250 | Got it now to give you. | 1 | 2022-07-21 08:07:42 | 3540 |  |  |  |  |  |  |  |  |  |  |"
+          },
+          {
+            "claim_key": "ex01_rows4_9_row7_speaker_first_start_to_last_end_less_own_segments_ms",
+            "file": "EX_01_structured.csv",
+            "locator": "row:6",
+            "quote": "4461710588078005298 | 4193077712688062106 | Pricing | 287210 | 287690 | Yeah. | 1 | 2022-07-21 08:07:42 | 480 |  |  |  |  |  |  |  |  |  |  |"
+          },
+          {
+            "claim_key": "ex01_rows4_9_row7_speaker_first_start_to_last_end_less_own_segments_ms",
+            "file": "EX_01_structured.csv",
+            "locator": "row:7",
+            "quote": "4461710588078005298 | 8602201083123571186 | Pricing | 361460 | 363740 | So, how much money do you need for your business? | 1 | 2022-07-21 08:07:42 | 2280 |  |  |  |  |  |  |  |  |  |  |"
+          },
+          {
+            "claim_key": "ex01_rows4_9_row7_speaker_first_start_to_last_end_less_own_segments_ms",
+            "file": "EX_01_structured.csv",
+            "locator": "row:8",
+            "quote": "4461710588078005298 | 8602201083123571186 | Pricing | 425310 | 425850 | I, right. | 1 | 2022-07-21 08:07:42 | 540 |  |  |  |  |  |  |  |  |  |  |"
+          },
+          {
+            "claim_key": "ex01_rows4_9_row7_speaker_first_start_to_last_end_less_own_segments_ms",
+            "file": "EX_01_structured.csv",
+            "locator": "row:9",
+            "quote": "4461710588078005298 | 8602201083123571186 |  | 520870 | 523930 | No, I want you to stay on the line Darnell, while get them for you. | 1 | 2022-07-21 08:07:42 | 3060 |  |  |  |  |  |  |  |  |  |  |"
+          },
+          {
+            "claim_key": "ex01_rows15_17_pricing_first_start_to_last_end_less_segment_sum_ms",
+            "file": "EX_01_structured.csv",
+            "locator": "row:15",
+            "quote": "9189462534774070016 | 8622048399491819159 | Pricing | 230860 | 232120 | How, what is the range? | 1 | 2022-07-21 08:07:42 | 1260 |  |  |  |  |  |  |  |  |  |  |"
+          },
+          {
+            "claim_key": "ex01_rows15_17_pricing_first_start_to_last_end_less_segment_sum_ms",
+            "file": "EX_01_structured.csv",
+            "locator": "row:16",
+            "quote": "9189462534774070016 | 8622048399491819159 | Pricing | 293880 | 294420 | Alright. | 1 | 2022-07-21 08:07:42 | 540 |  |  |  |  |  |  |  |  |  |  |"
+          },
+          {
+            "claim_key": "ex01_rows15_17_pricing_first_start_to_last_end_less_segment_sum_ms",
+            "file": "EX_01_structured.csv",
+            "locator": "row:17",
+            "quote": "9189462534774070016 | 8622048399491819159 | Pricing | 356160 | 368670 | I'm now, if you look at the last three, two, seven years there, have you had any negative marsan, your credit fall such as late payments, foreclosures, accounts | 1 | 2022-07-21 08:07:42 | 12510 |  |  |  |  |  |  |  |  |  |  |"
+          },
+          {
+            "claim_key": "ex01_rows10_11_same_speaker_intersegment_gap_ms",
+            "file": "EX_01_structured.csv",
+            "locator": "row:10",
+            "quote": "7087531288871889361 | 3902584083500786090 |  | 40800 | 42030 | About a business funding? | 1 | 2022-07-21 08:07:42 | 1230 |  |  |  |  |  |  |  |  |  |  |"
+          },
+          {
+            "claim_key": "ex01_rows10_11_same_speaker_intersegment_gap_ms",
+            "file": "EX_01_structured.csv",
+            "locator": "row:11",
+            "quote": "7087531288871889361 | 3902584083500786090 |  | 93820 | 97450 | So, preexisting, so, how long have you been in this business for? | 1 | 2022-07-21 08:07:42 | 3630 |  |  |  |  |  |  |  |  |  |  |"
+          },
+          {
+            "claim_key": "ex01_ex02_representative_attribution_foundation",
+            "file": "EX_01_structured.csv",
+            "locator": "row:1",
+            "quote": "callId | transcript_speakerId | transcript_topic | transcript_sentences_start | transcript_sentences_end | transcript_sentences_text | _BATCH_ID_ | _BATCH_LAST_RUN_ | Segment Talk Time (ms) | userId | userEmailAddress | Talk Ratio | Longest Monologue | Longest Customer Story | Interactivity | Patience | Question Rate | _BATCH_ID__1 | _BATCH_LAST_RUN__1 | Full Name"
+          },
+          {
+            "claim_key": "ex01_ex02_representative_attribution_foundation",
+            "file": "EX_01_structured.csv",
+            "locator": "row:7",
+            "quote": "4461710588078005298 | 8602201083123571186 | Pricing | 361460 | 363740 | So, how much money do you need for your business? | 1 | 2022-07-21 08:07:42 | 2280 |  |  |  |  |  |  |  |  |  |  |"
+          },
+          {
+            "claim_key": "ex01_ex02_representative_attribution_foundation",
+            "file": "EX_01_structured.csv",
+            "locator": "row:8",
+            "quote": "4461710588078005298 | 8602201083123571186 | Pricing | 425310 | 425850 | I, right. | 1 | 2022-07-21 08:07:42 | 540 |  |  |  |  |  |  |  |  |  |  |"
+          },
+          {
+            "claim_key": "ex01_ex02_representative_attribution_foundation",
+            "file": "EX_01_structured.csv",
+            "locator": "row:203",
+            "quote": "6044895852034428924 | 6595247792231812697 |  | 4150 | 6550 | This is Haddon calling from Meridian Capital Advisory. | 1 | 2022-07-21 08:07:42 | 2400 |  |  |  |  |  |  |  |  |  |  |"
+          },
+          {
+            "claim_key": "ex01_ex02_representative_attribution_foundation",
+            "file": "EX_02_structured.csv",
+            "locator": "row:1",
+            "quote": "Call ID | SFA Compliance | SFA Presentation | SFA Rate After 0% | SFA Multiple Banks | SFA Unsecured Credit Cards | SFA 0% Term | SFA Bcc v Scc | SFA [REDACTED] | SFA Meridian Capital Advisory | SFA Bank Fee | SFA Asking For the Sale | CS Credit Profile | CS Mini VC | CS VC Schedule | CS Hard Scheduling | JFA Compliance | JFA Monthly Revenue | JFA Monthly Profit | JFA Authorization"
+          },
+          {
+            "claim_key": "ex01_ex02_representative_attribution_foundation",
+            "file": "EX_02_structured.csv",
+            "locator": "row:2",
+            "quote": "2376235373274586955 | 1 |  |  | 0 |  |  |  |  |  |  |  |  |  |  |  | 1 | 0 | 0 | 0"
+          },
+          {
+            "claim_key": "ex01_population_integrity_audit",
+            "file": "EX_01_structured.csv",
+            "locator": "row:2",
+            "quote": "4461710588078005298 | 4193077712688062106 |  | 1050 | 1380 | Hello? | 1 | 2022-07-21 08:07:42 | 330 |  |  |  |  |  |  |  |  |  |  |"
+          },
+          {
+            "claim_key": "ex01_population_integrity_audit",
+            "file": "EX_01_structured.csv",
+            "locator": "row:218",
+            "quote": "[REDACTED-CARD] | 3058853827018056663 | Call Setup | 34660 | 37360 | So, can you tell me if the numbers is still the same? | 439 | 2021-11-09 05:30:07 | 2700 |  |  |  |  |  |  |  |  |  |  |"
+          },
+          {
+            "claim_key": "ex01_population_integrity_audit",
+            "file": "EX_01_structured.csv",
+            "locator": "row:254",
+            "quote": "[REDACTED-CARD] | 9161656070654343718 |  | 61660 | 70870 | Well, so here's the thing no matter how big or how small the wellness to be able too, get alone, that is all centered around having good credit. | 246 | 2021-04-28 06:30:09 | 9210 |  |  |  |  |  |  |  |  |  |  |"
+          },
+          {
+            "claim_key": "ex01_population_integrity_audit",
+            "file": "EX_01_structured.csv",
+            "locator": "row:303",
+            "quote": "[REDACTED-CARD] | 8764708621655430307 |  | 33410 | 34400 | It's just make yesterday. | 256 | 2021-05-09 06:30:02 | 990 |  |  |  |  |  |  |  |  |  |  |"
+          },
+          {
+            "claim_key": "ex01_ex02_visible_identifier_reconciliation",
+            "file": "EX_01_structured.csv",
+            "locator": "row:18",
+            "quote": "9189462534774070016 | 8622048399491819159 | Pricing | 450900 | 451650 | 3,000? | 1 | 2022-07-21 08:07:42 | 750 |  |  |  |  |  |  |  |  |  |  |"
+          },
+          {
+            "claim_key": "ex01_ex02_visible_identifier_reconciliation",
+            "file": "EX_02_structured.csv",
+            "locator": "row:2",
+            "quote": "2376235373274586955 | 1 |  |  | 0 |  |  |  |  |  |  |  |  |  |  |  | 1 | 0 | 0 | 0"
+          },
+          {
+            "claim_key": "ex01_ex02_visible_identifier_reconciliation",
+            "file": "EX_02_structured.csv",
+            "locator": "row:3",
+            "quote": "605494873700162511 | 0 |  |  | 0 |  |  |  |  |  |  |  |  |  |  |  | 0 | 0 | 0 | 0"
+          },
+          {
+            "claim_key": "ex01_ex02_visible_identifier_reconciliation",
+            "file": "EX_02_structured.csv",
+            "locator": "row:4",
+            "quote": "6893054583926192365 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |"
+          },
+          {
+            "claim_key": "ex01_ex02_visible_identifier_reconciliation",
+            "file": "EX_02_structured.csv",
+            "locator": "row:19",
+            "quote": "7304020523842770617 | 1 |  |  | 0 |  |  |  |  |  |  |  |  |  |  |  | 1 | 0 | 0 | 0"
+          },
+          {
+            "claim_key": "ex01_ex02_systemic_inference_scope",
+            "file": "EX_01_structured.csv",
+            "locator": "row:126",
+            "quote": "3062644357889327679 | 8284699866881059744 | Pricing | 1248290 | 1257720 | Your interest right will be zero percent a PR for the first 12 to 18 months and then a rate between nine to 22 percent. | 1 | 2022-07-21 08:07:42 | 9430 |  |  |  |  |  |  |  |  |  |  |"
+          },
+          {
+            "claim_key": "ex01_ex02_systemic_inference_scope",
+            "file": "EX_01_structured.csv",
+            "locator": "row:250",
+            "quote": "[REDACTED-CARD] | 453475901173759532 |  | 613860 | 620730 | And what's great news here is we did a, to a hard credit inquiries to, it will not hurt your credit score. | 356 | 2021-08-17 06:30:03 | 6870 |  |  |  |  |  |  |  |  |  |  |"
+          },
+          {
+            "claim_key": "ex01_ex02_systemic_inference_scope",
+            "file": "EX_02_structured.csv",
+            "locator": "row:51",
+            "quote": "1071620162150221830 | 3 | 1 | 0 | 0 | 2 | 0 |  | 0 | 0 | 0 | 0 |  |  |  |  | 3 |  |  |"
+          },
+          {
+            "claim_key": "ex01_ex02_systemic_inference_scope",
+            "file": "EX_02_structured.csv",
+            "locator": "row:90",
+            "quote": "8750496177520123665 | 2 | 0 | 0 | 0 | 2 | 0 |  | 0 | 0 | 0 | 0 |  |  |  |  | 2 |  |  |"
+          },
+          {
+            "claim_key": "ex01_ex02_supported_evidentiary_limitations",
+            "file": "EX_01_structured.csv",
+            "locator": "row:147",
+            "quote": "35544149692447 | 8290074761097866641 |  | 103200 | 110970 | So like I mentioned in what I'll do is I'll ask you a few quick questions, see if you do qualify and then if you do for which Funding program, sound good? | 27 | 2020-09-19 06:30:03 | 7770 |  |  |  |  |  |  |  |  |  |  |"
+          },
+          {
+            "claim_key": "ex01_ex02_supported_evidentiary_limitations",
+            "file": "EX_01_structured.csv",
+            "locator": "row:154",
+            "quote": "35544149692447 | 8290074761097866641 |  | 373850 | 382400 | So what I can do from here if you'd like is I can actually conference them in where a brief preliminary conversation to help speed up the process towards gettin | 28 | 2020-09-20 06:30:04 | 8550 |  |  |  |  |  |  |  |  |  |  |"
+          },
+          {
+            "claim_key": "ex01_ex02_supported_evidentiary_limitations",
+            "file": "EX_01_structured.csv",
+            "locator": "row:250",
+            "quote": "[REDACTED-CARD] | 453475901173759532 |  | 613860 | 620730 | And what's great news here is we did a, to a hard credit inquiries to, it will not hurt your credit score. | 356 | 2021-08-17 06:30:03 | 6870 |  |  |  |  |  |  |  |  |  |  |"
+          },
+          {
+            "claim_key": "ex01_ex02_supported_evidentiary_limitations",
+            "file": "EX_01_structured.csv",
+            "locator": "row:254",
+            "quote": "[REDACTED-CARD] | 9161656070654343718 |  | 61660 | 70870 | Well, so here's the thing no matter how big or how small the wellness to be able too, get alone, that is all centered around having good credit. | 246 | 2021-04-28 06:30:09 | 9210 |  |  |  |  |  |  |  |  |  |  |"
+          },
+          {
+            "claim_key": "ex01_ex02_supported_evidentiary_limitations",
+            "file": "EX_02_structured.csv",
+            "locator": "row:3",
+            "quote": "605494873700162511 | 0 |  |  | 0 |  |  |  |  |  |  |  |  |  |  |  | 0 | 0 | 0 | 0"
+          },
+          {
+            "claim_key": "ex01_ex02_supported_evidentiary_limitations",
+            "file": "EX_02_structured.csv",
+            "locator": "row:4",
+            "quote": "6893054583926192365 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |"
+          }
+        ]
+      },
+      "deliverable_markdown_chars": 4981,
+      "deliverable_markdown_sha256": "e4587b963d2cc6057e017097aa045f5da56a027b78e736a071db2220010f76f2"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "26686eaee70d5d84aab1d236eaa00d866b08168ed33db95da627782bfae9bc0d"
+  }
+]

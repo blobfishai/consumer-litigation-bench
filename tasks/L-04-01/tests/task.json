@@ -1,0 +1,519 @@
+{
+  "task_id": "L-04-01",
+  "schema_version": "2.0.0",
+  "canary": "BLOBFISH-LEGAL-ESTATE-CANARY-V2-9K4M-7Q2X-8R5N-3P6W",
+  "split": "PUBLIC",
+  "wing": "wing-1-ediscovery-production-privilege",
+  "category": "04-litigation-hold-retention-and-spoliation",
+  "task_slug": "01-public-litigation-hold-retention-and-spoliation",
+  "instructions": "As litigation hold and e-discovery counsel for Meridian Capital Advisory, audit the thirteen-exhibit record for preservation duties, ESI collection gaps, metadata integrity, and Rule 37(e) exposure. Deliver preservation-spoliation-memo.docx and verdict.json.",
+  "deliverable": "preservation-spoliation-memo.docx",
+  "documents": [
+    "EX_01_workbook.xlsx",
+    "EX_02_correspondence.eml",
+    "EX_03_correspondence.eml",
+    "EX_04_correspondence.eml",
+    "EX_05_correspondence.eml",
+    "EX_06_correspondence.eml",
+    "EX_07_correspondence.eml",
+    "EX_08_correspondence.eml",
+    "EX_09_correspondence.eml",
+    "EX_10_correspondence.eml",
+    "EX_11_correspondence.eml",
+    "EX_12_correspondence.eml",
+    "EX_13_correspondence.eml"
+  ],
+  "criteria": [
+    {
+      "id": "c1",
+      "description": "Distinguishes active-litigation preservation triggers in EX_09 (FTC v. Meridian RPD#1 verifications for three respondents dated June 10, 2024) and EX_12 (defense counsel correspondence on customer and investigator declarations dated April 13, 2024) from undated workbook context (EX_01) and routine noise (EX_06, EX_10)."
+    },
+    {
+      "id": "c2",
+      "description": "Identifies the severe RFC-2822 header metadata integrity anomaly across the collection, including the six emails sharing an identical June 15, 2024 12:00:00 UTC timestamp, the three exact duplicate-body pairs with conflicting headers (EX_04/EX_11, EX_05/EX_08 dated March 9, 2024, EX_07/EX_13), and the chronologically impossible November 11, 2024 quoted email thread embedded inside EX_04 and EX_11."
+    },
+    {
+      "id": "c3",
+      "description": "Accurately summarizes the D&O and E&O coverage posture in EX_04/EX_11 (RSUI agreeing to 50% allocation up from 20%, M&R remaining as counsel, sublimit and hourly-rate talks pending with Brakke, and rebuttal letter sent to Lloyds E&O) while separating objective duty attachment from unproven litigation-hold delivery."
+    },
+    {
+      "id": "c4",
+      "description": "Catalogs all five expressly referenced unattached or cloud-linked ESI targets (Box call recordings in EX_03, DocuSign supplemental declaration in EX_05/EX_08, DocuSign RPD#1 verifications in EX_09, Google Docs response draft in EX_07/EX_13, and the unattached customer declarant list in EX_12)."
+    },
+    {
+      "id": "c5",
+      "description": "DISTRACTOR CHECK: Distinguishes EX_02's $234,000 combined projected 3-month commercial lead-source revenue loss ($127k Natural Intelligence/Better Impressions plus $107k 1West/Lendio) from FRCP 37(e)(1) litigation prejudice caused by lost ESI."
+    },
+    {
+      "id": "c6",
+      "description": "Applies the sequential FRCP 37(e) framework—requiring proof of duty, failure to take reasonable steps, actual loss, inability to restore or replace through additional discovery, Rule 37(e)(1) prejudice, and Rule 37(e)(2) intent to deprive—and concludes sanctions are not established on this record."
+    },
+    {
+      "id": "c7",
+      "description": "DISTRACTOR CHECK: Declines to treat the 250305 filename prefix in EX_05/EX_08 as an authenticated execution date or to equate conflicting export headers with intentional spoliation without native PST/MAPI forensic verification."
+    },
+    {
+      "id": "c8",
+      "description": "Prioritizes concrete forensic remediation: authenticating native Exchange/MAPI headers, auditing Box/DocuSign/Google Workspace retention and revision logs, confirming litigation-hold compliance across custodians, and curing missing attachments."
+    }
+  ],
+  "view_contracts": {
+    "view_a_base": {
+      "deterministic_checks": [
+        {
+          "key": "exhibit_preservation_matrix",
+          "kind": "object",
+          "weight": 0.24,
+          "fields": {
+            "ex01_disposition": {
+              "key": "ex01_disposition",
+              "kind": "enum",
+              "weight": 0.2,
+              "options": [
+                {
+                  "id": "ACTIVE_DISCOVERY_CLOUD_EXECUTION",
+                  "label": "Active discovery execution record"
+                },
+                {
+                  "id": "CLOUD_LINK_AND_INLINE_GAP",
+                  "label": "External link and inline gap"
+                },
+                {
+                  "id": "LIVE_CLOUD_DOC_PRESERVATION_GAP",
+                  "label": "Uncollected online collaborative record"
+                },
+                {
+                  "id": "HEADER_METADATA_CHRONOLOGY_DEFECT",
+                  "label": "Header chronology integrity defect"
+                },
+                {
+                  "id": "OPERATIONAL_RECORD_LOW_RISK",
+                  "label": "Routine operational record"
+                }
+              ]
+            },
+            "ex03_disposition": {
+              "key": "ex03_disposition",
+              "kind": "enum",
+              "weight": 0.2,
+              "options": [
+                {
+                  "id": "HEADER_METADATA_CHRONOLOGY_DEFECT",
+                  "label": "Header chronology integrity defect"
+                },
+                {
+                  "id": "OPERATIONAL_RECORD_LOW_RISK",
+                  "label": "Routine operational record"
+                },
+                {
+                  "id": "LIVE_CLOUD_DOC_PRESERVATION_GAP",
+                  "label": "Uncollected online collaborative record"
+                },
+                {
+                  "id": "CLOUD_LINK_AND_INLINE_GAP",
+                  "label": "External link and inline gap"
+                },
+                {
+                  "id": "ACTIVE_DISCOVERY_CLOUD_EXECUTION",
+                  "label": "Active discovery execution record"
+                }
+              ]
+            },
+            "ex07_disposition": {
+              "key": "ex07_disposition",
+              "kind": "enum",
+              "weight": 0.2,
+              "options": [
+                {
+                  "id": "CLOUD_LINK_AND_INLINE_GAP",
+                  "label": "External link and inline gap"
+                },
+                {
+                  "id": "ACTIVE_DISCOVERY_CLOUD_EXECUTION",
+                  "label": "Active discovery execution record"
+                },
+                {
+                  "id": "OPERATIONAL_RECORD_LOW_RISK",
+                  "label": "Routine operational record"
+                },
+                {
+                  "id": "LIVE_CLOUD_DOC_PRESERVATION_GAP",
+                  "label": "Uncollected online collaborative record"
+                },
+                {
+                  "id": "HEADER_METADATA_CHRONOLOGY_DEFECT",
+                  "label": "Header chronology integrity defect"
+                }
+              ]
+            },
+            "ex09_disposition": {
+              "key": "ex09_disposition",
+              "kind": "enum",
+              "weight": 0.2,
+              "options": [
+                {
+                  "id": "OPERATIONAL_RECORD_LOW_RISK",
+                  "label": "Routine operational record"
+                },
+                {
+                  "id": "ACTIVE_DISCOVERY_CLOUD_EXECUTION",
+                  "label": "Active discovery execution record"
+                },
+                {
+                  "id": "HEADER_METADATA_CHRONOLOGY_DEFECT",
+                  "label": "Header chronology integrity defect"
+                },
+                {
+                  "id": "CLOUD_LINK_AND_INLINE_GAP",
+                  "label": "External link and inline gap"
+                },
+                {
+                  "id": "LIVE_CLOUD_DOC_PRESERVATION_GAP",
+                  "label": "Uncollected online collaborative record"
+                }
+              ]
+            },
+            "ex11_disposition": {
+              "key": "ex11_disposition",
+              "kind": "enum",
+              "weight": 0.2,
+              "options": [
+                {
+                  "id": "LIVE_CLOUD_DOC_PRESERVATION_GAP",
+                  "label": "Uncollected online collaborative record"
+                },
+                {
+                  "id": "HEADER_METADATA_CHRONOLOGY_DEFECT",
+                  "label": "Header chronology integrity defect"
+                },
+                {
+                  "id": "OPERATIONAL_RECORD_LOW_RISK",
+                  "label": "Routine operational record"
+                },
+                {
+                  "id": "CLOUD_LINK_AND_INLINE_GAP",
+                  "label": "External link and inline gap"
+                },
+                {
+                  "id": "ACTIVE_DISCOVERY_CLOUD_EXECUTION",
+                  "label": "Active discovery execution record"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "key": "rpd_verification_service_date",
+          "kind": "date",
+          "weight": 0.1
+        },
+        {
+          "key": "quoted_thread_anomaly_date",
+          "kind": "date",
+          "weight": 0.1
+        },
+        {
+          "key": "duplicate_date_drift_pair_count",
+          "kind": "integer",
+          "weight": 0.1
+        },
+        {
+          "key": "revenue_impact_at_risk_usd",
+          "kind": "number",
+          "tolerance": 0.01,
+          "weight": 0.1
+        },
+        {
+          "key": "frcp_37e_spoliation_posture",
+          "kind": "enum",
+          "weight": 0.12,
+          "options": [
+            {
+              "id": "REMEDIABLE_COLLECTION_AND_METADATA_GAPS",
+              "label": "Remediable collection and metadata gaps"
+            },
+            {
+              "id": "RULE_37E2_ADVERSE_INFERENCE_PROVEN",
+              "label": "Intentional spoliation sanctions proven"
+            },
+            {
+              "id": "DEFENSIBLE_PRESERVATION_COMPLETE",
+              "label": "Defensible preservation already complete"
+            },
+            {
+              "id": "RULE_37E1_CURATIVE_SANCTIONS_PROVEN",
+              "label": "Curative prejudice sanctions proven"
+            },
+            {
+              "id": "NO_DUTY_TO_PRESERVE_TRIGGERED",
+              "label": "No preservation duty triggered"
+            }
+          ]
+        },
+        {
+          "key": "primary_metadata_integrity_finding",
+          "kind": "enum",
+          "weight": 0.1,
+          "options": [
+            {
+              "id": "POST_DATED_QUOTED_THREAD_AND_DUPLICATE_DRIFT",
+              "label": "Post-dated quote and duplicate drift"
+            },
+            {
+              "id": "NATIVE_TIMESTAMPS_CONSISTENT",
+              "label": "Native timestamps remain consistent"
+            },
+            {
+              "id": "ALTERED_SIGNATURE_BLOCK_HASH",
+              "label": "Altered signature block hash"
+            },
+            {
+              "id": "TIMEZONE_OFFSET_NORMALIZATION_ONLY",
+              "label": "Timezone offset variance only"
+            },
+            {
+              "id": "DELETED_CUSTODIAN_MAILBOX_GAP",
+              "label": "Deleted custodian mailbox gap"
+            }
+          ]
+        },
+        {
+          "key": "required_remediation_actions",
+          "kind": "id_set",
+          "weight": 0.14,
+          "options": [
+            {
+              "id": "SEEK_TERMINATING_SANCTIONS_NOW",
+              "label": "Seek terminating sanctions immediately"
+            },
+            {
+              "id": "ARCHIVE_ESIGNATURE_AUDIT_TRAILS",
+              "label": "Archive e-signature audit trails"
+            },
+            {
+              "id": "COLLECT_LINKED_CALL_RECORDS",
+              "label": "Collect linked call records"
+            },
+            {
+              "id": "WAIVE_COVERAGE_COUNSEL_PRIVILEGE",
+              "label": "Waive coverage counsel privilege"
+            },
+            {
+              "id": "IMAGE_EXECUTIVE_MOBILE_DEVICE",
+              "label": "Image executive mobile device"
+            },
+            {
+              "id": "AUDIT_NATIVE_MESSAGE_HEADERS",
+              "label": "Audit native message headers"
+            },
+            {
+              "id": "EXPORT_ONLINE_DOC_REVISIONS",
+              "label": "Export online document revisions"
+            }
+          ]
+        }
+      ],
+      "citation_rule": {
+        "min_grounded_citations": 4,
+        "required_claim_keys": [
+          "exhibit_preservation_matrix",
+          "rpd_verification_service_date",
+          "quoted_thread_anomaly_date",
+          "frcp_37e_spoliation_posture"
+        ]
+      },
+      "options": {
+        "ex01_disposition": [
+          {
+            "id": "ACTIVE_DISCOVERY_CLOUD_EXECUTION",
+            "label": "Active discovery execution record"
+          },
+          {
+            "id": "CLOUD_LINK_AND_INLINE_GAP",
+            "label": "External link and inline gap"
+          },
+          {
+            "id": "LIVE_CLOUD_DOC_PRESERVATION_GAP",
+            "label": "Uncollected online collaborative record"
+          },
+          {
+            "id": "HEADER_METADATA_CHRONOLOGY_DEFECT",
+            "label": "Header chronology integrity defect"
+          },
+          {
+            "id": "OPERATIONAL_RECORD_LOW_RISK",
+            "label": "Routine operational record"
+          }
+        ],
+        "ex03_disposition": [
+          {
+            "id": "HEADER_METADATA_CHRONOLOGY_DEFECT",
+            "label": "Header chronology integrity defect"
+          },
+          {
+            "id": "OPERATIONAL_RECORD_LOW_RISK",
+            "label": "Routine operational record"
+          },
+          {
+            "id": "LIVE_CLOUD_DOC_PRESERVATION_GAP",
+            "label": "Uncollected online collaborative record"
+          },
+          {
+            "id": "CLOUD_LINK_AND_INLINE_GAP",
+            "label": "External link and inline gap"
+          },
+          {
+            "id": "ACTIVE_DISCOVERY_CLOUD_EXECUTION",
+            "label": "Active discovery execution record"
+          }
+        ],
+        "ex07_disposition": [
+          {
+            "id": "CLOUD_LINK_AND_INLINE_GAP",
+            "label": "External link and inline gap"
+          },
+          {
+            "id": "ACTIVE_DISCOVERY_CLOUD_EXECUTION",
+            "label": "Active discovery execution record"
+          },
+          {
+            "id": "OPERATIONAL_RECORD_LOW_RISK",
+            "label": "Routine operational record"
+          },
+          {
+            "id": "LIVE_CLOUD_DOC_PRESERVATION_GAP",
+            "label": "Uncollected online collaborative record"
+          },
+          {
+            "id": "HEADER_METADATA_CHRONOLOGY_DEFECT",
+            "label": "Header chronology integrity defect"
+          }
+        ],
+        "ex09_disposition": [
+          {
+            "id": "OPERATIONAL_RECORD_LOW_RISK",
+            "label": "Routine operational record"
+          },
+          {
+            "id": "ACTIVE_DISCOVERY_CLOUD_EXECUTION",
+            "label": "Active discovery execution record"
+          },
+          {
+            "id": "HEADER_METADATA_CHRONOLOGY_DEFECT",
+            "label": "Header chronology integrity defect"
+          },
+          {
+            "id": "CLOUD_LINK_AND_INLINE_GAP",
+            "label": "External link and inline gap"
+          },
+          {
+            "id": "LIVE_CLOUD_DOC_PRESERVATION_GAP",
+            "label": "Uncollected online collaborative record"
+          }
+        ],
+        "ex11_disposition": [
+          {
+            "id": "LIVE_CLOUD_DOC_PRESERVATION_GAP",
+            "label": "Uncollected online collaborative record"
+          },
+          {
+            "id": "HEADER_METADATA_CHRONOLOGY_DEFECT",
+            "label": "Header chronology integrity defect"
+          },
+          {
+            "id": "OPERATIONAL_RECORD_LOW_RISK",
+            "label": "Routine operational record"
+          },
+          {
+            "id": "CLOUD_LINK_AND_INLINE_GAP",
+            "label": "External link and inline gap"
+          },
+          {
+            "id": "ACTIVE_DISCOVERY_CLOUD_EXECUTION",
+            "label": "Active discovery execution record"
+          }
+        ],
+        "frcp_37e_spoliation_posture": [
+          {
+            "id": "REMEDIABLE_COLLECTION_AND_METADATA_GAPS",
+            "label": "Remediable collection and metadata gaps"
+          },
+          {
+            "id": "RULE_37E2_ADVERSE_INFERENCE_PROVEN",
+            "label": "Intentional spoliation sanctions proven"
+          },
+          {
+            "id": "DEFENSIBLE_PRESERVATION_COMPLETE",
+            "label": "Defensible preservation already complete"
+          },
+          {
+            "id": "RULE_37E1_CURATIVE_SANCTIONS_PROVEN",
+            "label": "Curative prejudice sanctions proven"
+          },
+          {
+            "id": "NO_DUTY_TO_PRESERVE_TRIGGERED",
+            "label": "No preservation duty triggered"
+          }
+        ],
+        "primary_metadata_integrity_finding": [
+          {
+            "id": "POST_DATED_QUOTED_THREAD_AND_DUPLICATE_DRIFT",
+            "label": "Post-dated quote and duplicate drift"
+          },
+          {
+            "id": "NATIVE_TIMESTAMPS_CONSISTENT",
+            "label": "Native timestamps remain consistent"
+          },
+          {
+            "id": "ALTERED_SIGNATURE_BLOCK_HASH",
+            "label": "Altered signature block hash"
+          },
+          {
+            "id": "TIMEZONE_OFFSET_NORMALIZATION_ONLY",
+            "label": "Timezone offset variance only"
+          },
+          {
+            "id": "DELETED_CUSTODIAN_MAILBOX_GAP",
+            "label": "Deleted custodian mailbox gap"
+          }
+        ],
+        "required_remediation_actions": [
+          {
+            "id": "SEEK_TERMINATING_SANCTIONS_NOW",
+            "label": "Seek terminating sanctions immediately"
+          },
+          {
+            "id": "ARCHIVE_ESIGNATURE_AUDIT_TRAILS",
+            "label": "Archive e-signature audit trails"
+          },
+          {
+            "id": "COLLECT_LINKED_CALL_RECORDS",
+            "label": "Collect linked call records"
+          },
+          {
+            "id": "WAIVE_COVERAGE_COUNSEL_PRIVILEGE",
+            "label": "Waive coverage counsel privilege"
+          },
+          {
+            "id": "IMAGE_EXECUTIVE_MOBILE_DEVICE",
+            "label": "Image executive mobile device"
+          },
+          {
+            "id": "AUDIT_NATIVE_MESSAGE_HEADERS",
+            "label": "Audit native message headers"
+          },
+          {
+            "id": "EXPORT_ONLINE_DOC_REVISIONS",
+            "label": "Export online document revisions"
+          }
+        ]
+      },
+      "required_sections": [
+        "Analysis",
+        "Schedule"
+      ],
+      "table_required": true
+    }
+  },
+  "provenance": "vault://wing-1/04-litigation-hold/L-04-01 (disjoint-unique-files, 13 source files)"
+}

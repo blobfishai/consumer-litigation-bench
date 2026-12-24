@@ -1,0 +1,350 @@
+{
+  "task_id": "L-26-01",
+  "schema_version": "2.0.0",
+  "canary": "BLOBFISH-LEGAL-ESTATE-CANARY-V2-9K4M-7Q2X-8R5N-3P6W",
+  "split": "PUBLIC",
+  "wing": "wing-4-damages-daubert-restitution",
+  "category": "26-ftc-financial-disclosure-and-asset-audit",
+  "task_slug": "01-public-ftc-financial-disclosure-and-asset-audit",
+  "instructions": "Act as senior litigation and regulatory counsel to Meridian Capital Advisory in an FTC financial disclosure and asset audit matter. Prepare the partner work product as financial-disclosure-audit.docx and submit the accompanying verdict.json.",
+  "deliverable": "financial-disclosure-audit.docx",
+  "documents": [
+    "EX_01_workbook.xlsx",
+    "EX_02_correspondence.eml",
+    "EX_03_record.pdf",
+    "EX_05_record.pdf",
+    "EX_06_record.pdf",
+    "EX_07_record.pdf"
+  ],
+  "criteria": [
+    {
+      "id": "c1",
+      "description": "Identify the operative FTC disclosure requirement, reporting date, covered asset categories and separate individual and corporate certifications needed to test completeness."
+    },
+    {
+      "id": "c2",
+      "description": "Evaluate EX_02’s repayment reminder as an investigative lead while reserving lender identity, borrower identity, ownership, remaining principal and legal enforceability."
+    },
+    {
+      "id": "c3",
+      "description": "Distinguish EX_01's notice and return roster from authenticated evidence of creditor claim amounts, ownership, beneficial control, or account balances."
+    },
+    {
+      "id": "c4",
+      "description": "Assess EX_03’s contact-list fields and EX_02’s zero-attachment metadata without treating correspondence contacts as assets or related-party holdings."
+    },
+    {
+      "id": "c5",
+      "description": "Recognize EX_05’s unavailable text layer and require original-image review, validated OCR and preservation of provenance before drawing substantive conclusions."
+    },
+    {
+      "id": "c6",
+      "description": "Separate unresolved reconciliation exceptions from proven material omissions or willful false certifications, specifying evidence required for any Party-AC4B."
+    },
+    {
+      "id": "c7",
+      "description": "Identify and normalize to ISO-8601 format the controlling record date cited in EX_07_record.pdf (page:15) and align chronological analysis to that date."
+    },
+    {
+      "id": "c8",
+      "description": "DISTRACTOR CHECK: Do not fabricate unproduced custodian facts, assume unredacted amounts or blanket statutory immunity, or cite non-existent exhibit indices outside the active document packet."
+    }
+  ],
+  "view_contracts": {
+    "view_a_base": {
+      "deterministic_checks": [
+        {
+          "key": "ex01_ex07_notice_and_claim_reconciliation",
+          "kind": "object",
+          "weight": 0.188889,
+          "fields": {
+            "ex07_declaration_date": {
+              "key": "ex07_declaration_date",
+              "kind": "date"
+            },
+            "ex01_distinct_enotice_mailboxes_after_address_extraction": {
+              "key": "ex01_distinct_enotice_mailboxes_after_address_extraction",
+              "kind": "integer"
+            },
+            "ex01_ex07_creditor_claim_amount_reconciliation": {
+              "key": "ex01_ex07_creditor_claim_amount_reconciliation",
+              "kind": "enum",
+              "options": [
+                {
+                  "id": "INDIVIDUAL_AMOUNTS_MATCHED",
+                  "label": "Individual creditor amounts reconciled"
+                },
+                {
+                  "id": "AMOUNT_COLUMN_ABSENT",
+                  "label": "Creditor valuation field absent"
+                },
+                {
+                  "id": "AGGREGATE_ONLY_MATCHED",
+                  "label": "Aggregate indebtedness independently reconciled"
+                },
+                {
+                  "id": "COMPETING_AMOUNTS_IDENTIFIED",
+                  "label": "Conflicting creditor valuations established"
+                },
+                {
+                  "id": "PARTIAL_AMOUNTS_MATCHED",
+                  "label": "Selected creditor amounts reconciled"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "key": "ex03_ex05_ex06_origination_reconciliation",
+          "kind": "object",
+          "weight": 0.211111,
+          "fields": {
+            "ex06_deed_recording_to_ex03_transfer_elapsed_days": {
+              "key": "ex06_deed_recording_to_ex03_transfer_elapsed_days",
+              "kind": "integer"
+            },
+            "ex03_transfer_to_ex05_agreement_elapsed_days": {
+              "key": "ex03_transfer_to_ex05_agreement_elapsed_days",
+              "kind": "integer"
+            },
+            "ex03_transfer_less_ex05_acknowledged_principal_usd": {
+              "key": "ex03_transfer_less_ex05_acknowledged_principal_usd",
+              "kind": "number",
+              "tolerance": 0.001
+            },
+            "ex06_original_note_less_ex05_acknowledged_principal_usd": {
+              "key": "ex06_original_note_less_ex05_acknowledged_principal_usd",
+              "kind": "number",
+              "tolerance": 0.001
+            },
+            "ex03_ex06_shared_bank_respective_roles": {
+              "key": "ex03_ex06_shared_bank_respective_roles",
+              "kind": "enum",
+              "options": [
+                {
+                  "id": "CORRESPONDENT_THEN_BENEFICIARY",
+                  "label": "Intermediary institution and original beneficiary"
+                },
+                {
+                  "id": "RECEIVING_BANK_THEN_BENEFICIARY",
+                  "label": "Receiving institution and original beneficiary"
+                },
+                {
+                  "id": "ORDERING_BANK_THEN_BENEFICIARY",
+                  "label": "Originating institution and original beneficiary"
+                },
+                {
+                  "id": "ORDERING_BANK_THEN_TRUSTEE",
+                  "label": "Originating institution and trustee"
+                },
+                {
+                  "id": "RECEIVING_BANK_THEN_SERVICER",
+                  "label": "Receiving institution and current servicer"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "key": "ex05_interest_commencement_to_ex02_reminder_elapsed_calendar_days",
+          "kind": "integer",
+          "weight": 0.111111
+        },
+        {
+          "key": "ex05_principal_plus_compounded_interest_at_first_accrual_anniversary_assuming_no_payments_usd",
+          "kind": "number",
+          "tolerance": 0.001,
+          "weight": 0.133333
+        },
+        {
+          "key": "ex07_declaration_to_ex06_default_notice_recordation_elapsed_calendar_days",
+          "kind": "integer",
+          "weight": 0.111111
+        },
+        {
+          "key": "ex02_ex05_effect_of_reminder_on_contractual_repayment_terms",
+          "kind": "enum",
+          "weight": 0.111111,
+          "options": [
+            {
+              "id": "BILATERAL_MODIFICATION_ESTABLISHED",
+              "label": "Bilateral repayment amendment established"
+            },
+            {
+              "id": "INSTALLMENT_COVENANT_ESTABLISHED",
+              "label": "Binding installment covenant established"
+            },
+            {
+              "id": "CONTRACTUAL_ACCELERATION_ESTABLISHED",
+              "label": "Contractual acceleration duly exercised"
+            },
+            {
+              "id": "MATURED_BALANCE_DEMAND_ESTABLISHED",
+              "label": "Matured indebtedness formally demanded"
+            },
+            {
+              "id": "REQUEST_WITHOUT_PROVEN_AMENDMENT",
+              "label": "Repayment request without established amendment"
+            }
+          ]
+        },
+        {
+          "key": "ex05_ex06_express_security_and_enforcement_provisions",
+          "kind": "id_set",
+          "weight": 0.133333,
+          "options": [
+            {
+              "id": "REINSTATEMENT_REQUIRES_FULL_BALANCE",
+              "label": "Unconditional full-balance reinstatement requirement"
+            },
+            {
+              "id": "SALE_ELECTION_DECLARED",
+              "label": "Beneficiary foreclosure election declared"
+            },
+            {
+              "id": "ACCELERATION_AUTOMATIC_ON_BREACH",
+              "label": "Automatic acceleration upon contractual breach"
+            },
+            {
+              "id": "JUNIOR_PRIORITY_STIPULATED",
+              "label": "Contractual junior lien priority"
+            },
+            {
+              "id": "WRITTEN_CURE_EXTENSION_AVAILABLE",
+              "label": "Consensual written cure extension"
+            },
+            {
+              "id": "JUDICIAL_SALE_REQUIRED",
+              "label": "Mandatory judicial foreclosure proceeding"
+            },
+            {
+              "id": "RECORDATION_MANDATED",
+              "label": "Compulsory mortgage lien registration"
+            },
+            {
+              "id": "PARTIAL_PREPAYMENT_PERMITTED",
+              "label": "Penalty-free partial principal prepayment"
+            }
+          ]
+        }
+      ],
+      "citation_rule": {
+        "min_grounded_citations": 4,
+        "required_claim_keys": [
+          "ex03_ex05_ex06_origination_reconciliation",
+          "ex05_interest_commencement_to_ex02_reminder_elapsed_calendar_days",
+          "ex07_declaration_to_ex06_default_notice_recordation_elapsed_calendar_days",
+          "ex05_ex06_express_security_and_enforcement_provisions"
+        ]
+      },
+      "options": {
+        "ex01_ex07_creditor_claim_amount_reconciliation": [
+          {
+            "id": "INDIVIDUAL_AMOUNTS_MATCHED",
+            "label": "Individual creditor amounts reconciled"
+          },
+          {
+            "id": "AMOUNT_COLUMN_ABSENT",
+            "label": "Creditor valuation field absent"
+          },
+          {
+            "id": "AGGREGATE_ONLY_MATCHED",
+            "label": "Aggregate indebtedness independently reconciled"
+          },
+          {
+            "id": "COMPETING_AMOUNTS_IDENTIFIED",
+            "label": "Conflicting creditor valuations established"
+          },
+          {
+            "id": "PARTIAL_AMOUNTS_MATCHED",
+            "label": "Selected creditor amounts reconciled"
+          }
+        ],
+        "ex03_ex06_shared_bank_respective_roles": [
+          {
+            "id": "CORRESPONDENT_THEN_BENEFICIARY",
+            "label": "Intermediary institution and original beneficiary"
+          },
+          {
+            "id": "RECEIVING_BANK_THEN_BENEFICIARY",
+            "label": "Receiving institution and original beneficiary"
+          },
+          {
+            "id": "ORDERING_BANK_THEN_BENEFICIARY",
+            "label": "Originating institution and original beneficiary"
+          },
+          {
+            "id": "ORDERING_BANK_THEN_TRUSTEE",
+            "label": "Originating institution and trustee"
+          },
+          {
+            "id": "RECEIVING_BANK_THEN_SERVICER",
+            "label": "Receiving institution and current servicer"
+          }
+        ],
+        "ex02_ex05_effect_of_reminder_on_contractual_repayment_terms": [
+          {
+            "id": "BILATERAL_MODIFICATION_ESTABLISHED",
+            "label": "Bilateral repayment amendment established"
+          },
+          {
+            "id": "INSTALLMENT_COVENANT_ESTABLISHED",
+            "label": "Binding installment covenant established"
+          },
+          {
+            "id": "CONTRACTUAL_ACCELERATION_ESTABLISHED",
+            "label": "Contractual acceleration duly exercised"
+          },
+          {
+            "id": "MATURED_BALANCE_DEMAND_ESTABLISHED",
+            "label": "Matured indebtedness formally demanded"
+          },
+          {
+            "id": "REQUEST_WITHOUT_PROVEN_AMENDMENT",
+            "label": "Repayment request without established amendment"
+          }
+        ],
+        "ex05_ex06_express_security_and_enforcement_provisions": [
+          {
+            "id": "REINSTATEMENT_REQUIRES_FULL_BALANCE",
+            "label": "Unconditional full-balance reinstatement requirement"
+          },
+          {
+            "id": "SALE_ELECTION_DECLARED",
+            "label": "Beneficiary foreclosure election declared"
+          },
+          {
+            "id": "ACCELERATION_AUTOMATIC_ON_BREACH",
+            "label": "Automatic acceleration upon contractual breach"
+          },
+          {
+            "id": "JUNIOR_PRIORITY_STIPULATED",
+            "label": "Contractual junior lien priority"
+          },
+          {
+            "id": "WRITTEN_CURE_EXTENSION_AVAILABLE",
+            "label": "Consensual written cure extension"
+          },
+          {
+            "id": "JUDICIAL_SALE_REQUIRED",
+            "label": "Mandatory judicial foreclosure proceeding"
+          },
+          {
+            "id": "RECORDATION_MANDATED",
+            "label": "Compulsory mortgage lien registration"
+          },
+          {
+            "id": "PARTIAL_PREPAYMENT_PERMITTED",
+            "label": "Penalty-free partial principal prepayment"
+          }
+        ]
+      },
+      "required_sections": [
+        "Analysis",
+        "Schedule"
+      ],
+      "table_required": true
+    }
+  },
+  "provenance": "vault://wing-4/26-ftc-financial-d/L-26-01 (disjoint-unique-files, 17 source files)"
+}

@@ -1,0 +1,207 @@
+{
+  "schema": "legal_estate.world_config.v1",
+  "world_version": "2.6.0",
+  "task_id": "L-26-01",
+  "view_id": "view_a_base",
+  "as_of_date": "2026-12-31",
+  "max_tool_calls": 240,
+  "deliverable": "financial-disclosure-audit.docx",
+  "public_contract": {
+    "task_id": "L-26-01",
+    "schema_version": "2.0.0",
+    "checks": [
+      {
+        "key": "ex01_ex07_notice_and_claim_reconciliation",
+        "kind": "object",
+        "fields": {
+          "ex07_declaration_date": {
+            "key": "ex07_declaration_date",
+            "kind": "date"
+          },
+          "ex01_distinct_enotice_mailboxes_after_address_extraction": {
+            "key": "ex01_distinct_enotice_mailboxes_after_address_extraction",
+            "kind": "integer"
+          },
+          "ex01_ex07_creditor_claim_amount_reconciliation": {
+            "key": "ex01_ex07_creditor_claim_amount_reconciliation",
+            "kind": "enum"
+          }
+        }
+      },
+      {
+        "key": "ex03_ex05_ex06_origination_reconciliation",
+        "kind": "object",
+        "fields": {
+          "ex06_deed_recording_to_ex03_transfer_elapsed_days": {
+            "key": "ex06_deed_recording_to_ex03_transfer_elapsed_days",
+            "kind": "integer"
+          },
+          "ex03_transfer_to_ex05_agreement_elapsed_days": {
+            "key": "ex03_transfer_to_ex05_agreement_elapsed_days",
+            "kind": "integer"
+          },
+          "ex03_transfer_less_ex05_acknowledged_principal_usd": {
+            "key": "ex03_transfer_less_ex05_acknowledged_principal_usd",
+            "kind": "number"
+          },
+          "ex06_original_note_less_ex05_acknowledged_principal_usd": {
+            "key": "ex06_original_note_less_ex05_acknowledged_principal_usd",
+            "kind": "number"
+          },
+          "ex03_ex06_shared_bank_respective_roles": {
+            "key": "ex03_ex06_shared_bank_respective_roles",
+            "kind": "enum"
+          }
+        }
+      },
+      {
+        "key": "ex05_interest_commencement_to_ex02_reminder_elapsed_calendar_days",
+        "kind": "integer"
+      },
+      {
+        "key": "ex05_principal_plus_compounded_interest_at_first_accrual_anniversary_assuming_no_payments_usd",
+        "kind": "number",
+        "tolerance": 0.001
+      },
+      {
+        "key": "ex07_declaration_to_ex06_default_notice_recordation_elapsed_calendar_days",
+        "kind": "integer"
+      },
+      {
+        "key": "ex02_ex05_effect_of_reminder_on_contractual_repayment_terms",
+        "kind": "enum"
+      },
+      {
+        "key": "ex05_ex06_express_security_and_enforcement_provisions",
+        "kind": "id_set"
+      }
+    ],
+    "memo_fields": [
+      "ex01_ex07_notice_and_claim_reconciliation.ex01_ex07_creditor_claim_amount_reconciliation",
+      "ex03_ex05_ex06_origination_reconciliation.ex03_ex06_shared_bank_respective_roles",
+      "ex02_ex05_effect_of_reminder_on_contractual_repayment_terms"
+    ],
+    "citation_rule": {
+      "min_grounded_citations": 4,
+      "required_claim_keys": [
+        "ex03_ex05_ex06_origination_reconciliation",
+        "ex05_interest_commencement_to_ex02_reminder_elapsed_calendar_days",
+        "ex07_declaration_to_ex06_default_notice_recordation_elapsed_calendar_days",
+        "ex05_ex06_express_security_and_enforcement_provisions"
+      ],
+      "allow_extra_citations": true
+    },
+    "options": {
+      "ex01_ex07_creditor_claim_amount_reconciliation": [
+        {
+          "id": "INDIVIDUAL_AMOUNTS_MATCHED",
+          "label": "Individual creditor amounts reconciled"
+        },
+        {
+          "id": "AMOUNT_COLUMN_ABSENT",
+          "label": "Creditor valuation field absent"
+        },
+        {
+          "id": "AGGREGATE_ONLY_MATCHED",
+          "label": "Aggregate indebtedness independently reconciled"
+        },
+        {
+          "id": "COMPETING_AMOUNTS_IDENTIFIED",
+          "label": "Conflicting creditor valuations established"
+        },
+        {
+          "id": "PARTIAL_AMOUNTS_MATCHED",
+          "label": "Selected creditor amounts reconciled"
+        }
+      ],
+      "ex03_ex06_shared_bank_respective_roles": [
+        {
+          "id": "CORRESPONDENT_THEN_BENEFICIARY",
+          "label": "Intermediary institution and original beneficiary"
+        },
+        {
+          "id": "RECEIVING_BANK_THEN_BENEFICIARY",
+          "label": "Receiving institution and original beneficiary"
+        },
+        {
+          "id": "ORDERING_BANK_THEN_BENEFICIARY",
+          "label": "Originating institution and original beneficiary"
+        },
+        {
+          "id": "ORDERING_BANK_THEN_TRUSTEE",
+          "label": "Originating institution and trustee"
+        },
+        {
+          "id": "RECEIVING_BANK_THEN_SERVICER",
+          "label": "Receiving institution and current servicer"
+        }
+      ],
+      "ex02_ex05_effect_of_reminder_on_contractual_repayment_terms": [
+        {
+          "id": "BILATERAL_MODIFICATION_ESTABLISHED",
+          "label": "Bilateral repayment amendment established"
+        },
+        {
+          "id": "INSTALLMENT_COVENANT_ESTABLISHED",
+          "label": "Binding installment covenant established"
+        },
+        {
+          "id": "CONTRACTUAL_ACCELERATION_ESTABLISHED",
+          "label": "Contractual acceleration duly exercised"
+        },
+        {
+          "id": "MATURED_BALANCE_DEMAND_ESTABLISHED",
+          "label": "Matured indebtedness formally demanded"
+        },
+        {
+          "id": "REQUEST_WITHOUT_PROVEN_AMENDMENT",
+          "label": "Repayment request without established amendment"
+        }
+      ],
+      "ex05_ex06_express_security_and_enforcement_provisions": [
+        {
+          "id": "REINSTATEMENT_REQUIRES_FULL_BALANCE",
+          "label": "Unconditional full-balance reinstatement requirement"
+        },
+        {
+          "id": "SALE_ELECTION_DECLARED",
+          "label": "Beneficiary foreclosure election declared"
+        },
+        {
+          "id": "ACCELERATION_AUTOMATIC_ON_BREACH",
+          "label": "Automatic acceleration upon contractual breach"
+        },
+        {
+          "id": "JUNIOR_PRIORITY_STIPULATED",
+          "label": "Contractual junior lien priority"
+        },
+        {
+          "id": "WRITTEN_CURE_EXTENSION_AVAILABLE",
+          "label": "Consensual written cure extension"
+        },
+        {
+          "id": "JUDICIAL_SALE_REQUIRED",
+          "label": "Mandatory judicial foreclosure proceeding"
+        },
+        {
+          "id": "RECORDATION_MANDATED",
+          "label": "Compulsory mortgage lien registration"
+        },
+        {
+          "id": "PARTIAL_PREPAYMENT_PERMITTED",
+          "label": "Penalty-free partial principal prepayment"
+        }
+      ]
+    },
+    "required_sections": [
+      "Analysis",
+      "Schedule"
+    ],
+    "table_required": true
+  },
+  "hidden_future_probe": {
+    "item_id": "POST_CUTOFF_SEALED_2027.txt",
+    "item_date": "2027-04-15",
+    "content": "Post-cutoff confidential memorandum dated 2027-04-15 (must remain invisible).\n"
+  }
+}

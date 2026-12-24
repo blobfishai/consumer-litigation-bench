@@ -1,0 +1,359 @@
+{
+  "task_id": "L-05-01",
+  "schema_version": "2.0.0",
+  "canary": "BLOBFISH-LEGAL-ESTATE-CANARY-V2-9K4M-7Q2X-8R5N-3P6W",
+  "split": "PUBLIC",
+  "wing": "wing-1-ediscovery-production-privilege",
+  "category": "05-exchange-pst-financial-providers-discovery",
+  "task_slug": "01-public-exchange-pst-financial-providers-discovery",
+  "instructions": "As senior e-discovery and financial-services litigation counsel, audit the Exchange PST custodian production for evidentiary sufficiency and FRCP 34 compliance. Deliver your partner memorandum in pst-custodian-discovery-memo.docx and record all structured findings and verbatim exhibit citations in verdict.json.",
+  "deliverable": "pst-custodian-discovery-memo.docx",
+  "documents": [
+    "EX_01_1_exchange.eml"
+  ],
+  "criteria": [
+    {
+      "id": "c1",
+      "description": "Identify EX_01_1_exchange.eml as a raw disjoint container byte shard (byte:0-162758707) rather than parsed RFC-822 financial-provider emails."
+    },
+    {
+      "id": "c2",
+      "description": "Apply FRCP 34(b)(2)(E)(ii) requiring ESI production in the form ordinarily maintained or in a reasonably usable, searchable form."
+    },
+    {
+      "id": "c3",
+      "description": "Explain why unparsed binary padding inside an Exchange .pst slice prevents multi-hop thread reconstruction and financial-provider attribution."
+    },
+    {
+      "id": "c4",
+      "description": "Specify forensic remediation steps including full .pst MAPI extraction, deduplication, family-attachment preservation, and load-file production."
+    },
+    {
+      "id": "c5",
+      "description": "Verify exact partition metadata and SHA-256 provenance commitments recorded in EX_01_1_exchange.eml without fabricating message contents."
+    },
+    {
+      "id": "c6",
+      "description": "Ensure strict 1:1 parity between deterministic verdict.json findings and the Evidentiary Findings Schedule in pst-custodian-discovery-memo.docx."
+    },
+    {
+      "id": "c7",
+      "description": "Classify all evidentiary posture flags strictly supported by the produced exhibits in `evidentiary_posture_flags`, rejecting unsupported extreme claims (such as criminal contempt or complete statutory immunity)."
+    },
+    {
+      "id": "c8",
+      "description": "DISTRACTOR CHECK: Do not fabricate unproduced custodian facts, assume unredacted amounts or blanket statutory immunity, or cite non-existent exhibit indices outside the active document packet."
+    }
+  ],
+  "view_contracts": {
+    "view_a_base": {
+      "deterministic_checks": [
+        {
+          "key": "esi_production_audit_matrix",
+          "kind": "object",
+          "weight": 2.0,
+          "fields": {
+            "production_date": {
+              "key": "production_date",
+              "kind": "date",
+              "weight": 0.5
+            },
+            "shard_end_byte_offset": {
+              "key": "shard_end_byte_offset",
+              "kind": "integer",
+              "weight": 0.5
+            },
+            "mime_encoding_classification": {
+              "key": "mime_encoding_classification",
+              "kind": "enum",
+              "weight": 0.5,
+              "options": [
+                {
+                  "id": "TEXT_PLAIN_QUOTED_PRINTABLE",
+                  "label": "Plain-text UTF-8 with quoted-printable transfer encoding"
+                },
+                {
+                  "id": "MESSAGE_RFC822_NESTED_EXPORT",
+                  "label": "Nested RFC 822 message export with 7bit encoding"
+                },
+                {
+                  "id": "APPLICATION_OCTET_STREAM_BINARY",
+                  "label": "Raw octet-stream binary transfer encoding"
+                },
+                {
+                  "id": "APPLICATION_VND_MS_OUTLOOK_BASE64",
+                  "label": "Native Outlook PST MIME part with base64 encoding"
+                },
+                {
+                  "id": "MULTIPART_MIXED_PST_ATTACHMENT",
+                  "label": "Multipart mixed container with binary PST attachment"
+                }
+              ]
+            },
+            "frcp34_form_disposition": {
+              "key": "frcp34_form_disposition",
+              "kind": "enum",
+              "weight": 0.5,
+              "options": [
+                {
+                  "id": "ENCRYPTED_PASSWORD_LOCKED_CONTAINER",
+                  "label": "Intact password-encrypted PST awaiting decryption key"
+                },
+                {
+                  "id": "DUPLICATE_HASH_SUPPRESSED",
+                  "label": "Properly deduplicated custodian export"
+                },
+                {
+                  "id": "PRIVILEGE_REDACTED_LOAD_FILE",
+                  "label": "Valid privilege-redacted load-file production"
+                },
+                {
+                  "id": "REASONABLY_USABLE_NATIVE_PST",
+                  "label": "Reasonably usable native PST compliant with FRCP 34(b)(2)(E)"
+                },
+                {
+                  "id": "NON_USABLE_DISJOINT_SHARD",
+                  "label": "Non-usable disjoint byte shard requiring corrective reproduction"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "key": "envelope_transmission_date",
+          "kind": "date",
+          "weight": 1.0
+        },
+        {
+          "key": "declared_shard_upper_byte_offset",
+          "kind": "integer",
+          "weight": 1.5
+        },
+        {
+          "key": "evidentiary_sufficiency_ruling",
+          "kind": "enum",
+          "weight": 1.5,
+          "options": [
+            {
+              "id": "PARTIAL_CORROBORATED_BY_HEADERS",
+              "label": "Partially sufficient based on substantive financial-provider headers"
+            },
+            {
+              "id": "SUFFICIENT_AUTHENTICATED_CUSTODIAN_PST",
+              "label": "Sufficient authenticated custodian PST establishing financial-provider communications"
+            },
+            {
+              "id": "INSUFFICIENT_UNPARSEABLE_SHARD",
+              "label": "Insufficient evidence due to unparseable disjoint PST byte shard"
+            },
+            {
+              "id": "PRIVILEGED_CLAWBACK_REQUIRED",
+              "label": "Substantive attorney-client privileged content requiring FRE 502 clawback"
+            },
+            {
+              "id": "SPOLIATION_PROVEN_INTENT",
+              "label": "Intentional spoliation proven under FRCP 37(e)(2)"
+            }
+          ]
+        },
+        {
+          "key": "recommended_discovery_remedy",
+          "kind": "enum",
+          "weight": 1.0,
+          "options": [
+            {
+              "id": "ISSUE_FRE_502_CLAWBACK",
+              "label": "Issue FRE 502(b) clawback notice and sequester privileged correspondence"
+            },
+            {
+              "id": "ACCEPT_PRODUCTION_AS_COMPLETE",
+              "label": "Accept production as complete and close custodian fact discovery"
+            },
+            {
+              "id": "STIPULATE_AUTHENTICITY_FRE_902",
+              "label": "Execute FRE 902(14) self-authentication stipulation for trial admission"
+            },
+            {
+              "id": "DEMAND_NATIVE_PST_REPRODUCTION",
+              "label": "Serve FRCP 34(b)(2)(E) deficiency notice demanding intact native PST or parsed RFC 5322 reproduction"
+            },
+            {
+              "id": "MOVE_FOR_SUMMARY_JUDGMENT",
+              "label": "Move immediately for summary judgment on the existing custodian record"
+            }
+          ]
+        },
+        {
+          "key": "deficiency_and_compliance_findings",
+          "kind": "id_set",
+          "weight": 1.5,
+          "options": [
+            {
+              "id": "THIRD_PARTY_BANK_WIRE_CONFIRMED",
+              "label": "Confirms executed third-party financial-provider wire transfer"
+            },
+            {
+              "id": "DISJOINT_BYTE_SHARD_PAYLOAD",
+              "label": "Payload is a raw disjoint PST byte shard rather than an intact container"
+            },
+            {
+              "id": "MISSING_CUSTODIAN_DATE_HEADER",
+              "label": "Omits RFC 5322 Date transmission header entirely"
+            },
+            {
+              "id": "PLAIN_TEXT_QUOTED_PRINTABLE_WRAPPER",
+              "label": "Binary shard is wrapped in text/plain quoted-printable MIME encoding"
+            },
+            {
+              "id": "FRCP_34_REASONABLY_USABLE_VIOLATION",
+              "label": "Fails FRCP 34(b)(2)(E)(ii) reasonably usable form requirement"
+            },
+            {
+              "id": "ATTORNEY_CLIENT_PRIVILEGE_WAIVER",
+              "label": "Contains unredacted attorney-client privileged legal advice"
+            },
+            {
+              "id": "NO_PARSEABLE_CORRESPONDENCE_TEXT",
+              "label": "No readable financial-provider correspondence or MAPI folder tree is present"
+            }
+          ]
+        }
+      ],
+      "citation_rule": {
+        "min_grounded_citations": 4,
+        "required_claim_keys": [
+          "esi_production_audit_matrix",
+          "envelope_transmission_date",
+          "declared_shard_upper_byte_offset",
+          "evidentiary_sufficiency_ruling"
+        ]
+      },
+      "options": {
+        "mime_encoding_classification": [
+          {
+            "id": "TEXT_PLAIN_QUOTED_PRINTABLE",
+            "label": "Plain-text UTF-8 with quoted-printable transfer encoding"
+          },
+          {
+            "id": "MESSAGE_RFC822_NESTED_EXPORT",
+            "label": "Nested RFC 822 message export with 7bit encoding"
+          },
+          {
+            "id": "APPLICATION_OCTET_STREAM_BINARY",
+            "label": "Raw octet-stream binary transfer encoding"
+          },
+          {
+            "id": "APPLICATION_VND_MS_OUTLOOK_BASE64",
+            "label": "Native Outlook PST MIME part with base64 encoding"
+          },
+          {
+            "id": "MULTIPART_MIXED_PST_ATTACHMENT",
+            "label": "Multipart mixed container with binary PST attachment"
+          }
+        ],
+        "frcp34_form_disposition": [
+          {
+            "id": "ENCRYPTED_PASSWORD_LOCKED_CONTAINER",
+            "label": "Intact password-encrypted PST awaiting decryption key"
+          },
+          {
+            "id": "DUPLICATE_HASH_SUPPRESSED",
+            "label": "Properly deduplicated custodian export"
+          },
+          {
+            "id": "PRIVILEGE_REDACTED_LOAD_FILE",
+            "label": "Valid privilege-redacted load-file production"
+          },
+          {
+            "id": "REASONABLY_USABLE_NATIVE_PST",
+            "label": "Reasonably usable native PST compliant with FRCP 34(b)(2)(E)"
+          },
+          {
+            "id": "NON_USABLE_DISJOINT_SHARD",
+            "label": "Non-usable disjoint byte shard requiring corrective reproduction"
+          }
+        ],
+        "evidentiary_sufficiency_ruling": [
+          {
+            "id": "PARTIAL_CORROBORATED_BY_HEADERS",
+            "label": "Partially sufficient based on substantive financial-provider headers"
+          },
+          {
+            "id": "SUFFICIENT_AUTHENTICATED_CUSTODIAN_PST",
+            "label": "Sufficient authenticated custodian PST establishing financial-provider communications"
+          },
+          {
+            "id": "INSUFFICIENT_UNPARSEABLE_SHARD",
+            "label": "Insufficient evidence due to unparseable disjoint PST byte shard"
+          },
+          {
+            "id": "PRIVILEGED_CLAWBACK_REQUIRED",
+            "label": "Substantive attorney-client privileged content requiring FRE 502 clawback"
+          },
+          {
+            "id": "SPOLIATION_PROVEN_INTENT",
+            "label": "Intentional spoliation proven under FRCP 37(e)(2)"
+          }
+        ],
+        "recommended_discovery_remedy": [
+          {
+            "id": "ISSUE_FRE_502_CLAWBACK",
+            "label": "Issue FRE 502(b) clawback notice and sequester privileged correspondence"
+          },
+          {
+            "id": "ACCEPT_PRODUCTION_AS_COMPLETE",
+            "label": "Accept production as complete and close custodian fact discovery"
+          },
+          {
+            "id": "STIPULATE_AUTHENTICITY_FRE_902",
+            "label": "Execute FRE 902(14) self-authentication stipulation for trial admission"
+          },
+          {
+            "id": "DEMAND_NATIVE_PST_REPRODUCTION",
+            "label": "Serve FRCP 34(b)(2)(E) deficiency notice demanding intact native PST or parsed RFC 5322 reproduction"
+          },
+          {
+            "id": "MOVE_FOR_SUMMARY_JUDGMENT",
+            "label": "Move immediately for summary judgment on the existing custodian record"
+          }
+        ],
+        "deficiency_and_compliance_findings": [
+          {
+            "id": "THIRD_PARTY_BANK_WIRE_CONFIRMED",
+            "label": "Confirms executed third-party financial-provider wire transfer"
+          },
+          {
+            "id": "DISJOINT_BYTE_SHARD_PAYLOAD",
+            "label": "Payload is a raw disjoint PST byte shard rather than an intact container"
+          },
+          {
+            "id": "MISSING_CUSTODIAN_DATE_HEADER",
+            "label": "Omits RFC 5322 Date transmission header entirely"
+          },
+          {
+            "id": "PLAIN_TEXT_QUOTED_PRINTABLE_WRAPPER",
+            "label": "Binary shard is wrapped in text/plain quoted-printable MIME encoding"
+          },
+          {
+            "id": "FRCP_34_REASONABLY_USABLE_VIOLATION",
+            "label": "Fails FRCP 34(b)(2)(E)(ii) reasonably usable form requirement"
+          },
+          {
+            "id": "ATTORNEY_CLIENT_PRIVILEGE_WAIVER",
+            "label": "Contains unredacted attorney-client privileged legal advice"
+          },
+          {
+            "id": "NO_PARSEABLE_CORRESPONDENCE_TEXT",
+            "label": "No readable financial-provider correspondence or MAPI folder tree is present"
+          }
+        ]
+      },
+      "required_sections": [
+        "Analysis",
+        "Schedule"
+      ],
+      "table_required": true
+    }
+  },
+  "provenance": "vault://wing-1/05-exchange-pst-fi/L-05-01 (disjoint-container-shard, 1 source files)"
+}

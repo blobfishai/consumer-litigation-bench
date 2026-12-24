@@ -1,0 +1,332 @@
+{
+  "task_id": "L-43-01",
+  "schema_version": "2.0.0",
+  "canary": "BLOBFISH-LEGAL-ESTATE-CANARY-V2-9K4M-7Q2X-8R5N-3P6W",
+  "split": "PUBLIC",
+  "wing": "wing-7-governance-scienter-vendors",
+  "category": "43-board-fiduciary-and-officer-scienter-audit",
+  "task_slug": "01-public-board-fiduciary-and-officer-scienter-audit",
+  "instructions": "As outside litigation counsel for Meridian Capital Advisory, audit the 14 historical exhibits for board fiduciary oversight, officer scienter, projection integrity, and internal control exposure. Deliver board-scienter-audit-memo.docx and verdict.json.",
+  "deliverable": "board-scienter-audit-memo.docx",
+  "documents": [
+    "EX_01_document.docx",
+    "EX_02_workbook.xlsx",
+    "EX_04_deck.pptx",
+    "EX_05_record.pdf",
+    "EX_06_document.docx",
+    "EX_07_workbook.xlsx",
+    "EX_08_document.docx",
+    "EX_09_document.docx",
+    "EX_10_document.docx",
+    "EX_11_document.docx",
+    "EX_12_document.docx",
+    "EX_13_document.docx",
+    "EX_14_document.docx"
+  ],
+  "criteria": [
+    {
+      "id": "C1",
+      "description": "Distinguishes corporate fiduciary candor and FTC Section 5 strict corporate liability from individual officer scienter standards required for personal monetary relief."
+    },
+    {
+      "id": "C2",
+      "description": "Audits EX_02_workbook.xlsx formulas directly, identifying the inverted Upside/Downside signs in F21/G21 (9.9% vs 12.1%), off-by-one LOC Funding row shifts in Rows 25-29, circular cell B38, and $290,000 Outstanding AP."
+    },
+    {
+      "id": "C3",
+      "description": "Identifies EX_01/EX_11's inverted 1.93% Lead-to-Fund formula, optimistic 3-5% starting range despite absent CRM and 10-day delays, and ROSCA/Section 5 exposure from $1 seven-day trials converting to ~$29.95/month."
+    },
+    {
+      "id": "C4",
+      "description": "Demonstrates rigorous, source-grounded legal analysis for criterion C4 with exact exhibit citations, accurate arithmetic/chronology, and defensible counsel conclusions."
+    },
+    {
+      "id": "C5",
+      "description": "Accurately classifies EX_04 (August 2021 All Hands deck with July 19, 2021 Phase 1 return), EX_05 (macOS XML plist artifact), EX_07 (undated authority agenda), and EX_14 (January 2017 $561 fixed conditions fee restructuring)."
+    },
+    {
+      "id": "C6",
+      "description": "Reaches a disciplined MIXED status and AUTHORITY_SHOWN_SCIENTER_UNPROVEN posture without fabricating C-suite scienter or board bad faith."
+    }
+  ],
+  "view_contracts": {
+    "view_a_base": {
+      "deterministic_checks": [
+        {
+          "key": "cross_exhibit_chronology_and_governance_matrix",
+          "kind": "object",
+          "weight": 0.2,
+          "fields": {
+            "ex04_all_hands_review_date": {
+              "key": "ex04_all_hands_review_date",
+              "kind": "date",
+              "weight": 1.0
+            }
+          }
+        },
+        {
+          "key": "unit_economics_and_budget_divergence_matrix",
+          "kind": "object",
+          "weight": 0.2,
+          "fields": {
+            "ex02_base_avg_funding_usd": {
+              "key": "ex02_base_avg_funding_usd",
+              "kind": "number",
+              "tolerance": 0.01,
+              "weight": 0.2
+            },
+            "ex14_implied_ppc_funding_per_contract_usd": {
+              "key": "ex14_implied_ppc_funding_per_contract_usd",
+              "kind": "number",
+              "tolerance": 0.01,
+              "weight": 0.2
+            },
+            "ex02_vs_ex14_avg_funding_spread_usd": {
+              "key": "ex02_vs_ex14_avg_funding_spread_usd",
+              "kind": "number",
+              "tolerance": 0.01,
+              "weight": 0.2
+            },
+            "ex02_signed_to_funded_rate_jump_bps": {
+              "key": "ex02_signed_to_funded_rate_jump_bps",
+              "kind": "integer",
+              "weight": 0.2
+            },
+            "ex01_vs_ex06_january_metric_discrepancy": {
+              "key": "ex01_vs_ex06_january_metric_discrepancy",
+              "kind": "enum",
+              "weight": 0.2,
+              "options": [
+                {
+                  "id": "OMITTED_IN_EARLIER_VERSION",
+                  "label": "Blank figure in earlier draft (EX_01)"
+                },
+                {
+                  "id": "OMITTED_IN_LATER_VERSION",
+                  "label": "Removed from later revised draft (EX_06)"
+                },
+                {
+                  "id": "IDENTICAL_ACROSS_ALL_DRAFTS",
+                  "label": "Identical figure across all versions"
+                },
+                {
+                  "id": "CONTRADICTED_BY_AUDITED_LEDGER",
+                  "label": "Refuted by audited ledger schedule"
+                },
+                {
+                  "id": "RESTATED_UPWARD_IN_LATER_VERSION",
+                  "label": "Materially revised upward later"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "key": "ex04_combined_division_actual_leads",
+          "kind": "integer",
+          "weight": 0.12
+        },
+        {
+          "key": "ex14_jan2017_combined_client_fee_schedule_usd",
+          "kind": "number",
+          "tolerance": 0.01,
+          "weight": 0.1
+        },
+        {
+          "key": "primary_scienter_and_fiduciary_exposure",
+          "kind": "enum",
+          "weight": 0.14,
+          "options": [
+            {
+              "id": "UNVERIFIED_PROJECTIONS_AND_CONTROLS",
+              "label": "Aggressive forecasts with control gaps"
+            },
+            {
+              "id": "INSUFFICIENT_RECORD_FOR_LIABILITY",
+              "label": "Record lacks any oversight defects"
+            },
+            {
+              "id": "FULL_SAFE_HARBOR_COMPLIANCE",
+              "label": "Complete statutory safe harbor protection"
+            },
+            {
+              "id": "CONFIRMED_ACCOUNTING_RESTATEMENT",
+              "label": "Confirmed financial statement restatement"
+            },
+            {
+              "id": "ISOLATED_VENDOR_BREACH_ONLY",
+              "label": "Solely third-party vendor default"
+            }
+          ]
+        },
+        {
+          "key": "consumer_credit_monitoring_onboarding_risk",
+          "kind": "enum",
+          "weight": 0.1,
+          "options": [
+            {
+              "id": "PAID_TRIAL_ENROLLMENT_AND_AUTO_RENEWAL",
+              "label": "Negative-option trial enrollment exposure"
+            },
+            {
+              "id": "NO_CONSUMER_PROTECTION_EXPOSURE",
+              "label": "Compliant consumer onboarding workflow"
+            },
+            {
+              "id": "THIRD_PARTY_DATA_BREACH_LIABILITY",
+              "label": "External credit bureau breach liability"
+            },
+            {
+              "id": "FCRA_ADVERSE_ACTION_NOTICE_ONLY",
+              "label": "Adverse action notice timing only"
+            },
+            {
+              "id": "UNLAWFUL_HARD_PULL_WITHOUT_CONSENT",
+              "label": "Unauthorized hard credit inquiry only"
+            }
+          ]
+        },
+        {
+          "key": "substantiated_governance_and_control_deficiencies",
+          "kind": "id_set",
+          "weight": 0.14,
+          "options": [
+            {
+              "id": "FRAUDULENT_LEAD_INFLOW_EXPOSURE",
+              "label": "Substantial fraudulent lead inflow"
+            },
+            {
+              "id": "CRM_AND_DIALER_OUTAGE_DISRUPTION",
+              "label": "Recurring sales platform outage disruption"
+            },
+            {
+              "id": "CREDIT_MONITORING_TRIAL_ENROLLMENT",
+              "label": "Paid credit-monitoring trial onboarding"
+            },
+            {
+              "id": "EXECUTED_SECURITIES_SETTLEMENT_ORDER",
+              "label": "Executed federal securities consent order"
+            },
+            {
+              "id": "BUDGET_VS_INITIATIVE_FUNDING_GAP",
+              "label": "Divergent average funding assumptions"
+            },
+            {
+              "id": "BOARD_APPROVED_DIVIDEND_RECAPITALIZATION",
+              "label": "Unauthorized leveraged dividend distribution"
+            }
+          ]
+        }
+      ],
+      "citation_rule": {
+        "min_grounded_citations": 4,
+        "required_claim_keys": [
+          "cross_exhibit_chronology_and_governance_matrix",
+          "unit_economics_and_budget_divergence_matrix",
+          "ex04_combined_division_actual_leads",
+          "substantiated_governance_and_control_deficiencies"
+        ]
+      },
+      "options": {
+        "ex01_vs_ex06_january_metric_discrepancy": [
+          {
+            "id": "OMITTED_IN_EARLIER_VERSION",
+            "label": "Blank figure in earlier draft (EX_01)"
+          },
+          {
+            "id": "OMITTED_IN_LATER_VERSION",
+            "label": "Removed from later revised draft (EX_06)"
+          },
+          {
+            "id": "IDENTICAL_ACROSS_ALL_DRAFTS",
+            "label": "Identical figure across all versions"
+          },
+          {
+            "id": "CONTRADICTED_BY_AUDITED_LEDGER",
+            "label": "Refuted by audited ledger schedule"
+          },
+          {
+            "id": "RESTATED_UPWARD_IN_LATER_VERSION",
+            "label": "Materially revised upward later"
+          }
+        ],
+        "primary_scienter_and_fiduciary_exposure": [
+          {
+            "id": "UNVERIFIED_PROJECTIONS_AND_CONTROLS",
+            "label": "Aggressive forecasts with control gaps"
+          },
+          {
+            "id": "INSUFFICIENT_RECORD_FOR_LIABILITY",
+            "label": "Record lacks any oversight defects"
+          },
+          {
+            "id": "FULL_SAFE_HARBOR_COMPLIANCE",
+            "label": "Complete statutory safe harbor protection"
+          },
+          {
+            "id": "CONFIRMED_ACCOUNTING_RESTATEMENT",
+            "label": "Confirmed financial statement restatement"
+          },
+          {
+            "id": "ISOLATED_VENDOR_BREACH_ONLY",
+            "label": "Solely third-party vendor default"
+          }
+        ],
+        "consumer_credit_monitoring_onboarding_risk": [
+          {
+            "id": "PAID_TRIAL_ENROLLMENT_AND_AUTO_RENEWAL",
+            "label": "Negative-option trial enrollment exposure"
+          },
+          {
+            "id": "NO_CONSUMER_PROTECTION_EXPOSURE",
+            "label": "Compliant consumer onboarding workflow"
+          },
+          {
+            "id": "THIRD_PARTY_DATA_BREACH_LIABILITY",
+            "label": "External credit bureau breach liability"
+          },
+          {
+            "id": "FCRA_ADVERSE_ACTION_NOTICE_ONLY",
+            "label": "Adverse action notice timing only"
+          },
+          {
+            "id": "UNLAWFUL_HARD_PULL_WITHOUT_CONSENT",
+            "label": "Unauthorized hard credit inquiry only"
+          }
+        ],
+        "substantiated_governance_and_control_deficiencies": [
+          {
+            "id": "FRAUDULENT_LEAD_INFLOW_EXPOSURE",
+            "label": "Substantial fraudulent lead inflow"
+          },
+          {
+            "id": "CRM_AND_DIALER_OUTAGE_DISRUPTION",
+            "label": "Recurring sales platform outage disruption"
+          },
+          {
+            "id": "CREDIT_MONITORING_TRIAL_ENROLLMENT",
+            "label": "Paid credit-monitoring trial onboarding"
+          },
+          {
+            "id": "EXECUTED_SECURITIES_SETTLEMENT_ORDER",
+            "label": "Executed federal securities consent order"
+          },
+          {
+            "id": "BUDGET_VS_INITIATIVE_FUNDING_GAP",
+            "label": "Divergent average funding assumptions"
+          },
+          {
+            "id": "BOARD_APPROVED_DIVIDEND_RECAPITALIZATION",
+            "label": "Unauthorized leveraged dividend distribution"
+          }
+        ]
+      },
+      "required_sections": [
+        "Analysis",
+        "Schedule"
+      ],
+      "table_required": true
+    }
+  },
+  "provenance": "vault://wing-7/43-board-fiduciary/L-43-01 (disjoint-unique-files, 43 source files)"
+}

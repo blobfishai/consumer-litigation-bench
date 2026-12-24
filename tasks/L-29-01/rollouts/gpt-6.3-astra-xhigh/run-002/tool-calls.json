@@ -1,0 +1,370 @@
+[
+  {
+    "seq": 1,
+    "tool": "documents_list",
+    "arguments": {},
+    "ok": true,
+    "error": null,
+    "output_sha256": "e9371222f87302b61e356e5e189921eeecd0164af1bd16ccdb8e44c09df465e0"
+  },
+  {
+    "seq": 2,
+    "tool": "mail_list",
+    "arguments": {},
+    "ok": true,
+    "error": null,
+    "output_sha256": "e9371222f87302b61e356e5e189921eeecd0164af1bd16ccdb8e44c09df465e0"
+  },
+  {
+    "seq": 3,
+    "tool": "sheets_list",
+    "arguments": {},
+    "ok": true,
+    "error": null,
+    "output_sha256": "2a976033040504da962d0d57903c42814e1d3cf35dc7d0993fa419a6acde340b"
+  },
+  {
+    "seq": 4,
+    "tool": "world_info",
+    "arguments": {},
+    "ok": true,
+    "error": null,
+    "output_sha256": "dd02c2d3ad2b66471472c6a99b089ba6861d01031e6b0f6e5260e7eaedd8955c"
+  },
+  {
+    "seq": 5,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_01_structured.csv",
+      "offset": 0,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "323ecaa4babe9faa1225dfc01555481666dc9d8eeecda30dc272dcdbfa3dea72"
+  },
+  {
+    "seq": 6,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_01_structured.csv",
+      "offset": 170,
+      "limit": 15
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "e60b0fa850e29a4a98efe80fac450a242425118581a7e2d0f49fb5ff2e3ad469"
+  },
+  {
+    "seq": 7,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_01_structured.csv",
+      "offset": 340,
+      "limit": 21
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "18fbedbc41b2662309a9591e17d6eeba37a43b9e77ed3e068c46839fde720919"
+  },
+  {
+    "seq": 8,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "file": "EX_01_structured.csv",
+      "sql": "SELECT COUNT(*) AS total_data_rows, COUNT(NULLIF(TRIM(COLUMNS(*)), '')) AS \"nonblank_\\0\", COUNT(DISTINCT NULLIF(TRIM(COLUMNS(*)), '')) AS \"distinct_\\0\" FROM data",
+      "limit": 120
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "1c237f28c1b314b99abbb2a855c82a3aec3137b4465c236a333280c956bc5b21"
+  },
+  {
+    "seq": 9,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "file": "EX_01_structured.csv",
+      "sql": "WITH cells AS (UNPIVOT data ON COLUMNS(*) INTO NAME field_name VALUE cell_value), frequencies AS (SELECT field_name, cell_value, COUNT(*) AS occurrences FROM cells GROUP BY field_name, cell_value) SELECT field_name, cell_value, occurrences FROM frequencies QUALIFY ROW_NUMBER() OVER (PARTITION BY field_name ORDER BY occurrences DESC, cell_value) <= 8 ORDER BY field_name, occurrences DESC, cell_value",
+      "limit": 200
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "88732534b0d59f7bf5b9ed4c2976157bbb939c54195cb2b7fbcdd387dfc4359c"
+  },
+  {
+    "seq": 10,
+    "tool": "docket_list",
+    "arguments": {},
+    "ok": true,
+    "error": null,
+    "output_sha256": "e9371222f87302b61e356e5e189921eeecd0164af1bd16ccdb8e44c09df465e0"
+  },
+  {
+    "seq": 11,
+    "tool": "registry_list",
+    "arguments": {},
+    "ok": true,
+    "error": null,
+    "output_sha256": "e9371222f87302b61e356e5e189921eeecd0164af1bd16ccdb8e44c09df465e0"
+  },
+  {
+    "seq": 12,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "file": "EX_01_structured.csv",
+      "sql": "SELECT COUNT(*) AS total_rows, COUNT(*) FILTER (WHERE \"Delivery Status\" = 'delivered') AS delivered_sms_count, COUNT(*) FILTER (WHERE COALESCE(TRIM(\"Delivery Status\"),'') = '') AS blank_delivery_status_count, COUNT(*) FILTER (WHERE \"Delivery Status\" = 'error') AS hard_error_status_count, COUNT(*) FILTER (WHERE \"Delivery Status\" = 'not-delivered') AS not_delivered_count, COUNT(*) FILTER (WHERE \"Delivery Status\" = 'waiting') AS waiting_count, COUNT(*) FILTER (WHERE \"Delivery Error Message\" = 'Success' AND COALESCE(TRIM(\"Delivery Status\"),'') <> 'delivered') AS success_error_msg_non_delivered_incl_waiting_count, 500 * COUNT(*) FILTER (WHERE \"Delivery Status\" = 'delivered') AS delivered_base_statutory_exposure_usd, 1500 * COUNT(*) FILTER (WHERE \"Delivery Status\" = 'delivered') AS delivered_willful_statutory_exposure_usd, COUNT(*) FILTER (WHERE COALESCE(TRIM(\"Campaign\"),'') = '') AS unattributed_campaign_row_count, COUNT(*) FILTER (WHERE COALESCE(TRIM(\"Lead.Lead ID\"),'') = '') AS unlinked_lead_id_row_count, COUNT(*) FILTER (WHERE COALESCE(TRIM(\"Lead.Lead_ID__c\"),'') = '') AS missing_secondary_lead_id_count, COUNT(*) FILTER (WHERE \"Lead.Channel\" IN ('Big Broker','Lending Tree','Small Broker')) AS top_three_broker_aggregator_lead_count FROM data",
+      "limit": 120
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "713630d38b42e0dc4c8e8ff19f854de6057b352c33b683c02799cf37f3033d26"
+  },
+  {
+    "seq": 13,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "file": "EX_01_structured.csv",
+      "sql": "SELECT \"Delivery Status\", \"Delivery Error Message\", COUNT(*) AS row_count, COUNT(*) FILTER (WHERE TRIM(\"Campaign\") = '') AS missing_campaign, COUNT(*) FILTER (WHERE TRIM(\"Lead.Lead ID\") = '') AS missing_lead, MIN(\"Created Date\") AS earliest_record, MAX(\"Created Date\") AS latest_record FROM data GROUP BY \"Delivery Status\", \"Delivery Error Message\" ORDER BY row_count DESC",
+      "limit": 120
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "9ec4204576b58e625273a597d8f150cf8e80fe1c5917492da65034ca3c077d5c"
+  },
+  {
+    "seq": 14,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "file": "EX_01_structured.csv",
+      "sql": "WITH second_counts AS (SELECT \"Campaign\" AS campaign, CAST(\"Created Date\" AS TIMESTAMP) AS event_time, COUNT(*) AS messages, COUNT(DISTINCT \"Lead.Lead ID\") AS distinct_leads, COUNT(*) FILTER (WHERE \"Delivery Status\" = 'delivered') AS delivered FROM data GROUP BY 1,2) SELECT campaign, MIN(event_time) AS first_record, MAX(event_time) AS last_record, MIN(event_time) FILTER (WHERE messages >= 2) AS first_multi_message_second, CAST(MIN(event_time) FILTER (WHERE messages >= 2) AS DATE) AS burst_launch_date, SUM(messages) AS total_messages, COUNT(*) AS distinct_seconds, COUNT(*) FILTER (WHERE messages >= 2) AS multi_message_seconds, SUM(messages) FILTER (WHERE messages >= 2) AS messages_in_bursts, MAX(messages) AS peak_messages_per_second, MAX(distinct_leads) AS peak_distinct_leads_per_second, SUM(delivered) AS delivered_count FROM second_counts GROUP BY campaign ORDER BY first_record",
+      "limit": 120
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "2f3015ff536f8997c7433013046838690a13524f4d4c3bd3280826b99a1199ff"
+  },
+  {
+    "seq": 15,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "file": "EX_01_structured.csv",
+      "sql": "SELECT \"Lead.Channel\" AS lead_channel, COUNT(*) AS lead_rows, COUNT(DISTINCT NULLIF(TRIM(\"Lead.Lead ID\"),'')) AS unique_leads, COUNT(*) FILTER (WHERE \"Delivery Status\" = 'delivered') AS delivered, COUNT(*) FILTER (WHERE TRIM(\"Campaign\") = '') AS unattributed, COUNT(*) FILTER (WHERE TRIM(\"Last Incoming Record\") <> '' OR TRIM(\"Last Incoming SMS\") <> '') AS inbound_records FROM data GROUP BY 1 ORDER BY lead_rows DESC",
+      "limit": 120
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "4769d53bda250517222e8e026417ab9b7b918d9d679d681c2f92aba6afbec990"
+  },
+  {
+    "seq": 16,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "file": "EX_01_structured.csv",
+      "sql": "SELECT COUNT(*) AS total_rows, MIN(CAST(\"Created Date\" AS TIMESTAMP)) AS earliest_message, MAX(CAST(\"Created Date\" AS TIMESTAMP)) AS latest_message, COUNT(NULLIF(TRIM(\"Last Incoming Record\"),'')) AS populated_incoming_record, COUNT(NULLIF(TRIM(\"Last Incoming SMS\"),'')) AS populated_incoming_sms, COUNT(NULLIF(TRIM(\"Last Incoming Record.Campaign\"),'')) AS populated_incoming_campaign, COUNT(NULLIF(TRIM(\"Last Incoming Record.Channel Name\"),'')) AS populated_incoming_channel, COUNT(NULLIF(TRIM(\"Last Incoming Record.Last Outgoing SMS\"),'')) AS populated_incoming_last_outgoing, COUNT(NULLIF(TRIM(\"Last Outgoing SMS\"),'')) AS populated_last_outgoing, COUNT(*) FILTER (WHERE \"Delivery Status\" = 'delivered' AND TRIM(\"Campaign\") = '') AS delivered_without_campaign, COUNT(*) FILTER (WHERE \"Delivery Status\" = 'delivered' AND TRIM(\"Lead.Lead ID\") = '') AS delivered_without_lead, COUNT(*) FILTER (WHERE \"Delivery Status\" = 'delivered' AND TRIM(\"Campaign\") = '' AND TRIM(\"Lead.Lead ID\") = '') AS delivered_without_both FROM data",
+      "limit": 120
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "ad36f4df91c223cdada2e4efcaafea7994fc027d4f54b3e67aa2e65db21a9e8a"
+  },
+  {
+    "seq": 17,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "file": "EX_01_structured.csv",
+      "sql": "WITH numbered AS (SELECT ROW_NUMBER() OVER () + 1 AS csv_row, \"Campaign\", \"Lead.Channel\", \"Lead.Lead ID\", \"Conversation\", \"Created Date\", \"Delivery Error Message\", \"Delivery Status\", \"Last Incoming Record\", \"Last Incoming SMS\" FROM data), ranked AS (SELECT *, ROW_NUMBER() OVER (PARTITION BY \"Campaign\" ORDER BY \"Created Date\", csv_row) AS campaign_sequence, ROW_NUMBER() OVER (PARTITION BY \"Delivery Error Message\", \"Delivery Status\" ORDER BY csv_row) AS status_sequence FROM numbered) SELECT * FROM ranked WHERE campaign_sequence <= 6 OR status_sequence <= 2 ORDER BY csv_row",
+      "limit": 120
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "f6f4d0db163fcad44262bb0803e03ee6f6cfec7811cba7321b6ce677b17f7b96"
+  },
+  {
+    "seq": 18,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_01_structured.csv",
+      "offset": 50,
+      "limit": 20
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "00912d2a6e3bace79dead30fb0e2ac6808a13bbcf19051a531493c9a583ce01e"
+  },
+  {
+    "seq": 19,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_01_structured.csv",
+      "offset": 200,
+      "limit": 20
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "4a44faad69cc5a8f50e601f76940f38ee137ed4e6cee927e7e472f925be64ee7"
+  },
+  {
+    "seq": 20,
+    "tool": "submit_final",
+    "arguments": {
+      "verdict": {
+        "task_id": "L-29-01",
+        "schema_version": "2.0.0",
+        "overall_status": "MIXED",
+        "findings": {
+          "ex01_delivery_reconciliation": {
+            "delivered_sms_count": 186,
+            "blank_delivery_status_count": 22,
+            "hard_error_status_count": 8,
+            "delivery_log_integrity_posture": "MIXED_STATUS_WITH_BLANK_GAPS",
+            "success_error_msg_non_delivered_incl_waiting_count": 144
+          },
+          "ex01_tcpa_statutory_exposure": {
+            "delivered_base_statutory_exposure_usd": 93000,
+            "delivered_willful_statutory_exposure_usd": 279000,
+            "unattributed_campaign_row_count": 170,
+            "unlinked_lead_id_row_count": 46
+          },
+          "ex01_burst_campaign_launch_date": "2019-04-30",
+          "ex01_top_three_broker_aggregator_lead_count": 227,
+          "tcpa_consent_evidentiary_posture": "NO_PEWC_OR_OPTOUT_PROOF",
+          "atds_liability_risk_posture": "HIGH_RISK_AUTOMATED_BURST_CADENCE",
+          "material_compliance_deficiencies": [
+            "UNATTRIBUTED_CAMPAIGN_ROWS",
+            "MISSING_DELIVERY_STATUS_ROWS",
+            "EMPTY_INBOUND_OPTOUT_LOG",
+            "AUTOMATED_MULTI_PER_SECOND_DISPATCH",
+            "MISSING_PEWC_CONSENT_RECORDS"
+          ]
+        },
+        "citations": [
+          {
+            "claim_key": "ex01_delivery_reconciliation",
+            "file": "EX_01_structured.csv",
+            "locator": "row:2",
+            "quote": "[REDACTED-SFID] | 2019-04-30 09:08:41 | Success | waiting"
+          },
+          {
+            "claim_key": "ex01_delivery_reconciliation",
+            "file": "EX_01_structured.csv",
+            "locator": "row:3",
+            "quote": "SFID-D88A79 |  | [REDACTED-SFID] | 2019-04-30 09:08:41 |  |  |  |  |"
+          },
+          {
+            "claim_key": "ex01_delivery_reconciliation",
+            "file": "EX_01_structured.csv",
+            "locator": "row:6",
+            "quote": "[REDACTED-SFID] | 2019-04-30 09:08:47 | Success | not-delivered"
+          },
+          {
+            "claim_key": "ex01_delivery_reconciliation",
+            "file": "EX_01_structured.csv",
+            "locator": "row:171",
+            "quote": "[REDACTED-SFID] | 2019-06-03 20:25:17 | Success | delivered"
+          },
+          {
+            "claim_key": "ex01_delivery_reconciliation",
+            "file": "EX_01_structured.csv",
+            "locator": "row:176",
+            "quote": "[REDACTED-SFID] | 2019-06-04 09:38:37 | Mobilenumbertooshort | error"
+          },
+          {
+            "claim_key": "ex01_delivery_reconciliation",
+            "file": "EX_01_structured.csv",
+            "locator": "row:357",
+            "quote": "[REDACTED-SFID] | 2019-06-11 11:36:39 | Number-access-denied | error"
+          },
+          {
+            "claim_key": "ex01_burst_campaign_launch_date",
+            "file": "EX_01_structured.csv",
+            "locator": "row:2",
+            "quote": "Lending Tree | SFID-C3426E | Lead-201931 |  | SFID-D88A79 |  | [REDACTED-SFID] | 2019-04-30 09:08:41"
+          },
+          {
+            "claim_key": "ex01_burst_campaign_launch_date",
+            "file": "EX_01_structured.csv",
+            "locator": "row:3",
+            "quote": "Small Broker | SFID-46C52F | Lead-202036 |  | SFID-D88A79 |  | [REDACTED-SFID] | 2019-04-30 09:08:41"
+          },
+          {
+            "claim_key": "tcpa_consent_evidentiary_posture",
+            "file": "EX_01_structured.csv",
+            "locator": "row:1",
+            "quote": "Lead.Channel | Lead.Lead ID | Lead.Lead_ID__c | Opportunity.Channel | Campaign | Channel Name | Conversation | Created Date | Delivery Error Message | Delivery Status | Last Incoming Record | Last Incoming SMS | Last Outgoing SMS"
+          },
+          {
+            "claim_key": "tcpa_consent_evidentiary_posture",
+            "file": "EX_01_structured.csv",
+            "locator": "row:211",
+            "quote": "Lending Tree | SFID-8E7FBE | Lead-231396 |  | SFID-F65B8C |  | [REDACTED-SFID] | 2019-06-07 14:43:41 | Success | delivered |  |  |"
+          },
+          {
+            "claim_key": "atds_liability_risk_posture",
+            "file": "EX_01_structured.csv",
+            "locator": "row:208",
+            "quote": "SFID-AE1BBB | Lead-230221 |  | SFID-F65B8C |  | [REDACTED-SFID] | 2019-06-07 14:43:38 | Success | not-delivered"
+          },
+          {
+            "claim_key": "atds_liability_risk_posture",
+            "file": "EX_01_structured.csv",
+            "locator": "row:209",
+            "quote": "SFID-EAC272 | Lead-230739 |  | SFID-F65B8C |  | [REDACTED-SFID] | 2019-06-07 14:43:38 | Success | delivered"
+          },
+          {
+            "claim_key": "atds_liability_risk_posture",
+            "file": "EX_01_structured.csv",
+            "locator": "row:210",
+            "quote": "SFID-171F64 | Lead-231063 |  | SFID-F65B8C |  | [REDACTED-SFID] | 2019-06-07 14:43:38 | Success | delivered"
+          },
+          {
+            "claim_key": "ex01_tcpa_statutory_exposure",
+            "file": "EX_01_structured.csv",
+            "locator": "row:62",
+            "quote": "Lead Gen |  |  | [REDACTED-SFID] | 2019-04-30 16:02:08 | Success | delivered"
+          },
+          {
+            "claim_key": "ex01_tcpa_statutory_exposure",
+            "file": "EX_01_structured.csv",
+            "locator": "row:183",
+            "quote": "[REDACTED-SFID] | 2019-06-04 18:08:46 | Success | delivered"
+          },
+          {
+            "claim_key": "ex01_top_three_broker_aggregator_lead_count",
+            "file": "EX_01_structured.csv",
+            "locator": "row:7",
+            "quote": "Small Broker | SFID-0A9662 | Lead-202506 |  | SFID-D88A79"
+          },
+          {
+            "claim_key": "ex01_top_three_broker_aggregator_lead_count",
+            "file": "EX_01_structured.csv",
+            "locator": "row:8",
+            "quote": "Lending Tree | SFID-736FD9 | Lead-202578 |  | SFID-D88A79"
+          },
+          {
+            "claim_key": "ex01_top_three_broker_aggregator_lead_count",
+            "file": "EX_01_structured.csv",
+            "locator": "row:17",
+            "quote": "Big Broker | SFID-2070A1 | Lead-203760 |  | SFID-D88A79"
+          },
+          {
+            "claim_key": "material_compliance_deficiencies",
+            "file": "EX_01_structured.csv",
+            "locator": "row:63",
+            "quote": "Big Broker | SFID-A061F3 | Lead-233480 |  |  |  | [REDACTED-SFID] | 2019-04-30 19:04:04 | Success | delivered |  |  |"
+          },
+          {
+            "claim_key": "material_compliance_deficiencies",
+            "file": "EX_01_structured.csv",
+            "locator": "row:59",
+            "quote": "Lead Generation Partners | SFID-C24865 | Lead-227917 |  | SFID-D88A79 |  | [REDACTED-SFID] | 2019-04-30 09:14:15 |  |  |  |  |"
+          }
+        ]
+      },
+      "deliverable_markdown_chars": 6103,
+      "deliverable_markdown_sha256": "50fb3a01cfd181f004482c22789e8355d51c6aa152a6506338d31313955ce0d2"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "e3440852f668ee8561bd04fad8f3bed3aabcaab08c5e1ec4b953fb59334e6504"
+  }
+]

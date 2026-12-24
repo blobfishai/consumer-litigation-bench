@@ -1,0 +1,343 @@
+{
+  "task_id": "L-40-01",
+  "schema_version": "2.0.0",
+  "canary": "BLOBFISH-LEGAL-ESTATE-CANARY-V2-9K4M-7Q2X-8R5N-3P6W",
+  "split": "PUBLIC",
+  "wing": "wing-6-banking-regulatory-partners",
+  "category": "40-active-affiliate-partner-contract-review-set-b",
+  "task_slug": "01-public-active-affiliate-partner-contract-review-set-b",
+  "instructions": "As outside commercial counsel for Meridian Capital Advisory, conduct a contract and compliance review of the active affiliate partner record set, reconcile all commercial and operational terms, and deliver affiliate-contract-issues-memo.docx and verdict.json.",
+  "deliverable": "affiliate-contract-issues-memo.docx",
+  "documents": [
+    "EX_01_document.docx",
+    "EX_02_workbook.xlsx",
+    "EX_03_record.pdf",
+    "EX_04_deck.pptx",
+    "EX_06_record.pdf",
+    "EX_07_document.docx",
+    "EX_08_record.pdf",
+    "EX_09_document.docx",
+    "EX_10_document.docx",
+    "EX_11_document.docx",
+    "EX_12_document.docx",
+    "EX_13_document.docx",
+    "EX_14_document.docx"
+  ],
+  "criteria": [
+    {
+      "id": "c1",
+      "description": "Concludes overall status is MIXED and recommends binding fees to settled net-funded/collected proceeds with formula-audit true-ups, clawback schedules, and full production of the missing pages of EX_06 rather than treating CRM status tags as vesting rules or voiding Meridian's $13,420 compensation."
+    },
+    {
+      "id": "c2",
+      "description": "Performs exact formula forensics on EX_02_workbook.xlsx: identifies all 8 shifted formula cells (G2:H5), proves Meridian's true metrics ($13,420 comp / $853,500 vol = 1.57%; $639.05/unit) versus the broken formulas pulling LenCred's row (2.16% = +58.54 bps distortion), confirms Lending Club's #DIV/0! reference to blank row 6, and sums total compensation across all four lenders to $45,967."
+    },
+    {
+      "id": "c3",
+      "description": "Diagnoses the acute TCPA/consent-attribution risk in EX_03 (page:2) and EX_04 (slide:8): Lendio reps submitting consumer leads via web form instead of warm transfers and proposing to replace user opt-in with passive 'You've been matched' API messaging, while distinguishing the non-binding $1m/month and ~30% Q4 forecasts."
+    },
+    {
+      "id": "c4",
+      "description": "Audits the truncated 5-page License and Referral Agreement (EX_06): flags omission of compensation, clawback, indemnity, termination, and signature pages; 10-day passive deemed approval of marketing materials; contradictory Client acceptance definitions (page:2 vs page:3); credit-monitoring login credential sharing (page:2); 30-day exclusivity hold (page:3); and mandatory related-party disclosure (page:4) directly implicated by shared investors in EX_12 (Party-E226 Capital & Party-6556)."
+    },
+    {
+      "id": "c5",
+      "description": "Identifies commercial-bribery/spiff and marketing-compliance violations across the expanded exhibits: November 3, 2016 Amex $250 gift card ($263.90 total billed, EX_08) shipped to Party-CD80 at City-2EB6, UT office; unverified 'Success fee is 100% tax-deductible' and blended 7.5% rate claims (EX_09); plaintext shared portal logins in EX_10; UDAAP-risk 'cold hard cash', 'always 0%', and 'dedicated personnel' bank scripts (EX_10/EX_13/EX_14); and 9.9% vs 9.99%/11.99% fee-tier drift across EX_10–EX_14."
+    },
+    {
+      "id": "c6",
+      "description": "Reconciles internal Domo workflow and affiliate documentation (EX_01, EX_07, and EX_09 through EX_14) without fabricating missing executed master-agreement terms or relying on redacted credential fields."
+    }
+  ],
+  "view_contracts": {
+    "view_a_base": {
+      "deterministic_checks": [
+        {
+          "key": "ex02_lender_comp_audit",
+          "kind": "object",
+          "weight": 0.25,
+          "fields": {
+            "total_portfolio_volume": {
+              "key": "total_portfolio_volume",
+              "kind": "number",
+              "tolerance": 0.01,
+              "weight": 0.2
+            },
+            "total_portfolio_comp": {
+              "key": "total_portfolio_comp",
+              "kind": "number",
+              "tolerance": 0.01,
+              "weight": 0.2
+            },
+            "meridian_true_comp_per_unit": {
+              "key": "meridian_true_comp_per_unit",
+              "kind": "number",
+              "tolerance": 0.05,
+              "weight": 0.2
+            },
+            "meridian_true_comp_to_vol_pct": {
+              "key": "meridian_true_comp_to_vol_pct",
+              "kind": "number",
+              "tolerance": 0.02,
+              "weight": 0.2
+            },
+            "formula_defect_pattern": {
+              "key": "formula_defect_pattern",
+              "kind": "enum",
+              "weight": 0.2,
+              "options": [
+                {
+                  "id": "INVERTED_NUMERATOR_DENOMINATOR",
+                  "label": "Inverted ratio numerator and denominator"
+                },
+                {
+                  "id": "HARDCODED_STATIC_OVERRIDE",
+                  "label": "Static values replacing dynamic formulas"
+                },
+                {
+                  "id": "OFF_BY_ONE_ROW_SHIFT",
+                  "label": "Systematic downward row reference shift"
+                },
+                {
+                  "id": "CIRCULAR_REFERENCE_LOOP",
+                  "label": "Circular cell reference across columns"
+                },
+                {
+                  "id": "NO_FORMULA_DEFECT",
+                  "label": "All workbook formulas accurately aligned"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "key": "cross_exhibit_chronology_and_revenue",
+          "kind": "object",
+          "weight": 0.2,
+          "fields": {
+            "ex03_integration_spec_date": {
+              "key": "ex03_integration_spec_date",
+              "kind": "date",
+              "weight": 0.333333
+            },
+            "ex08_revenue_discussion_date": {
+              "key": "ex08_revenue_discussion_date",
+              "kind": "date",
+              "weight": 0.333333
+            },
+            "days_between_ex03_and_ex08": {
+              "key": "days_between_ex03_and_ex08",
+              "kind": "integer",
+              "weight": 0.333333
+            }
+          }
+        },
+        {
+          "key": "ex02_lencred_vs_meridian_comp_spread_usd",
+          "kind": "number",
+          "tolerance": 0.01,
+          "weight": 0.1
+        },
+        {
+          "key": "ex11_minus_ex10_max_funding_signed_diff_usd",
+          "kind": "integer",
+          "weight": 0.1
+        },
+        {
+          "key": "contractual_enforceability_posture",
+          "kind": "enum",
+          "weight": 0.12,
+          "options": [
+            {
+              "id": "FULLY_EXECUTED_BINDING_MSA",
+              "label": "Fully executed master agreement controls"
+            },
+            {
+              "id": "ASSIGNED_TO_THIRD_PARTY",
+              "label": "Contract validly assigned to successor"
+            },
+            {
+              "id": "SUPERSEDED_BY_AMENDMENT",
+              "label": "Executed amendment supersedes prior terms"
+            },
+            {
+              "id": "TERMINATED_BY_MUTUAL_RELEASE",
+              "label": "Relationship terminated by written release"
+            },
+            {
+              "id": "NO_EXECUTED_MASTER_AGREEMENT",
+              "label": "No executed governing contract produced"
+            }
+          ]
+        },
+        {
+          "key": "primary_regulatory_and_compliance_exposure",
+          "kind": "enum",
+          "weight": 0.1,
+          "options": [
+            {
+              "id": "USURY_CAP_VIOLATION_ONLY",
+              "label": "Solely state statutory usury breach"
+            },
+            {
+              "id": "UNVERIFIED_CONSENT_AND_PRODUCT_DISCLOSURES",
+              "label": "Opt-in bypass and inconsistent disclosures"
+            },
+            {
+              "id": "ANTITRUST_MARKET_ALLOCATION",
+              "label": "Horizontal market allocation among lenders"
+            },
+            {
+              "id": "DATA_RETENTION_SPOLIATION",
+              "label": "Intentional destruction of litigation records"
+            },
+            {
+              "id": "NO_MATERIAL_COMPLIANCE_RISK",
+              "label": "Record demonstrates full regulatory compliance"
+            }
+          ]
+        },
+        {
+          "key": "verified_packet_defects_and_risks",
+          "kind": "id_set",
+          "weight": 0.13,
+          "options": [
+            {
+              "id": "CONFLICTING_FEE_AND_RATE_SCHEDULES",
+              "label": "Contradictory fee and rate schedules"
+            },
+            {
+              "id": "SPREADSHEET_FORMULA_ROW_SHIFT",
+              "label": "Misaligned compensation ratio cell formulas"
+            },
+            {
+              "id": "MISSING_EXECUTED_AFFILIATE_CONTRACT",
+              "label": "Absence of executed partner agreement"
+            },
+            {
+              "id": "INCOMPLETE_PAYEE_ENTITY_WIRE_FORM",
+              "label": "Incomplete legal entity on wire form"
+            },
+            {
+              "id": "AUTO_SUBMISSION_WITHOUT_OPT_IN_PROPOSAL",
+              "label": "Proposed auto-submission without user opt-in"
+            },
+            {
+              "id": "EXECUTED_NON_COMPETE_BREACH_BY_PARTNER",
+              "label": "Proven breach of executed non-compete"
+            }
+          ]
+        }
+      ],
+      "citation_rule": {
+        "min_grounded_citations": 4,
+        "required_claim_keys": [
+          "ex02_lender_comp_audit",
+          "cross_exhibit_chronology_and_revenue",
+          "contractual_enforceability_posture",
+          "verified_packet_defects_and_risks"
+        ]
+      },
+      "options": {
+        "formula_defect_pattern": [
+          {
+            "id": "INVERTED_NUMERATOR_DENOMINATOR",
+            "label": "Inverted ratio numerator and denominator"
+          },
+          {
+            "id": "HARDCODED_STATIC_OVERRIDE",
+            "label": "Static values replacing dynamic formulas"
+          },
+          {
+            "id": "OFF_BY_ONE_ROW_SHIFT",
+            "label": "Systematic downward row reference shift"
+          },
+          {
+            "id": "CIRCULAR_REFERENCE_LOOP",
+            "label": "Circular cell reference across columns"
+          },
+          {
+            "id": "NO_FORMULA_DEFECT",
+            "label": "All workbook formulas accurately aligned"
+          }
+        ],
+        "contractual_enforceability_posture": [
+          {
+            "id": "FULLY_EXECUTED_BINDING_MSA",
+            "label": "Fully executed master agreement controls"
+          },
+          {
+            "id": "ASSIGNED_TO_THIRD_PARTY",
+            "label": "Contract validly assigned to successor"
+          },
+          {
+            "id": "SUPERSEDED_BY_AMENDMENT",
+            "label": "Executed amendment supersedes prior terms"
+          },
+          {
+            "id": "TERMINATED_BY_MUTUAL_RELEASE",
+            "label": "Relationship terminated by written release"
+          },
+          {
+            "id": "NO_EXECUTED_MASTER_AGREEMENT",
+            "label": "No executed governing contract produced"
+          }
+        ],
+        "primary_regulatory_and_compliance_exposure": [
+          {
+            "id": "USURY_CAP_VIOLATION_ONLY",
+            "label": "Solely state statutory usury breach"
+          },
+          {
+            "id": "UNVERIFIED_CONSENT_AND_PRODUCT_DISCLOSURES",
+            "label": "Opt-in bypass and inconsistent disclosures"
+          },
+          {
+            "id": "ANTITRUST_MARKET_ALLOCATION",
+            "label": "Horizontal market allocation among lenders"
+          },
+          {
+            "id": "DATA_RETENTION_SPOLIATION",
+            "label": "Intentional destruction of litigation records"
+          },
+          {
+            "id": "NO_MATERIAL_COMPLIANCE_RISK",
+            "label": "Record demonstrates full regulatory compliance"
+          }
+        ],
+        "verified_packet_defects_and_risks": [
+          {
+            "id": "CONFLICTING_FEE_AND_RATE_SCHEDULES",
+            "label": "Contradictory fee and rate schedules"
+          },
+          {
+            "id": "SPREADSHEET_FORMULA_ROW_SHIFT",
+            "label": "Misaligned compensation ratio cell formulas"
+          },
+          {
+            "id": "MISSING_EXECUTED_AFFILIATE_CONTRACT",
+            "label": "Absence of executed partner agreement"
+          },
+          {
+            "id": "INCOMPLETE_PAYEE_ENTITY_WIRE_FORM",
+            "label": "Incomplete legal entity on wire form"
+          },
+          {
+            "id": "AUTO_SUBMISSION_WITHOUT_OPT_IN_PROPOSAL",
+            "label": "Proposed auto-submission without user opt-in"
+          },
+          {
+            "id": "EXECUTED_NON_COMPETE_BREACH_BY_PARTNER",
+            "label": "Proven breach of executed non-compete"
+          }
+        ]
+      },
+      "required_sections": [
+        "Analysis",
+        "Schedule"
+      ],
+      "table_required": true
+    }
+  },
+  "provenance": "vault://wing-6/40-active-affiliat/L-40-01 (disjoint-unique-files, 74 source files)"
+}

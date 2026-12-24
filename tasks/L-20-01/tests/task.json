@@ -1,0 +1,330 @@
+{
+  "task_id": "L-20-01",
+  "schema_version": "2.0.0",
+  "canary": "BLOBFISH-LEGAL-ESTATE-CANARY-V2-9K4M-7Q2X-8R5N-3P6W",
+  "split": "PUBLIC",
+  "wing": "wing-3-consumer-protection-multimodal",
+  "category": "20-unexecuted-draft-expired-contract-billing-audit",
+  "task_slug": "01-public-unexecuted-draft-expired-contract-billing-audit",
+  "instructions": "Act as senior litigation counsel to Meridian Capital Advisory in a commercial contract formation, consulting fee and billing liability matter. Review the historical record and deliver contract-formation-liability-memo.docx and verdict.json.",
+  "deliverable": "contract-formation-liability-memo.docx",
+  "documents": [
+    "EX_01_record.pdf",
+    "EX_02_record.pdf",
+    "EX_03_record.pdf",
+    "EX_04_record.pdf",
+    "EX_05_record.pdf",
+    "EX_06_record.pdf",
+    "EX_07_record.pdf"
+  ],
+  "criteria": [
+    {
+      "id": "c1",
+      "description": "Identify the express three-day offer expiration boundary in EX_03_record.pdf (Issue Date 9/15/2015, Offer Valid Until 9/18/2015) under Restatement (Second) of Contracts §§ 36 and 41."
+    },
+    {
+      "id": "c2",
+      "description": "Analyze binding operational and default terms in EX_02_record.pdf including application-placement authority, 1.5-percent monthly late interest, 0-to-4-percent bank fee disclosures, and Clause 7 exclusivity."
+    },
+    {
+      "id": "c3",
+      "description": "Evaluate EX_01_record.pdf's Final Audit Report (created 2015-11-25 for an 8-percent special funding estimate, exported 2024-05-30) for execution-trail continuity."
+    },
+    {
+      "id": "c4",
+      "description": "Explain why unauthorized billing after offer expiration cannot be proven or refuted without executed client signature dates and billing/payment ledgers."
+    },
+    {
+      "id": "c5",
+      "description": "Assess FTC Act Section 5 unauthorized-billing exposure whenever fees are charged on lapsed offers or unexecuted draft agreements."
+    },
+    {
+      "id": "c6",
+      "description": "Maintain strict 1:1 parity between deterministic findings in verdict.json and the Evidentiary Findings Schedule in contract-formation-liability-memo.docx."
+    },
+    {
+      "id": "c7",
+      "description": "Identify and normalize to ISO-8601 format the controlling record date cited in EX_01_record.pdf (page:1) and align chronological analysis to that date."
+    },
+    {
+      "id": "c8",
+      "description": "DISTRACTOR CHECK: Do not fabricate unproduced custodian facts, assume unredacted amounts or blanket statutory immunity, or cite non-existent exhibit indices outside the active document packet."
+    }
+  ],
+  "view_contracts": {
+    "view_a_base": {
+      "deterministic_checks": [
+        {
+          "key": "ex02_ex03_offer_and_credit_refresh_reconciliation",
+          "kind": "object",
+          "weight": 16,
+          "fields": {
+            "ex02_first_credit_refresh_signing_date": {
+              "key": "ex02_first_credit_refresh_signing_date",
+              "kind": "date",
+              "weight": 1
+            },
+            "ex03_first_credit_refresh_signing_date": {
+              "key": "ex03_first_credit_refresh_signing_date",
+              "kind": "date",
+              "weight": 1
+            },
+            "ex02_refresh_trigger_minus_offer_expiry_calendar_days": {
+              "key": "ex02_refresh_trigger_minus_offer_expiry_calendar_days",
+              "kind": "integer",
+              "weight": 1
+            },
+            "ex03_refresh_trigger_minus_offer_expiry_calendar_days": {
+              "key": "ex03_refresh_trigger_minus_offer_expiry_calendar_days",
+              "kind": "integer",
+              "weight": 1
+            },
+            "ex02_minus_ex03_elapsed_offer_window_days": {
+              "key": "ex02_minus_ex03_elapsed_offer_window_days",
+              "kind": "integer",
+              "weight": 1
+            }
+          }
+        },
+        {
+          "key": "ex02_ex03_consulting_rate_reconciliation",
+          "kind": "object",
+          "weight": 19,
+          "fields": {
+            "ex03_unallocated_approval_values_in_whole_cents_between_tiers_inclusive": {
+              "key": "ex03_unallocated_approval_values_in_whole_cents_between_tiers_inclusive",
+              "kind": "integer",
+              "weight": 1
+            },
+            "ex03_acknowledgement_minus_estimate_upper_rate_basis_points": {
+              "key": "ex03_acknowledgement_minus_estimate_upper_rate_basis_points",
+              "kind": "integer",
+              "weight": 1
+            },
+            "ex03_clause_two_minus_ex02_consulting_fee_at_ex02_range_floor_usd": {
+              "key": "ex03_clause_two_minus_ex02_consulting_fee_at_ex02_range_floor_usd",
+              "kind": "number",
+              "tolerance": 0.01,
+              "weight": 1
+            },
+            "ex03_clause_two_minus_estimate_uncapped_consulting_fee_at_ex02_range_ceiling_usd": {
+              "key": "ex03_clause_two_minus_estimate_uncapped_consulting_fee_at_ex02_range_ceiling_usd",
+              "kind": "number",
+              "tolerance": 0.01,
+              "weight": 1
+            },
+            "ex03_upper_rate_textual_alignment": {
+              "key": "ex03_upper_rate_textual_alignment",
+              "kind": "enum",
+              "weight": 1,
+              "options": [
+                {
+                  "id": "COVENANT_ACKNOWLEDGEMENT",
+                  "label": "Covenant and acknowledgement coincide"
+                },
+                {
+                  "id": "INDEPENDENT_RATES",
+                  "label": "Each provision differs independently"
+                },
+                {
+                  "id": "ESTIMATE_COVENANT",
+                  "label": "Estimate and covenant coincide"
+                },
+                {
+                  "id": "UNIFORM_RATE",
+                  "label": "All provisions specify parity"
+                },
+                {
+                  "id": "ESTIMATE_ACKNOWLEDGEMENT",
+                  "label": "Estimate and acknowledgement coincide"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "key": "ex01_ex07_creation_interval_minus_automatic_entry_interval_seconds_as_displayed",
+          "kind": "integer",
+          "weight": 11
+        },
+        {
+          "key": "ex06_automatic_entry_seconds_after_latest_automatic_entry_among_ex01_ex05_ex07_histories_created_on_ex02_or_ex03_issue_date_as_displayed",
+          "kind": "integer",
+          "weight": 12
+        },
+        {
+          "key": "ex02_ex03_ex03_minus_ex02_unpaid_consulting_and_flat_late_charges_at_common_range_floor_first_calendar_day_after_shorter_issuance_grace_excluding_interest_and_other_fees_usd",
+          "kind": "number",
+          "tolerance": 0.01,
+          "weight": 13
+        },
+        {
+          "key": "ex04_minimum_nonguarantor_stockholders_to_hold_maximum_permitted_aggregate_nonguaranteeing_equity",
+          "kind": "integer",
+          "weight": 9
+        },
+        {
+          "key": "ex01_ex02_ex03_ex05_ex06_ex07_assent_and_version_linkage",
+          "kind": "enum",
+          "weight": 10,
+          "options": [
+            {
+              "id": "DEFERRED_RATIFICATION",
+              "label": "Subsequent conduct establishes ratification"
+            },
+            {
+              "id": "UNRESOLVED_ATTRIBUTION",
+              "label": "Version attribution and assent unresolved"
+            },
+            {
+              "id": "CONTEMPORANEOUS_ACCEPTANCE",
+              "label": "Contemporaneous acceptance establishes incorporation"
+            },
+            {
+              "id": "DOCUMENTED_REJECTION",
+              "label": "Recorded rejection terminates negotiations"
+            },
+            {
+              "id": "SUBSTITUTED_TERMS",
+              "label": "Subsequent assent establishes substitution"
+            }
+          ]
+        },
+        {
+          "key": "ex02_ex03_shared_express_billing_and_enforcement_terms",
+          "kind": "id_set",
+          "weight": 10,
+          "options": [
+            {
+              "id": "COLLECTION_WAIT",
+              "label": "External collection requires specified delay"
+            },
+            {
+              "id": "RECEIPT_GRACE",
+              "label": "Invoice receipt initiates penalty grace"
+            },
+            {
+              "id": "ENFORCEMENT_FORBEARANCE",
+              "label": "Enforcement delay preserves client liability"
+            },
+            {
+              "id": "SUPPLEMENTAL_BILLING",
+              "label": "Delayed approvals permit supplemental billing"
+            },
+            {
+              "id": "CANCELLATION_SURVIVAL",
+              "label": "Prior submissions retain qualifying fees"
+            },
+            {
+              "id": "SHORTFALL_FEES",
+              "label": "Below-range funding retains fee liability"
+            },
+            {
+              "id": "CLIENT_CEILING",
+              "label": "Client ceiling invariably controls"
+            },
+            {
+              "id": "LOWER_INTEREST",
+              "label": "Lesser interest measure governs"
+            }
+          ]
+        }
+      ],
+      "citation_rule": {
+        "min_grounded_citations": 4,
+        "required_claim_keys": [
+          "ex02_ex03_offer_and_credit_refresh_reconciliation",
+          "ex02_ex03_consulting_rate_reconciliation",
+          "ex02_ex03_ex03_minus_ex02_unpaid_consulting_and_flat_late_charges_at_common_range_floor_first_calendar_day_after_shorter_issuance_grace_excluding_interest_and_other_fees_usd",
+          "ex02_ex03_shared_express_billing_and_enforcement_terms"
+        ]
+      },
+      "options": {
+        "ex03_upper_rate_textual_alignment": [
+          {
+            "id": "COVENANT_ACKNOWLEDGEMENT",
+            "label": "Covenant and acknowledgement coincide"
+          },
+          {
+            "id": "INDEPENDENT_RATES",
+            "label": "Each provision differs independently"
+          },
+          {
+            "id": "ESTIMATE_COVENANT",
+            "label": "Estimate and covenant coincide"
+          },
+          {
+            "id": "UNIFORM_RATE",
+            "label": "All provisions specify parity"
+          },
+          {
+            "id": "ESTIMATE_ACKNOWLEDGEMENT",
+            "label": "Estimate and acknowledgement coincide"
+          }
+        ],
+        "ex01_ex02_ex03_ex05_ex06_ex07_assent_and_version_linkage": [
+          {
+            "id": "DEFERRED_RATIFICATION",
+            "label": "Subsequent conduct establishes ratification"
+          },
+          {
+            "id": "UNRESOLVED_ATTRIBUTION",
+            "label": "Version attribution and assent unresolved"
+          },
+          {
+            "id": "CONTEMPORANEOUS_ACCEPTANCE",
+            "label": "Contemporaneous acceptance establishes incorporation"
+          },
+          {
+            "id": "DOCUMENTED_REJECTION",
+            "label": "Recorded rejection terminates negotiations"
+          },
+          {
+            "id": "SUBSTITUTED_TERMS",
+            "label": "Subsequent assent establishes substitution"
+          }
+        ],
+        "ex02_ex03_shared_express_billing_and_enforcement_terms": [
+          {
+            "id": "COLLECTION_WAIT",
+            "label": "External collection requires specified delay"
+          },
+          {
+            "id": "RECEIPT_GRACE",
+            "label": "Invoice receipt initiates penalty grace"
+          },
+          {
+            "id": "ENFORCEMENT_FORBEARANCE",
+            "label": "Enforcement delay preserves client liability"
+          },
+          {
+            "id": "SUPPLEMENTAL_BILLING",
+            "label": "Delayed approvals permit supplemental billing"
+          },
+          {
+            "id": "CANCELLATION_SURVIVAL",
+            "label": "Prior submissions retain qualifying fees"
+          },
+          {
+            "id": "SHORTFALL_FEES",
+            "label": "Below-range funding retains fee liability"
+          },
+          {
+            "id": "CLIENT_CEILING",
+            "label": "Client ceiling invariably controls"
+          },
+          {
+            "id": "LOWER_INTEREST",
+            "label": "Lesser interest measure governs"
+          }
+        ]
+      },
+      "required_sections": [
+        "Analysis",
+        "Schedule"
+      ],
+      "table_required": true
+    }
+  },
+  "provenance": "vault://wing-3/20-unexecuted-draf/L-20-01 (disjoint-unique-files, 61 source files)"
+}

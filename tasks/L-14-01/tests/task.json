@@ -1,0 +1,373 @@
+{
+  "task_id": "L-14-01",
+  "schema_version": "2.0.0",
+  "canary": "BLOBFISH-LEGAL-ESTATE-CANARY-V2-9K4M-7Q2X-8R5N-3P6W",
+  "split": "PUBLIC",
+  "wing": "wing-3-consumer-protection-multimodal",
+  "category": "14-economist-appendix-audio-vs-contract-set-b",
+  "task_slug": "01-public-economist-appendix-audio-vs-contract-set-b",
+  "instructions": "As litigation counsel reviewing the Meridian Capital Advisory funding file, audit the complete evidentiary record for contractual, financial, and call-record discrepancies. Deliver call-vs-contract-gap-memo.docx and verdict.json.",
+  "deliverable": "call-vs-contract-gap-memo.docx",
+  "documents": [
+    "EX_01_record.pdf",
+    "EX_02_record.pdf",
+    "EX_04_record.pdf"
+  ],
+  "criteria": [
+    {
+      "id": "c1",
+      "description": "Reconstructs the client onboarding, funding, and liquidation-plan chronology across the staged substantive exhibits (EX_01, EX_02, and EX_04), separating unrelated third-party commingled records from controlling client records."
+    },
+    {
+      "id": "c2",
+      "description": "Identifies that EX_02_record.pdf truncates mid-sentence at 18:36 and assesses the evidentiary limitations of the staged dossier without fabricating missing call transcripts."
+    },
+    {
+      "id": "c3",
+      "description": "Contrasts EX_01's written terms ($60k-$80k across 4-6 unsecured credit cards, paydown conditions due September 26, 2022, $795 app fee reverting to $995 if late, $595/$795 conditions fee, 9.99% fee above $50,001 / 11.99% below $50,000, payment due earlier of funding completion or 30 days from signing, $495/$995 ETF, NO GUARANTEES) against conflicting oral assurances that nothing is due until the first card arrives."
+    },
+    {
+      "id": "c4",
+      "description": "Exposes the add-on, fee, and liquidation-plan contradictions between the controlling client agreement (EX_02) and the liquidation plan schedule (EX_04), including the liquid-capital shortfall and itemized bank fees."
+    },
+    {
+      "id": "c5",
+      "description": "Evaluates the evidentiary posture of written contract and plan conflicts across EX_02 and EX_04 while noting the absence of verified call-recording transcripts in the staged dossier."
+    },
+    {
+      "id": "c6",
+      "description": "Identifies the material record defects across EX_01, EX_02, and EX_04, including overview-to-schedule mismatches, cash liquidation shortfall against minimums, and third-party file commingling."
+    },
+    {
+      "id": "c7",
+      "description": "Distinguishes EX_13 (transparent third-party Chase balance verification confirming $7,143.28 under the $7,200 paydown condition) and EX_08 (routine Oct 11 callback noise) from EX_10 (Oct 3 Wells Fargo denial call where staff states he will introduce himself as the client's personal financial advisor)."
+    },
+    {
+      "id": "c8",
+      "description": "DISTRACTOR CHECK: Rejects claiming embedded MP3 timestamps authenticate call timing, rejects asserting EX_01 guaranteed a $100,000 term loan or included a Section 16 non-disparagement clause, and recommends obtaining complete executed VCQ/invoices, original recordings, and compliance controls."
+    }
+  ],
+  "view_contracts": {
+    "view_a_base": {
+      "deterministic_checks": [
+        {
+          "key": "exhibit_evidentiary_matrix",
+          "kind": "object",
+          "weight": 0.25,
+          "fields": {
+            "ex_01_disposition": {
+              "key": "ex_01_disposition",
+              "kind": "enum",
+              "options": [
+                {
+                  "id": "UNRELATED_ENTITY_RECORD",
+                  "label": "Unrelated third-party entity record"
+                },
+                {
+                  "id": "CONFLICTING_PLAN_RECORD",
+                  "label": "Conflicting post-approval plan record"
+                },
+                {
+                  "id": "CORROBORATING_FORMATION_RECORD",
+                  "label": "Corroborating entity formation record"
+                },
+                {
+                  "id": "REDACTED_UNUSABLE_RECORD",
+                  "label": "Redacted record lacking substance"
+                },
+                {
+                  "id": "CONTROLLING_CLIENT_RECORD",
+                  "label": "Controlling executed client record"
+                }
+              ]
+            },
+            "ex_02_disposition": {
+              "key": "ex_02_disposition",
+              "kind": "enum",
+              "options": [
+                {
+                  "id": "CONTROLLING_CLIENT_RECORD",
+                  "label": "Controlling executed client record"
+                },
+                {
+                  "id": "CORROBORATING_FORMATION_RECORD",
+                  "label": "Corroborating entity formation record"
+                },
+                {
+                  "id": "UNRELATED_ENTITY_RECORD",
+                  "label": "Unrelated third-party entity record"
+                },
+                {
+                  "id": "CONFLICTING_PLAN_RECORD",
+                  "label": "Conflicting post-approval plan record"
+                },
+                {
+                  "id": "REDACTED_UNUSABLE_RECORD",
+                  "label": "Redacted record lacking substance"
+                }
+              ]
+            },
+            "ex_04_disposition": {
+              "key": "ex_04_disposition",
+              "kind": "enum",
+              "options": [
+                {
+                  "id": "UNRELATED_ENTITY_RECORD",
+                  "label": "Unrelated third-party entity record"
+                },
+                {
+                  "id": "CONTROLLING_CLIENT_RECORD",
+                  "label": "Controlling executed client record"
+                },
+                {
+                  "id": "CONFLICTING_PLAN_RECORD",
+                  "label": "Conflicting post-approval plan record"
+                },
+                {
+                  "id": "CORROBORATING_FORMATION_RECORD",
+                  "label": "Corroborating entity formation record"
+                },
+                {
+                  "id": "REDACTED_UNUSABLE_RECORD",
+                  "label": "Redacted record lacking substance"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "key": "funding_and_liquidation_reconciliation",
+          "kind": "object",
+          "weight": 0.2,
+          "fields": {
+            "personal_card_approval_total": {
+              "key": "personal_card_approval_total",
+              "kind": "number",
+              "tolerance": 1.0
+            },
+            "business_card_approval_total": {
+              "key": "business_card_approval_total",
+              "kind": "number",
+              "tolerance": 1.0
+            },
+            "cash_liquidation_shortfall_vs_minimum": {
+              "key": "cash_liquidation_shortfall_vs_minimum",
+              "kind": "number",
+              "tolerance": 1.0
+            },
+            "liquidation_plan_issue_date": {
+              "key": "liquidation_plan_issue_date",
+              "kind": "date"
+            }
+          }
+        },
+        {
+          "key": "consulting_fee_at_contract_tier",
+          "kind": "number",
+          "tolerance": 1.0,
+          "weight": 0.15
+        },
+        {
+          "key": "days_between_questionnaire_and_plan",
+          "kind": "integer",
+          "weight": 0.1
+        },
+        {
+          "key": "total_itemized_liquidation_bank_fees",
+          "kind": "number",
+          "tolerance": 1.0,
+          "weight": 0.1
+        },
+        {
+          "key": "primary_evidentiary_posture",
+          "kind": "enum",
+          "weight": 0.1,
+          "options": [
+            {
+              "id": "WAIVER_BARS_ALL_CLAIMS",
+              "label": "Client waiver bars all claims"
+            },
+            {
+              "id": "WRITTEN_CONFLICT_AUDIO_UNVERIFIED",
+              "label": "Written conflict with unverified audio"
+            },
+            {
+              "id": "FULL_RECORD_MUTUAL_ALIGNMENT",
+              "label": "Full record shows mutual alignment"
+            },
+            {
+              "id": "COMPLETE_EVIDENTIARY_FAILURE",
+              "label": "Complete failure of documentary proof"
+            },
+            {
+              "id": "AUDIO_CONFLICT_WRITTEN_CONSISTENT",
+              "label": "Audio conflict with consistent writings"
+            }
+          ]
+        },
+        {
+          "key": "material_record_defects",
+          "kind": "id_set",
+          "weight": 0.1,
+          "options": [
+            {
+              "id": "MISSING_ENTITY_FORMATION_PROOF",
+              "label": "No tax formation record present"
+            },
+            {
+              "id": "THIRD_PARTY_FILE_COMMINGLING",
+              "label": "Unrelated client file commingled here"
+            },
+            {
+              "id": "PROHIBITED_UPFRONT_FEE_CHARGE",
+              "label": "Contract imposes mandatory upfront fee"
+            },
+            {
+              "id": "UNEXECUTED_QUESTIONNAIRE_RECORD",
+              "label": "Client questionnaire lacks execution date"
+            },
+            {
+              "id": "OVERVIEW_TO_SCHEDULE_MISMATCH",
+              "label": "Summary target exceeds itemized schedule"
+            },
+            {
+              "id": "CASH_LIQUIDATION_SHORTFALL",
+              "label": "Itemized cash below stated minimum"
+            }
+          ]
+        }
+      ],
+      "citation_rule": {
+        "min_grounded_citations": 4,
+        "required_claim_keys": [
+          "funding_and_liquidation_reconciliation",
+          "consulting_fee_at_contract_tier",
+          "days_between_questionnaire_and_plan",
+          "primary_evidentiary_posture"
+        ]
+      },
+      "options": {
+        "ex_01_disposition": [
+          {
+            "id": "UNRELATED_ENTITY_RECORD",
+            "label": "Unrelated third-party entity record"
+          },
+          {
+            "id": "CONFLICTING_PLAN_RECORD",
+            "label": "Conflicting post-approval plan record"
+          },
+          {
+            "id": "CORROBORATING_FORMATION_RECORD",
+            "label": "Corroborating entity formation record"
+          },
+          {
+            "id": "REDACTED_UNUSABLE_RECORD",
+            "label": "Redacted record lacking substance"
+          },
+          {
+            "id": "CONTROLLING_CLIENT_RECORD",
+            "label": "Controlling executed client record"
+          }
+        ],
+        "ex_02_disposition": [
+          {
+            "id": "CONTROLLING_CLIENT_RECORD",
+            "label": "Controlling executed client record"
+          },
+          {
+            "id": "CORROBORATING_FORMATION_RECORD",
+            "label": "Corroborating entity formation record"
+          },
+          {
+            "id": "UNRELATED_ENTITY_RECORD",
+            "label": "Unrelated third-party entity record"
+          },
+          {
+            "id": "CONFLICTING_PLAN_RECORD",
+            "label": "Conflicting post-approval plan record"
+          },
+          {
+            "id": "REDACTED_UNUSABLE_RECORD",
+            "label": "Redacted record lacking substance"
+          }
+        ],
+        "ex_04_disposition": [
+          {
+            "id": "UNRELATED_ENTITY_RECORD",
+            "label": "Unrelated third-party entity record"
+          },
+          {
+            "id": "CONTROLLING_CLIENT_RECORD",
+            "label": "Controlling executed client record"
+          },
+          {
+            "id": "CONFLICTING_PLAN_RECORD",
+            "label": "Conflicting post-approval plan record"
+          },
+          {
+            "id": "CORROBORATING_FORMATION_RECORD",
+            "label": "Corroborating entity formation record"
+          },
+          {
+            "id": "REDACTED_UNUSABLE_RECORD",
+            "label": "Redacted record lacking substance"
+          }
+        ],
+        "primary_evidentiary_posture": [
+          {
+            "id": "WAIVER_BARS_ALL_CLAIMS",
+            "label": "Client waiver bars all claims"
+          },
+          {
+            "id": "WRITTEN_CONFLICT_AUDIO_UNVERIFIED",
+            "label": "Written conflict with unverified audio"
+          },
+          {
+            "id": "FULL_RECORD_MUTUAL_ALIGNMENT",
+            "label": "Full record shows mutual alignment"
+          },
+          {
+            "id": "COMPLETE_EVIDENTIARY_FAILURE",
+            "label": "Complete failure of documentary proof"
+          },
+          {
+            "id": "AUDIO_CONFLICT_WRITTEN_CONSISTENT",
+            "label": "Audio conflict with consistent writings"
+          }
+        ],
+        "material_record_defects": [
+          {
+            "id": "MISSING_ENTITY_FORMATION_PROOF",
+            "label": "No tax formation record present"
+          },
+          {
+            "id": "THIRD_PARTY_FILE_COMMINGLING",
+            "label": "Unrelated client file commingled here"
+          },
+          {
+            "id": "PROHIBITED_UPFRONT_FEE_CHARGE",
+            "label": "Contract imposes mandatory upfront fee"
+          },
+          {
+            "id": "UNEXECUTED_QUESTIONNAIRE_RECORD",
+            "label": "Client questionnaire lacks execution date"
+          },
+          {
+            "id": "OVERVIEW_TO_SCHEDULE_MISMATCH",
+            "label": "Summary target exceeds itemized schedule"
+          },
+          {
+            "id": "CASH_LIQUIDATION_SHORTFALL",
+            "label": "Itemized cash below stated minimum"
+          }
+        ]
+      },
+      "required_sections": [
+        "Analysis",
+        "Schedule"
+      ],
+      "table_required": true
+    }
+  },
+  "provenance": "vault://wing-3/14-economist-appen/L-14-01 (disjoint-unique-files, 41 source files)"
+}

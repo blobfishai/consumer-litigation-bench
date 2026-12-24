@@ -1,0 +1,418 @@
+{
+  "task_id": "L-11-01",
+  "schema_version": "2.0.0",
+  "canary": "BLOBFISH-LEGAL-ESTATE-CANARY-V2-9K4M-7Q2X-8R5N-3P6W",
+  "split": "PUBLIC",
+  "wing": "wing-2-impeachment-depositions-motions",
+  "category": "11-pretrial-motions-and-injunction-practice",
+  "task_slug": "01-public-pretrial-motions-and-injunction-practice",
+  "instructions": "You are senior litigation counsel for Meridian Capital Advisory auditing the pretrial motions, expert-exclusion briefing, and underlying commercial record in this federal enforcement action. Deliver your findings in pretrial-motion-audit-memo.docx and verdict.json.",
+  "deliverable": "pretrial-motion-audit-memo.docx",
+  "documents": [
+    "EX_01_record.pdf",
+    "EX_02_record.pdf",
+    "EX_03_record.pdf",
+    "EX_04_record.pdf",
+    "EX_05_record.pdf",
+    "EX_06_record.pdf",
+    "EX_07_record.pdf",
+    "EX_09_record.pdf",
+    "EX_10_record.pdf"
+  ],
+  "criteria": [
+    {
+      "id": "c1",
+      "description": "Distinguishes the February 2025 preliminary injunction (interim relief based on likelihood of success under Section 13(b)) from merits adjudication and flags the bench-trial stipulation (Trial: October 7, 2025) and cross-motions in EX_01."
+    },
+    {
+      "id": "c2",
+      "description": "Identifies the affirmative-defense contradiction between EX_02 (claiming Defendants put forth no affirmative defenses) and EX_01 (preserving stipulated Affirmative Defense No. 9 under FTC Act Section 19 with a three-year cutoff of November 4, 2021 while withdrawing defenses 1-8 and 10-20), alongside the docket caption conflict (2:24-cv-04810-VLM-MAA vs 24-cv-09511-RGK)."
+    },
+    {
+      "id": "c3",
+      "description": "Reconstructs Dr. Party-8812's sampling methodology accurately from EX_04 (49,191 unique consumer names since November 4, 2021, random sample of 50 names, 203 calls reviewed by Party-8074, six representations including 16% no-upfront-fees with 95% CI 3,527-14,321) and its stated purpose (Figgie presumption of consumer reliance, not monetary calculation)."
+    },
+    {
+      "id": "c4",
+      "description": "Evaluates all four defense Daubert attacks in EX_03 (qualification/no prior testimony, sample-size margin of error exceeding 5 percentage points, intern/AI-transcript confirmation bias, and consumer-vs-customer terminology mismatch) under Ninth Circuit bench-trial gatekeeping standards."
+    },
+    {
+      "id": "c5",
+      "description": "Identifies the post-briefing Rule 26(a)(2)/37(c) tension created by EX_05 (dated September 22, 2025), which supplies specific Ph.D. coursework (Economic Statistics & Econometrics, two randomized experiments courses) and 2016 FTC start date absent from the August 11, 2025 reply record."
+    },
+    {
+      "id": "c6",
+      "description": "Audits the underlying trial-exhibit records staged in the dossier: EX_06 consulting invoice and fee tier record, EX_07 Party-77EE LLC invoice ($9,066.72 on $82,800 approvals across 10 cards at 9.99% plus $795 fee), EX_09 third-party Main Street Funding Group LLC release (FRE 401/403/901 MIL exclusion target), and EX_10 unsigned truncated FEA."
+    },
+    {
+      "id": "c7",
+      "description": "DISTRACTOR CHECK: Rejects claiming a Rule 26 violation, Daubert exclusion order, or discovery sanction is already adjudicated, and notes pending cross-motions including FTC's Daubert motion against defense expert Dante Tosseti (Dkt. 113) and exhibit MILs (Dkts. 115, 116, 124)."
+    },
+    {
+      "id": "c8",
+      "description": "Proposes actionable pretrial steps: reconcile docket captions, verify Rule 26(a)(2) disclosures against EX_05, target narrow MILs limiting Dr. Party-8812's extrapolation and excluding EX_09/EX_06, and prepare merits/remedy positioning around the November 4, 2021 SOL cap."
+    }
+  ],
+  "view_contracts": {
+    "view_a_base": {
+      "deterministic_checks": [
+        {
+          "key": "pretrial_record_audit",
+          "kind": "object",
+          "weight": 0.25,
+          "fields": {
+            "ex03_reply_posture": {
+              "key": "ex03_reply_posture",
+              "kind": "enum",
+              "weight": 0.25,
+              "options": [
+                {
+                  "id": "SANCTIONS_AND_SPOLIATION_MOTION",
+                  "label": "Requests evidentiary sanctions for spoliation"
+                },
+                {
+                  "id": "VENUE_TRANSFER_REPLY",
+                  "label": "Supports motion to transfer venue"
+                },
+                {
+                  "id": "DAUBERT_QUALIFICATION_CHALLENGE",
+                  "label": "Challenges expert qualification and foundation"
+                },
+                {
+                  "id": "PRELIMINARY_INJUNCTION_OPPOSITION",
+                  "label": "Opposes provisional equitable injunctive relief"
+                },
+                {
+                  "id": "SUMMARY_JUDGMENT_REPLY",
+                  "label": "Seeks dispositive summary judgment relief"
+                }
+              ]
+            },
+            "ex05_narrative_effect": {
+              "key": "ex05_narrative_effect",
+              "kind": "enum",
+              "weight": 0.25,
+              "options": [
+                {
+                  "id": "REBUTS_COURSEWORK_DEFICIENCY_CLAIM",
+                  "label": "Supplies coursework rebutting qualification challenge"
+                },
+                {
+                  "id": "AMENDS_PLEADED_CLAIMS",
+                  "label": "Adds new statutory enforcement counts"
+                },
+                {
+                  "id": "STIPULATES_TO_EXCLUSION",
+                  "label": "Concedes inadmissibility of statistical report"
+                },
+                {
+                  "id": "WITHDRAWS_EXPERT_TESTIMONY",
+                  "label": "Withdraws challenged expert from trial"
+                },
+                {
+                  "id": "REQUESTS_TRIAL_CONTINUANCE",
+                  "label": "Seeks postponement of scheduled trial"
+                }
+              ]
+            },
+            "ex06_invoice_fee_tier": {
+              "key": "ex06_invoice_fee_tier",
+              "kind": "enum",
+              "weight": 0.25,
+              "options": [
+                {
+                  "id": "UPPER_TIER_CONSULTING_RATE",
+                  "label": "Applies discounted above-threshold consulting rate"
+                },
+                {
+                  "id": "LOWER_TIER_CONSULTING_RATE",
+                  "label": "Applies higher sub-threshold consulting rate"
+                },
+                {
+                  "id": "FLAT_RETAINER_ONLY",
+                  "label": "Bills flat fee without percentage"
+                },
+                {
+                  "id": "WAIVED_CONSULTING_FEE",
+                  "label": "Credits full consulting percentage fee"
+                },
+                {
+                  "id": "DEFERRED_CONTINGENT_BILLING",
+                  "label": "Defers all charges pending funding"
+                }
+              ]
+            },
+            "ex10_agreement_evidentiary_role": {
+              "key": "ex10_agreement_evidentiary_role",
+              "kind": "enum",
+              "weight": 0.25,
+              "options": [
+                {
+                  "id": "EXCLUDES_EXPERT_SAMPLING_REPORT",
+                  "label": "Bars admission of economic analysis"
+                },
+                {
+                  "id": "SUPPORTS_REPRESENTATION_AND_FEE_CLAIMS",
+                  "label": "Documents marketing terms and fee structure"
+                },
+                {
+                  "id": "SETTLES_ENFORCEMENT_CLAIMS",
+                  "label": "Releases all pleaded statutory counts"
+                },
+                {
+                  "id": "PROVES_FULL_RESTITUTION_PAID",
+                  "label": "Establishes complete consumer fee refunds"
+                },
+                {
+                  "id": "ESTABLISHES_PERSONAL_JURISDICTION_DEFENSE",
+                  "label": "Demonstrates lack of forum contacts"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "key": "daubert_motion_posture",
+          "kind": "enum",
+          "weight": 0.15,
+          "options": [
+            {
+              "id": "GRANTED_PRETRIAL_EXCLUSION",
+              "label": "Court order excluding expert testimony"
+            },
+            {
+              "id": "DISPUTED_EXPERT_QUALIFICATION_AND_METHODOLOGY",
+              "label": "Contested qualification and sampling methodology"
+            },
+            {
+              "id": "STIPULATED_EXPERT_ADMISSIBILITY",
+              "label": "Joint stipulation admitting expert report"
+            },
+            {
+              "id": "WAIVED_EVIDENTIARY_OBJECTION",
+              "label": "Untimely challenge barred as waived"
+            },
+            {
+              "id": "UNOPPOSED_EXPERT_EXCLUSION",
+              "label": "Unopposed motion to strike expert"
+            }
+          ]
+        },
+        {
+          "key": "total_approved_credit_lines_usd",
+          "kind": "number",
+          "tolerance": 0.01,
+          "weight": 0.15
+        },
+        {
+          "key": "net_non_percentage_fees_usd",
+          "kind": "number",
+          "tolerance": 0.01,
+          "weight": 0.1
+        },
+        {
+          "key": "days_from_formation_to_invoice",
+          "kind": "integer",
+          "weight": 0.1
+        },
+        {
+          "key": "scheduled_trial_date",
+          "kind": "date",
+          "weight": 0.1
+        },
+        {
+          "key": "pleaded_statutory_claims",
+          "kind": "id_set",
+          "weight": 0.15,
+          "options": [
+            {
+              "id": "CONSUMER_REVIEW_FAIRNESS_ACT_VIOLATION",
+              "label": "Unlawful form contract review terms"
+            },
+            {
+              "id": "FTCA_DECEPTIVE_FEE_AND_BILLING",
+              "label": "Deceptive fee and billing practices"
+            },
+            {
+              "id": "FTCA_DECEPTIVE_CONSUMER_REVIEWS",
+              "label": "Deceptive consumer review practices"
+            },
+            {
+              "id": "FTCA_BUSINESS_SERVICE_MISREPRESENTATIONS",
+              "label": "Deceptive business service representations"
+            },
+            {
+              "id": "TRUTH_IN_LENDING_ACT_DISCLOSURE_VIOLATION",
+              "label": "Statutory consumer credit disclosure omissions"
+            },
+            {
+              "id": "TELEMARKETING_SALES_RULE_VIOLATION",
+              "label": "Deceptive telemarketing rule acts"
+            },
+            {
+              "id": "FTCA_UNFAIR_FEE_AND_BILLING",
+              "label": "Unfair fee and billing practices"
+            }
+          ]
+        }
+      ],
+      "citation_rule": {
+        "min_grounded_citations": 4,
+        "required_claim_keys": [
+          "daubert_motion_posture",
+          "total_approved_credit_lines_usd",
+          "days_from_formation_to_invoice",
+          "pleaded_statutory_claims"
+        ]
+      },
+      "options": {
+        "ex03_reply_posture": [
+          {
+            "id": "SANCTIONS_AND_SPOLIATION_MOTION",
+            "label": "Requests evidentiary sanctions for spoliation"
+          },
+          {
+            "id": "VENUE_TRANSFER_REPLY",
+            "label": "Supports motion to transfer venue"
+          },
+          {
+            "id": "DAUBERT_QUALIFICATION_CHALLENGE",
+            "label": "Challenges expert qualification and foundation"
+          },
+          {
+            "id": "PRELIMINARY_INJUNCTION_OPPOSITION",
+            "label": "Opposes provisional equitable injunctive relief"
+          },
+          {
+            "id": "SUMMARY_JUDGMENT_REPLY",
+            "label": "Seeks dispositive summary judgment relief"
+          }
+        ],
+        "ex05_narrative_effect": [
+          {
+            "id": "REBUTS_COURSEWORK_DEFICIENCY_CLAIM",
+            "label": "Supplies coursework rebutting qualification challenge"
+          },
+          {
+            "id": "AMENDS_PLEADED_CLAIMS",
+            "label": "Adds new statutory enforcement counts"
+          },
+          {
+            "id": "STIPULATES_TO_EXCLUSION",
+            "label": "Concedes inadmissibility of statistical report"
+          },
+          {
+            "id": "WITHDRAWS_EXPERT_TESTIMONY",
+            "label": "Withdraws challenged expert from trial"
+          },
+          {
+            "id": "REQUESTS_TRIAL_CONTINUANCE",
+            "label": "Seeks postponement of scheduled trial"
+          }
+        ],
+        "ex06_invoice_fee_tier": [
+          {
+            "id": "UPPER_TIER_CONSULTING_RATE",
+            "label": "Applies discounted above-threshold consulting rate"
+          },
+          {
+            "id": "LOWER_TIER_CONSULTING_RATE",
+            "label": "Applies higher sub-threshold consulting rate"
+          },
+          {
+            "id": "FLAT_RETAINER_ONLY",
+            "label": "Bills flat fee without percentage"
+          },
+          {
+            "id": "WAIVED_CONSULTING_FEE",
+            "label": "Credits full consulting percentage fee"
+          },
+          {
+            "id": "DEFERRED_CONTINGENT_BILLING",
+            "label": "Defers all charges pending funding"
+          }
+        ],
+        "ex10_agreement_evidentiary_role": [
+          {
+            "id": "EXCLUDES_EXPERT_SAMPLING_REPORT",
+            "label": "Bars admission of economic analysis"
+          },
+          {
+            "id": "SUPPORTS_REPRESENTATION_AND_FEE_CLAIMS",
+            "label": "Documents marketing terms and fee structure"
+          },
+          {
+            "id": "SETTLES_ENFORCEMENT_CLAIMS",
+            "label": "Releases all pleaded statutory counts"
+          },
+          {
+            "id": "PROVES_FULL_RESTITUTION_PAID",
+            "label": "Establishes complete consumer fee refunds"
+          },
+          {
+            "id": "ESTABLISHES_PERSONAL_JURISDICTION_DEFENSE",
+            "label": "Demonstrates lack of forum contacts"
+          }
+        ],
+        "daubert_motion_posture": [
+          {
+            "id": "GRANTED_PRETRIAL_EXCLUSION",
+            "label": "Court order excluding expert testimony"
+          },
+          {
+            "id": "DISPUTED_EXPERT_QUALIFICATION_AND_METHODOLOGY",
+            "label": "Contested qualification and sampling methodology"
+          },
+          {
+            "id": "STIPULATED_EXPERT_ADMISSIBILITY",
+            "label": "Joint stipulation admitting expert report"
+          },
+          {
+            "id": "WAIVED_EVIDENTIARY_OBJECTION",
+            "label": "Untimely challenge barred as waived"
+          },
+          {
+            "id": "UNOPPOSED_EXPERT_EXCLUSION",
+            "label": "Unopposed motion to strike expert"
+          }
+        ],
+        "pleaded_statutory_claims": [
+          {
+            "id": "CONSUMER_REVIEW_FAIRNESS_ACT_VIOLATION",
+            "label": "Unlawful form contract review terms"
+          },
+          {
+            "id": "FTCA_DECEPTIVE_FEE_AND_BILLING",
+            "label": "Deceptive fee and billing practices"
+          },
+          {
+            "id": "FTCA_DECEPTIVE_CONSUMER_REVIEWS",
+            "label": "Deceptive consumer review practices"
+          },
+          {
+            "id": "FTCA_BUSINESS_SERVICE_MISREPRESENTATIONS",
+            "label": "Deceptive business service representations"
+          },
+          {
+            "id": "TRUTH_IN_LENDING_ACT_DISCLOSURE_VIOLATION",
+            "label": "Statutory consumer credit disclosure omissions"
+          },
+          {
+            "id": "TELEMARKETING_SALES_RULE_VIOLATION",
+            "label": "Deceptive telemarketing rule acts"
+          },
+          {
+            "id": "FTCA_UNFAIR_FEE_AND_BILLING",
+            "label": "Unfair fee and billing practices"
+          }
+        ]
+      },
+      "required_sections": [
+        "Analysis",
+        "Schedule"
+      ],
+      "table_required": true
+    }
+  },
+  "provenance": "vault://wing-2/11-pretrial-motion/L-11-01 (disjoint-unique-files, 5 source files)"
+}

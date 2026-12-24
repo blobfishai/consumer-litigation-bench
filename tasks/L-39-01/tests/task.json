@@ -1,0 +1,375 @@
+{
+  "task_id": "L-39-01",
+  "schema_version": "2.0.0",
+  "canary": "BLOBFISH-LEGAL-ESTATE-CANARY-V2-9K4M-7Q2X-8R5N-3P6W",
+  "split": "PUBLIC",
+  "wing": "wing-6-banking-regulatory-partners",
+  "category": "39-active-lender-partner-contract-review-set-a",
+  "task_slug": "01-public-active-lender-partner-contract-review-set-a",
+  "instructions": "You are senior litigation and regulatory counsel to Meridian Capital Advisory reviewing its active lender and marketing partner contractual relationships. Prepare partner-contract-issues-memo.docx and a supporting verdict.json for the supervising partner.",
+  "deliverable": "partner-contract-issues-memo.docx",
+  "documents": [
+    "EX_01_document.docx",
+    "EX_02_workbook.xlsx",
+    "EX_03_correspondence.eml",
+    "EX_04_record.pdf",
+    "EX_05_ocr_exhibit.pdf",
+    "EX_06_record.pdf",
+    "EX_07_record.pdf",
+    "EX_08_workbook.xlsx",
+    "EX_09_record.pdf",
+    "EX_10_record.pdf",
+    "EX_11_record.pdf",
+    "EX_12_record.pdf",
+    "EX_13_document.docx",
+    "EX_14_document.docx"
+  ],
+  "criteria": [
+    {
+      "id": "c1",
+      "description": "Concludes overall status is MIXED and closing clearance is blocked because although EX_13 supplies full Section 7 termination, Section 8 fee/waiver, and Section 11 indemnity clauses for the 2020 outbound Master Marketing Agreement, the active inbound April 5, 2016 BLMSA base agreement, Amendments 1–3, and execution signature pages remain missing."
+    },
+    {
+      "id": "c2",
+      "description": "Separates the two divergent commercial tracks precisely: Track 1 (August 7, 2020 outbound MMA in EX_04/EX_13 where Entity-03A3 publishes Tree Services and LendingTree pays via signed IOs) versus Track 2 (April 5, 2016 inbound BLMSA amended by November 19, 2022 Fourth Amendment in EX_06, live May 9, 2024 email pricing approval in EX_03, Canopy pilot in EX_05, and September 2016 funding uploads totaling $98,000 in EX_08)."
+    },
+    {
+      "id": "c3",
+      "description": "Extracts exact contractual windows and dates: base BLMSA April 5, 2016; MMA August 7, 2020; Fourth Amendment November 19, 2022; Duplicate QF Match Window 10 calendar days (EX_06); MMA invoice waiver 90 calendar days and for-cause cure period 10 business days (EX_13); live May 9, 2024 campaign effective date (EX_03)."
+    },
+    {
+      "id": "c4",
+      "description": "Analyzes the severe substantive asymmetry in EX_13_document.docx: Section 11.2 forces Entity-03A3 to indemnify LendingTree for third-party Claims including regulatory agency fines/penalties and all Publisher acts/omissions, whereas Section 11.1 omits regulatory fines from LendingTree's indemnity; Section 7.3 permits immediate Tree termination for Section 3.1(d)/(g)–(i), 3.2, 3.4, or 3.5 breaches triggering total forfeiture of outstanding fees under Section 8."
+    },
+    {
+      "id": "c5",
+      "description": "Documents governance, drafting, and data-integrity defects: CLO Services Agreement OOXML template bleed and 'LendingTree Draft 09.23.22' footer in EX_06; headquarters address drift ([ADDRESS-REDACTED] vs [ADDRESS-REDACTED]; 6240 vs [ADDRESS-REDACTED]); expiring Canopy credentials and non-original email forwarding in EX_05; email addresses substituted for numeric LTIDs in EX_08 ($84,500 + $13,500 = $98,000)."
+    },
+    {
+      "id": "c6",
+      "description": "Audits all non-probative and distractor exhibits accurately: EX_01 and EX_14 as non-binding duplicate November 8, 2016 editorial articles, EX_02 as a redacted stub, EX_07 as a corrupted QuickTime binary payload, EX_11 as DocuSign headers only, and EX_09/EX_10/EX_12 as unreadable image-backed PDFs lacking OCR."
+    }
+  ],
+  "view_contracts": {
+    "view_a_base": {
+      "deterministic_checks": [
+        {
+          "key": "ex06_ex09_ex11_fee_chronology",
+          "kind": "object",
+          "weight": 18,
+          "fields": {
+            "ex06_recited_underlying_agreement_date": {
+              "key": "ex06_recited_underlying_agreement_date",
+              "kind": "date",
+              "weight": 3
+            },
+            "ex06_ex11_elapsed_days_underlying_agreement_to_deposit_invoice": {
+              "key": "ex06_ex11_elapsed_days_underlying_agreement_to_deposit_invoice",
+              "kind": "integer",
+              "weight": 4
+            },
+            "ex06_ex11_elapsed_days_deposit_invoice_to_amendment_effectiveness": {
+              "key": "ex06_ex11_elapsed_days_deposit_invoice_to_amendment_effectiveness",
+              "kind": "integer",
+              "weight": 4
+            },
+            "ex06_replacement_unit_fee_usd": {
+              "key": "ex06_replacement_unit_fee_usd",
+              "kind": "number",
+              "tolerance": 0,
+              "weight": 3
+            },
+            "ex06_ex09_replacement_fee_accrual_event": {
+              "key": "ex06_ex09_replacement_fee_accrual_event",
+              "kind": "enum",
+              "weight": 4,
+              "options": [
+                {
+                  "id": "LOAN_COMPLETION",
+                  "label": "Borrower obtains loan proceeds"
+                },
+                {
+                  "id": "REQUEST_DELIVERY",
+                  "label": "Funder receives routed request"
+                },
+                {
+                  "id": "APPLICATION_SUBMISSION",
+                  "label": "Applicant initiates credit inquiry"
+                },
+                {
+                  "id": "OFFER_ISSUANCE",
+                  "label": "Funder extends credit offer"
+                },
+                {
+                  "id": "CRITERIA_MATCH",
+                  "label": "Borrower satisfies screening criteria"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "key": "ex04_ex06_ex08_reporting_reconciliation",
+          "kind": "object",
+          "weight": 18,
+          "fields": {
+            "ex06_ex08_sep16_rows_2_through_3_preamendment_business_loan_principal_usd": {
+              "key": "ex06_ex08_sep16_rows_2_through_3_preamendment_business_loan_principal_usd",
+              "kind": "number",
+              "tolerance": 0,
+              "weight": 4
+            },
+            "ex06_ex08_elapsed_days_latest_sep16_rows_2_through_3_funding_to_amendment": {
+              "key": "ex06_ex08_elapsed_days_latest_sep16_rows_2_through_3_funding_to_amendment",
+              "kind": "integer",
+              "weight": 3
+            },
+            "ex04_ex08_data_examples_rows_2_through_4_nonrepeat_reporting_basis_usd": {
+              "key": "ex04_ex08_data_examples_rows_2_through_4_nonrepeat_reporting_basis_usd",
+              "kind": "number",
+              "tolerance": 0,
+              "weight": 4
+            },
+            "ex04_ex08_data_examples_rows_2_through_4_nonrepeat_network_principal_less_reporting_basis_usd": {
+              "key": "ex04_ex08_data_examples_rows_2_through_4_nonrepeat_network_principal_less_reporting_basis_usd",
+              "kind": "number",
+              "tolerance": 0,
+              "weight": 4
+            },
+            "ex04_ex08_data_examples_rows_2_through_4_repeat_internal_reporting_basis_usd": {
+              "key": "ex04_ex08_data_examples_rows_2_through_4_repeat_internal_reporting_basis_usd",
+              "kind": "number",
+              "tolerance": 0,
+              "weight": 3
+            }
+          }
+        },
+        {
+          "key": "ex04_ex08_guide_matched_identifier_data_example_minus_guide_funding_date_days",
+          "kind": "integer",
+          "weight": 10
+        },
+        {
+          "key": "ex01_ex13_ex14_elapsed_days_common_article_date_to_master_effectiveness",
+          "kind": "integer",
+          "weight": 11
+        },
+        {
+          "key": "ex03_ex05_elapsed_days_original_pilot_invitation_to_campaign_header",
+          "kind": "integer",
+          "weight": 11
+        },
+        {
+          "key": "ex03_ex10_ex13_campaign_specific_order_effectiveness_proof",
+          "kind": "enum",
+          "weight": 11,
+          "options": [
+            {
+              "id": "INCORPORATION_ONLY",
+              "label": "Incorporation establishes order effectiveness"
+            },
+            {
+              "id": "MASTER_ONLY",
+              "label": "Master assent establishes activation"
+            },
+            {
+              "id": "BILATERAL_EXECUTION_UNSHOWN",
+              "label": "Bilateral authorization remains undocumented"
+            },
+            {
+              "id": "UNILATERAL_RELEASE",
+              "label": "Publisher authorization establishes effectiveness"
+            },
+            {
+              "id": "PERFORMANCE_ACCEPTANCE",
+              "label": "Campaign performance establishes acceptance"
+            }
+          ]
+        },
+        {
+          "key": "ex05_ex07_compelled_disclosure_conditions_for_covered_pilot_information",
+          "kind": "enum",
+          "weight": 9,
+          "options": [
+            {
+              "id": "NOTICE_AND_LIMITED_PRODUCTION",
+              "label": "Prompt notice and counsel-limited production"
+            },
+            {
+              "id": "NOTICE_AND_FULL_PRODUCTION",
+              "label": "Notification permits unrestricted compliance"
+            },
+            {
+              "id": "COUNSEL_WITHOUT_NOTICE",
+              "label": "Counsel determination replaces notification"
+            },
+            {
+              "id": "NOTICE_AND_CONSENT",
+              "label": "Notice and prior consent"
+            },
+            {
+              "id": "ORDER_AFTER_CHALLENGE",
+              "label": "Judicial enforcement after objection"
+            }
+          ]
+        },
+        {
+          "key": "ex01_ex12_ex14_referral_covenants_and_acceptance_prerequisites",
+          "kind": "id_set",
+          "weight": 12,
+          "options": [
+            {
+              "id": "FINANCING_COMPLETION",
+              "label": "Funding proceeds successfully disbursed"
+            },
+            {
+              "id": "AFFILIATION_DISCLOSURE",
+              "label": "Indirect binding relationships disclosed"
+            },
+            {
+              "id": "CLIENT_EXECUTION",
+              "label": "Client executes services contract"
+            },
+            {
+              "id": "DELEGATED_AUTHORITY",
+              "label": "Referrer empowered to obligate principal"
+            },
+            {
+              "id": "CREDIT_THRESHOLD",
+              "label": "Personal credit minimum satisfied"
+            },
+            {
+              "id": "EXCLUSIVE_PLACEMENT",
+              "label": "Exclusive referral channel maintained"
+            },
+            {
+              "id": "PROFILE_DELIVERY",
+              "label": "Relevant applicant information furnished"
+            },
+            {
+              "id": "REPRESENTATION_RESTRAINT",
+              "label": "Misleading promotional statements prohibited"
+            }
+          ]
+        }
+      ],
+      "citation_rule": {
+        "min_grounded_citations": 4,
+        "required_claim_keys": [
+          "ex06_ex09_ex11_fee_chronology",
+          "ex01_ex13_ex14_elapsed_days_common_article_date_to_master_effectiveness",
+          "ex03_ex05_elapsed_days_original_pilot_invitation_to_campaign_header",
+          "ex03_ex10_ex13_campaign_specific_order_effectiveness_proof"
+        ]
+      },
+      "options": {
+        "ex06_ex09_replacement_fee_accrual_event": [
+          {
+            "id": "LOAN_COMPLETION",
+            "label": "Borrower obtains loan proceeds"
+          },
+          {
+            "id": "REQUEST_DELIVERY",
+            "label": "Funder receives routed request"
+          },
+          {
+            "id": "APPLICATION_SUBMISSION",
+            "label": "Applicant initiates credit inquiry"
+          },
+          {
+            "id": "OFFER_ISSUANCE",
+            "label": "Funder extends credit offer"
+          },
+          {
+            "id": "CRITERIA_MATCH",
+            "label": "Borrower satisfies screening criteria"
+          }
+        ],
+        "ex03_ex10_ex13_campaign_specific_order_effectiveness_proof": [
+          {
+            "id": "INCORPORATION_ONLY",
+            "label": "Incorporation establishes order effectiveness"
+          },
+          {
+            "id": "MASTER_ONLY",
+            "label": "Master assent establishes activation"
+          },
+          {
+            "id": "BILATERAL_EXECUTION_UNSHOWN",
+            "label": "Bilateral authorization remains undocumented"
+          },
+          {
+            "id": "UNILATERAL_RELEASE",
+            "label": "Publisher authorization establishes effectiveness"
+          },
+          {
+            "id": "PERFORMANCE_ACCEPTANCE",
+            "label": "Campaign performance establishes acceptance"
+          }
+        ],
+        "ex05_ex07_compelled_disclosure_conditions_for_covered_pilot_information": [
+          {
+            "id": "NOTICE_AND_LIMITED_PRODUCTION",
+            "label": "Prompt notice and counsel-limited production"
+          },
+          {
+            "id": "NOTICE_AND_FULL_PRODUCTION",
+            "label": "Notification permits unrestricted compliance"
+          },
+          {
+            "id": "COUNSEL_WITHOUT_NOTICE",
+            "label": "Counsel determination replaces notification"
+          },
+          {
+            "id": "NOTICE_AND_CONSENT",
+            "label": "Notice and prior consent"
+          },
+          {
+            "id": "ORDER_AFTER_CHALLENGE",
+            "label": "Judicial enforcement after objection"
+          }
+        ],
+        "ex01_ex12_ex14_referral_covenants_and_acceptance_prerequisites": [
+          {
+            "id": "FINANCING_COMPLETION",
+            "label": "Funding proceeds successfully disbursed"
+          },
+          {
+            "id": "AFFILIATION_DISCLOSURE",
+            "label": "Indirect binding relationships disclosed"
+          },
+          {
+            "id": "CLIENT_EXECUTION",
+            "label": "Client executes services contract"
+          },
+          {
+            "id": "DELEGATED_AUTHORITY",
+            "label": "Referrer empowered to obligate principal"
+          },
+          {
+            "id": "CREDIT_THRESHOLD",
+            "label": "Personal credit minimum satisfied"
+          },
+          {
+            "id": "EXCLUSIVE_PLACEMENT",
+            "label": "Exclusive referral channel maintained"
+          },
+          {
+            "id": "PROFILE_DELIVERY",
+            "label": "Relevant applicant information furnished"
+          },
+          {
+            "id": "REPRESENTATION_RESTRAINT",
+            "label": "Misleading promotional statements prohibited"
+          }
+        ]
+      },
+      "required_sections": [
+        "Analysis",
+        "Schedule"
+      ],
+      "table_required": true
+    }
+  },
+  "provenance": "vault://wing-6/39-active-lender-p/L-39-01 (disjoint-unique-files, 37 source files)"
+}

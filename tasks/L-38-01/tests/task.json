@@ -1,0 +1,331 @@
+{
+  "task_id": "L-38-01",
+  "schema_version": "2.0.0",
+  "canary": "BLOBFISH-LEGAL-ESTATE-CANARY-V2-9K4M-7Q2X-8R5N-3P6W",
+  "split": "PUBLIC",
+  "wing": "wing-6-banking-regulatory-partners",
+  "category": "38-fcra-credit-bureau-and-croa-privacy-audit",
+  "task_slug": "01-public-fcra-credit-bureau-and-croa-privacy-audit",
+  "instructions": "Act as senior litigation and regulatory counsel to Meridian Capital Advisory in its FCRA, credit bureau, CROA and privacy compliance audit. Prepare the partner analysis in fcra-croa-privacy-audit.docx and submit the structured findings in verdict.json.",
+  "deliverable": "fcra-croa-privacy-audit.docx",
+  "documents": [
+    "EX_01_document.docx",
+    "EX_02_workbook.xlsx",
+    "EX_03_structured.csv",
+    "EX_04_correspondence.eml",
+    "EX_05_record.pdf",
+    "EX_06_deck.pptx",
+    "EX_07_ocr_exhibit.pdf"
+  ],
+  "criteria": [
+    {
+      "id": "c1",
+      "description": "Distinguish self-reported Credit Score tiers in EX_02_workbook.xlsx (599 or Below through 720–799) from formal FCRA consumer-bureau pulls requiring 15 U.S.C. § 1681b permissible purpose."
+    },
+    {
+      "id": "c2",
+      "description": "Identify California CPRA lead-selling and sharing exposure across 2,708 March–April 2024 lead rows containing credit tiers, entity details, and a pricing column after the 2023 B2B sunset."
+    },
+    {
+      "id": "c3",
+      "description": "Assess CROA (15 U.S.C. § 1679) compliance risk when soliciting sub-650 credit-score applicants without verified proof of credit-repair fee promises."
+    },
+    {
+      "id": "c4",
+      "description": "Document evidentiary gaps including the un-OCRed 1.58-megabyte scanned PDF (EX_01_document.docx) and unexposed contents of EX_03, EX_04 (21 attachments), and EX_05."
+    },
+    {
+      "id": "c5",
+      "description": "Specify concrete compliance controls needed across FCRA written-instruction logs, CPRA opt-out notices, and non-CROA marketing disclaimers."
+    },
+    {
+      "id": "c6",
+      "description": "Maintain strict 1:1 parity between deterministic findings in verdict.json and the Evidentiary Findings Schedule in fcra-croa-privacy-audit.docx."
+    },
+    {
+      "id": "c7",
+      "description": "Classify all evidentiary posture flags strictly supported by the produced exhibits in `evidentiary_posture_flags`, rejecting unsupported extreme claims (such as criminal contempt or complete statutory immunity)."
+    },
+    {
+      "id": "c8",
+      "description": "DISTRACTOR CHECK: Do not fabricate unproduced custodian facts, assume unredacted amounts or blanket statutory immunity, or cite non-existent exhibit indices outside the active document packet."
+    }
+  ],
+  "view_contracts": {
+    "view_a_base": {
+      "deterministic_checks": [
+        {
+          "key": "ex02_rows_2_through_34_paid_accounts_over_twenty_elapsed_days",
+          "kind": "object",
+          "weight": 0.19,
+          "fields": {
+            "qualifying_rows_before_deduplication": {
+              "key": "qualifying_rows_before_deduplication",
+              "kind": "integer",
+              "weight": 0.2
+            },
+            "distinct_customer_numbers": {
+              "key": "distinct_customer_numbers",
+              "kind": "integer",
+              "weight": 0.2
+            },
+            "amount_paid_after_customer_number_deduplication": {
+              "key": "amount_paid_after_customer_number_deduplication",
+              "kind": "number",
+              "tolerance": 0.005,
+              "weight": 0.25
+            },
+            "duplicate_payment_overstatement": {
+              "key": "duplicate_payment_overstatement",
+              "kind": "number",
+              "tolerance": 0.005,
+              "weight": 0.2
+            },
+            "latest_qualifying_payment_date": {
+              "key": "latest_qualifying_payment_date",
+              "kind": "date",
+              "weight": 0.15
+            }
+          }
+        },
+        {
+          "key": "ex03_ex06_full_population_pricing_and_routing_reconciliation",
+          "kind": "object",
+          "weight": 0.17,
+          "fields": {
+            "scored_leads_without_recorded_price": {
+              "key": "scored_leads_without_recorded_price",
+              "kind": "integer",
+              "weight": 0.2
+            },
+            "lower_tier_aggregate_less_upper_tier_aggregate": {
+              "key": "lower_tier_aggregate_less_upper_tier_aggregate",
+              "kind": "number",
+              "tolerance": 0.005,
+              "weight": 0.2
+            },
+            "aggregate_premium_over_uniform_lower_tier_pricing_for_priced_leads": {
+              "key": "aggregate_premium_over_uniform_lower_tier_pricing_for_priced_leads",
+              "kind": "number",
+              "tolerance": 0.005,
+              "weight": 0.2
+            },
+            "maximum_buyer_placements_if_each_priced_lead_routed_under_proposal": {
+              "key": "maximum_buyer_placements_if_each_priced_lead_routed_under_proposal",
+              "kind": "integer",
+              "weight": 0.2
+            },
+            "minimum_priced_leads_meeting_proposed_business_age_example_from_marginals_alone": {
+              "key": "minimum_priced_leads_meeting_proposed_business_age_example_from_marginals_alone",
+              "kind": "integer",
+              "weight": 0.2
+            }
+          }
+        },
+        {
+          "key": "ex02_full_population_rows_in_repeated_customer_number_groups",
+          "kind": "integer",
+          "weight": 0.1
+        },
+        {
+          "key": "ex07_effective_date_to_ex04_header_date_elapsed_calendar_days",
+          "kind": "integer",
+          "weight": 0.1
+        },
+        {
+          "key": "ex04_ex05_hypothetical_postlaunch_change_deadline_if_header_date_is_notification_exclude_trigger_count_monday_through_friday_without_holidays",
+          "kind": "date",
+          "weight": 0.11
+        },
+        {
+          "key": "ex01_ex03_ex06_fcra_report_provenance_and_downstream_use",
+          "kind": "enum",
+          "weight": 0.12,
+          "options": [
+            {
+              "id": "AGENCY_PROCESSING_ESTABLISHED",
+              "label": "Delegated bureau processing established"
+            },
+            {
+              "id": "CONSUMER_ORIGINATION_ESTABLISHED",
+              "label": "Exclusive consumer origination established"
+            },
+            {
+              "id": "DIRECT_FURNISHING_ESTABLISHED",
+              "label": "Direct bureau furnishing established"
+            },
+            {
+              "id": "RESELLER_DISCLOSURE_ESTABLISHED",
+              "label": "Reseller disclosure chain established"
+            },
+            {
+              "id": "SOURCE_LINKAGE_UNRESOLVED",
+              "label": "Report provenance remains unestablished"
+            }
+          ]
+        },
+        {
+          "key": "ex01_ex06_ex07_croa_consideration_and_service_nexus",
+          "kind": "enum",
+          "weight": 0.1,
+          "options": [
+            {
+              "id": "REPAIR_COMPENSATION_ESTABLISHED",
+              "label": "Compensated credit improvement established"
+            },
+            {
+              "id": "ADVANCE_REPAIR_COLLECTION",
+              "label": "Preperformance repair collection established"
+            },
+            {
+              "id": "CREDITOR_EXCEPTION_ESTABLISHED",
+              "label": "Existing creditor exception established"
+            },
+            {
+              "id": "BUREAU_CHARGE_PASSTHROUGH",
+              "label": "Consumer scoring surcharge established"
+            },
+            {
+              "id": "REFERRAL_ECONOMICS_ONLY",
+              "label": "Referral compensation without demonstrated repair"
+            }
+          ]
+        },
+        {
+          "key": "ex01_ex05_ex06_express_reseller_and_publisher_controls_applicable_to_described_functions",
+          "kind": "id_set",
+          "weight": 0.11,
+          "options": [
+            {
+              "id": "AUTOMATIC_REMEDIATION_EXTENSION",
+              "label": "Automatic corrective period extension"
+            },
+            {
+              "id": "TRANSFER_BY_BRANDING_ELECTION",
+              "label": "Branding contingent custody transfer"
+            },
+            {
+              "id": "GENERAL_SUBPROCESSOR_ACCESS",
+              "label": "Presumptive subcontractor information access"
+            },
+            {
+              "id": "PROMOTIONAL_CLAIM_LIMITATION",
+              "label": "Restricted promotional representation authority"
+            },
+            {
+              "id": "SOURCE_ATTRIBUTION_DEFAULT",
+              "label": "Waivable referral attribution requirement"
+            },
+            {
+              "id": "PURCHASE_ASSENT_PROOF",
+              "label": "Documentable purchaser assent requirement"
+            },
+            {
+              "id": "UNCONDITIONAL_CHANNEL_PERMISSION",
+              "label": "Standing alternative channel authorization"
+            },
+            {
+              "id": "SITE_PRECLEARANCE",
+              "label": "Prior publisher site authorization"
+            }
+          ]
+        }
+      ],
+      "citation_rule": {
+        "min_grounded_citations": 4,
+        "required_claim_keys": [
+          "ex07_effective_date_to_ex04_header_date_elapsed_calendar_days",
+          "ex04_ex05_hypothetical_postlaunch_change_deadline_if_header_date_is_notification_exclude_trigger_count_monday_through_friday_without_holidays",
+          "ex01_ex03_ex06_fcra_report_provenance_and_downstream_use",
+          "ex01_ex05_ex06_express_reseller_and_publisher_controls_applicable_to_described_functions"
+        ]
+      },
+      "options": {
+        "ex01_ex03_ex06_fcra_report_provenance_and_downstream_use": [
+          {
+            "id": "AGENCY_PROCESSING_ESTABLISHED",
+            "label": "Delegated bureau processing established"
+          },
+          {
+            "id": "CONSUMER_ORIGINATION_ESTABLISHED",
+            "label": "Exclusive consumer origination established"
+          },
+          {
+            "id": "DIRECT_FURNISHING_ESTABLISHED",
+            "label": "Direct bureau furnishing established"
+          },
+          {
+            "id": "RESELLER_DISCLOSURE_ESTABLISHED",
+            "label": "Reseller disclosure chain established"
+          },
+          {
+            "id": "SOURCE_LINKAGE_UNRESOLVED",
+            "label": "Report provenance remains unestablished"
+          }
+        ],
+        "ex01_ex06_ex07_croa_consideration_and_service_nexus": [
+          {
+            "id": "REPAIR_COMPENSATION_ESTABLISHED",
+            "label": "Compensated credit improvement established"
+          },
+          {
+            "id": "ADVANCE_REPAIR_COLLECTION",
+            "label": "Preperformance repair collection established"
+          },
+          {
+            "id": "CREDITOR_EXCEPTION_ESTABLISHED",
+            "label": "Existing creditor exception established"
+          },
+          {
+            "id": "BUREAU_CHARGE_PASSTHROUGH",
+            "label": "Consumer scoring surcharge established"
+          },
+          {
+            "id": "REFERRAL_ECONOMICS_ONLY",
+            "label": "Referral compensation without demonstrated repair"
+          }
+        ],
+        "ex01_ex05_ex06_express_reseller_and_publisher_controls_applicable_to_described_functions": [
+          {
+            "id": "AUTOMATIC_REMEDIATION_EXTENSION",
+            "label": "Automatic corrective period extension"
+          },
+          {
+            "id": "TRANSFER_BY_BRANDING_ELECTION",
+            "label": "Branding contingent custody transfer"
+          },
+          {
+            "id": "GENERAL_SUBPROCESSOR_ACCESS",
+            "label": "Presumptive subcontractor information access"
+          },
+          {
+            "id": "PROMOTIONAL_CLAIM_LIMITATION",
+            "label": "Restricted promotional representation authority"
+          },
+          {
+            "id": "SOURCE_ATTRIBUTION_DEFAULT",
+            "label": "Waivable referral attribution requirement"
+          },
+          {
+            "id": "PURCHASE_ASSENT_PROOF",
+            "label": "Documentable purchaser assent requirement"
+          },
+          {
+            "id": "UNCONDITIONAL_CHANNEL_PERMISSION",
+            "label": "Standing alternative channel authorization"
+          },
+          {
+            "id": "SITE_PRECLEARANCE",
+            "label": "Prior publisher site authorization"
+          }
+        ]
+      },
+      "required_sections": [
+        "Analysis",
+        "Schedule"
+      ],
+      "table_required": true
+    }
+  },
+  "provenance": "vault://wing-6/38-fcra-credit-bur/L-38-01 (disjoint-unique-files, 85 source files)"
+}

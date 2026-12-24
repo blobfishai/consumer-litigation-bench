@@ -1,0 +1,41 @@
+name: Validate Legal Tasks
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Install package and dev dependencies
+        run: python -m pip install --upgrade pip && python -m pip install -e ".[dev]"
+      - name: Run full test suite
+        run: python -m pytest tests/ -q
+      - name: Verify adversarial mutations and negative controls
+        run: python -m lab_core.evaluation.mutations --all
+      - name: Verify bidirectional counterfactual interventions
+        run: python -m lab_core.evaluation.counterfactual --all
+      - name: Export anonymous verifier summary
+        run: python -m lab_core.evaluation.export_summary --out /tmp/verifier_summary.json
+      - name: Replay all 8 flagship base packets via offline-oracle
+        run: |
+          for task in L-02-01 L-07-01 L-13-01 L-23-01 L-28-01 L-35-01 L-42-01 L-50-01; do
+            python -m lab_core.harness.run --task "$task" --model offline-oracle
+            python -m lab_core.evaluation.run_eval --latest --offline
+          done
+      - name: Verify CLI task discovery
+        run: |
+          python -m lab_core.utils.list_tasks | tail -n 3
+          python -m lab_core.utils.describe_task L-02-01 | head -n 20
+      - name: Run zero-PII and verb-swap gate
+        run: python -m lab_core.pii_gate .

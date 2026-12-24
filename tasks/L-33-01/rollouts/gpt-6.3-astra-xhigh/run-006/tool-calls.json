@@ -1,0 +1,751 @@
+[
+  {
+    "seq": 1,
+    "tool": "world_info",
+    "arguments": {},
+    "ok": true,
+    "error": null,
+    "output_sha256": "c85de5ea5476a54b579c8989c11a448162f0520c2fc47ffb8fdb3fc848a1e129"
+  },
+  {
+    "seq": 2,
+    "tool": "documents_list",
+    "arguments": {},
+    "ok": true,
+    "error": null,
+    "output_sha256": "bfaef61e9f49d093c3743933cd837c013187c0cdc5e1c27cd4c8807a5951c780"
+  },
+  {
+    "seq": 3,
+    "tool": "sheets_list",
+    "arguments": {},
+    "ok": true,
+    "error": null,
+    "output_sha256": "4535ccc425356a8b3537ea6ab3ddf604f3ef1d51e89a28f98ae8ee9ef36a1762"
+  },
+  {
+    "seq": 4,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_01_structured.csv",
+      "limit": 6
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "b8dbaed0297ade9db87895b771f408199930d052c4112e7aa5aa42780eff0a82"
+  },
+  {
+    "seq": 5,
+    "tool": "documents_read",
+    "arguments": {
+      "item_id": "EX_02_document.docx",
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "951949c0d125792a99aee94e9ad1e73960139bfc7e6058280a087cd5daf4c72d"
+  },
+  {
+    "seq": 6,
+    "tool": "documents_read",
+    "arguments": {
+      "item_id": "EX_02_document.docx",
+      "offset": 50,
+      "limit": 16
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "4cf5615ea4c12f483e17fbae35abcfa9b8cb2ed1b8315f20b73df4967e7caee2"
+  },
+  {
+    "seq": 7,
+    "tool": "documents_read",
+    "arguments": {
+      "item_id": "EX_03_document.docx",
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "3e5e9181620c3ff091b949af21f4e8f7ed53c95738d1ffe4d1c3c9a2641c9139"
+  },
+  {
+    "seq": 8,
+    "tool": "documents_read",
+    "arguments": {
+      "item_id": "EX_03_document.docx",
+      "offset": 50,
+      "limit": 16
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "2797e6cfa9f03d48626b1c6a5ab9a2c884be907311f6404aba3839234c46ef8c"
+  },
+  {
+    "seq": 9,
+    "tool": "documents_read",
+    "arguments": {
+      "item_id": "EX_04_record.pdf",
+      "limit": 20
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "4b492c4ad4e6cc5def0466b93da34471fa02f9a19243f80e00f0e8d9c2fbc41f"
+  },
+  {
+    "seq": 10,
+    "tool": "documents_read",
+    "arguments": {
+      "item_id": "EX_05_record.pdf",
+      "limit": 20
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "0850ecb2a548af1efa952f6869a9d66e69d9ac9f8be29c77c0fe83c5b581383d"
+  },
+  {
+    "seq": 11,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "file": "EX_01_structured.csv",
+      "sql": "SELECT count(*) AS rows_total, count(*) FILTER (WHERE \"Qualified Lead Status\"='Qualified') AS qualified, count(*) FILTER (WHERE coalesce(trim(\"Status\"),'')='') AS blank_status, count(*) FILTER (WHERE coalesce(trim(\"Status\"),'')<>'') AS populated_status, count(*) FILTER (WHERE \"Qualified Lead Status\"='Qualified' AND coalesce(trim(\"Status\"),'')='') AS observed_qualified_blank_status, count(*) FILTER (WHERE \"Client Last Status\"='DL-ISC-Send to Credit Repair') AS last_repair, count(*) FILTER (WHERE \"Status\"='DL-ISC-Send to Credit Repair') AS status_repair, count(*) FILTER (WHERE \"Lead Tier\"='Prime') AS prime_count, sum(CASE WHEN \"Lead Tier\"='Prime' THEN 15.50-2.50 ELSE 0 END) AS price_diff_usd FROM data"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "22df09366acb35bea17254e723b14418dada5b11f36cc962fa2ddf362ec25957"
+  },
+  {
+    "seq": 12,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "file": "EX_01_structured.csv",
+      "sql": "WITH t AS (SELECT try_cast(\"Signed Credit Conversion Date\" AS TIMESTAMP) AS conv,try_cast(\"Party-F21D Law Transfer Date\" AS TIMESTAMP) AS law, nullif(trim(\"Signed Credit Conversion Date\"),'') AS raw_conv, nullif(trim(\"Party-F21D Law Transfer Date\"),'') AS raw_law,try_cast(\"Origination Date\" AS TIMESTAMP) AS orig, try_cast(\"Action Date\" AS TIMESTAMP) AS act FROM data) SELECT count(raw_conv) AS conv_total, count(conv) AS conv_parsed, count(distinct conv) AS conv_distinct, min(conv) AS first_conv, max(conv) AS last_conv, count(raw_law) AS law_total,count(law) AS law_parsed,count(distinct law) AS law_distinct, count(distinct conv) FILTER (WHERE conv IN (SELECT law FROM t WHERE law IS NOT NULL)) AS overlap, count(*) FILTER (WHERE conv=law) AS same_row, min(orig) AS earliest_orig, max(orig) AS latest_orig, min(act) AS first_act,max(act) AS last_act, date_diff('day',DATE '2021-03-04',DATE '2022-06-01') AS elapsed, date_diff('day', min(conv)::DATE,DATE '2022-06-01') AS days_before,date_diff('day', DATE '2022-06-01',max(conv)::DATE) AS days_after FROM t"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "8bdd8b158b381fdb7779558a47ef8e77b6927b0f0fa391a201eb7b706665ef5c"
+  },
+  {
+    "seq": 13,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "file": "EX_01_structured.csv",
+      "sql": "SELECT \"Lead Tier\",\"Qualified Lead Status\",count(*) AS n, count(nullif(trim(\"Signed Credit Conversion Date\"),'')) AS conv_n, count(nullif(trim(\"Party-F21D Law Transfer Date\"),'')) AS law_n FROM data GROUP BY 1,2 ORDER BY 1,2"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "4c19774b7a08e70166cedee98cd5be6c340f248551264eb794fdc7a5dbb65fde"
+  },
+  {
+    "seq": 14,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "file": "EX_01_structured.csv",
+      "sql": "WITH s AS (SELECT \"Client Last Status\" AS label,COUNT(*) AS n_last,0 AS n_status FROM data GROUP BY 1 UNION ALL SELECT \"Status\",0,COUNT(*) FROM data GROUP BY 1) SELECT label, sum(n_last) AS last_n,sum(n_status) AS status_n, sum(n_last)-sum(n_status) AS difference FROM s WHERE label ILIKE '%repair%' OR coalesce(trim(label),'')='' GROUP BY 1 ORDER BY 1"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "8cb5a4090ddb237e910149d19c64e37a75ae96f992838c96467afed97fc1a529"
+  },
+  {
+    "seq": 15,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "file": "EX_01_structured.csv",
+      "sql": "WITH numbered AS (SELECT row_number() OVER ()+1 AS csv_row, * FROM data) SELECT csv_row,\"Action Date\",\"Origination Date\",\"Qualified Lead Status\",\"Lead Tier\",\"Client Last Status\",\"Status\",\"Signed Credit Repair\",\"Signed Credit Conversion Date\",\"Transfer to Credit Repair\",\"Party-F21D Law Transfer Date\",\"Lead Source\" FROM numbered WHERE coalesce(trim(\"Signed Credit Conversion Date\"),'')<>'' OR coalesce(trim(\"Party-F21D Law Transfer Date\"),'')<>'' ORDER BY csv_row"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "627ef2ff42e3d249d4b0c1f7b2831dfb46b57322242476e8d92f84c4fbd5ace8"
+  },
+  {
+    "seq": 16,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "file": "EX_01_structured.csv",
+      "sql": "WITH a AS (SELECT \"Qualified Lead Status\"='Qualified' AS q, trim(coalesce(\"Status\",''))='' AS blank, \"Client Last Status\"='DL-ISC-Send to Credit Repair' AS l, \"Status\"='DL-ISC-Send to Credit Repair' AS s, \"Lead Tier\"='Prime' AS prime, try_cast(\"Origination Date\" AS DATE) AS d, try_cast(\"Action Date\" AS DATE) AS act, try_cast(\"Signed Credit Conversion Date\" AS DATE) AS conv FROM data) SELECT greatest(0,countif(q)+countif(blank)-count(*)) AS marginal_min, countif(q AND blank) AS actual, countif(l)-countif(s) AS difference, countif(l AND s) AS both_status, countif(l AND NOT s) AS last_only, countif(NOT l AND s) AS s_only, countif(d<DATE '2022-06-01') AS orig_prior, countif(act>=DATE '2022-06-01') AS action_later, countif(prime AND act>=DATE '2022-06-01') AS prime_action_later, countif(conv>=DATE '2022-06-01') AS conv_later, sum(CASE WHEN prime THEN 15.50 ELSE 0 END) AS prime_fee, sum(CASE WHEN prime THEN 2.50 ELSE 0 END) AS comparison_fee, 15.5/2.5 AS rate_ratio,(35000-25000)/5000 AS months_above FROM a"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "c447afc8b9ce85239259f07d760ecef197e1a04f1d7bdf6eadb58030561d730c"
+  },
+  {
+    "seq": 17,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "file": "EX_01_structured.csv",
+      "sql": "SELECT \"Lead Source\", count(*) AS cnt, countif(\"Lead Tier\"='Prime') AS cnt_prime FROM data GROUP BY 1 ORDER BY cnt DESC"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "e58b4ddcfe5de12ca8695e853745e4161c3d85b8b579304dd1e754100082c200"
+  },
+  {
+    "seq": 18,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_01_structured.csv",
+      "locator": "row:235"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "a91659c3d011d13c1be17945dc45d6bca599da75c64406cdc0075229c01ece49"
+  },
+  {
+    "seq": 19,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_01_structured.csv",
+      "locator": "row:933"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "265d5d8f39f34a91cf05d968203aef22ef76997f43a0b3dee8c31fffa0c1a8a4"
+  },
+  {
+    "seq": 20,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "file": "EX_01_structured.csv",
+      "sql": "WITH r AS (SELECT row_number() OVER ()+1 AS csv_row, \"Client Last Status\"='DL-ISC-Send to Credit Repair' AS l,\"Status\"='DL-ISC-Send to Credit Repair' AS s FROM data) SELECT l,s,min(csv_row) AS sample,count(*) AS n FROM r GROUP BY 1,2 ORDER BY 1,2"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "54b4169a8e9aa11b401fc4c5efa0dcb3c792559bd2542d67ba92a0e38a744e3d"
+  },
+  {
+    "seq": 21,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_01_structured.csv",
+      "locator": "row:21"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "c67e4a6d26f0ff260f83098cfcbe03cd2a27a7287d81be62793a25ab8f5d58fe"
+  },
+  {
+    "seq": 22,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_01_structured.csv",
+      "locator": "row:197"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "1a11a1751e5099286f483457b0732e8c8bb82c04666da39892eee8da203233da"
+  },
+  {
+    "seq": 23,
+    "tool": "submit_final",
+    "arguments": {
+      "verdict": {
+        "task_id": "L-33-01",
+        "schema_version": "2.0.0",
+        "overall_status": "INSUFFICIENT_EVIDENCE",
+        "findings": {
+          "ex02_ex03_compensation_and_execution_reconciliation": {
+            "common_compensation_effective_date": "2022-06-01",
+            "elapsed_calendar_days_from_recited_addendum_date": 454,
+            "higher_less_lower_unit_fee_usd": 13,
+            "higher_to_lower_unit_fee_ratio": 6.2,
+            "completed_party_signature_lines_across_both_versions": 0
+          },
+          "ex01_ex02_ex03_conversion_timing_and_disposition_reconciliation": {
+            "earliest_signed_conversion_calendar_date": "2022-02-21",
+            "calendar_days_from_earliest_conversion_to_fee_effectiveness": 100,
+            "calendar_days_from_fee_effectiveness_to_latest_conversion": 47,
+            "distinct_conversion_timestamps_also_present_in_law_transfer_dates": 2,
+            "repair_referral_last_status_count_less_matching_status_column_count": 56
+          },
+          "ex01_minimum_qualified_rows_with_blank_status_implied_by_marginal_counts": 268,
+          "ex01_ex02_ex03_named_higher_tier_rows_repriced_at_higher_less_lower_rate_usd_assuming_one_charge_per_row": 5486,
+          "ex02_ex03_ex04_requested_funding_above_common_minimum_in_months_of_reported_gross_business_revenue": 2,
+          "ex02_ex03_campaign_delivery_actor_and_contractual_priority": "GENERIC_THEN_NAMED_SUPPLEMENT_CONTROLS",
+          "ex05_application_guidance_sequence_after_personal_ownership_disclosure": "OMISSION_PROPRIETOR_FORM_RECONSIDERED",
+          "ex01_ex02_ex03_mandatory_submission_elements_in_both_schedules_lacking_separate_export_fields": [
+            "INTENDED_PROCEEDS_APPLICATION",
+            "REQUESTED_CAPITAL_QUANTUM",
+            "BUSINESS_RECEIPTS_DISCLOSURE",
+            "APPLICANT_CREDIT_DECLARATION",
+            "ENTERPRISE_OPERATING_DURATION"
+          ]
+        },
+        "citations": [
+          {
+            "claim_key": "ex02_ex03_compensation_and_execution_reconciliation",
+            "file": "EX_02_document.docx",
+            "locator": "paragraph:4",
+            "quote": "dated March 4th, 2021, modifies the Marketing Services Agreement"
+          },
+          {
+            "claim_key": "ex02_ex03_compensation_and_execution_reconciliation",
+            "file": "EX_02_document.docx",
+            "locator": "paragraph:5",
+            "quote": "Parties have agreed to an updated compensation (the “Marketing Fee”) structure with an effective date of June 1st, 2022."
+          },
+          {
+            "claim_key": "ex02_ex03_compensation_and_execution_reconciliation",
+            "file": "EX_02_document.docx",
+            "locator": "paragraph:30",
+            "quote": "Price: Company will pay $15.50 per lead"
+          },
+          {
+            "claim_key": "ex02_ex03_compensation_and_execution_reconciliation",
+            "file": "EX_02_document.docx",
+            "locator": "paragraph:59",
+            "quote": "Price: Company will pay $2.50 per lead"
+          },
+          {
+            "claim_key": "ex02_ex03_compensation_and_execution_reconciliation",
+            "file": "EX_02_document.docx",
+            "locator": "paragraph:63",
+            "quote": "By: _______________________________ | By: ___________________________________"
+          },
+          {
+            "claim_key": "ex02_ex03_compensation_and_execution_reconciliation",
+            "file": "EX_03_document.docx",
+            "locator": "paragraph:4",
+            "quote": "dated March 4th, 2021, modifies the Marketing Services Agreement"
+          },
+          {
+            "claim_key": "ex02_ex03_compensation_and_execution_reconciliation",
+            "file": "EX_03_document.docx",
+            "locator": "paragraph:5",
+            "quote": "Parties have agreed to an updated compensation (the “Marketing Fee”) structure with an effective date of June 1st, 2022."
+          },
+          {
+            "claim_key": "ex02_ex03_compensation_and_execution_reconciliation",
+            "file": "EX_03_document.docx",
+            "locator": "paragraph:30",
+            "quote": "Price: Company will pay $15.50 per lead"
+          },
+          {
+            "claim_key": "ex02_ex03_compensation_and_execution_reconciliation",
+            "file": "EX_03_document.docx",
+            "locator": "paragraph:59",
+            "quote": "Price: Company will pay $2.50 per lead"
+          },
+          {
+            "claim_key": "ex02_ex03_compensation_and_execution_reconciliation",
+            "file": "EX_03_document.docx",
+            "locator": "paragraph:63",
+            "quote": "By: _______________________________ | By: ___________________________________"
+          },
+          {
+            "claim_key": "ex01_ex02_ex03_conversion_timing_and_disposition_reconciliation",
+            "file": "EX_01_structured.csv",
+            "locator": "row:933",
+            "quote": "2022-02-21 04:37:00 | Transfer Credit Repair | Qualified | Jr. Funding Advisor | TERMINATED |  |  | Prime | DL-ISC-Duplicate Lead | 2019-06-06 12:37:19 |  | 2022-02-21 04:37:00 | 1 | 2022-02-21 04:37:00 | 1 | 2022-02-21 04:37:00 | Lending Tree"
+          },
+          {
+            "claim_key": "ex01_ex02_ex03_conversion_timing_and_disposition_reconciliation",
+            "file": "EX_01_structured.csv",
+            "locator": "row:235",
+            "quote": "2022-07-18 09:04:00 | Signed Credit Repair | Not Qualified | Funding Advisor | TERMINATED |  |  | Party-9188 | DL-ISC-Send to Credit Repair-LL | 2019-04-30 05:41:43 |  | 2022-07-18 09:04:00 | 1 | 2022-07-18 09:04:00 | 1 | 2022-07-18 09:04:00 | Lendio"
+          },
+          {
+            "claim_key": "ex01_ex02_ex03_conversion_timing_and_disposition_reconciliation",
+            "file": "EX_01_structured.csv",
+            "locator": "row:4",
+            "quote": "2019-04-22 03:07:22 | Origination | Qualified |  |  |  |  | Party-4E15 | DL-ISC-Send to Credit Repair | 2019-04-22 03:07:22 |  |  |  |  |  |  | National Funding"
+          },
+          {
+            "claim_key": "ex01_ex02_ex03_conversion_timing_and_disposition_reconciliation",
+            "file": "EX_01_structured.csv",
+            "locator": "row:21",
+            "quote": "2019-04-23 13:38:39 | CR Transfer | Qualified | Senior Funding Advisor | TERMINATED |  |  | Party-4E15 | DL-ISC-Send to Credit Repair | 2019-04-22 20:16:29 | DL-ISC-Send to Credit Repair | 2019-04-23 13:38:39 |  |  |  |  | National Funding"
+          },
+          {
+            "claim_key": "ex01_ex02_ex03_conversion_timing_and_disposition_reconciliation",
+            "file": "EX_01_structured.csv",
+            "locator": "row:197",
+            "quote": "2019-04-26 07:49:36 | Initial Contact | Qualified | Funding Advisor | TERMINATED |  |  | Prime | DL-ISC-Duplicate Lead | 2019-04-26 07:45:19 | DL-ISC-Send to Credit Repair | 2019-04-26 07:49:36 |  |  |  |  | Lendio"
+          },
+          {
+            "claim_key": "ex01_ex02_ex03_conversion_timing_and_disposition_reconciliation",
+            "file": "EX_02_document.docx",
+            "locator": "paragraph:34",
+            "quote": "with an effective date of June 1st, 2022."
+          },
+          {
+            "claim_key": "ex01_ex02_ex03_conversion_timing_and_disposition_reconciliation",
+            "file": "EX_03_document.docx",
+            "locator": "paragraph:34",
+            "quote": "with an effective date of June 1st, 2022."
+          },
+          {
+            "claim_key": "ex01_minimum_qualified_rows_with_blank_status_implied_by_marginal_counts",
+            "file": "EX_01_structured.csv",
+            "locator": "row:1",
+            "quote": "Qualified Lead Status | FA Role | FA Team | SFA Role | SFA Team | Lead Tier | Client Last Status | Origination Date | Status"
+          },
+          {
+            "claim_key": "ex01_minimum_qualified_rows_with_blank_status_implied_by_marginal_counts",
+            "file": "EX_01_structured.csv",
+            "locator": "row:4",
+            "quote": "2019-04-22 03:07:22 | Origination | Qualified |  |  |  |  | Party-4E15 | DL-ISC-Send to Credit Repair | 2019-04-22 03:07:22 |  |  |  |  |  |  | National Funding"
+          },
+          {
+            "claim_key": "ex01_ex02_ex03_named_higher_tier_rows_repriced_at_higher_less_lower_rate_usd_assuming_one_charge_per_row",
+            "file": "EX_01_structured.csv",
+            "locator": "row:6",
+            "quote": "2019-04-22 06:54:13 | Pre Approval | Qualified | Senior Funding Advisor | TERMINATED | Senior Funding Advisor | TERMINATED | Prime | DL-Cant Meet Conditions | 2019-04-22 06:43:57 | AW-Manual PreApproval | 2019-04-22 06:54:13 |  |  |  |  | Rapid Finance"
+          },
+          {
+            "claim_key": "ex01_ex02_ex03_named_higher_tier_rows_repriced_at_higher_less_lower_rate_usd_assuming_one_charge_per_row",
+            "file": "EX_02_document.docx",
+            "locator": "paragraph:30",
+            "quote": "Price: Company will pay $15.50 per lead"
+          },
+          {
+            "claim_key": "ex01_ex02_ex03_named_higher_tier_rows_repriced_at_higher_less_lower_rate_usd_assuming_one_charge_per_row",
+            "file": "EX_02_document.docx",
+            "locator": "paragraph:59",
+            "quote": "Price: Company will pay $2.50 per lead"
+          },
+          {
+            "claim_key": "ex01_ex02_ex03_named_higher_tier_rows_repriced_at_higher_less_lower_rate_usd_assuming_one_charge_per_row",
+            "file": "EX_03_document.docx",
+            "locator": "paragraph:30",
+            "quote": "Price: Company will pay $15.50 per lead"
+          },
+          {
+            "claim_key": "ex01_ex02_ex03_named_higher_tier_rows_repriced_at_higher_less_lower_rate_usd_assuming_one_charge_per_row",
+            "file": "EX_03_document.docx",
+            "locator": "paragraph:59",
+            "quote": "Price: Company will pay $2.50 per lead"
+          },
+          {
+            "claim_key": "ex02_ex03_ex04_requested_funding_above_common_minimum_in_months_of_reported_gross_business_revenue",
+            "file": "EX_02_document.docx",
+            "locator": "paragraph:14",
+            "quote": "Desired Funding: $25,000- 500,000"
+          },
+          {
+            "claim_key": "ex02_ex03_ex04_requested_funding_above_common_minimum_in_months_of_reported_gross_business_revenue",
+            "file": "EX_02_document.docx",
+            "locator": "paragraph:43",
+            "quote": "Desired Funding: $25,000- 500,000"
+          },
+          {
+            "claim_key": "ex02_ex03_ex04_requested_funding_above_common_minimum_in_months_of_reported_gross_business_revenue",
+            "file": "EX_03_document.docx",
+            "locator": "paragraph:14",
+            "quote": "Desired Funding: $25,000- 500,000"
+          },
+          {
+            "claim_key": "ex02_ex03_ex04_requested_funding_above_common_minimum_in_months_of_reported_gross_business_revenue",
+            "file": "EX_03_document.docx",
+            "locator": "paragraph:43",
+            "quote": "Desired Funding: $25,000- 500,000"
+          },
+          {
+            "claim_key": "ex02_ex03_ex04_requested_funding_above_common_minimum_in_months_of_reported_gross_business_revenue",
+            "file": "EX_04_record.pdf",
+            "locator": "page:5",
+            "quote": "3 and so how much money were you looking for?\n4 35,000.\n5 And what is that 35,000 gonna be used for?"
+          },
+          {
+            "claim_key": "ex02_ex03_ex04_requested_funding_above_common_minimum_in_months_of_reported_gross_business_revenue",
+            "file": "EX_04_record.pdf",
+            "locator": "page:11",
+            "quote": "I understand you're looking for $35,000."
+          },
+          {
+            "claim_key": "ex02_ex03_ex04_requested_funding_above_common_minimum_in_months_of_reported_gross_business_revenue",
+            "file": "EX_04_record.pdf",
+            "locator": "page:6",
+            "quote": "21 Got that. And let me ask you this. From your own\n22 company, how much money do you generate per month?\n23 Five grand.\n24 About five grand. Is that gross or is that net?\n25 Gross."
+          },
+          {
+            "claim_key": "ex02_ex03_campaign_delivery_actor_and_contractual_priority",
+            "file": "EX_02_document.docx",
+            "locator": "paragraph:6",
+            "quote": "Campaign Overview: Referrer will generate & deliver to Company, leads in search of business funding as per the parameters below:"
+          },
+          {
+            "claim_key": "ex02_ex03_campaign_delivery_actor_and_contractual_priority",
+            "file": "EX_02_document.docx",
+            "locator": "paragraph:35",
+            "quote": "Campaign Overview: Referrer will generate & deliver to Company, leads in search of business funding as per the parameters below:"
+          },
+          {
+            "claim_key": "ex02_ex03_campaign_delivery_actor_and_contractual_priority",
+            "file": "EX_02_document.docx",
+            "locator": "paragraph:9",
+            "quote": "from Referrer to Company’s Lead Management System & received an Accepted Response Code."
+          },
+          {
+            "claim_key": "ex02_ex03_campaign_delivery_actor_and_contractual_priority",
+            "file": "EX_02_document.docx",
+            "locator": "paragraph:4",
+            "quote": "In case of a conflict between this Addendum and the Marketing Services Agreement, the Addendum will govern."
+          },
+          {
+            "claim_key": "ex02_ex03_campaign_delivery_actor_and_contractual_priority",
+            "file": "EX_02_document.docx",
+            "locator": "paragraph:33",
+            "quote": "In case of a conflict between this Addendum and the Marketing Services Agreement, the Addendum will govern."
+          },
+          {
+            "claim_key": "ex02_ex03_campaign_delivery_actor_and_contractual_priority",
+            "file": "EX_03_document.docx",
+            "locator": "paragraph:6",
+            "quote": "Campaign Overview: Sofi will generate & deliver to Company, leads in search of business funding as per the parameters below:"
+          },
+          {
+            "claim_key": "ex02_ex03_campaign_delivery_actor_and_contractual_priority",
+            "file": "EX_03_document.docx",
+            "locator": "paragraph:35",
+            "quote": "Campaign Overview: Sofi will generate & deliver to Company, leads in search of business funding as per the parameters below:"
+          },
+          {
+            "claim_key": "ex02_ex03_campaign_delivery_actor_and_contractual_priority",
+            "file": "EX_03_document.docx",
+            "locator": "paragraph:9",
+            "quote": "from Sofi to Company’s Lead Management System & received an Accepted Response Code."
+          },
+          {
+            "claim_key": "ex02_ex03_campaign_delivery_actor_and_contractual_priority",
+            "file": "EX_03_document.docx",
+            "locator": "paragraph:4",
+            "quote": "In case of a conflict between this Addendum and the Marketing Services Agreement, the Addendum will govern."
+          },
+          {
+            "claim_key": "ex02_ex03_campaign_delivery_actor_and_contractual_priority",
+            "file": "EX_03_document.docx",
+            "locator": "paragraph:33",
+            "quote": "In case of a conflict between this Addendum and the Marketing Services Agreement, the Addendum will govern."
+          },
+          {
+            "claim_key": "ex05_application_guidance_sequence_after_personal_ownership_disclosure",
+            "file": "EX_05_record.pdf",
+            "locator": "page:7",
+            "quote": "21 Let me qualify that. Okay. If you bought a building\n22 20 years ago, did you buy it under your personal name\n23 or did you have an LLC or --\n24 Correct. No, my personal name."
+          },
+          {
+            "claim_key": "ex05_application_guidance_sequence_after_personal_ownership_disclosure",
+            "file": "EX_05_record.pdf",
+            "locator": "page:8",
+            "quote": "13 I'm individual, so I put NA.\n14 Okay.\n15 Right?\n16 Not applicable. Exactly. All across the board here.\n17 All across the board."
+          },
+          {
+            "claim_key": "ex05_application_guidance_sequence_after_personal_ownership_disclosure",
+            "file": "EX_05_record.pdf",
+            "locator": "page:8",
+            "quote": "24 is abbreviation for doing business as, so it's\n25 another N slash A."
+          },
+          {
+            "claim_key": "ex05_application_guidance_sequence_after_personal_ownership_disclosure",
+            "file": "EX_05_record.pdf",
+            "locator": "page:9",
+            "quote": "3 Sole proprietor, yeah.\n4 -- state.\n5 It's sole proprietor. Sole proprietor. And --\n6 Sole proprietor."
+          },
+          {
+            "claim_key": "ex05_application_guidance_sequence_after_personal_ownership_disclosure",
+            "file": "EX_05_record.pdf",
+            "locator": "page:11",
+            "quote": "4 of employees, zero.\n5 Yes. Okay.\n6 Okay?\n7 Wait. No, you put one. It's -- you're the only\n8 employee, right?\n9 Okay. All right.\n10 Oh, no, you have no business. You have no bus- -- my\n11 apologies. You have no business. So, no, zero.\n12 Correct. Yes.\n13 Zero."
+          },
+          {
+            "claim_key": "ex05_application_guidance_sequence_after_personal_ownership_disclosure",
+            "file": "EX_05_record.pdf",
+            "locator": "page:13",
+            "quote": "1 Make a legal business name. Just put your name in\n2 there and then you put down -- put your name --"
+          },
+          {
+            "claim_key": "ex05_application_guidance_sequence_after_personal_ownership_disclosure",
+            "file": "EX_05_record.pdf",
+            "locator": "page:17",
+            "quote": "20 All right. So, my question is, should I correct in\n21 the bottom part of application business name, correct\n22 from NA to Aliceanna?\n23 If it does not require you to change it, then leave\n24 it. If it says business name needs to be --\n25 I leave."
+          },
+          {
+            "claim_key": "ex01_ex02_ex03_mandatory_submission_elements_in_both_schedules_lacking_separate_export_fields",
+            "file": "EX_01_structured.csv",
+            "locator": "row:1",
+            "quote": "Action Date | Action Status | Qualified Lead Status | FA Role | FA Team | SFA Role | SFA Team | Lead Tier | Client Last Status | Origination Date | Status | Party-355D.CreatedDate | Signed Credit Repair | Signed Credit Conversion Date | Transfer to Credit Repair | Party-F21D Law Transfer Date | Lead Source"
+          },
+          {
+            "claim_key": "ex01_ex02_ex03_mandatory_submission_elements_in_both_schedules_lacking_separate_export_fields",
+            "file": "EX_02_document.docx",
+            "locator": "paragraph:18",
+            "quote": "Required Fields:"
+          },
+          {
+            "claim_key": "ex01_ex02_ex03_mandatory_submission_elements_in_both_schedules_lacking_separate_export_fields",
+            "file": "EX_02_document.docx",
+            "locator": "paragraph:24",
+            "quote": "Credit Score (Self-reported)"
+          },
+          {
+            "claim_key": "ex01_ex02_ex03_mandatory_submission_elements_in_both_schedules_lacking_separate_export_fields",
+            "file": "EX_02_document.docx",
+            "locator": "paragraph:25",
+            "quote": "Desired Funding Amount"
+          },
+          {
+            "claim_key": "ex01_ex02_ex03_mandatory_submission_elements_in_both_schedules_lacking_separate_export_fields",
+            "file": "EX_02_document.docx",
+            "locator": "paragraph:26",
+            "quote": "Currently Monthly Revenue"
+          },
+          {
+            "claim_key": "ex01_ex02_ex03_mandatory_submission_elements_in_both_schedules_lacking_separate_export_fields",
+            "file": "EX_02_document.docx",
+            "locator": "paragraph:27",
+            "quote": "Purpose of Funding"
+          },
+          {
+            "claim_key": "ex01_ex02_ex03_mandatory_submission_elements_in_both_schedules_lacking_separate_export_fields",
+            "file": "EX_02_document.docx",
+            "locator": "paragraph:28",
+            "quote": "Time in Business"
+          },
+          {
+            "claim_key": "ex01_ex02_ex03_mandatory_submission_elements_in_both_schedules_lacking_separate_export_fields",
+            "file": "EX_02_document.docx",
+            "locator": "paragraph:47",
+            "quote": "Required Fields:"
+          },
+          {
+            "claim_key": "ex01_ex02_ex03_mandatory_submission_elements_in_both_schedules_lacking_separate_export_fields",
+            "file": "EX_02_document.docx",
+            "locator": "paragraph:53",
+            "quote": "Credit Score (Self-reported)"
+          },
+          {
+            "claim_key": "ex01_ex02_ex03_mandatory_submission_elements_in_both_schedules_lacking_separate_export_fields",
+            "file": "EX_02_document.docx",
+            "locator": "paragraph:54",
+            "quote": "Desired Funding Amount"
+          },
+          {
+            "claim_key": "ex01_ex02_ex03_mandatory_submission_elements_in_both_schedules_lacking_separate_export_fields",
+            "file": "EX_02_document.docx",
+            "locator": "paragraph:55",
+            "quote": "Currently Monthly Revenue"
+          },
+          {
+            "claim_key": "ex01_ex02_ex03_mandatory_submission_elements_in_both_schedules_lacking_separate_export_fields",
+            "file": "EX_02_document.docx",
+            "locator": "paragraph:56",
+            "quote": "Purpose of Funding"
+          },
+          {
+            "claim_key": "ex01_ex02_ex03_mandatory_submission_elements_in_both_schedules_lacking_separate_export_fields",
+            "file": "EX_02_document.docx",
+            "locator": "paragraph:57",
+            "quote": "Time in Business"
+          },
+          {
+            "claim_key": "ex01_ex02_ex03_mandatory_submission_elements_in_both_schedules_lacking_separate_export_fields",
+            "file": "EX_03_document.docx",
+            "locator": "paragraph:18",
+            "quote": "Required Fields:"
+          },
+          {
+            "claim_key": "ex01_ex02_ex03_mandatory_submission_elements_in_both_schedules_lacking_separate_export_fields",
+            "file": "EX_03_document.docx",
+            "locator": "paragraph:24",
+            "quote": "Credit Score (Self-reported)"
+          },
+          {
+            "claim_key": "ex01_ex02_ex03_mandatory_submission_elements_in_both_schedules_lacking_separate_export_fields",
+            "file": "EX_03_document.docx",
+            "locator": "paragraph:25",
+            "quote": "Desired Funding Amount"
+          },
+          {
+            "claim_key": "ex01_ex02_ex03_mandatory_submission_elements_in_both_schedules_lacking_separate_export_fields",
+            "file": "EX_03_document.docx",
+            "locator": "paragraph:26",
+            "quote": "Currently Monthly Revenue"
+          },
+          {
+            "claim_key": "ex01_ex02_ex03_mandatory_submission_elements_in_both_schedules_lacking_separate_export_fields",
+            "file": "EX_03_document.docx",
+            "locator": "paragraph:27",
+            "quote": "Purpose of Funding"
+          },
+          {
+            "claim_key": "ex01_ex02_ex03_mandatory_submission_elements_in_both_schedules_lacking_separate_export_fields",
+            "file": "EX_03_document.docx",
+            "locator": "paragraph:28",
+            "quote": "Time in Business"
+          },
+          {
+            "claim_key": "ex01_ex02_ex03_mandatory_submission_elements_in_both_schedules_lacking_separate_export_fields",
+            "file": "EX_03_document.docx",
+            "locator": "paragraph:47",
+            "quote": "Required Fields:"
+          },
+          {
+            "claim_key": "ex01_ex02_ex03_mandatory_submission_elements_in_both_schedules_lacking_separate_export_fields",
+            "file": "EX_03_document.docx",
+            "locator": "paragraph:53",
+            "quote": "Credit Score (Self-reported)"
+          },
+          {
+            "claim_key": "ex01_ex02_ex03_mandatory_submission_elements_in_both_schedules_lacking_separate_export_fields",
+            "file": "EX_03_document.docx",
+            "locator": "paragraph:54",
+            "quote": "Desired Funding Amount"
+          },
+          {
+            "claim_key": "ex01_ex02_ex03_mandatory_submission_elements_in_both_schedules_lacking_separate_export_fields",
+            "file": "EX_03_document.docx",
+            "locator": "paragraph:55",
+            "quote": "Currently Monthly Revenue"
+          },
+          {
+            "claim_key": "ex01_ex02_ex03_mandatory_submission_elements_in_both_schedules_lacking_separate_export_fields",
+            "file": "EX_03_document.docx",
+            "locator": "paragraph:56",
+            "quote": "Purpose of Funding"
+          },
+          {
+            "claim_key": "ex01_ex02_ex03_mandatory_submission_elements_in_both_schedules_lacking_separate_export_fields",
+            "file": "EX_03_document.docx",
+            "locator": "paragraph:57",
+            "quote": "Time in Business"
+          },
+          {
+            "claim_key": "ex02_ex03_ex04_requested_funding_above_common_minimum_in_months_of_reported_gross_business_revenue",
+            "file": "EX_04_record.pdf",
+            "locator": "page:11",
+            "quote": "11 bit optimistic. We do have an approval for you here\n12 between the amount of 10 to $30,000. Now, that would\n13 be at zero percent for the first 12 to 18 months."
+          },
+          {
+            "claim_key": "ex02_ex03_ex04_requested_funding_above_common_minimum_in_months_of_reported_gross_business_revenue",
+            "file": "EX_04_record.pdf",
+            "locator": "page:12",
+            "quote": "12 responsive. Now, keep in mind, this is just an\n13 estimate. So there's a really good chance that the\n14 final bank could be higher than this. Like,\n15 we could ideally reach that 35,000 if possible. This"
+          },
+          {
+            "claim_key": "ex02_ex03_ex04_requested_funding_above_common_minimum_in_months_of_reported_gross_business_revenue",
+            "file": "EX_04_record.pdf",
+            "locator": "page:17",
+            "quote": "13 down into two parts. So number one would just be a\n14 standard application fee. That would be 795. With"
+          },
+          {
+            "claim_key": "ex02_ex03_ex04_requested_funding_above_common_minimum_in_months_of_reported_gross_business_revenue",
+            "file": "EX_04_record.pdf",
+            "locator": "page:18",
+            "quote": "1 below $40,000, you'll be paying an 11.9 percent fee.\n2 If the funding is above that $40,000, and you do get a\n3 discount, that does drop down to a nine point nine\n4 percent fee. So again, we put our money where our"
+          },
+          {
+            "claim_key": "ex05_application_guidance_sequence_after_personal_ownership_disclosure",
+            "file": "EX_05_record.pdf",
+            "locator": "page:20",
+            "quote": "2 No. Employment income. Because I --\n3 Okay. Yeah, you put whatever you want.\n4 What should I --\n5 It's stated. They don't ask. They're not gonna try\n6 to confirm it. You put whatever you want."
+          }
+        ]
+      },
+      "deliverable_markdown_chars": 5376,
+      "deliverable_markdown_sha256": "302e5885630a2a6807a46e5982db134cf0db3aaf0b755751ef7c9b11b25b2fbe"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "b7e75cd8cf26f6d65a75e0b6f939ac8917146a179a44e07cf87c61ca66b11d41"
+  }
+]

@@ -1,0 +1,759 @@
+[
+  {
+    "seq": 1,
+    "tool": "documents_list",
+    "arguments": {},
+    "ok": true,
+    "error": null,
+    "output_sha256": "1007784c6e5e83ff87417f5337485cb7010a72087352811e7f9bcb7e72ce8cd4"
+  },
+  {
+    "seq": 2,
+    "tool": "mail_list",
+    "arguments": {},
+    "ok": true,
+    "error": null,
+    "output_sha256": "8bccc2aa75d524036d04384fc2b4f3802fdff75562880156777493da761593c2"
+  },
+  {
+    "seq": 3,
+    "tool": "sheets_list",
+    "arguments": {},
+    "ok": true,
+    "error": null,
+    "output_sha256": "934f64033f5b511e10214b37b065f2f283d1d3c4167635e29e029ae7a55b36d1"
+  },
+  {
+    "seq": 4,
+    "tool": "world_info",
+    "arguments": {},
+    "ok": true,
+    "error": null,
+    "output_sha256": "1d27ad1bec53bc12b47ae84af10f40797ea5e9f47c9a624ad055f7ebcdd6eb7e"
+  },
+  {
+    "seq": 5,
+    "tool": "documents_read",
+    "arguments": {
+      "item_id": "EX_01_document.docx",
+      "limit": 120
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "3a96c9979ff13b385365122cc84e7f20f895ac874029a686ba934a34c507077c"
+  },
+  {
+    "seq": 6,
+    "tool": "documents_read",
+    "arguments": {
+      "item_id": "EX_05_record.pdf",
+      "limit": 120
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "1ce2b7865a3da5791bcfb7229275c5d43278b89e133aef0238b33a5d85b446ca"
+  },
+  {
+    "seq": 7,
+    "tool": "documents_read",
+    "arguments": {
+      "item_id": "EX_06_deck.pptx",
+      "limit": 120
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "038de7e58d1026b65b80e6d7c6686a6dbd4c4211f5c86bc7974492af342a403a"
+  },
+  {
+    "seq": 8,
+    "tool": "documents_read",
+    "arguments": {
+      "item_id": "EX_07_ocr_exhibit.pdf",
+      "limit": 120
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "bcde458e5abf94cdc06d442200ba609c67b8b16351622506db5ce6506b962c9f"
+  },
+  {
+    "seq": 9,
+    "tool": "mail_read",
+    "arguments": {
+      "item_id": "EX_04_correspondence.eml",
+      "limit": 120
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "1cf5c6ccd9aa621de80b9166a431589a2b1b232bded30820da5014223a6c55c3"
+  },
+  {
+    "seq": 10,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_02_workbook.xlsx",
+      "limit": 120
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "4ced7fdd4f3cdf7823eb91bba6d9dfa6a67fa84b10a2335f42e97935618cdb69"
+  },
+  {
+    "seq": 11,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_03_structured.csv",
+      "limit": 120
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "e0cb74b7e83b999444319e372a977d4e06da1e1b391b959a35a5c55c82b14744"
+  },
+  {
+    "seq": 12,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "file": "EX_03_structured.csv",
+      "sql": "SELECT \"Priec\", \"Business Age\", COUNT(*) AS leads, COUNT(NULLIF(TRIM(\"Credit Score\"), '')) AS scored, SUM(TRY_CAST(REPLACE(TRIM(\"Priec\"), '$', '') AS DECIMAL(14,2))) AS aggregate_price FROM data GROUP BY 1,2 ORDER BY 1,2",
+      "limit": 120
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "3e5f3be1114b06a111e32632a6786878098a2f795b1654d4112b42fcb1e7a6a6"
+  },
+  {
+    "seq": 13,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "file": "EX_03_structured.csv",
+      "sql": "WITH leads AS (SELECT NULLIF(TRIM(\"Credit Score\"), '') AS score, TRY_CAST(REPLACE(TRIM(\"Priec\"), '$', '') AS DECIMAL(14,2)) AS price, \"Business Age\" IN ('2_5_years','5_plus_years') AS age_eligible FROM data), tiers AS (SELECT MIN(price) AS low, MAX(price) AS high FROM leads) SELECT COUNT(*) AS population, COUNT(score) AS scored, COUNT(*) FILTER (WHERE score IS NOT NULL AND price IS NULL) AS scored_unpriced, COUNT(price) AS priced, COUNT(*) FILTER (WHERE age_eligible) AS age_eligible_count, COUNT(*) FILTER (WHERE age_eligible AND price IS NOT NULL) AS observed_overlap, GREATEST(0, COUNT(price) + COUNT(*) FILTER (WHERE age_eligible) - COUNT(*)) AS minimum_overlap, COUNT(price)*2 AS maximum_placements, MIN(price) AS lower_price, MAX(price) AS upper_price, SUM(price) AS total_price, SUM(price) FILTER (WHERE price=low) - SUM(price) FILTER (WHERE price=high) AS lower_less_upper, SUM(price)-COUNT(price)*MIN(price) AS premium FROM leads CROSS JOIN tiers",
+      "limit": 120
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "37aa4ab9eea40e2b670ef2cfdb1f04aeeeb4d3f6bd5e0a12705390b7caa8023f"
+  },
+  {
+    "seq": 14,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "file": "EX_03_structured.csv",
+      "sql": "SELECT rowid, \"Lead Date\", \"Campaign ID\", \"Credit Score\", \"Business Age\", \"Monthly Revenue\", \"Priec\" FROM data QUALIFY ROW_NUMBER() OVER (PARTITION BY \"Priec\" ORDER BY rowid) <= 2 ORDER BY rowid",
+      "limit": 120
+    },
+    "ok": false,
+    "error": "ValueError: Invalid read-only CSV query",
+    "output_sha256": "dc64cecefc63fe74e3475dda311558614a5341e4d807bd3616d8c80a8cbaa1cd"
+  },
+  {
+    "seq": 15,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "file": "EX_03_structured.csv",
+      "sql": "SELECT DATE_DIFF('day', DATE '2023-02-26', DATE '2024-06-15') AS elapsed_calendar_days, (SELECT MAX(d) FROM (SELECT d FROM generate_series(DATE '2024-06-16', DATE '2024-06-25', INTERVAL 1 DAY) AS dates(d) WHERE ISODOW(d) BETWEEN 1 AND 5 ORDER BY d LIMIT 3)) AS third_business_day FROM data LIMIT 1",
+      "limit": 120
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "cf53b80d752a39c78980321494522c3a5f2ecd47aab93098f369c308d7aef45d"
+  },
+  {
+    "seq": 16,
+    "tool": "sheets_search",
+    "arguments": {
+      "query": "ID-",
+      "item_id": "EX_02_workbook.xlsx",
+      "offset": 0,
+      "limit": 120
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "f1192d458095f4dff36ee82c67c472578981d1fa50603118dcadb4c35e092e92"
+  },
+  {
+    "seq": 17,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_02_workbook.xlsx",
+      "offset": 50,
+      "limit": 120
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "5b311a2cb3b0488987878b642e52f283dd2543d0c6db7e262cb6b3f55cbf307f"
+  },
+  {
+    "seq": 18,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_02_workbook.xlsx",
+      "offset": 100,
+      "limit": 120
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "e062d779faeb97285146c40ba00aac18d29526bfd0d33e6fd06b9a03a64d753b"
+  },
+  {
+    "seq": 19,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_02_workbook.xlsx",
+      "offset": 150,
+      "limit": 120
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "0184235fad6042366bd856e3a31f068932e63dab47af25c8a48a01493d69e828"
+  },
+  {
+    "seq": 20,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_02_workbook.xlsx",
+      "offset": 200,
+      "limit": 120
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "a6dfa7dbc0906021cec7a546caad91e91f4895234f6aa99ea3cd770be8dfa3db"
+  },
+  {
+    "seq": 21,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_02_workbook.xlsx",
+      "offset": 250,
+      "limit": 120
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "887346f2b7dd0ca3e2e89032b9182b4e6f0edfa6390348d4613b124b3dddd1ef"
+  },
+  {
+    "seq": 22,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_02_workbook.xlsx",
+      "offset": 300,
+      "limit": 120
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "00ac19897ebd7a9b7ace366407c4aac633636f9654f9feba48205a112b4c16ef"
+  },
+  {
+    "seq": 23,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_02_workbook.xlsx",
+      "offset": 350,
+      "limit": 120
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "68c544591cf511d4ebeb7d14e22c9da1bd6320e30224e906482c6eabd23e737d"
+  },
+  {
+    "seq": 24,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_02_workbook.xlsx",
+      "offset": 400,
+      "limit": 120
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "4f4b7eb23d4f42b1ac82b0af013f0b94446298a072f1e283ffdf8df74dcb217d"
+  },
+  {
+    "seq": 25,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_02_workbook.xlsx",
+      "offset": 450,
+      "limit": 120
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "6487822911950878626de6c83a639dd3bd0d6e80ab5ab8342bde8e6dcac3797c"
+  },
+  {
+    "seq": 26,
+    "tool": "sheets_search",
+    "arguments": {
+      "item_id": "EX_02_workbook.xlsx",
+      "query": "ID-",
+      "offset": 90,
+      "limit": 80
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "b2f0fe102b4dc1b88855bf62dca8731616154608920c9b290dd1f4b7da033729"
+  },
+  {
+    "seq": 27,
+    "tool": "sheets_search",
+    "arguments": {
+      "item_id": "EX_02_workbook.xlsx",
+      "query": "ID-",
+      "offset": 170,
+      "limit": 80
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "b2f0fe102b4dc1b88855bf62dca8731616154608920c9b290dd1f4b7da033729"
+  },
+  {
+    "seq": 28,
+    "tool": "sheets_search",
+    "arguments": {
+      "item_id": "EX_02_workbook.xlsx",
+      "query": "ID-0",
+      "limit": 120
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "cae25eea20f830c9884067df03222d5be90ab73361da092df51590d0989f5c92"
+  },
+  {
+    "seq": 29,
+    "tool": "sheets_search",
+    "arguments": {
+      "item_id": "EX_02_workbook.xlsx",
+      "query": "ID-1",
+      "limit": 120
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "7f847cdc750bc1385ab5a20adfecf7120010efc8466cb77c36ccfe0478bccb8c"
+  },
+  {
+    "seq": 30,
+    "tool": "sheets_search",
+    "arguments": {
+      "item_id": "EX_02_workbook.xlsx",
+      "query": "ID-2",
+      "limit": 120
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "da33212abad896597ba3275b69cf31ff1afbf997258f864954ff35bbe5ed2c80"
+  },
+  {
+    "seq": 31,
+    "tool": "sheets_search",
+    "arguments": {
+      "item_id": "EX_02_workbook.xlsx",
+      "query": "ID-3",
+      "limit": 120
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "01aa8e9c27e42d72f7e2b1ce0f7a02cae3fdf9f81480df52ede6dec3d2adf085"
+  },
+  {
+    "seq": 32,
+    "tool": "sheets_search",
+    "arguments": {
+      "item_id": "EX_02_workbook.xlsx",
+      "query": "ID-4",
+      "limit": 120
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "5c07ba502c8641d6dcd7f9e9a14926bb6a6a283c9174d66972ca407e196aeb71"
+  },
+  {
+    "seq": 33,
+    "tool": "sheets_search",
+    "arguments": {
+      "item_id": "EX_02_workbook.xlsx",
+      "query": "ID-5",
+      "limit": 120
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "845c3e13c86d277fd310610f94b28d44c79ea57dd24f08184ee087d58b4ad9d0"
+  },
+  {
+    "seq": 34,
+    "tool": "sheets_search",
+    "arguments": {
+      "item_id": "EX_02_workbook.xlsx",
+      "query": "ID-6",
+      "limit": 120
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "be44ab54181b322e5ed0d43109f58755aa871f708fb4bec461a65c3ee9bf6e9d"
+  },
+  {
+    "seq": 35,
+    "tool": "sheets_search",
+    "arguments": {
+      "item_id": "EX_02_workbook.xlsx",
+      "query": "ID-7",
+      "limit": 120
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "bd269a089130ee6806c8286a53ccd30deeade7346fba5760eccb02a86e9a6afd"
+  },
+  {
+    "seq": 36,
+    "tool": "sheets_search",
+    "arguments": {
+      "item_id": "EX_02_workbook.xlsx",
+      "query": "ID-8",
+      "limit": 120
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "c60bb31d2e7e7866f955dd59c5169f79e8ff6cd082880076e4b9f078f1457ac5"
+  },
+  {
+    "seq": 37,
+    "tool": "sheets_search",
+    "arguments": {
+      "item_id": "EX_02_workbook.xlsx",
+      "query": "ID-9",
+      "limit": 120
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "e446c5062fe8384761aa967ff2e407561ced2fe59cc9e6513b89e91382f9a34f"
+  },
+  {
+    "seq": 38,
+    "tool": "sheets_search",
+    "arguments": {
+      "item_id": "EX_02_workbook.xlsx",
+      "query": "ID-A",
+      "limit": 120
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "038501084597a1e44fc073ca2e2024a8f71ffaa49a9ccf044faae864a27c8530"
+  },
+  {
+    "seq": 39,
+    "tool": "sheets_search",
+    "arguments": {
+      "item_id": "EX_02_workbook.xlsx",
+      "query": "ID-B",
+      "limit": 120
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "243cbb880ce528073b8d9c990d4e2a3b874a852d33f600c978212ed37e90a68f"
+  },
+  {
+    "seq": 40,
+    "tool": "sheets_search",
+    "arguments": {
+      "item_id": "EX_02_workbook.xlsx",
+      "query": "ID-C",
+      "limit": 120
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "2d9a0926e85e3be966afa856f7e7d883fa026310d5078adf881668faa77fbda4"
+  },
+  {
+    "seq": 41,
+    "tool": "sheets_search",
+    "arguments": {
+      "item_id": "EX_02_workbook.xlsx",
+      "query": "ID-D",
+      "limit": 120
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "81a235a9d0e7ccfd21d985b88d41c29c7edfa77162457f4f5d755f4c07c6024d"
+  },
+  {
+    "seq": 42,
+    "tool": "sheets_search",
+    "arguments": {
+      "item_id": "EX_02_workbook.xlsx",
+      "query": "ID-E",
+      "limit": 120
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "8d2a831fe308acdeb72b89edccdfdc200eb0278ddc1d6f1bd0c23fe9c3ed8b48"
+  },
+  {
+    "seq": 43,
+    "tool": "sheets_search",
+    "arguments": {
+      "item_id": "EX_02_workbook.xlsx",
+      "query": "ID-F",
+      "limit": 120
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "94a777d42fe522ad0dc4136f8a0a701fedc461a74ae2dfaa612dd8f0afc598e8"
+  },
+  {
+    "seq": 44,
+    "tool": "submit_final",
+    "arguments": {
+      "verdict": {
+        "task_id": "L-38-01",
+        "schema_version": "2.0.0",
+        "overall_status": "INSUFFICIENT_EVIDENCE",
+        "findings": {
+          "ex02_rows_2_through_34_paid_accounts_over_twenty_elapsed_days": {
+            "qualifying_rows_before_deduplication": 7,
+            "distinct_customer_numbers": 5,
+            "amount_paid_after_customer_number_deduplication": 32874.07,
+            "duplicate_payment_overstatement": 16319.7,
+            "latest_qualifying_payment_date": "2022-11-08"
+          },
+          "ex03_ex06_full_population_pricing_and_routing_reconciliation": {
+            "scored_leads_without_recorded_price": 104,
+            "lower_tier_aggregate_less_upper_tier_aggregate": 3950,
+            "aggregate_premium_over_uniform_lower_tier_pricing_for_priced_leads": 2950,
+            "maximum_buyer_placements_if_each_priced_lead_routed_under_proposal": 512,
+            "minimum_priced_leads_meeting_proposed_business_age_example_from_marginals_alone": 190
+          },
+          "ex02_full_population_rows_in_repeated_customer_number_groups": 18,
+          "ex07_effective_date_to_ex04_header_date_elapsed_calendar_days": 475,
+          "ex04_ex05_hypothetical_postlaunch_change_deadline_if_header_date_is_notification_exclude_trigger_count_monday_through_friday_without_holidays": "2024-06-19",
+          "ex01_ex03_ex06_fcra_report_provenance_and_downstream_use": "SOURCE_LINKAGE_UNRESOLVED",
+          "ex01_ex06_ex07_croa_consideration_and_service_nexus": "REFERRAL_ECONOMICS_ONLY",
+          "ex01_ex05_ex06_express_reseller_and_publisher_controls_applicable_to_described_functions": [
+            "PROMOTIONAL_CLAIM_LIMITATION",
+            "PURCHASE_ASSENT_PROOF",
+            "SITE_PRECLEARANCE",
+            "SOURCE_ATTRIBUTION_DEFAULT"
+          ]
+        },
+        "citations": [
+          {
+            "claim_key": "ex01_ex03_ex06_fcra_report_provenance_and_downstream_use",
+            "file": "EX_01_document.docx",
+            "locator": "paragraph:10",
+            "quote": "The Services may consist of on-line credit reports on business entities"
+          },
+          {
+            "claim_key": "ex01_ex03_ex06_fcra_report_provenance_and_downstream_use",
+            "file": "EX_01_document.docx",
+            "locator": "paragraph:11",
+            "quote": "the data compromising the Services shall be within the control of Nav and will not be transferred or shared with Company."
+          },
+          {
+            "claim_key": "ex01_ex03_ex06_fcra_report_provenance_and_downstream_use",
+            "file": "EX_01_document.docx",
+            "locator": "paragraph:21",
+            "quote": "resell or transfer the Services (including any of the information therein) to more than one person or entity or to any person or entity who is not solely an end user of the Services."
+          },
+          {
+            "claim_key": "ex01_ex03_ex06_fcra_report_provenance_and_downstream_use",
+            "file": "EX_03_structured.csv",
+            "locator": "row:1",
+            "quote": "Lead Date | Campaign ID | Funds Required | Purpose of Funds | Credit Score | Business Age | Industry | Monthly Revenue | Entity Type | Speed of Funds | Priec"
+          },
+          {
+            "claim_key": "ex01_ex03_ex06_fcra_report_provenance_and_downstream_use",
+            "file": "EX_03_structured.csv",
+            "locator": "row:14",
+            "quote": "4/2/24 11:58 | 1613 | 500001_1000000 | business_acquisition | 720 - 799 (Excellent) | 5_plus_years | construction | 100001_200000 | sole_proprietorship | ASAP | $100"
+          },
+          {
+            "claim_key": "ex01_ex03_ex06_fcra_report_provenance_and_downstream_use",
+            "file": "EX_03_structured.csv",
+            "locator": "row:32",
+            "quote": "4/16/24 3:38 | 1613 | 200001_500000 | business_acquisition | 599 or Below (Not So Good)"
+          },
+          {
+            "claim_key": "ex01_ex06_ex07_croa_consideration_and_service_nexus",
+            "file": "EX_01_document.docx",
+            "locator": "paragraph:16",
+            "quote": "The payment of fees earned and owed between the Parties shall be set forth on Exhibit A attached hereto."
+          },
+          {
+            "claim_key": "ex01_ex06_ex07_croa_consideration_and_service_nexus",
+            "file": "EX_01_document.docx",
+            "locator": "paragraph:10",
+            "quote": "Nav’s on-line alert service that will notify such Businesses of any derogatory information and adverse changes in the Business’s commercial"
+          },
+          {
+            "claim_key": "ex01_ex06_ex07_croa_consideration_and_service_nexus",
+            "file": "EX_07_ocr_exhibit.pdf",
+            "locator": "page:1",
+            "quote": "Effective February 26\", 2023, to the prices associated with your FICO related"
+          },
+          {
+            "claim_key": "ex01_ex05_ex06_express_reseller_and_publisher_controls_applicable_to_described_functions",
+            "file": "EX_01_document.docx",
+            "locator": "paragraph:13",
+            "quote": "shall not make any claim or representation concerning the Nav Services other than as may be set forth in the Approved Marketing Materials"
+          },
+          {
+            "claim_key": "ex01_ex05_ex06_express_reseller_and_publisher_controls_applicable_to_described_functions",
+            "file": "EX_01_document.docx",
+            "locator": "paragraph:13",
+            "quote": "shall require, as a condition of purchasing the Nav Services, that all customers accept such terms in a verifiable manner"
+          },
+          {
+            "claim_key": "ex01_ex05_ex06_express_reseller_and_publisher_controls_applicable_to_described_functions",
+            "file": "EX_05_record.pdf",
+            "locator": "page:1",
+            "quote": "Prior to generating any Traffic hereunder, Publisher will obtain QS s\nApproval of each Publisher Site."
+          },
+          {
+            "claim_key": "ex01_ex05_ex06_express_reseller_and_publisher_controls_applicable_to_described_functions",
+            "file": "EX_05_record.pdf",
+            "locator": "page:1",
+            "quote": "Unless otherwise QS Approved, Publisher must\npass to QS along with each Lead hereunder a source ID"
+          },
+          {
+            "claim_key": "ex01_ex05_ex06_express_reseller_and_publisher_controls_applicable_to_described_functions",
+            "file": "EX_05_record.pdf",
+            "locator": "page:1",
+            "quote": "does not have access to the Lead Data or the Consents."
+          },
+          {
+            "claim_key": "ex04_ex05_hypothetical_postlaunch_change_deadline_if_header_date_is_notification_exclude_trigger_count_monday_through_friday_without_holidays",
+            "file": "EX_04_correspondence.eml",
+            "locator": "header:Date",
+            "quote": "Sat, 15 Jun 2024 12:00:00 +0000"
+          },
+          {
+            "claim_key": "ex04_ex05_hypothetical_postlaunch_change_deadline_if_header_date_is_notification_exclude_trigger_count_monday_through_friday_without_holidays",
+            "file": "EX_05_record.pdf",
+            "locator": "page:1",
+            "quote": "within three (3) business days of QS s notification"
+          },
+          {
+            "claim_key": "ex04_ex05_hypothetical_postlaunch_change_deadline_if_header_date_is_notification_exclude_trigger_count_monday_through_friday_without_holidays",
+            "file": "EX_05_record.pdf",
+            "locator": "page:1",
+            "quote": "unable to make the Mandatory Changes within the Compliance Time Period, Publisher will notify QS of\nsuch delay in writing"
+          },
+          {
+            "claim_key": "ex07_effective_date_to_ex04_header_date_elapsed_calendar_days",
+            "file": "EX_07_ocr_exhibit.pdf",
+            "locator": "page:1",
+            "quote": "Effective February 26\", 2023, to the prices associated with your FICO related"
+          },
+          {
+            "claim_key": "ex07_effective_date_to_ex04_header_date_elapsed_calendar_days",
+            "file": "EX_04_correspondence.eml",
+            "locator": "header:Date",
+            "quote": "Sat, 15 Jun 2024 12:00:00 +0000"
+          },
+          {
+            "claim_key": "ex02_rows_2_through_34_paid_accounts_over_twenty_elapsed_days",
+            "file": "EX_02_workbook.xlsx",
+            "locator": "sheet:2021-2022 Reporting !A3",
+            "quote": "ID-E99EAB"
+          },
+          {
+            "claim_key": "ex02_rows_2_through_34_paid_accounts_over_twenty_elapsed_days",
+            "file": "EX_02_workbook.xlsx",
+            "locator": "sheet:2021-2022 Reporting !N3",
+            "quote": "2022-08-31 00:00:00"
+          },
+          {
+            "claim_key": "ex02_rows_2_through_34_paid_accounts_over_twenty_elapsed_days",
+            "file": "EX_02_workbook.xlsx",
+            "locator": "sheet:2021-2022 Reporting !Q3",
+            "quote": "2022-09-22 00:00:00"
+          },
+          {
+            "claim_key": "ex02_rows_2_through_34_paid_accounts_over_twenty_elapsed_days",
+            "file": "EX_02_workbook.xlsx",
+            "locator": "sheet:2021-2022 Reporting !R3",
+            "quote": "8159.85"
+          },
+          {
+            "claim_key": "ex02_rows_2_through_34_paid_accounts_over_twenty_elapsed_days",
+            "file": "EX_02_workbook.xlsx",
+            "locator": "sheet:2021-2022 Reporting !R7",
+            "quote": "8159.85"
+          },
+          {
+            "claim_key": "ex02_rows_2_through_34_paid_accounts_over_twenty_elapsed_days",
+            "file": "EX_02_workbook.xlsx",
+            "locator": "sheet:2021-2022 Reporting !R8",
+            "quote": "8159.85"
+          },
+          {
+            "claim_key": "ex02_rows_2_through_34_paid_accounts_over_twenty_elapsed_days",
+            "file": "EX_02_workbook.xlsx",
+            "locator": "sheet:2021-2022 Reporting !R10",
+            "quote": "3354.6"
+          },
+          {
+            "claim_key": "ex02_rows_2_through_34_paid_accounts_over_twenty_elapsed_days",
+            "file": "EX_02_workbook.xlsx",
+            "locator": "sheet:2021-2022 Reporting !Q21",
+            "quote": "2022-11-08 00:00:00"
+          },
+          {
+            "claim_key": "ex02_rows_2_through_34_paid_accounts_over_twenty_elapsed_days",
+            "file": "EX_02_workbook.xlsx",
+            "locator": "sheet:2021-2022 Reporting !R21",
+            "quote": "5977.67"
+          },
+          {
+            "claim_key": "ex02_rows_2_through_34_paid_accounts_over_twenty_elapsed_days",
+            "file": "EX_02_workbook.xlsx",
+            "locator": "sheet:2021-2022 Reporting !R30",
+            "quote": "6534.85"
+          },
+          {
+            "claim_key": "ex02_rows_2_through_34_paid_accounts_over_twenty_elapsed_days",
+            "file": "EX_02_workbook.xlsx",
+            "locator": "sheet:2021-2022 Reporting !R34",
+            "quote": "8847.1"
+          },
+          {
+            "claim_key": "ex02_full_population_rows_in_repeated_customer_number_groups",
+            "file": "EX_02_workbook.xlsx",
+            "locator": "sheet:2021-2022 Reporting !A3",
+            "quote": "ID-E99EAB"
+          },
+          {
+            "claim_key": "ex02_full_population_rows_in_repeated_customer_number_groups",
+            "file": "EX_02_workbook.xlsx",
+            "locator": "sheet:2021-2022 Reporting !A7",
+            "quote": "ID-E99EAB"
+          },
+          {
+            "claim_key": "ex02_full_population_rows_in_repeated_customer_number_groups",
+            "file": "EX_02_workbook.xlsx",
+            "locator": "sheet:2021-2022 Reporting !A8",
+            "quote": "ID-E99EAB"
+          },
+          {
+            "claim_key": "ex03_ex06_full_population_pricing_and_routing_reconciliation",
+            "file": "EX_03_structured.csv",
+            "locator": "row:2",
+            "quote": "3/27/24 7:16 | 1614 | 200001_500000 | expansion | 599 or Below (Not So Good) | 7_12_months | construction | 100001_200000 | limited_liability_company_llc | ASAP"
+          },
+          {
+            "claim_key": "ex03_ex06_full_population_pricing_and_routing_reconciliation",
+            "file": "EX_03_structured.csv",
+            "locator": "row:13",
+            "quote": "4/2/24 10:06 | 1613 | 1000001_3000000 | business_acquisition | 720 - 799 (Excellent) | 5_plus_years | construction | 100001_200000 | limited_liability_company_llc | next_30_days | $100"
+          },
+          {
+            "claim_key": "ex03_ex06_full_population_pricing_and_routing_reconciliation",
+            "file": "EX_03_structured.csv",
+            "locator": "row:47",
+            "quote": "4/2/24 3:43 | 1614 | 100001_200000 | expansion | 599 or Below (Not So Good) | 2_5_years | services_business | 100001_200000 | limited_liability_company_llc | ASAP | $100"
+          }
+        ]
+      },
+      "deliverable_markdown_chars": 7004,
+      "deliverable_markdown_sha256": "e3d0f531dd83e03644191c49f6e7cf3f21501db9fd18a0ea3d023b83f7245fcf"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "239167138f9aa0a7f54e9ec42a7cc117a175e4a7a9eccfb814caa12f858fa440"
+  }
+]

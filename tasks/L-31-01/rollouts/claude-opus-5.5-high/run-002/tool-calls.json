@@ -1,0 +1,571 @@
+[
+  {
+    "seq": 1,
+    "tool": "world_info",
+    "arguments": {},
+    "ok": true,
+    "error": null,
+    "output_sha256": "049f48c1044d05443c97bc4b31958769bd87b7ed7ae5dc1c359175be6094482a"
+  },
+  {
+    "seq": 2,
+    "tool": "documents_list",
+    "arguments": {},
+    "ok": true,
+    "error": null,
+    "output_sha256": "a426ce1cbf866bff226a60d7d020fdb9444c71a370adbafcd4546b0988fae340"
+  },
+  {
+    "seq": 3,
+    "tool": "mail_list",
+    "arguments": {},
+    "ok": true,
+    "error": null,
+    "output_sha256": "e9371222f87302b61e356e5e189921eeecd0164af1bd16ccdb8e44c09df465e0"
+  },
+  {
+    "seq": 4,
+    "tool": "sheets_list",
+    "arguments": {},
+    "ok": true,
+    "error": null,
+    "output_sha256": "7406f40be047d7979a8d2ff1a069a5e8a699eab273924933c6252417f78787f8"
+  },
+  {
+    "seq": 5,
+    "tool": "docket_list",
+    "arguments": {},
+    "ok": true,
+    "error": null,
+    "output_sha256": "e9371222f87302b61e356e5e189921eeecd0164af1bd16ccdb8e44c09df465e0"
+  },
+  {
+    "seq": 6,
+    "tool": "registry_list",
+    "arguments": {},
+    "ok": true,
+    "error": null,
+    "output_sha256": "e9371222f87302b61e356e5e189921eeecd0164af1bd16ccdb8e44c09df465e0"
+  },
+  {
+    "seq": 7,
+    "tool": "documents_read",
+    "arguments": {
+      "item_id": "EX_02_record.pdf",
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "954dfd10354f8a0f7add13304c66314a16cf62b71275b1d6171199223af6a4fa"
+  },
+  {
+    "seq": 8,
+    "tool": "documents_read",
+    "arguments": {
+      "item_id": "EX_04_record.pdf",
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "33eddd852297acb64ad3b3d7968c6a51ed3dcbf260090e6dfa56f7750ec5505a"
+  },
+  {
+    "seq": 9,
+    "tool": "documents_read",
+    "arguments": {
+      "item_id": "EX_05_record.pdf",
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "3b9ee7a6d5f1d7cc51c328b4d69a415253bfb8ab733da77717f195c9d1583972"
+  },
+  {
+    "seq": 10,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_03_workbook.xlsx",
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "9163abd716209423a4fdc9688a795db72690e0f959cde6d7dae4ce07dc47e130"
+  },
+  {
+    "seq": 11,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_01_structured.csv",
+      "limit": 25
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "0dd551f288cb1085447d752e6ae0deaab84bd028a4bc820e49727d6d228a8c09"
+  },
+  {
+    "seq": 12,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_03_workbook.xlsx",
+      "offset": 50,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "58c1da577bf573b397642230324dd181c76fac073391480b4044f9b7005ca4c6"
+  },
+  {
+    "seq": 13,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "file": "EX_01_structured.csv",
+      "sql": "SELECT column_name, column_type FROM (DESCRIBE SELECT * FROM data)"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "7336e3644f3fbc2d0422cb5d1a3384275ad383533729d796ac252e241a565924"
+  },
+  {
+    "seq": 14,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "file": "EX_01_structured.csv",
+      "sql": "SELECT COUNT(*) AS total_rows, COUNT(DISTINCT \"SendID\") AS distinct_sendid, COUNT(DISTINCT \"BatchID\") AS distinct_batchid, COUNT(DISTINCT \"Email Name\") AS distinct_email_name, MIN(\"Send Date\") AS min_date, MAX(\"Send Date\") AS max_date FROM data"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "e9ab03eb351aa0f202dd52c280e18bad4ac87e02440392ecd9965ae608d0af1c"
+  },
+  {
+    "seq": 15,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "file": "EX_01_structured.csv",
+      "sql": "SELECT\n  SUM(CASE WHEN NULLIF(TRIM(COALESCE(\"Email Sent\",'')),'') IS NOT NULL THEN 1 ELSE 0 END) AS email_sent_nonblank,\n  SUM(CASE WHEN TRIM(COALESCE(\"Email Sent\",''))='1' THEN 1 ELSE 0 END) AS email_sent_eq1,\n  SUM(CASE WHEN NULLIF(TRIM(COALESCE(\"Email Opened\",'')),'') IS NOT NULL THEN 1 ELSE 0 END) AS opened_nonblank,\n  SUM(CASE WHEN NULLIF(TRIM(COALESCE(\"Total Opens\",'')),'') IS NOT NULL THEN 1 ELSE 0 END) AS total_opens_nonblank,\n  SUM(CASE WHEN NULLIF(TRIM(COALESCE(\"First Open Date\",'')),'') IS NOT NULL THEN 1 ELSE 0 END) AS first_open_nonblank,\n  SUM(CASE WHEN NULLIF(TRIM(COALESCE(\"Last Open Date\",'')),'') IS NOT NULL THEN 1 ELSE 0 END) AS last_open_nonblank,\n  SUM(CASE WHEN NULLIF(TRIM(COALESCE(\"Email Clicked\",'')),'') IS NOT NULL THEN 1 ELSE 0 END) AS clicked_nonblank,\n  SUM(CASE WHEN NULLIF(TRIM(COALESCE(\"Total Clicks\",'')),'') IS NOT NULL THEN 1 ELSE 0 END) AS total_clicks_nonblank,\n  SUM(CASE WHEN NULLIF(TRIM(COALESCE(\"First Click Date\",'')),'') IS NOT NULL THEN 1 ELSE 0 END) AS first_click_nonblank,\n  SUM(CASE WHEN NULLIF(TRIM(COALESCE(\"Email Unsubscribed\",'')),'') IS NOT NULL THEN 1 ELSE 0 END) AS unsub_nonblank,\n  SUM(CASE WHEN NULLIF(TRIM(COALESCE(\"Total Unsubscribes\",'')),'') IS NOT NULL THEN 1 ELSE 0 END) AS total_unsub_nonblank,\n  SUM(CASE WHEN NULLIF(TRIM(COALESCE(\"First Unsubscribe Date\",'')),'') IS NOT NULL THEN 1 ELSE 0 END) AS first_unsub_nonblank,\n  SUM(CASE WHEN NULLIF(TRIM(COALESCE(\"Client Last Status\",'')),'') IS NOT NULL THEN 1 ELSE 0 END) AS status_nonblank,\n  SUM(CASE WHEN NULLIF(TRIM(COALESCE(\"Origination Date\",'')),'') IS NOT NULL THEN 1 ELSE 0 END) AS orig_nonblank,\n  SUM(CASE WHEN NULLIF(TRIM(COALESCE(\"Signed Date\",'')),'') IS NOT NULL THEN 1 ELSE 0 END) AS signed_nonblank,\n  SUM(CASE WHEN NULLIF(TRIM(COALESCE(\"VC Scheduled Date\",'')),'') IS NOT NULL THEN 1 ELSE 0 END) AS vc_nonblank\nFROM data"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "a32bbee5b0c7250154ac6d078feb82034b0532d888e96d0e09510fe3035a3cfb"
+  },
+  {
+    "seq": 16,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "file": "EX_01_structured.csv",
+      "sql": "SELECT \"SendID\", TRIM(\"Email Name\") AS email_name, COUNT(*) AS n FROM data GROUP BY 1,2 ORDER BY 1,2"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "6de449291a418c7297f353e44f9809e1b8747019d910be1fdf1d3ae70d9cf540"
+  },
+  {
+    "seq": 17,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "file": "EX_01_structured.csv",
+      "sql": "SELECT TRIM(COALESCE(\"Email Sent\",'')) AS sent_val, COUNT(*) AS n FROM data GROUP BY 1 ORDER BY 1"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "bebc2f142ef7ab1d4e6a34a4b578e44aa004599f7d3f7b5d2b18fa91c947a427"
+  },
+  {
+    "seq": 18,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "file": "EX_01_structured.csv",
+      "sql": "SELECT COUNT(*) AS total_rows, COUNT(DISTINCT (\"BatchID\" || '|' || \"SendID\" || '|' || \"Send Date\")) AS distinct_batch_send_date, SUM(TRY_CAST(TRIM(\"Email Sent\") AS INTEGER)) AS sum_email_sent, COUNT(DISTINCT CAST(\"Send Date\" AS VARCHAR)[1:10]) AS distinct_send_days, MIN(CAST(\"Send Date\" AS VARCHAR)[1:10]) AS first_day, MAX(CAST(\"Send Date\" AS VARCHAR)[1:10]) AS last_day FROM data"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "16e63e5dd7c98d5955879fbb2fb864adc143f2c8f373e422f6c6e0b88d4221f2"
+  },
+  {
+    "seq": 19,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_01_structured.csv",
+      "locator": "row:1201"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "06cf2782af9d3899040ff29a2789f7a781fd26ce6573f56ea594613c126bf318"
+  },
+  {
+    "seq": 20,
+    "tool": "documents_search",
+    "arguments": {
+      "query": "percent",
+      "limit": 40
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "21d02a11057a3bb2db4a6de8a496a9faf9656680ace3fd1d0f0d6d4cf519501e"
+  },
+  {
+    "seq": 21,
+    "tool": "documents_search",
+    "arguments": {
+      "query": "11.99",
+      "limit": 20
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "ca4e9b870df593d712d9c48656e8a74072d4cfbcb655b3bb4dd1f9474d1c5456"
+  },
+  {
+    "seq": 22,
+    "tool": "documents_search",
+    "arguments": {
+      "query": "DocuSign",
+      "limit": 20
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "6dc116580cd5e2c40e23963408ac51ce56dc6a22ec8a07036ba779cc9e4036ec"
+  },
+  {
+    "seq": 23,
+    "tool": "documents_search",
+    "arguments": {
+      "query": "consent",
+      "limit": 20
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "091ef7346827076566b837b9da66087074b7ff4edfbcfe61eeaafcb40368cdb8"
+  },
+  {
+    "seq": 24,
+    "tool": "documents_search",
+    "arguments": {
+      "query": "email",
+      "limit": 20
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "6fb8e62f8dd3dc4eaa475d04d31e710f2c74799b6e242c05ba9d00e26998b313"
+  },
+  {
+    "seq": 25,
+    "tool": "documents_search",
+    "arguments": {
+      "query": "unsubscribe",
+      "limit": 20
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "377beb7bcea307d923f9b67eab0ccf704a0a81d7fa7ab31f709c93568f810324"
+  },
+  {
+    "seq": 26,
+    "tool": "documents_search",
+    "arguments": {
+      "query": "signature",
+      "limit": 20
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "8a72431ff07973668b69cec0201b5c65663eb3b2cc353d5af9ff50986eda8628"
+  },
+  {
+    "seq": 27,
+    "tool": "documents_search",
+    "arguments": {
+      "query": "electronic",
+      "limit": 20
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "bf3d4fd140efa972e032b0c59004ab02ec5bae0afd2d6f9d7aee111697c34d21"
+  },
+  {
+    "seq": 28,
+    "tool": "documents_search",
+    "arguments": {
+      "query": "opt",
+      "limit": 20
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "6f22aeef7b824ff01801642b53836c08f4bd8e5f6291c148d04d40a1788c1221"
+  },
+  {
+    "seq": 29,
+    "tool": "documents_search",
+    "arguments": {
+      "query": "audit",
+      "limit": 20
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "a591b03b78206b21a4b091bcbcc8368af4ed8a8ccf693c1606cb461f935ce336"
+  },
+  {
+    "seq": 30,
+    "tool": "documents_search",
+    "arguments": {
+      "query": "copy",
+      "limit": 20
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "536f7d67f6d806604bfcd9a67522b6e2f2b0ab37315d088e59e60140259dd3ef"
+  },
+  {
+    "seq": 31,
+    "tool": "sheets_search",
+    "arguments": {
+      "query": "Meridian",
+      "limit": 20
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "2bd8902d398f7f05e36e0f9289081bd71a1232fec2a16d21ddff81d1a9b0b56a"
+  },
+  {
+    "seq": 32,
+    "tool": "documents_search",
+    "arguments": {
+      "query": "signed",
+      "limit": 20
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "b21a0938f41a066b210c5e567519ffa916b17c0e1bfaa946668ceb77366bad3b"
+  },
+  {
+    "seq": 33,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_01_structured.csv",
+      "locator": "row:249"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "b70e017ebe9218dc7561b7abf8675dfd835f13c690f9ce3e9a4f7d975a43472b"
+  },
+  {
+    "seq": 34,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "file": "EX_01_structured.csv",
+      "sql": "SELECT CASE WHEN TRIM(\"Email Name\") LIKE '%v2%' THEN 'v2' ELSE 'HTML Email' END AS variant, COUNT(*) AS sends, COUNT(DISTINCT \"SendID\") AS send_ids FROM data GROUP BY 1 ORDER BY 1"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "817c4eb2b2ab1a0d95642e0da4bee809e2899b90ed9666f36bb68f4f81c335ef"
+  },
+  {
+    "seq": 35,
+    "tool": "submit_final",
+    "arguments": {
+      "verdict": {
+        "task_id": "L-31-01",
+        "schema_version": "2.0.0",
+        "overall_status": "INSUFFICIENT_EVIDENCE",
+        "findings": {
+          "ex01_email_telemetry_audit": {
+            "total_email_sends_count": 1200,
+            "distinct_send_id_count": 26,
+            "recorded_opens_clicks_unsubscribes_count": 0,
+            "recorded_signed_date_count": 0,
+            "ex01_telemetry_evidentiary_posture": "SEND_ONLY_NO_RECEIPT_OR_CONSENT_PROOF"
+          },
+          "cross_exhibit_underwriting_discrepancy_audit": {
+            "ex02_stated_personal_income_usd": 101500,
+            "ex04_instructed_stated_income_usd": 175000,
+            "cross_exhibit_income_inflation_delta_usd": 73500,
+            "ex02_ideal_funding_request_usd": 18000,
+            "fee_basis_contradiction_posture": "APPROVED_AMOUNT_FEE_REFUTES_USAGE_ONLY_REPRESENTATION"
+          },
+          "ex05_standard_fee_rate_pct": 11.99,
+          "ex05_above_50k_fee_rate_pct": 9.99,
+          "esign_canspam_evidentiary_posture": "NO_ESIGN_CONSENT_OR_CANSPAM_OPT_OUT_PROOF",
+          "digital_execution_and_disclosure_posture": "ORAL_DOCUSIGN_CONFIRMATION_WITHOUT_AUDIT_TRAIL",
+          "substantiated_compliance_defects": [
+            "STATED_INCOME_INFLATION_ON_APPLICATION",
+            "BLANK_DELIVERY_OPEN_UNSUBSCRIBE_TELEMETRY",
+            "MISSING_DOCUSIGN_EXECUTION_AUDIT_CERTIFICATE",
+            "CONTRADICTORY_FEE_BASIS_DISCLOSURE"
+          ]
+        },
+        "citations": [
+          {
+            "claim_key": "ex01_email_telemetry_audit",
+            "file": "EX_01_structured.csv",
+            "locator": "row:1",
+            "quote": "Email Sent | Email Opened | Total Opens | First Open Date | Last Open Date | Email Clicked | Total Clicks | First Click Date | Email Unsubscribed | Total Unsubscribes | First Unsubscribe Date | Client Last Status | Origination Date | Signed Date | VC Scheduled Date"
+          },
+          {
+            "claim_key": "ex01_email_telemetry_audit",
+            "file": "EX_01_structured.csv",
+            "locator": "row:2",
+            "quote": "314 | 113356 | 2023-03-27 07:21:14 | ISC - Call 10 - HTML Email"
+          },
+          {
+            "claim_key": "ex01_email_telemetry_audit",
+            "file": "EX_01_structured.csv",
+            "locator": "row:1201",
+            "quote": "4460 | 115554 | 2023-04-21 10:28:39 | ISC - Call 1 - HTML Email"
+          },
+          {
+            "claim_key": "esign_canspam_evidentiary_posture",
+            "file": "EX_01_structured.csv",
+            "locator": "row:249",
+            "quote": "35 | 115555 | 2023-03-31 14:07:53 | ISC - Call 1 (Meridian)- HTML Email"
+          },
+          {
+            "claim_key": "esign_canspam_evidentiary_posture",
+            "file": "EX_04_record.pdf",
+            "locator": "page:3",
+            "quote": "So I did send you that agreement yesterday."
+          },
+          {
+            "claim_key": "esign_canspam_evidentiary_posture",
+            "file": "EX_04_record.pdf",
+            "locator": "page:3",
+            "quote": "Harper: Are you talking about the DocuSign thing?"
+          },
+          {
+            "claim_key": "esign_canspam_evidentiary_posture",
+            "file": "EX_05_record.pdf",
+            "locator": "page:5",
+            "quote": "I’ll shoot you a summary document at the"
+          },
+          {
+            "claim_key": "digital_execution_and_disclosure_posture",
+            "file": "EX_05_record.pdf",
+            "locator": "page:6",
+            "quote": "Funding Proposal Agreement, did you personally sign"
+          },
+          {
+            "claim_key": "digital_execution_and_disclosure_posture",
+            "file": "EX_05_record.pdf",
+            "locator": "page:6",
+            "quote": "this document via digital signature?"
+          },
+          {
+            "claim_key": "digital_execution_and_disclosure_posture",
+            "file": "EX_04_record.pdf",
+            "locator": "page:20",
+            "quote": "fill this out for you. That way you don’t have to do"
+          },
+          {
+            "claim_key": "cross_exhibit_underwriting_discrepancy_audit",
+            "file": "EX_02_record.pdf",
+            "locator": "page:6",
+            "quote": "Harper: Um, for me, it’s about 101,500. 101,500."
+          },
+          {
+            "claim_key": "cross_exhibit_underwriting_discrepancy_audit",
+            "file": "EX_02_record.pdf",
+            "locator": "page:18",
+            "quote": "Well, that’s just me. My wife’s not really gettin’ on"
+          },
+          {
+            "claim_key": "cross_exhibit_underwriting_discrepancy_audit",
+            "file": "EX_02_record.pdf",
+            "locator": "page:18",
+            "quote": "oh, jeez. 175 probably."
+          },
+          {
+            "claim_key": "cross_exhibit_underwriting_discrepancy_audit",
+            "file": "EX_04_record.pdf",
+            "locator": "page:7",
+            "quote": "income -- oh, 175. So you’re gonna put 175"
+          },
+          {
+            "claim_key": "cross_exhibit_underwriting_discrepancy_audit",
+            "file": "EX_02_record.pdf",
+            "locator": "page:12",
+            "quote": "18,000 is the ideal amount but you can"
+          },
+          {
+            "claim_key": "cross_exhibit_underwriting_discrepancy_audit",
+            "file": "EX_02_record.pdf",
+            "locator": "page:15",
+            "quote": "with a line of credit, you only pay for what"
+          },
+          {
+            "claim_key": "cross_exhibit_underwriting_discrepancy_audit",
+            "file": "EX_04_record.pdf",
+            "locator": "page:9",
+            "quote": "Remember, you’re only paying for what you -- you --"
+          },
+          {
+            "claim_key": "cross_exhibit_underwriting_discrepancy_audit",
+            "file": "EX_05_record.pdf",
+            "locator": "page:10",
+            "quote": "Nope. That’s what we get you approved for."
+          },
+          {
+            "claim_key": "cross_exhibit_underwriting_discrepancy_audit",
+            "file": "EX_04_record.pdf",
+            "locator": "page:2",
+            "quote": "The $3000 still kinda gettin’ to me"
+          },
+          {
+            "claim_key": "ex05_standard_fee_rate_pct",
+            "file": "EX_05_record.pdf",
+            "locator": "page:14",
+            "quote": "11.99 percent. So I guess 21,000."
+          },
+          {
+            "claim_key": "ex05_standard_fee_rate_pct",
+            "file": "EX_05_record.pdf",
+            "locator": "page:10",
+            "quote": "I know I have to pay 11.9 percent."
+          },
+          {
+            "claim_key": "ex05_above_50k_fee_rate_pct",
+            "file": "EX_05_record.pdf",
+            "locator": "page:10",
+            "quote": "anything above 50,000 is 9.99 percent."
+          },
+          {
+            "claim_key": "substantiated_compliance_defects",
+            "file": "EX_05_record.pdf",
+            "locator": "page:10",
+            "quote": "would be a one-time fee you would pay on the amount we"
+          },
+          {
+            "claim_key": "substantiated_compliance_defects",
+            "file": "EX_04_record.pdf",
+            "locator": "page:8",
+            "quote": "because it’s stated income, so sometime clients may"
+          },
+          {
+            "claim_key": "substantiated_compliance_defects",
+            "file": "EX_01_structured.csv",
+            "locator": "row:3",
+            "quote": "327 | 113357 | 2023-03-27 09:11:54 | ISC - Call 10 - v2"
+          },
+          {
+            "claim_key": "substantiated_compliance_defects",
+            "file": "EX_05_record.pdf",
+            "locator": "page:6",
+            "quote": "this document via digital signature?"
+          },
+          {
+            "claim_key": "substantiated_compliance_defects",
+            "file": "EX_03_workbook.xlsx",
+            "locator": "sheet:Sheet1!A1",
+            "quote": "Lendio - Team and Rep Mapping Template (Example)"
+          },
+          {
+            "claim_key": "substantiated_compliance_defects",
+            "file": "EX_02_record.pdf",
+            "locator": "page:3",
+            "quote": "you answer all the they match you to us"
+          }
+        ]
+      },
+      "deliverable_markdown_chars": 11161,
+      "deliverable_markdown_sha256": "6fe6259d15611da9f516591fa3501da0b8bbd7cf2e274da6ffcd2f570f78e438"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "b7e75cd8cf26f6d65a75e0b6f939ac8917146a179a44e07cf87c61ca66b11d41"
+  }
+]

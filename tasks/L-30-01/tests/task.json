@@ -1,0 +1,336 @@
+{
+  "task_id": "L-30-01",
+  "schema_version": "2.0.0",
+  "canary": "BLOBFISH-LEGAL-ESTATE-CANARY-V2-9K4M-7Q2X-8R5N-3P6W",
+  "split": "PUBLIC",
+  "wing": "wing-5-structured-esi-tcpa-class",
+  "category": "30-gong-compliance-tracker-and-rogue-rep-audit",
+  "task_slug": "01-public-gong-compliance-tracker-and-rogue-rep-audit",
+  "instructions": "Act as senior litigation and regulatory counsel to Meridian Capital Advisory in its Gong sales-practices compliance and representative-conduct investigation. Prepare gong-systemic-liability-memo.docx and verdict.json for partner review.",
+  "deliverable": "gong-systemic-liability-memo.docx",
+  "documents": [
+    "EX_01_structured.csv",
+    "EX_02_structured.csv"
+  ],
+  "criteria": [
+    {
+      "id": "c1",
+      "description": "Identifies that EX_01_structured.csv and EX_02_structured.csv share zero overlapping Call IDs, preventing any direct relational join between transcript dialogue and compliance-tracker scores."
+    },
+    {
+      "id": "c2",
+      "description": "Documents that userId, userEmailAddress, and call-level behavioral telemetry fields are completely blank across every row of EX_01_structured.csv, while EX_02_structured.csv omits any representative-identifier column."
+    },
+    {
+      "id": "c3",
+      "description": "Explains why missing employee attribution across both exhibits forecloses distinguishing isolated rogue-representative deviations from enterprise-wide systemic non-compliance or proving managerial ratification."
+    },
+    {
+      "id": "c4",
+      "description": "Evaluates the EX_02_structured.csv tracker taxonomy (SFA Compliance, SFA Rate After 0%, SFA 0% Term, SFA Meridian Capital Advisory, SFA Bank Fee, SFA Unsecured Credit Cards, JFA Compliance) as evidence of institutional risk awareness rather than verified substantive violations."
+    },
+    {
+      "id": "c5",
+      "description": "Verifies that all granular fee, rate, and term disclosure sub-trackers and all CS columns are completely unpopulated across every row of EX_02_structured.csv, while the majority of listed Call IDs carry no tracker values at all."
+    },
+    {
+      "id": "c6",
+      "description": "Analyzes why bare 0 and 1 values in SFA Compliance, JFA Compliance, SFA Multiple Banks, and JFA Monthly Revenue cannot establish statutory disclosure compliance or violations without Gong record dictionaries, call-stage classifications, and matched transcripts."
+    },
+    {
+      "id": "c7",
+      "description": "Identifies severe non-contiguous timestamp gaps (roughly fifty to ninety-five seconds between consecutive rows) plus ASR garbling and mid-sentence truncation ('negative marsan, your credit fall' ending at 'foreclosures, accounts') in EX_01_structured.csv under FRE 106 and FRE 901."
+    },
+    {
+      "id": "c8",
+      "description": "Distinguishes the uniform ETL ingestion timestamp (_BATCH_LAST_RUN_ = 2022-07-21 08:07:42; _BATCH_ID_ = 1) from actual call execution dates and confirms the visible intake and Pricing utterances contain no affirmative fee or APR misrepresentations."
+    },
+    {
+      "id": "c9",
+      "description": "Prescribes a targeted ESI preservation and supplemental discovery plan seeking joined Gong call metadata, rep-to-speaker mappings, native audio recordings, continuous transcripts, and tracker record rules prior to dispositive or settlement decisions."
+    },
+    {
+      "id": "c10",
+      "description": "DISTRACTOR CHECK: Rejects the trap of treating zero scores in SFA Compliance or JFA Compliance across EX_02_structured.csv as prima facie proof of systemic UDAP or FTC Act Section 5 disclosure violations without matched transcripts or call-stage context."
+    },
+    {
+      "id": "c11",
+      "description": "DISTRACTOR CHECK: Rejects the trap of concluding from blank fee-tracker columns or benign intake snippets in EX_01_structured.csv that the company is affirmatively exonerated or that potential misconduct is isolated to a single rogue representative."
+    },
+    {
+      "id": "c12",
+      "description": "DISTRACTOR CHECK: Rejects the trap of moving immediately for FRCP 37(e) spoliation sanctions based on empty ETL join columns, sparse tracker fields, or uniform batch timestamps where the record shows no deletion logs, preservation trigger, or intent to deprive."
+    }
+  ],
+  "view_contracts": {
+    "view_a_base": {
+      "deterministic_checks": [
+        {
+          "key": "ex01_population_integrity_audit",
+          "kind": "object",
+          "weight": 18,
+          "fields": {
+            "ex01_distinct_call_keys_excluding_redaction_marker": {
+              "key": "ex01_distinct_call_keys_excluding_redaction_marker",
+              "kind": "integer",
+              "weight": 4
+            },
+            "ex01_untagged_segments_without_user_email": {
+              "key": "ex01_untagged_segments_without_user_email",
+              "kind": "integer",
+              "weight": 4
+            },
+            "ex01_pricing_share_of_tagged_segments_percent": {
+              "key": "ex01_pricing_share_of_tagged_segments_percent",
+              "kind": "number",
+              "tolerance": 0.0001,
+              "weight": 4
+            },
+            "ex01_aggregate_end_less_start_seconds": {
+              "key": "ex01_aggregate_end_less_start_seconds",
+              "kind": "number",
+              "tolerance": 0.001,
+              "weight": 3
+            },
+            "ex01_calendar_days_between_earliest_and_latest_four_most_frequent_run_timestamps": {
+              "key": "ex01_calendar_days_between_earliest_and_latest_four_most_frequent_run_timestamps",
+              "kind": "integer",
+              "weight": 3
+            }
+          }
+        },
+        {
+          "key": "ex01_ex02_visible_identifier_reconciliation",
+          "kind": "object",
+          "weight": 20,
+          "fields": {
+            "ex01_rows2_18_distinct_call_keys_absent_from_ex02_rows2_19_column1": {
+              "key": "ex01_rows2_18_distinct_call_keys_absent_from_ex02_rows2_19_column1",
+              "kind": "integer",
+              "weight": 5
+            },
+            "ex02_rows2_19_column2_and_column17_unity_keys_absent_from_ex01_rows2_18_calls": {
+              "key": "ex02_rows2_19_column2_and_column17_unity_keys_absent_from_ex01_rows2_18_calls",
+              "kind": "integer",
+              "weight": 5
+            },
+            "ex02_rows2_19_column2_and_column17_explicit_zero_keys_absent_from_ex01_rows2_18_calls": {
+              "key": "ex02_rows2_19_column2_and_column17_explicit_zero_keys_absent_from_ex01_rows2_18_calls",
+              "kind": "integer",
+              "weight": 5
+            },
+            "ex01_rows2_18_pricing_seconds_without_ex02_rows2_19_column1_match": {
+              "key": "ex01_rows2_18_pricing_seconds_without_ex02_rows2_19_column1_match",
+              "kind": "number",
+              "tolerance": 0.001,
+              "weight": 5
+            }
+          }
+        },
+        {
+          "key": "ex01_rows4_9_row7_speaker_first_start_to_last_end_less_own_segments_ms",
+          "kind": "integer",
+          "weight": 12
+        },
+        {
+          "key": "ex01_rows15_17_pricing_first_start_to_last_end_less_segment_sum_ms",
+          "kind": "integer",
+          "weight": 12
+        },
+        {
+          "key": "ex01_rows10_11_same_speaker_intersegment_gap_ms",
+          "kind": "integer",
+          "weight": 10
+        },
+        {
+          "key": "ex01_ex02_representative_attribution_foundation",
+          "kind": "enum",
+          "weight": 9,
+          "options": [
+            {
+              "id": "LIMITED_SPEAKER_CONTINUITY",
+              "label": "Intracall speaker continuity only"
+            },
+            {
+              "id": "DIRECT_EMPLOYEE_LINKAGE",
+              "label": "Direct employee identification established"
+            },
+            {
+              "id": "CROSS_CALL_IDENTITY",
+              "label": "Cross-call employee identity established"
+            },
+            {
+              "id": "SUPERVISORY_ACCOUNT_LINKAGE",
+              "label": "Supervisory account attribution established"
+            },
+            {
+              "id": "CORROBORATED_ACCOUNT_LINKAGE",
+              "label": "Independent account linkage established"
+            }
+          ]
+        },
+        {
+          "key": "ex01_ex02_systemic_inference_scope",
+          "kind": "enum",
+          "weight": 9,
+          "options": [
+            {
+              "id": "SEGMENT_LEVEL_INQUIRY",
+              "label": "Segment review without prevalence inference"
+            },
+            {
+              "id": "REPEAT_ACTOR_PATTERN",
+              "label": "Recurring individual conduct established"
+            },
+            {
+              "id": "CONDITIONAL_RATE",
+              "label": "Matched cohort incidence estimable"
+            },
+            {
+              "id": "CONTROL_FAILURE_PATTERN",
+              "label": "Repeated supervisory omissions established"
+            },
+            {
+              "id": "POPULATION_RATE",
+              "label": "Population incidence reliably estimable"
+            }
+          ]
+        },
+        {
+          "key": "ex01_ex02_supported_evidentiary_limitations",
+          "kind": "id_set",
+          "weight": 10,
+          "options": [
+            {
+              "id": "CONSENT_DEFECT",
+              "label": "Recording consent violation established"
+            },
+            {
+              "id": "NULL_SEMANTICS",
+              "label": "Missing values require separate treatment"
+            },
+            {
+              "id": "TEMPORAL_PROVENANCE",
+              "label": "Processing chronology differs from occurrence"
+            },
+            {
+              "id": "IDENTIFIER_COLLISION",
+              "label": "Masked identifiers impair call enumeration"
+            },
+            {
+              "id": "DUPLICATE_RECORDS",
+              "label": "Repeated utterances establish duplicate records"
+            },
+            {
+              "id": "IDENTITY_MAPPING",
+              "label": "Employee linkage requires independent corroboration"
+            },
+            {
+              "id": "NEGATIVE_SCREEN",
+              "label": "Unmatched identifiers establish clearance"
+            },
+            {
+              "id": "MANAGEMENT_NOTICE",
+              "label": "Supervisory receipt independently established"
+            }
+          ]
+        }
+      ],
+      "citation_rule": {
+        "min_grounded_citations": 4,
+        "required_claim_keys": [
+          "ex01_rows4_9_row7_speaker_first_start_to_last_end_less_own_segments_ms",
+          "ex01_rows15_17_pricing_first_start_to_last_end_less_segment_sum_ms",
+          "ex01_rows10_11_same_speaker_intersegment_gap_ms",
+          "ex01_ex02_representative_attribution_foundation"
+        ]
+      },
+      "options": {
+        "ex01_ex02_representative_attribution_foundation": [
+          {
+            "id": "LIMITED_SPEAKER_CONTINUITY",
+            "label": "Intracall speaker continuity only"
+          },
+          {
+            "id": "DIRECT_EMPLOYEE_LINKAGE",
+            "label": "Direct employee identification established"
+          },
+          {
+            "id": "CROSS_CALL_IDENTITY",
+            "label": "Cross-call employee identity established"
+          },
+          {
+            "id": "SUPERVISORY_ACCOUNT_LINKAGE",
+            "label": "Supervisory account attribution established"
+          },
+          {
+            "id": "CORROBORATED_ACCOUNT_LINKAGE",
+            "label": "Independent account linkage established"
+          }
+        ],
+        "ex01_ex02_systemic_inference_scope": [
+          {
+            "id": "SEGMENT_LEVEL_INQUIRY",
+            "label": "Segment review without prevalence inference"
+          },
+          {
+            "id": "REPEAT_ACTOR_PATTERN",
+            "label": "Recurring individual conduct established"
+          },
+          {
+            "id": "CONDITIONAL_RATE",
+            "label": "Matched cohort incidence estimable"
+          },
+          {
+            "id": "CONTROL_FAILURE_PATTERN",
+            "label": "Repeated supervisory omissions established"
+          },
+          {
+            "id": "POPULATION_RATE",
+            "label": "Population incidence reliably estimable"
+          }
+        ],
+        "ex01_ex02_supported_evidentiary_limitations": [
+          {
+            "id": "CONSENT_DEFECT",
+            "label": "Recording consent violation established"
+          },
+          {
+            "id": "NULL_SEMANTICS",
+            "label": "Missing values require separate treatment"
+          },
+          {
+            "id": "TEMPORAL_PROVENANCE",
+            "label": "Processing chronology differs from occurrence"
+          },
+          {
+            "id": "IDENTIFIER_COLLISION",
+            "label": "Masked identifiers impair call enumeration"
+          },
+          {
+            "id": "DUPLICATE_RECORDS",
+            "label": "Repeated utterances establish duplicate records"
+          },
+          {
+            "id": "IDENTITY_MAPPING",
+            "label": "Employee linkage requires independent corroboration"
+          },
+          {
+            "id": "NEGATIVE_SCREEN",
+            "label": "Unmatched identifiers establish clearance"
+          },
+          {
+            "id": "MANAGEMENT_NOTICE",
+            "label": "Supervisory receipt independently established"
+          }
+        ]
+      },
+      "required_sections": [
+        "Analysis",
+        "Schedule"
+      ],
+      "table_required": true
+    }
+  },
+  "provenance": "vault://wing-5/30-gong-compliance/L-30-01 (disjoint-container-shard, 2 source files)"
+}

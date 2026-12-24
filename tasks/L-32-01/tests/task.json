@@ -1,0 +1,322 @@
+{
+  "task_id": "L-32-01",
+  "schema_version": "2.0.0",
+  "canary": "BLOBFISH-LEGAL-ESTATE-CANARY-V2-9K4M-7Q2X-8R5N-3P6W",
+  "split": "PUBLIC",
+  "wing": "wing-5-structured-esi-tcpa-class",
+  "category": "32-rule23-class-numerosity-and-funding-defense",
+  "task_slug": "01-public-rule23-class-numerosity-and-funding-defense",
+  "instructions": "You are senior litigation counsel defending Meridian Capital Advisory in a federal Rule 23 class certification dispute involving business funding practices. Prepare class-funding-defense-memo.docx and verdict.json for the litigation partner.",
+  "deliverable": "class-funding-defense-memo.docx",
+  "documents": [
+    "EX_01_structured.csv",
+    "EX_02_record.pdf",
+    "EX_03_record.pdf",
+    "EX_04_record.pdf",
+    "EX_05_record.pdf"
+  ],
+  "criteria": [
+    {
+      "id": "c1",
+      "description": "Quantifies the exact disjoint partition of EX_01_structured.csv's 1,200 rows: 221 Payment rows totaling $837,176.64 (2015-07-10 through 2024-12-06; 54 rows <= $1,000 incl. 15 at $495 and 4 at $995; 167 rows > $1,000 totaling $803,441.43) versus 979 non-payment workflow rows with $0 populated Payments_Amount."
+    },
+    {
+      "id": "c2",
+      "description": "Documents that the 221 Payment rows are 100% unattributed (zero Lead ID column, zero Client Last Status, zero Lead Source, zero Origination/Signed/VC Dates, zero Funding Proposal Ranges), defeating any direct claim that these rows prove successfully funded clients."
+    },
+    {
+      "id": "c3",
+      "description": "Demonstrates rigorous, source-grounded legal analysis for criterion c3 with exact exhibit citations, accurate arithmetic/chronology, and defensible counsel conclusions."
+    },
+    {
+      "id": "c4",
+      "description": "Audits companion exhibits EX_02 and EX_03 (duplicate copies of the March 4, 2021 SoFi Lender Marketing Services Agreement imposing TCPA/FTC covenants), proving they postdate EX_01's 2019 lead-origination cohort by nearly two years and match 0 CSV rows."
+    },
+    {
+      "id": "c5",
+      "description": "Demonstrates rigorous, source-grounded legal analysis for criterion c5 with exact exhibit citations, accurate arithmetic/chronology, and defensible counsel conclusions."
+    },
+    {
+      "id": "c6",
+      "description": "Applies Rule 23(a)(1) numerosity, Rule 23(a)(2) commonality (Wal-Mart Stores, Inc., 564 U.S. 338), and Rule 23(b)(3) predominance (569 U.S. 27) together with FTC Act Section 5 illusory-service doctrine without conceding zero funded clients."
+    },
+    {
+      "id": "c7",
+      "description": "Evaluates FRE 803(6), 901/902(11), and 1006 admissibility barriers and recommends withholding EX_01 from affirmative class-opposition filings pending native Lead-ID-keyed CRM re-extraction, bank/lender funding tie-out, and Rule 26(e)/37(e) preservation."
+    },
+    {
+      "id": "c8",
+      "description": "Maintains strict 1:1 agreement between verdict.json findings, verbatim pinpoint citations, and the Schedule table in class-funding-defense-memo.docx."
+    }
+  ],
+  "view_contracts": {
+    "view_a_base": {
+      "deterministic_checks": [
+        {
+          "key": "ex01_payment_value_recurrence_audit",
+          "kind": "object",
+          "weight": 0.18,
+          "fields": {
+            "observations_beyond_distinct_payment_values": {
+              "key": "observations_beyond_distinct_payment_values",
+              "kind": "integer"
+            },
+            "observations_at_four_most_frequent_values": {
+              "key": "observations_at_four_most_frequent_values",
+              "kind": "integer"
+            },
+            "gross_amount_at_four_most_frequent_values": {
+              "key": "gross_amount_at_four_most_frequent_values",
+              "kind": "number",
+              "tolerance": 0.01
+            },
+            "gross_amount_excluding_four_most_frequent_values": {
+              "key": "gross_amount_excluding_four_most_frequent_values",
+              "kind": "number",
+              "tolerance": 0.01
+            },
+            "excess_occurrences_outside_four_most_frequent_values": {
+              "key": "excess_occurrences_outside_four_most_frequent_values",
+              "kind": "integer"
+            }
+          }
+        },
+        {
+          "key": "ex02_ex03_equipment_funding_reconciliation",
+          "kind": "object",
+          "weight": 0.18,
+          "fields": {
+            "corroborated_registration_date": {
+              "key": "corroborated_registration_date",
+              "kind": "date"
+            },
+            "registration_correction_forward_calendar_days": {
+              "key": "registration_correction_forward_calendar_days",
+              "kind": "integer"
+            },
+            "equipment_price_less_purchase_funds_ready": {
+              "key": "equipment_price_less_purchase_funds_ready",
+              "kind": "number",
+              "tolerance": 0.01
+            },
+            "requested_funding_less_purchase_shortfall": {
+              "key": "requested_funding_less_purchase_shortfall",
+              "kind": "number",
+              "tolerance": 0.01
+            },
+            "projected_monthly_receipts_less_minimum_service_volume_receipts": {
+              "key": "projected_monthly_receipts_less_minimum_service_volume_receipts",
+              "kind": "number",
+              "tolerance": 0.01
+            }
+          }
+        },
+        {
+          "key": "ex02_ex03_ex04_elapsed_calendar_days_between_business_registrations",
+          "kind": "integer",
+          "weight": 0.11
+        },
+        {
+          "key": "ex04_original_requested_principal_less_lower_recalled_credit_line_ceiling",
+          "kind": "number",
+          "tolerance": 0.01,
+          "weight": 0.11
+        },
+        {
+          "key": "ex05_confirmed_business_account_balance_less_personal_account_balance",
+          "kind": "number",
+          "tolerance": 0.01,
+          "weight": 0.1
+        },
+        {
+          "key": "ex01_rule23a1_payment_population_inference",
+          "kind": "enum",
+          "weight": 0.11,
+          "options": [
+            {
+              "id": "IDENTITY_LINKAGE_REQUIRED",
+              "label": "Payer identification remains unresolved"
+            },
+            {
+              "id": "VALUE_BASED_ESTIMATION",
+              "label": "Distinct amounts estimate membership"
+            },
+            {
+              "id": "EVENT_BASED_MEMBERSHIP",
+              "label": "Payment events establish membership"
+            },
+            {
+              "id": "ORIGINATION_BASED_ESTIMATION",
+              "label": "Originations establish payer population"
+            },
+            {
+              "id": "TIMESTAMP_BASED_DEDUPLICATION",
+              "label": "Action timestamps distinguish payers"
+            }
+          ]
+        },
+        {
+          "key": "ex04_approval_and_facility_evidence",
+          "kind": "enum",
+          "weight": 0.1,
+          "options": [
+            {
+              "id": "COMMITTED_REVOLVING_FINANCING",
+              "label": "Binding revolving facility established"
+            },
+            {
+              "id": "COMMITTED_TERM_FINANCING",
+              "label": "Binding term financing established"
+            },
+            {
+              "id": "SUPERSEDING_CREDIT_AGREEMENT",
+              "label": "Replacement credit agreement established"
+            },
+            {
+              "id": "WITHDRAWN_FINANCING_APPROVAL",
+              "label": "Prior financing approval withdrawn"
+            },
+            {
+              "id": "REPORTED_APPROVAL_UNRESOLVED_TERMS",
+              "label": "Reported approval with unresolved terms"
+            }
+          ]
+        },
+        {
+          "key": "ex01_ex02_ex03_ex04_ex05_supported_individualized_proof_issues",
+          "kind": "id_set",
+          "weight": 0.11,
+          "options": [
+            {
+              "id": "REPRESENTATION_VARIANCE",
+              "label": "Variation in financing representations"
+            },
+            {
+              "id": "PAYER_ATTRIBUTION",
+              "label": "Individual payment attribution"
+            },
+            {
+              "id": "ARBITRATION_ASSENT",
+              "label": "Individual arbitration assent"
+            },
+            {
+              "id": "ACCOUNT_VERIFICATION",
+              "label": "Individual financial account verification"
+            },
+            {
+              "id": "CAPITAL_REQUIREMENTS",
+              "label": "Applicant-specific capital requirements"
+            },
+            {
+              "id": "DISBURSEMENT_TIMING",
+              "label": "Variation in actual disbursements"
+            },
+            {
+              "id": "EXECUTED_FEE_VARIANCE",
+              "label": "Disparate executed fee obligations"
+            },
+            {
+              "id": "REFUND_ALLOCATION",
+              "label": "Individual refund allocation"
+            }
+          ]
+        }
+      ],
+      "citation_rule": {
+        "min_grounded_citations": 4,
+        "required_claim_keys": [
+          "ex02_ex03_ex04_elapsed_calendar_days_between_business_registrations",
+          "ex04_original_requested_principal_less_lower_recalled_credit_line_ceiling",
+          "ex05_confirmed_business_account_balance_less_personal_account_balance",
+          "ex04_approval_and_facility_evidence"
+        ]
+      },
+      "options": {
+        "ex01_rule23a1_payment_population_inference": [
+          {
+            "id": "IDENTITY_LINKAGE_REQUIRED",
+            "label": "Payer identification remains unresolved"
+          },
+          {
+            "id": "VALUE_BASED_ESTIMATION",
+            "label": "Distinct amounts estimate membership"
+          },
+          {
+            "id": "EVENT_BASED_MEMBERSHIP",
+            "label": "Payment events establish membership"
+          },
+          {
+            "id": "ORIGINATION_BASED_ESTIMATION",
+            "label": "Originations establish payer population"
+          },
+          {
+            "id": "TIMESTAMP_BASED_DEDUPLICATION",
+            "label": "Action timestamps distinguish payers"
+          }
+        ],
+        "ex04_approval_and_facility_evidence": [
+          {
+            "id": "COMMITTED_REVOLVING_FINANCING",
+            "label": "Binding revolving facility established"
+          },
+          {
+            "id": "COMMITTED_TERM_FINANCING",
+            "label": "Binding term financing established"
+          },
+          {
+            "id": "SUPERSEDING_CREDIT_AGREEMENT",
+            "label": "Replacement credit agreement established"
+          },
+          {
+            "id": "WITHDRAWN_FINANCING_APPROVAL",
+            "label": "Prior financing approval withdrawn"
+          },
+          {
+            "id": "REPORTED_APPROVAL_UNRESOLVED_TERMS",
+            "label": "Reported approval with unresolved terms"
+          }
+        ],
+        "ex01_ex02_ex03_ex04_ex05_supported_individualized_proof_issues": [
+          {
+            "id": "REPRESENTATION_VARIANCE",
+            "label": "Variation in financing representations"
+          },
+          {
+            "id": "PAYER_ATTRIBUTION",
+            "label": "Individual payment attribution"
+          },
+          {
+            "id": "ARBITRATION_ASSENT",
+            "label": "Individual arbitration assent"
+          },
+          {
+            "id": "ACCOUNT_VERIFICATION",
+            "label": "Individual financial account verification"
+          },
+          {
+            "id": "CAPITAL_REQUIREMENTS",
+            "label": "Applicant-specific capital requirements"
+          },
+          {
+            "id": "DISBURSEMENT_TIMING",
+            "label": "Variation in actual disbursements"
+          },
+          {
+            "id": "EXECUTED_FEE_VARIANCE",
+            "label": "Disparate executed fee obligations"
+          },
+          {
+            "id": "REFUND_ALLOCATION",
+            "label": "Individual refund allocation"
+          }
+        ]
+      },
+      "required_sections": [
+        "Analysis",
+        "Schedule"
+      ],
+      "table_required": true
+    }
+  },
+  "provenance": "vault://wing-5/32-rule23-class-nu/L-32-01 (disjoint-container-shard, 1 source files)"
+}

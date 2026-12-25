@@ -25,7 +25,7 @@
 > ### Read this first
 > 1. **Real records, black-box redacted & clean-history verified.** Every task is built from de-identified operating, discovery, and enforcement records of one company (`Meridian Capital Advisory, LLC`). Direct identifiers and residual metadata are covered with opaque black redaction blocks in PDFs or consistently pseudonymized in Office/CSV/text files, verified to `0` `pii_gate` leaks and `0` `privacy_audit_gate` findings across all `11,432` repository files.
 > 2. **Strict all-pass grading is code, not a rubric guess.** Inside each Harbor container (`tests/test.sh`), the grader is pure offline Python (no model, no network). Reward is `1` **only** when every typed finding in `verdict.json` matches within tolerance, every required claim is backed by a verbatim pinpoint citation (`page:N`, `sheet:Name!Cell`, `revisions`, `row:N`, `header:Field`), and the Word memorandum schedule agrees with the verdict.
-> 3. **Strict `Pass@1` is our primary headline metric — Mean Score hides severe reliability cliffs.** Across live Canonical Harbor `DatedWorld` runs over all `50` public categories, frontier models score **82.3%–92.7% Mean Score**, yet strict `Pass@1` drops to **15.3%–57.6%** and 8-trial consistency (`Pass^8`) drops to **6.7%–41.6%**.
+> 3. **Strict `Pass@1` is our primary headline metric — Mean Score hides severe reliability cliffs.** Across live Canonical Harbor `DatedWorld` runs over all `50` public categories, frontier models score **83.6%–92.6% Mean Score**, yet strict `Pass@1` drops to **19.2%–58.0%** and 8-trial consistency (`Pass^8`) drops to **7.2%–42.2%** (confirmed across **3,170** sealed Private 950 blind runs: **27.3%–52.7%** Pass@1).
 > 4. **50 Public Harbor tasks ship here; 950 Private tasks stay sealed.** This repository releases one complete Harbor 1.0 task per doctrinal category (`tasks/L-01-01`..`tasks/L-50-01`) alongside cryptographic SHA-256 commitments (`vault_manifest.json`, `source_commitments.json`) to the 950 held-out tasks reserved for blind institutional audits.
 
 ---
@@ -165,31 +165,42 @@ pip install "lab-core @ https://github.com/blobfishai/consumer-litigation-bench/
 
 ---
 
-## 4. Results & failure audit (50 Public Tasks · Canonical Harbor DatedWorld)
+## 4. Results & failure audit (50 Public Tasks × k=8 + 950 Sealed Private Tasks)
 
-All runs below execute strictly inside each task's canonical Harbor `DatedWorld` MCP environment (zero access to `tests/` or `solution/`, zero replay mismatches across fresh-world verification). Primary display order: **`Pass@1` → `Pass@8` → `Pass^8` → `Mean Score`**.
+All runs below execute strictly inside each task's canonical Harbor `DatedWorld` MCP environment (zero access to `tests/` or `solution/`, zero Public replay mismatches across fresh-world verification). Primary display order: **`Pass@1` → `Pass@8` → `Pass^8` → `Mean Score`**.
 
-| Model | Strict Pass@1 | Pass@8 | Pass^8 | Mean Score | Pinpoint Grounding | Coverage (`k=8` Sweep) |
+### Public 50 (`1,600` Verified Canonical Harbor DatedWorld Runs · `50 × 8 × 4` Labs)
+
+| Model | Strict Pass@1 | Pass@8 | Pass^8 | Mean Score | Leaf Pass@1 | Pinpoint Grounding | Coverage |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| **GPT-6.3 Astra (XHigh)** | **58.0%** | **73.4%** | **42.2%** | 92.6% | 71.8% | 98.5% | 50/50 (`400/400` runs) |
+| **Gemini 4 Neon (XHigh)** | **52.5%** | **62.4%** | **37.4%** | 91.7% | 68.2% | 94.5% | 50/50 (`400/400` runs) |
+| **Claude Opus 5.5 (High)** | **44.0%** | **58.0%** | **33.8%** | 91.1% | 57.8% | 84.0% | 50/50 (`400/400` runs) |
+| **Grok 4.7 (XHigh)** | **19.2%** | **34.7%** | **7.2%** | 83.6% | 33.2% | 66.8% | 50/50 (`400/400` runs) |
+
+### Sealed Private 950 Blind Vault (`3,170` Verified Runs · Pinned Grader v2.7.0 `6a1f59f308`)
+
+| Model | Private Pass@1 | Strict-OS Pass@1 | Mean Score | Pinpoint Grounding | Matched W1–W3 (`n=341`) | Sealed Coverage |
 |---|---:|---:|---:|---:|---:|---:|
-| **GPT-6.3 Astra (XHigh)** | **57.6%** | **74.0%** | **41.6%** | 92.7% | 91.1% | 50/50 tasks (`337/400` runs) |
-| **Gemini 4 Neon (XHigh)** | **50.1%** | **62.9%** | **32.9%** | 91.3% | 95.6% | 50/50 tasks (`251/400` runs) |
-| **Claude Opus 5.5 (High)** | **44.3%** | **57.4%** | **34.2%** | 91.1% | 92.3% | 50/50 tasks (`142/400` runs) |
-| **Grok 4.7 (XHigh)** | **15.3%** | **23.4%** | **6.7%** | 82.3% | 56.4% | 50/50 tasks (`195/400` runs) |
+| **GPT-6.3 Astra (XHigh)** | **52.7%** | 33.8% | 81.6% | 82.2% | 57.2% | **950/950** (`100%`) |
+| **Gemini 4 Neon (XHigh)** | **51.4%** | 37.0% | 82.0% | 84.1% | **58.1%** | **950/950** (`100%`) |
+| **Claude Opus 5.5 (High)** | **51.3%** | **40.2%** | **86.3%** | 76.2% | 51.3% | 341/950 (`Wings 1–3`) |
+| **Grok 4.7 (XHigh)** | **27.3%** | 18.7% | 75.6% | 65.1% | 35.5% | 929/950 (`97.8%`) |
 
-<sup>Interim matched-50 snapshot during the full `50×8 + 950×1` (`1,000`-task) Canonical Harbor `DatedWorld` sweep (`Pass@8` and `Pass^8` computed via task-level binomial plugin across all 50 categories; exact empirical `k=8` and full `1,000/1,000` numbers update automatically upon milestone completion).</sup>
+<sup>Combined estate total: **4,770 verified Canonical Harbor `DatedWorld` runs** (`1,600` Public 50×8 + `3,170` Private 950×1). Claude Opus 5.5 completed 341/950 Private tasks spanning Wings 1–3 (`L-01`–`L-18`) prior to subscription quota freeze; the matched `n=341` W1–W3 column provides an apples-to-apples head-to-head control across all four labs. Full 29-page analysis: [blobfish-clb-paper.pdf](https://blobfish.ai/clb/media/blobfish-clb-paper.pdf).</sup>
 
-### Per-domain pooled results (`1,200` `k=8` runs across Neon, Opus 5.5, Grok 4.7)
+### Per-domain pooled results (`1,600` Public 50 `k=8` runs across all 4 frontier labs)
 
 | Domain | Practice Area | Public Tasks | Private Sealed | Mean Score | Pooled Pass@1 |
 |---|---|---:|---:|---:|---:|
-| **01** | E-Discovery, Federal Production, Privilege & Spoliation | 6 | 114 | 89.4% | 45.4% |
-| **02** | Witness Impeachment, Depositions, Motions & Consent Orders | 6 | 114 | 87.4% | 43.1% |
-| **03** | Consumer Protection Multimodal Evidence Auditing | 9 | 171 | 87.6% | 47.7% |
-| **04** | Litigation Damages, Daubert Rebuttal & Sec. 19 Restitution | 6 | 114 | 82.9% | 45.1% |
-| **05** | Structured ESI Forensics, TCPA/TSR & Class-Wide Proof | 7 | 133 | 86.4% | 45.2% |
-| **06** | FinTech Banking Regulation, State AG, FCRA & Contracting | 7 | 133 | 89.3% | 57.1% |
-| **07** | Corporate Governance, Cap Table, Scienter & Vendor Law | 4 | 76 | 91.2% | 37.5% |
-| **08** | Employment Litigation, Commercial/IP & Insurance Coverage | 5 | 95 | 90.2% | 45.8% |
+| **01** | E-Discovery, Federal Production, Privilege & Spoliation | 6 | 114 | 93.8% | 65.1% |
+| **02** | Witness Impeachment, Depositions, Motions & Consent Orders | 6 | 114 | 92.3% | 47.9% |
+| **03** | Consumer Protection Multimodal Evidence Auditing | 9 | 171 | 87.9% | 39.9% |
+| **04** | Litigation Damages, Daubert Rebuttal & Sec. 19 Restitution | 6 | 114 | 81.2% | 12.5% |
+| **05** | Structured ESI Forensics, TCPA/TSR & Class-Wide Proof | 7 | 133 | 91.3% | 50.9% |
+| **06** | FinTech Banking Regulation, State AG, FCRA & Contracting | 7 | 133 | 91.4% | 46.9% |
+| **07** | Corporate Governance, Cap Table, Scienter & Vendor Law | 4 | 76 | 88.0% | 36.0% |
+| **08** | Employment Litigation, Commercial/IP & Insurance Coverage | 5 | 95 | 92.5% | 46.2% |
 
 ### How models fail
 

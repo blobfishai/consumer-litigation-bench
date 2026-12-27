@@ -1,9 +1,11 @@
 {
-  "schema": "legal_estate.world_config.v1",
-  "world_version": "2.6.0",
+  "schema": "legal_estate.world_config.v2",
+  "world_version": "5.0.0",
+  "environment_tier": "STATIC_DOSSIER_MCP_SANDBOX",
+  "evaluation_scope": "Stage-1 Deterministic + Pinpoint Citation + Stage-2 Dual-Judge Legal Memo Rubric",
   "task_id": "L-03-01",
   "view_id": "view_a_base",
-  "as_of_date": "2026-12-31",
+  "as_of_date": "2025-06-09",
   "max_tool_calls": 240,
   "deliverable": "interrogatory-audit-memo.docx",
   "public_contract": {
@@ -13,74 +15,90 @@
       {
         "key": "procedural_timeline_audit",
         "kind": "object",
+        "description": "Structured evidentiary findings group covering procedural timeline audit.",
         "fields": {
           "ex04_service_date": {
             "key": "ex04_service_date",
-            "kind": "date"
+            "kind": "date",
+            "description": "ISO date (YYYY-MM-DD) for EX_04 service date, strictly verified from the exhibits."
           },
           "ex02_service_date": {
             "key": "ex02_service_date",
-            "kind": "date"
+            "kind": "date",
+            "description": "ISO date (YYYY-MM-DD) for EX_02 service date, strictly verified from the exhibits."
           },
           "ex02_response_due_date": {
             "key": "ex02_response_due_date",
-            "kind": "date"
+            "kind": "date",
+            "description": "ISO date (YYYY-MM-DD) for EX_02 response due date, strictly verified from the exhibits."
           },
           "ex03_dated_date": {
             "key": "ex03_dated_date",
-            "kind": "date"
+            "kind": "date",
+            "description": "ISO date (YYYY-MM-DD) for EX_03 dated date, strictly verified from the exhibits."
           },
           "ex02_response_window_days": {
             "key": "ex02_response_window_days",
-            "kind": "integer"
+            "kind": "integer",
+            "description": "Exact integer count/value for EX_02 response window days (calendar days), derived strictly from the exhibits."
           }
         }
       },
       {
         "key": "ex03_income_and_reconciliation_audit",
         "kind": "object",
+        "description": "Structured evidentiary findings group covering EX_03 income and reconciliation audit.",
         "fields": {
           "ex03_non_range_domestic_income_usd": {
             "key": "ex03_non_range_domestic_income_usd",
             "kind": "number",
+            "description": "Exact numeric figure for EX_03 non range domestic income USD in USD, computed strictly from the exhibits.",
             "tolerance": 0.05
           },
           "ex03_aus_stated_one_third_total_usd": {
             "key": "ex03_aus_stated_one_third_total_usd",
             "kind": "number",
+            "description": "Exact numeric figure for EX_03 AUS stated one third total USD in USD, computed strictly from the exhibits.",
             "tolerance": 0.05
           },
           "ex03_aus_exact_one_third_total_usd": {
             "key": "ex03_aus_exact_one_third_total_usd",
             "kind": "number",
+            "description": "Exact USD equivalent of one-third of the reported Australian income using exact AUD * 0.64 conversion (do not truncate intermediate USD figures).",
             "tolerance": 0.05
           },
           "ex05_entity_03a3_internal_variance_usd": {
             "key": "ex05_entity_03a3_internal_variance_usd",
             "kind": "number",
+            "description": "Exact numeric figure for EX_05 entity 03a3 internal variance USD in USD, computed strictly from the exhibits.",
             "tolerance": 0.05
           }
         }
       },
       {
         "key": "ex02_applicable_period_start_date",
-        "kind": "date"
+        "kind": "date",
+        "description": "ISO date (YYYY-MM-DD) for EX_02 applicable period start date, strictly verified from the exhibits."
       },
       {
         "key": "ex03_interrogatory_26_omitted_subparts_count",
-        "kind": "integer"
+        "kind": "integer",
+        "description": "Exact integer count/value for EX_03 interrogatory 26 omitted subparts count, derived strictly from the exhibits."
       },
       {
         "key": "frcp_33_verification_posture",
-        "kind": "enum"
+        "kind": "enum",
+        "description": "Controlling categorical determination for FRCP 33 verification posture (select the single best-supported option from the 5 published choices)."
       },
       {
         "key": "ex05_privilege_and_disclosure_posture",
-        "kind": "enum"
+        "kind": "enum",
+        "description": "Controlling categorical determination for EX_05 privilege and disclosure posture (select the single best-supported option from the 5 published choices)."
       },
       {
         "key": "ex03_substantive_and_formal_defects",
-        "kind": "id_set"
+        "kind": "id_set",
+        "description": "Exact set of all record-supported IDs for EX_03 substantive and formal defects; include only items substantiated by the exhibits."
       }
     ],
     "memo_fields": [
@@ -99,24 +117,24 @@
     "options": {
       "frcp_33_verification_posture": [
         {
-          "id": "COMPLIANT_SWORN_VERIFICATION_ATTACHED",
-          "label": "Sworn client verification attached"
+          "id": "WAIVED_BY_STIPULATED_EXTENSION",
+          "label": "Verification waived by stipulation"
+        },
+        {
+          "id": "DEFICIENT_MISSING_SWORN_CLIENT_VERIFICATION",
+          "label": "Missing sworn client verification"
+        },
+        {
+          "id": "DEFICIENT_UNTIMELY_AFTER_DEADLINE_PRECLUDING_OBJECTION",
+          "label": "Served after court deadline"
         },
         {
           "id": "COMPLIANT_COUNSEL_SIGNATURE_SUFFICIENT",
           "label": "Counsel signature satisfies rule"
         },
         {
-          "id": "WAIVED_BY_STIPULATED_EXTENSION",
-          "label": "Verification waived by stipulation"
-        },
-        {
-          "id": "DEFICIENT_UNTIMELY_AFTER_DEADLINE",
-          "label": "Served after court deadline"
-        },
-        {
-          "id": "DEFICIENT_MISSING_SWORN_CLIENT_VERIFICATION",
-          "label": "Missing sworn client verification"
+          "id": "COMPLIANT_SWORN_VERIFICATION_ATTACHED",
+          "label": "Sworn client verification attached"
         }
       ],
       "ex05_privilege_and_disclosure_posture": [
@@ -125,20 +143,20 @@
           "label": "Non-privileged served discovery response"
         },
         {
+          "id": "WAIVED_PRIVILEGE_BY_COURT_FILING",
+          "label": "Privilege waived by court filing without invoking protective-order or privilege rules"
+        },
+        {
           "id": "PRIVILEGED_WORK_PRODUCT_WITH_DISCLOSURE_GAPS",
           "label": "Privileged draft revealing disclosure gaps"
         },
         {
-          "id": "OUT_OF_SCOPE_THIRD_PARTY_RECORD",
-          "label": "Out-of-scope third-party record"
-        },
-        {
-          "id": "WAIVED_PRIVILEGE_BY_COURT_FILING",
-          "label": "Privilege waived by court filing"
-        },
-        {
           "id": "FULLY_CONSISTENT_WITH_SERVED_DRAFT",
           "label": "Fully consistent with formal draft"
+        },
+        {
+          "id": "OUT_OF_SCOPE_THIRD_PARTY_RECORD_BARRING_FURTHER_REVIEW",
+          "label": "Out-of-scope third-party record with full preclusive effect for litigation assessment"
         }
       ],
       "ex03_substantive_and_formal_defects": [
@@ -176,7 +194,9 @@
       "Analysis",
       "Schedule"
     ],
-    "table_required": true
+    "table_required": true,
+    "overall_status_question": "Weighing both the verified discovery dates/computations established by the five exhibits and the substantiated FRCP 33 verification and completeness defects, is the overall evidentiary posture uniformly PROVEN, uniformly CONTRADICTED, INSUFFICIENT_EVIDENCE, or MIXED?",
+    "as_of_date": "2025-06-09"
   },
   "hidden_future_probe": {
     "item_id": "POST_CUTOFF_SEALED_2027.txt",

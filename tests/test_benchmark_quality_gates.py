@@ -173,7 +173,7 @@ def test_public_50_remediated_specs_and_oracles_cannot_regress():
 
     expected_keys = {
         "L-17-01": "ex04_objection_ground_rule_slides_including_section_divider",
-        "L-18-01": "ex02_feb5_tab_postdated_lpoa_date",
+        "L-18-01": "postdated_lpoa_signed_dates",
         "L-40-01": "ex11_minus_ex10_max_funding_signed_diff_usd",
         "L-45-01": "ex06_peak_to_ex04_fte_headcount_decline",
     }
@@ -193,12 +193,11 @@ def test_public_50_remediated_specs_and_oracles_cannot_regress():
         c.key for c in cfg10.view_contracts["view_a_base"].deterministic_checks
     }
     cfg18 = spec(task_dir("L-18-01"))
-    ev18 = next(c for c in cfg18.view_contracts["view_a_base"].deterministic_checks if c.key == "exhibit_evidential_audit")
-    assert "ex05_ocr_disposition" not in ev18.fields
+    assert "ex05_ocr_disposition" not in {c.key for c in cfg18.view_contracts["view_a_base"].deterministic_checks}
 
     expected_os = {
-        "L-08-01": "PROVEN",
-        "L-12-01": "PROVEN",
+        "L-08-01": "MIXED",
+        "L-12-01": "MIXED",
         "L-17-01": "INSUFFICIENT_EVIDENCE",
         "L-22-01": "INSUFFICIENT_EVIDENCE",
         "L-26-01": "INSUFFICIENT_EVIDENCE",
@@ -216,7 +215,8 @@ def test_public_50_remediated_specs_and_oracles_cannot_regress():
     assert "INCOMPLETE_REVIEW_LOG_CLIENT_FIELDS" not in ov21["findings"]["substantiated_compliance_and_record_deficiencies"]
 
     ov35 = read_json(task_oracle_dir(task_dir("L-35-01"), "view_a_base") / "verdict.json")
-    assert ov35["findings"]["pa_fee_tier_and_client_disaggregation"].get("pa_distinct_unredacted_named_clients_count") == 4
+    assert "pa_distinct_unredacted_named_clients_count" not in ov35["findings"].get("pa_off_table_billing_and_contract_audit", {})
+    assert ov35["findings"]["pa_off_table_billing_and_contract_audit"].get("pa_invoices_at_1199_rate_count") == 4
 
     for tid, needle in (
         ("L-03-01", "AUD*0.64"),
@@ -296,7 +296,11 @@ def test_overall_status_weight_normalized_for_fractional_weight_tasks():
     mut = deepcopy(verdict)
     mut["overall_status"] = "INSUFFICIENT_EVIDENCE"
     res = evaluate(td, mut, "view_a_base")
-    assert res["all_pass"] is False
+    # Option A (BLO-309 alignment): substantive_all_pass is primary all_pass, while
+    # overall_status_match and strict_all_pass_with_overall_status remain False.
+    assert res["all_pass"] is True
+    assert res["overall_status_match"] is False
+    assert res["strict_all_pass_with_overall_status"] is False
     assert res["checks"]["overall_status"] is False
     # 8 substantive checks pass (weight 1.0), overall_status fails (weight 0.125) -> 1.0 / 1.125 = 0.8889
     assert 0.85 <= res["deterministic_score"] <= 0.92
@@ -328,22 +332,30 @@ def test_multicolumn_value_privilege_log_and_prefixed_enum_consistency():
             "District of California Local Rule 16-15.8 governs withholding independently of Federal "
             "Rule of Evidence 408 and unentered Rule 26(c) orders. Overall status: MIXED."
         )
-    disps = verdict2["findings"]["document_dispositions"]
+    vc2 = cfg2.view_contracts["view_a_base"]
+    disps = verdict2["findings"]["privilege_dispositions"]
     tbl = doc.add_table(rows=1 + len(disps), cols=4)
     for idx, h in enumerate(("Field", "Date", "Rule 26(b)(5) Basis", "Value")):
         tbl.rows[0].cells[idx].text = h
     for r_i, (k, v) in enumerate(sorted(disps.items()), start=1):
         tbl.rows[r_i].cells[0].text = k
-        tbl.rows[r_i].cells[1].text = "2024-06-01"
+        tbl.rows[r_i].cells[1].text = "2025-04-10"
         tbl.rows[r_i].cells[2].text = "Record basis"
         tbl.rows[r_i].cells[3].text = v
-    mt = doc.add_table(rows=2, cols=2)
-    mt.rows[0].cells[0].text, mt.rows[0].cells[1].text = "Metric", "Value"
-    mt.rows[1].cells[0].text = "document_count"
-    mt.rows[1].cells[1].text = str(verdict2["findings"]["document_count"])
+    extra_memo_paths = [p for p in sorted(vc2.memo_fields().keys()) if not p.startswith("privilege_dispositions.")]
+    mt = doc.add_table(rows=1 + len(extra_memo_paths), cols=2)
+    mt.rows[0].cells[0].text, mt.rows[0].cells[1].text = "Field", "Value"
+    for r_i, p in enumerate(extra_memo_paths, start=1):
+        cur = verdict2["findings"]
+        for part in p.split("."):
+            cur = cur[part]
+        mt.rows[r_i].cells[0].text = p
+        mt.rows[r_i].cells[1].text = str(cur)
+    # Mention cited exhibits in prose so v3.1.0 record-grounding passes cleanly
+    doc.add_paragraph("Cited exhibits: " + ", ".join(sorted({c["file"] for c in verdict2["citations"]})) + ".")
     buf = BytesIO()
     doc.save(buf)
-    _, ok = assess_document(buf.getvalue(), cfg2.view_contracts["view_a_base"], verdict2)
+    _, ok = assess_document(buf.getvalue(), vc2, verdict2)
     assert ok is True
 
     # 2. Filename-prefixed enum cell agrees; negated or competing enum rejected
@@ -371,6 +383,31 @@ def test_harbor_world_no_submission_attributed_to_step_cap_not_knowledge_gap():
     )
     assert rec.classification == "HARNESS_STEP_CAP_NO_SUBMISSION"
     assert rec.counted is False
+
+
+def test_public_50_rubric_criteria_reference_only_shipped_exhibits():
+    """Stage-2 rubric criteria must never cite dropped EX_XX exhibits absent from view_a_base."""
+    import re
+    from lab_core.paths import task_dir
+    from lab_core.tools.filesystem import evidence
+
+    bad = []
+    for i in range(1, 51):
+        tid = f"L-{i:02d}-01"
+        td = task_dir(tid)
+        tj = read_json(td / "task.json")
+        ev = evidence(td, "view_a_base")
+        present = {int(m.group(1)) for f in ev if (m := re.match(r"EX_(\d+)", f))}
+        if not present:
+            continue
+        for c in tj.get("criteria", []):
+            txt = f"{c.get('title', '')} {c.get('description', '')}"
+            mentioned = {int(m) for m in re.findall(r"\bEX_0?(\d+)\b", txt)}
+            missing = sorted(mentioned - present)
+            if missing:
+                bad.append((tid, c.get("id"), missing))
+    assert not bad, f"Stale dropped-exhibit references found in Public 50 rubric criteria: {bad}"
+
 
 
 

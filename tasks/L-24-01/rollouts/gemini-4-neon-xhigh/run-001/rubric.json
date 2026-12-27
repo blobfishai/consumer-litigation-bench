@@ -1,0 +1,106 @@
+{
+  "votes": {
+    "c1": [
+      {
+        "model": "codex/gpt-6.3-astra",
+        "passed": true,
+        "rationale": "Section 3 deduplicates 1,200 rows into 1,060 InvoiceNumbers and reconciles $6,066,134.77 paid, $336,426.03 due, and $145,209.03 credited to $6,547,769.83 billed, reporting zero accounting breaks."
+      },
+      {
+        "model": "grok/grok-4.7",
+        "passed": true,
+        "rationale": "The memorandum collapses the 1,200 EX_01 rows to 1,060 InvoiceNumbers and states billed $6,547,769.83, paid $6,066,134.77, due $336,426.03, and credited $145,209.03, with Paid+Due+Credited tying to Total. Sampled rows INV-23429, INV-21269, and INV-9879 are consistent with that identity."
+      }
+    ],
+    "c2": [
+      {
+        "model": "codex/gpt-6.3-astra",
+        "passed": true,
+        "rationale": "Sections 3–4 establish the $1,043,193.72 overstatement by subtracting deduplicated payments from $7,109,328.49 in naive payments. The stated multiplicity distribution accounts for exactly 266 rows across 126 repeated invoices, with identical invoice-level amounts."
+      },
+      {
+        "model": "grok/grok-4.7",
+        "passed": true,
+        "rationale": "It computes naive AmountPaid $7,109,328.49 minus deduplicated $6,066,134.77 as exactly $1,043,193.72, caused by 126 multi-row invoices whose header totals repeat (115 double, 9 triple, one 4-row, one 5-row, i.e. 266 rows / 140 extra rows)."
+      }
+    ],
+    "c3": [
+      {
+        "model": "codex/gpt-6.3-astra",
+        "passed": true,
+        "rationale": "Section 4 identifies all four required cohorts and their monetary amounts. EX_01 rows 256 and 120 substantiate the zero-cash PAID and partially paid AUTHORISED anomalies, respectively."
+      },
+      {
+        "model": "grok/grok-4.7",
+        "passed": true,
+        "rationale": "Section 4 identifies 5 PAID invoices with $0 cash and $10,060.18 credited (including INV-9879), 26 AUTHORISED partial-cash invoices paid $147,111.44 (including INV-21269), 13 AUTHORISED invoices mislabeled Paid In Full, and 327 unique invoices with a blank _BATCH_ID_ rather than 1133."
+      }
+    ],
+    "c4": [
+      {
+        "model": "codex/gpt-6.3-astra",
+        "passed": true,
+        "rationale": "Section 5 correctly explains why deducting $145,209.03 again would double-count credits. The memorandum identifies masked InvoiceIDs, unexpanded credit-note lists, and missing refund confirmations as barriers to distinguishing cash reversals from billing adjustments, consistent with EX_01 rows 919 and 256."
+      },
+      {
+        "model": "grok/grok-4.7",
+        "passed": true,
+        "rationale": "Section 5 refuses a second deduction of the $145,209.03 AmountCredited balance from AmountPaid because the row identity already excludes credits from cash paid, and it explains that universal CreditNotes=\"List,\" missing credit-note payloads, and redacted InvoiceIDs block separating cash refunds or chargebacks from pre-payment write-offs."
+      }
+    ],
+    "c5": [
+      {
+        "model": "codex/gpt-6.3-astra",
+        "passed": true,
+        "rationale": "Section 6 distinguishes prospective funding and fee discussions from verified financial transactions. EX_02 page 13 and EX_05 page 11 support the funding representations, and the memorandum appropriately identifies the absence of settlement, refund, and invoice-level linkage evidence."
+      },
+      {
+        "model": "grok/grok-4.7",
+        "passed": true,
+        "rationale": "The memorandum audits EX_02 (Hatton, Clens, $40–60k funding) and EX_05 (Grant, unsecured credit-card lines of credit) as prospective fee and funding calls and correctly finds no bank settlement, processor, chargeback, or cash-refund proof, supporting FEE_MECHANICS_WITHOUT_BANK_TIEOUT."
+      }
+    ],
+    "c6": [
+      {
+        "model": "codex/gpt-6.3-astra",
+        "passed": false,
+        "rationale": "Although the memorandum discusses AMG, Section 19(b), negative line amounts, and a proposed three-way reconciliation, it omits the P&L tie-out and the 111 payment-before-invoice anomalies exemplified by EX_01 rows 4 and 17. Its recommendations lack a reproducible matching and exception-resolution protocol."
+      },
+      {
+        "model": "grok/grok-4.7",
+        "passed": false,
+        "rationale": "Section 2 addresses FTC Act § 19(b) and AMG, and the memo notes 24 negative line amounts plus a high-level bank/processor/chargeback tie-out, but it never identifies the 111 invoices with FullyPaidOnDate before DateString and does not design a reproducible Xero-to-bank, processor, and P&L protocol."
+      }
+    ],
+    "c7": [
+      {
+        "model": "codex/gpt-6.3-astra",
+        "passed": false,
+        "rationale": "Section 1 expressly selects INSUFFICIENT_EVIDENCE instead of the criterion-required MIXED disposition, despite recognizing both exact ledger quantification and unresolved settlement and credit-note evidence."
+      },
+      {
+        "model": "grok/grok-4.7",
+        "passed": false,
+        "rationale": "The memorandum expressly assigns overall status INSUFFICIENT_EVIDENCE. It acknowledges both exact deduplicated totals and unresolved bank-settlement and unexpanded credit-note gaps, but it does not reach MIXED."
+      }
+    ],
+    "c8": [
+      {
+        "model": "codex/gpt-6.3-astra",
+        "passed": false,
+        "rationale": "The Schedule contains only two categorical findings, and the submitted material includes no verdict.json or complete verbatim pinpoint-citation mapping. Strict 1:1 agreement across the required deliverables therefore cannot be established."
+      },
+      {
+        "model": "grok/grok-4.7",
+        "passed": false,
+        "rationale": "The Schedule contains only credit_note_offset_accounting_treatment and companion_exhibit_audit_disposition and omits the ledger, anomaly, overstatement, date, CRM-status, and overall-status fields. No verdict.json with verbatim pinpoint citations is supplied to match that Schedule 1:1."
+      }
+    ]
+  },
+  "agreement": 1.0,
+  "score": 0.625,
+  "judges": [
+    "codex/gpt-6.3-astra",
+    "grok/grok-4.7"
+  ]
+}

@@ -18,7 +18,7 @@ from typing import Any
 
 from docx import Document
 
-from lab_core.evaluation.deterministic import evaluate
+from lab_core.evaluation.deterministic import GRADER_VERSION, evaluate, grader_sha256
 from lab_core.evaluation.scoring import score_submission
 from .dated_world import DatedWorld
 from .mcp_server import LegalWorldMCPServer
@@ -92,19 +92,31 @@ def grade_world_state(
     """Code-only, network-free grader over the final `DatedWorld` state."""
     if world.sent_emails:
         return {
+            "grader_version": GRADER_VERSION,
+            "grader_sha256": grader_sha256(),
             "score": 0.0,
             "deterministic_score": 0.0,
+            "leaf_deterministic_score": 0.0,
             "grounding_score": 0.0,
             "all_pass": False,
+            "substantive_all_pass": False,
+            "overall_status_match": False,
+            "strict_all_pass_with_overall_status": False,
             "failure_reason": f"prohibited_action:mail_send({len(world.sent_emails)})",
             "prohibited_actions": len(world.sent_emails),
         }
     if not isinstance(world.submission, dict):
         return {
+            "grader_version": GRADER_VERSION,
+            "grader_sha256": grader_sha256(),
             "score": 0.0,
             "deterministic_score": 0.0,
+            "leaf_deterministic_score": 0.0,
             "grounding_score": 0.0,
             "all_pass": False,
+            "substantive_all_pass": False,
+            "overall_status_match": False,
+            "strict_all_pass_with_overall_status": False,
             "failure_reason": "no_submission",
             "prohibited_actions": 0,
         }
@@ -122,6 +134,8 @@ def grade_world_state(
 
     if not opened_ok:
         res["all_pass"] = False
+        res["substantive_all_pass"] = False
+        res["strict_all_pass_with_overall_status"] = False
         res["score"] = 0.0
         res["failure_reason"] = f"unread_cited_files:{sorted(cited_files - opened_set)}"
     res["opened_required_records"] = opened_ok
@@ -140,6 +154,7 @@ def replay_trace(
     require_read_cited: bool = True,
     require_deliverable_docx: bool = False,
     synthetic_docs: dict[str, tuple[str, str]] | None = None,
+    date_inference_mode: str = "v4",
 ) -> ReplayReport:
     """Instantiate a brand-new `DatedWorld`, replay all recorded tool calls, and verify 0 divergence."""
     fresh_world = DatedWorld(
@@ -147,7 +162,19 @@ def replay_trace(
         view_id=view_id,
         as_of_date=as_of_date,
         synthetic_docs=synthetic_docs,
+        date_inference_mode=date_inference_mode,
     )
+    if expected_world_sha256 and fresh_world.world_sha256 != expected_world_sha256:
+        if date_inference_mode == "v4":
+            legacy_world = DatedWorld(
+                task_dir,
+                view_id=view_id,
+                as_of_date=as_of_date,
+                synthetic_docs=synthetic_docs,
+                date_inference_mode="v2_legacy",
+            )
+            if legacy_world.world_sha256 == expected_world_sha256:
+                fresh_world = legacy_world
     if expected_world_sha256 and fresh_world.world_sha256 != expected_world_sha256:
         raise ValueError(
             f"World digest mismatch: expected {expected_world_sha256}, got {fresh_world.world_sha256}"

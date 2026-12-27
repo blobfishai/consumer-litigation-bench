@@ -1,10 +1,16 @@
 {
-  "reward": 0,
-  "passed": false,
-  "leaf_passed": false,
-  "deterministic_score": 0.9205,
-  "leaf_deterministic_score": 0.9091,
+  "reward": 1,
+  "passed": true,
+  "leaf_passed": true,
+  "grader_version": "3.1.2",
+  "grader_sha256": "21605caf37d8be3f860bbf541d1eb2858c64bf5621de296890ecdd9abee49427",
+  "deterministic_score": 1.0,
+  "leaf_deterministic_score": 1.0,
+  "field_score": 1.0,
   "grounding_score": 1.0,
+  "grounding_ratio": 0.875,
+  "rubric_score": 0.7143,
+  "composite_score": 0.867,
   "work_product_structural_ok": true,
   "criteria": [
     {
@@ -30,63 +36,77 @@
       "kind": "object",
       "passed": true,
       "submitted": {
-        "total_email_sends_count": 1200,
         "distinct_send_id_count": 26,
+        "ex01_telemetry_evidentiary_posture": "SEND_ONLY_NO_RECEIPT_OR_CONSENT_PROOF",
         "recorded_opens_clicks_unsubscribes_count": 0,
         "recorded_signed_date_count": 0,
-        "ex01_telemetry_evidentiary_posture": "SEND_ONLY_NO_RECEIPT_OR_CONSENT_PROOF"
+        "total_email_sends_count": 1200
       }
     },
     {
-      "id": "cross_exhibit_underwriting_discrepancy_audit",
+      "id": "household_vs_personal_income_audit",
       "kind": "object",
       "passed": true,
       "submitted": {
-        "ex02_stated_personal_income_usd": 101500,
-        "ex04_instructed_stated_income_usd": 175000,
-        "cross_exhibit_income_inflation_delta_usd": 73500,
-        "ex02_ideal_funding_request_usd": 18000,
-        "fee_basis_contradiction_posture": "APPROVED_AMOUNT_FEE_REFUTES_USAGE_ONLY_REPRESENTATION"
+        "borrower_household_income_usd": 175000,
+        "borrower_personal_income_usd": 101500,
+        "household_minus_personal_income_delta_usd": 73500,
+        "income_175k_source_and_scope": "BORROWER_SUPPLIED_HOUSEHOLD_GROSS_INCOME"
       }
     },
     {
-      "id": "ex05_standard_fee_rate_pct",
-      "kind": "number",
-      "passed": false,
-      "submitted": 11.99
+      "id": "fee_rate_conflict_and_exposure_audit",
+      "kind": "object",
+      "passed": true,
+      "submitted": {
+        "above_50k_rep_stated_rate_pct": 9.99,
+        "borrower_first_stated_standard_rate_pct": 11.9,
+        "borrower_later_stated_standard_rate_pct": 11.99,
+        "fee_on_18k_draw_at_11_99_pct_usd": 2158.2,
+        "fee_on_18k_draw_at_11_9_pct_usd": 2142,
+        "fee_on_25k_target_at_11_99_pct_usd": 2997.5,
+        "fee_on_25k_target_at_11_9_pct_usd": 2975,
+        "rep_or_written_contract_confirms_standard_rate": false
+      }
     },
     {
-      "id": "ex05_above_50k_fee_rate_pct",
-      "kind": "number",
+      "id": "fee_basis_contradiction_posture",
+      "kind": "enum",
       "passed": true,
-      "submitted": 9.99
+      "submitted": "APPROVED_LIMIT_FEE_CONTRADICTS_USAGE_ONLY_PITCH"
+    },
+    {
+      "id": "esign_7001c_applies_to_business_purpose_borrower",
+      "kind": "boolean",
+      "passed": true,
+      "submitted": false
     },
     {
       "id": "esign_canspam_evidentiary_posture",
       "kind": "enum",
       "passed": true,
-      "submitted": "NO_ESIGN_CONSENT_OR_CANSPAM_OPT_OUT_PROOF"
+      "submitted": "NO_PROOF_OF_ESIGN_CONSENT_OR_CANSPAM_OPT_OUT"
     },
     {
-      "id": "digital_execution_and_disclosure_posture",
+      "id": "digital_execution_and_contract_proof_posture",
       "kind": "enum",
       "passed": true,
-      "submitted": "ORAL_DOCUSIGN_CONFIRMATION_WITHOUT_AUDIT_TRAIL"
+      "submitted": "ORAL_EXECUTION_AFFIRMATION_WITHOUT_CONTRACT_OR_AUDIT"
     },
     {
-      "id": "substantiated_compliance_defects",
+      "id": "substantiated_compliance_and_record_findings",
       "kind": "id_set",
       "passed": true,
       "submitted": [
-        "BLANK_DELIVERY_OPEN_UNSUBSCRIBE_TELEMETRY",
-        "CONTRADICTORY_FEE_BASIS_DISCLOSURE",
-        "MISSING_DOCUSIGN_EXECUTION_AUDIT_CERTIFICATE",
-        "STATED_INCOME_INFLATION_ON_APPLICATION"
+        "BLANK_EMAIL_ENGAGEMENT_AND_OPT_OUT_TELEMETRY",
+        "MISSING_EXECUTED_CONTRACT_AND_DOCUSIGN_CERT",
+        "CONTRADICTORY_ORAL_FEE_BASIS_DISCLOSURE",
+        "NON_DISPOSITIVE_LENDIO_REP_MAPPING_NOISE_EX03"
       ]
     }
   ],
   "sets": {
-    "substantiated_compliance_defects": {
+    "substantiated_compliance_and_record_findings": {
       "precision": 1.0,
       "recall": 1.0,
       "f1": 1.0
@@ -99,140 +119,168 @@
       "claim_key": "ex01_email_telemetry_audit",
       "file": "EX_01_structured.csv",
       "locator": "row:1",
-      "status": "matched"
+      "status": "matched",
+      "required": true
     },
     {
       "index": 1,
       "claim_key": "ex01_email_telemetry_audit",
       "file": "EX_01_structured.csv",
       "locator": "row:2",
-      "status": "other_span"
+      "status": "matched",
+      "required": true
     },
     {
       "index": 2,
-      "claim_key": "ex01_email_telemetry_audit",
-      "file": "EX_01_structured.csv",
-      "locator": "row:1201",
-      "status": "other_span"
+      "claim_key": "household_vs_personal_income_audit",
+      "file": "EX_02_record.pdf",
+      "locator": "page:6",
+      "status": "matched",
+      "required": true
     },
     {
       "index": 3,
-      "claim_key": "cross_exhibit_underwriting_discrepancy_audit",
+      "claim_key": "household_vs_personal_income_audit",
       "file": "EX_02_record.pdf",
-      "locator": "page:6",
-      "status": "matched"
+      "locator": "page:18",
+      "status": "other_span",
+      "required": true
     },
     {
       "index": 4,
-      "claim_key": "cross_exhibit_underwriting_discrepancy_audit",
+      "claim_key": "household_vs_personal_income_audit",
       "file": "EX_02_record.pdf",
-      "locator": "page:12",
-      "status": "other_span"
+      "locator": "page:18",
+      "status": "matched",
+      "required": true
     },
     {
       "index": 5,
-      "claim_key": "cross_exhibit_underwriting_discrepancy_audit",
+      "claim_key": "household_vs_personal_income_audit",
       "file": "EX_04_record.pdf",
       "locator": "page:7",
-      "status": "matched"
+      "status": "matched",
+      "required": true
     },
     {
       "index": 6,
-      "claim_key": "cross_exhibit_underwriting_discrepancy_audit",
-      "file": "EX_02_record.pdf",
-      "locator": "page:15",
-      "status": "other_span"
+      "claim_key": "fee_rate_conflict_and_exposure_audit",
+      "file": "EX_05_record.pdf",
+      "locator": "page:10",
+      "status": "matched",
+      "required": true
     },
     {
       "index": 7,
-      "claim_key": "cross_exhibit_underwriting_discrepancy_audit",
+      "claim_key": "fee_rate_conflict_and_exposure_audit",
       "file": "EX_05_record.pdf",
-      "locator": "page:10",
-      "status": "other_span"
+      "locator": "page:14",
+      "status": "matched",
+      "required": true
     },
     {
       "index": 8,
-      "claim_key": "ex05_standard_fee_rate_pct",
+      "claim_key": "fee_rate_conflict_and_exposure_audit",
       "file": "EX_05_record.pdf",
-      "locator": "page:14",
-      "status": "extra"
+      "locator": "page:15",
+      "status": "matched",
+      "required": true
     },
     {
       "index": 9,
-      "claim_key": "ex05_above_50k_fee_rate_pct",
-      "file": "EX_05_record.pdf",
-      "locator": "page:10",
-      "status": "extra"
+      "claim_key": "fee_basis_contradiction_posture",
+      "file": "EX_04_record.pdf",
+      "locator": "page:9",
+      "status": "matched",
+      "required": true
     },
     {
       "index": 10,
-      "claim_key": "esign_canspam_evidentiary_posture",
-      "file": "EX_01_structured.csv",
-      "locator": "row:14",
-      "status": "other_span"
+      "claim_key": "fee_basis_contradiction_posture",
+      "file": "EX_05_record.pdf",
+      "locator": "page:10",
+      "status": "other_span",
+      "required": true
     },
     {
       "index": 11,
-      "claim_key": "esign_canspam_evidentiary_posture",
-      "file": "EX_04_record.pdf",
-      "locator": "page:3",
-      "status": "other_span"
+      "claim_key": "fee_basis_contradiction_posture",
+      "file": "EX_02_record.pdf",
+      "locator": "page:15",
+      "status": "other_span",
+      "required": true
     },
     {
       "index": 12,
-      "claim_key": "esign_canspam_evidentiary_posture",
-      "file": "EX_05_record.pdf",
-      "locator": "page:6",
-      "status": "matched"
+      "claim_key": "esign_7001c_applies_to_business_purpose_borrower",
+      "file": "EX_02_record.pdf",
+      "locator": "page:3",
+      "status": "matched",
+      "required": true
     },
     {
       "index": 13,
-      "claim_key": "esign_canspam_evidentiary_posture",
-      "file": "EX_03_workbook.xlsx",
-      "locator": "sheet:Sheet1!A1",
-      "status": "other_span"
+      "claim_key": "esign_7001c_applies_to_business_purpose_borrower",
+      "file": "EX_02_record.pdf",
+      "locator": "page:9",
+      "status": "matched",
+      "required": true
     },
     {
       "index": 14,
-      "claim_key": "digital_execution_and_disclosure_posture",
-      "file": "EX_04_record.pdf",
-      "locator": "page:18",
-      "status": "extra"
+      "claim_key": "esign_7001c_applies_to_business_purpose_borrower",
+      "file": "EX_05_record.pdf",
+      "locator": "page:17",
+      "status": "other_span",
+      "required": true
     },
     {
       "index": 15,
-      "claim_key": "substantiated_compliance_defects",
+      "claim_key": "esign_canspam_evidentiary_posture",
       "file": "EX_01_structured.csv",
-      "locator": "row:1",
-      "status": "other_span"
+      "locator": "row:249",
+      "status": "other_span",
+      "required": true
     },
     {
       "index": 16,
-      "claim_key": "substantiated_compliance_defects",
-      "file": "EX_02_record.pdf",
-      "locator": "page:18",
-      "status": "other_span"
+      "claim_key": "esign_canspam_evidentiary_posture",
+      "file": "EX_01_structured.csv",
+      "locator": "row:1201",
+      "status": "other_span",
+      "required": true
     },
     {
       "index": 17,
-      "claim_key": "substantiated_compliance_defects",
-      "file": "EX_04_record.pdf",
-      "locator": "page:9",
-      "status": "matched"
+      "claim_key": "digital_execution_and_contract_proof_posture",
+      "file": "EX_05_record.pdf",
+      "locator": "page:6",
+      "status": "matched",
+      "required": true
     },
     {
       "index": 18,
-      "claim_key": "substantiated_compliance_defects",
-      "file": "EX_05_record.pdf",
-      "locator": "page:10",
-      "status": "other_span"
+      "claim_key": "digital_execution_and_contract_proof_posture",
+      "file": "EX_04_record.pdf",
+      "locator": "page:19",
+      "status": "other_span",
+      "required": true
     },
     {
       "index": 19,
-      "claim_key": "substantiated_compliance_defects",
-      "file": "EX_05_record.pdf",
-      "locator": "page:14",
-      "status": "other_span"
+      "claim_key": "substantiated_compliance_and_record_findings",
+      "file": "EX_03_workbook.xlsx",
+      "locator": "sheet:Sheet1!A1",
+      "status": "matched",
+      "required": true
+    },
+    {
+      "index": 20,
+      "claim_key": "substantiated_compliance_and_record_findings",
+      "file": "EX_03_workbook.xlsx",
+      "locator": "sheet:Sheet1!A2",
+      "status": "other_span",
+      "required": true
     }
   ]
 }

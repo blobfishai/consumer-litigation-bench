@@ -190,7 +190,7 @@ def test_no_verb_swaps_in_distribution():
         r"|\bto\s+meridian\s+(?:recoup\w*|reimburse\w*|recover\w*|repay\w*|indemnif\w*|contribution)")
     for path in gate.walk(LAB_ROOT):
         rel_parts = path.relative_to(LAB_ROOT).parts
-        if rel_parts and rel_parts[0].startswith("results"):
+        if rel_parts and (rel_parts[0].startswith("results") or rel_parts[0].startswith("_archive_")):
             continue
         if path.suffix in {".txt", ".json", ".md", ".csv", ".eml", ".docx", ".xlsx", ".pptx", ".pdf"}:
             for part in gate.parts(path.read_bytes(), path.suffix):
@@ -206,7 +206,7 @@ def test_neutral_office_metadata():
 
     for path in gate.walk(LAB_ROOT):
         rel_parts = path.relative_to(LAB_ROOT).parts
-        if rel_parts and rel_parts[0].startswith("results"):
+        if rel_parts and (rel_parts[0].startswith("results") or rel_parts[0].startswith("_archive_")):
             continue
         if path.suffix.lower() in {".xlsx", ".docx", ".pptx"}:
             check(path.read_bytes(), path.name)

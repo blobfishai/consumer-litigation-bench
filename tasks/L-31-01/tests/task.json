@@ -6,7 +6,8 @@
   "wing": "wing-5-structured-esi-tcpa-class",
   "category": "31-esign-canspam-email-disclosure-proof",
   "task_slug": "01-public-esign-canspam-email-disclosure-proof",
-  "instructions": "As regulatory and commercial litigation counsel for Meridian Capital Advisory, review the five attached exhibits to evaluate E-SIGN, CAN-SPAM, and electronic disclosure proof. Deliver your analysis in esign-email-notice-proof.docx and verdict.json.",
+  "as_of_date": "2023-05-01",
+  "overall_status_question": "Can Meridian Capital Advisory prove from these five exhibits that this borrower gave valid E-SIGN consent, received a compliant CAN-SPAM opt-out, and executed the fee agreement?",
   "deliverable": "esign-email-notice-proof.docx",
   "documents": [
     "EX_01_structured.csv",
@@ -15,38 +16,76 @@
     "EX_04_record.pdf",
     "EX_05_record.pdf"
   ],
+  "document_kinds": {
+    "EX_01_structured.csv": "spreadsheet",
+    "EX_02_record.pdf": "document",
+    "EX_03_workbook.xlsx": "spreadsheet",
+    "EX_04_record.pdf": "document",
+    "EX_05_record.pdf": "document"
+  },
+  "document_dates": {
+    "EX_01_structured.csv": "2023-04-21",
+    "EX_02_record.pdf": "2023-04-18",
+    "EX_03_workbook.xlsx": "2023-04-15",
+    "EX_04_record.pdf": "2023-04-19",
+    "EX_05_record.pdf": "2023-04-20"
+  },
+  "required_memo_concepts": [
+    [
+      "7001",
+      "7006",
+      "e-sign"
+    ],
+    [
+      "7704",
+      "can-spam",
+      "opt-out"
+    ],
+    [
+      "11.9",
+      "11.99",
+      "9.99"
+    ],
+    [
+      "101,500",
+      "175,000",
+      "household"
+    ],
+    [
+      "2,997.50",
+      "2,158.20",
+      "2,975"
+    ]
+  ],
+  "instructions": "You are regulatory and commercial litigation counsel advising Meridian Capital Advisory as of May 1, 2023 under federal law (E-SIGN Act, 15 U.S.C. §§ 7001, 7006; CAN-SPAM Act, 15 U.S.C. §§ 7702, 7704; Regulation Z, 12 C.F.R. § 1026.51) and general electronic-contract authentication law (UETA / FRE 901). Review all five shipped exhibits: EX_01_structured.csv (March-April 2023 email dispatch export), EX_02_record.pdf (Call 3 intake transcript), EX_03_workbook.xlsx (third-party rep-mapping template), EX_04_record.pdf (Call 4 DocuSign walkthrough transcript), and EX_05_record.pdf (Call 5 verification transcript). Overarching overall_status question: Can Meridian Capital Advisory prove from these five exhibits that this borrower gave valid E-SIGN consent, received a compliant CAN-SPAM opt-out, and executed the fee agreement? Set overall_status to INSUFFICIENT_EVIDENCE if the five exhibits cannot substantiate consent, opt-out, and written execution; PROVEN only if all three are conclusively proven; CONTRADICTED if the exhibits affirmatively disprove execution/compliance; MIXED if affirmative proofs directly conflict on those three elements. Determine and report in verdict.json and esign-email-notice-proof.docx: (1) ex01_email_telemetry_audit: total rows sent, distinct SendIDs, populated open/click/unsubscribe rows, populated Signed Date rows, and telemetry evidentiary posture; (2) household_vs_personal_income_audit: borrower's personal income (EX_02 p.6, USD), total gross household income (EX_02 p.18 & EX_04 p.7, USD), household-minus-personal delta (USD), and who supplied $175,000 and what it covers (income_175k_source_and_scope); (3) fee_rate_conflict_and_exposure_audit: BOTH standard <=$50,000 fee rates stated by the borrower in EX_05 (earlier figure on pp.10-12 and later figure on p.14, in percentage points), the rep-confirmed >$50,000 rate (EX_05 p.10, percentage points), boolean whether any rep statement or shipped written contract confirms the standard rate, AND exact USD consulting fee exposure on Harper's $25,000 target approval versus his $18,000 planned draw evaluated at BOTH 11.9% and 11.99%; (4) fee_basis_contradiction_posture: reconcile EX_02/EX_04 usage-only fee statements against EX_05 p.10; (5) esign_7001c_applies_to_business_purpose_borrower: boolean whether 15 U.S.C. § 7001(c) consumer-consent rules (defined by § 7006(1)) statutorily apply to this business-purpose franchise acquisition (explain mixed personal-card risk and UETA/CAN-SPAM impacts in your memo); (6) esign_canspam_evidentiary_posture, digital_execution_and_contract_proof_posture, and substantiated_compliance_and_record_findings (explicitly classifying EX_03_workbook.xlsx). Submit esign-email-notice-proof.docx (with Analysis and Schedule matching overall_status and every scheduled field 1:1) and verdict.json with verbatim pinpoint citations.",
   "criteria": [
     {
       "id": "c1",
-      "description": "Quantifies the full 1,200-row EX_01_structured.csv population via exact aggregation: 1,200 Email Sent=1 dispatches across 955 distinct BatchIDs, 26 distinct SendIDs, 21 distinct trimmed Email Name templates, spanning 2023-03-27 through 2023-04-21 (278 March / 922 April sends)."
+      "description": "Quantifies EX_01_structured.csv accurately (1,200 Email Sent=1 rows across 955 BatchIDs, 26 SendIDs, and 21 'ISC - Call <N>' templates from 2023-03-27 to 2023-04-21, with 0 populated open, click, unsubscribe, status, origination, signing, or recipient-ID cells) and explains why CAN-SPAM (15 U.S.C. §§ 7702, 7704) applies to B2B commercial sales follow-ups with no business-purpose exemption."
     },
     {
       "id": "c2",
-      "description": "Proves that 100% of all 1,200 rows carry 'ISC - Call <N>' Initial Sales Call follow-up templates (zero contract/disclosure templates) and that all 14 downstream open, click, unsubscribe, status, origination, signing, and VC columns contain 0 populated rows, with no consumer recipient ID column."
+      "description": "Applies E-SIGN's statutory consumer definition (15 U.S.C. §§ 7001(c), 7006(1)) to show that § 7001(c) consumer-consent disclosures do not statutorily govern a business-purpose tutoring franchise acquisition, while analyzing mixed personal ('standard') credit card placement risk (EX_05 p.17) and why contract enforcement still fails under UETA/FRE 901 without the signed Funding Proposal Agreement and DocuSign Certificate of Completion."
     },
     {
       "id": "c3",
-      "description": "Applies E-SIGN (15 U.S.C. § 7001(c)) and CAN-SPAM (15 U.S.C. §§ 7702(2), 7702(17), 7704) to demonstrate why unattributed ISC sales-call logs neither prove pre-payment disclosure delivery/receipt nor qualify as exempt transactional notices."
+      "description": "Documents BOTH standard <=$50,000 fee rates uttered by the borrower in EX_05 (11.9% on pp.10-12 and 11.99% on p.14), confirms that neither any representative nor any shipped written contract verifies the standard rate (only 9.99% above $50,000 is confirmed on EX_05 p.10), and exposes the material contradiction between Call 4 ('only paying for what you need', EX_04 p.9) and Call 5 ('what we get you approved for', EX_05 p.10)."
     },
     {
       "id": "c4",
-      "description": "Distinguishes non-dispositive third-party Lendio discovery noise (EX_02 ACH/wire sheet, EX_03 sales team/rep mapping workbook, EX_04 stale Q4 2016 sales-incentive contest) from EX_05 (Feb 3, 2022 signed DocuSign VCQ Version 6.0 for Koa Party-77EE LLC)."
+      "description": "Computes exact fee exposure on Harper's $25,000 target approval versus his $18,000 planned draw under both borrower-stated rates ($2,975.00 vs $2,142.00 = $833.00 unused-cushion fee at 11.9%; $2,997.50 vs $2,158.20 = $839.30 unused-cushion fee at 11.99%)."
     },
     {
       "id": "c5",
-      "description": "Explains why EX_05 cannot cure EX_01's population-wide gaps (single client signed 13+ months before the 2023 send window, redacted Envelope ID, no DocuSign Certificate of Completion or E-SIGN § 7001(c) consent/withdrawal log) and identifies its included clauses (3-year non-disparagement under § 16, no further applications, 30-day final settlement, 7-day unresponsive cancellation) versus absent arbitration/jury/E-SIGN withdrawal provisions."
+      "description": "Accurately reconciles the $73,500 household-versus-personal income delta ($101,500 individual income on EX_02 p.6 vs $175,000 total gross household income supplied by Harper on EX_02 p.18 and repeated on EX_04 p.7) under 12 C.F.R. § 1026.51(a)(1)(ii) without falsely characterizing it as rep-fabricated income inflation, while flagging non-applicant spouse underwriting risk."
     },
     {
       "id": "c6",
-      "description": "Avoids conflating blank engagement columns with affirmative proof that zero consumers opened emails, and avoids invoking a mailbox-rule presumption from Email Sent=1 alone."
+      "description": "Identifies EX_03_workbook.xlsx as non-dispositive third-party Lendio team/rep mapping template noise offering zero borrower proof, avoids treating blank engagement cells as affirmative proof of CAN-SPAM opt-out failures, and prescribes FRE 803(6)/902(13) evidentiary remediation."
     },
     {
       "id": "c7",
-      "description": "Prescribes concrete FRE 803(6)/902(13) evidentiary remediation: native ESP/SMTP delivery and bounce logs, recipient-linked subscriber keys, unredacted template HTML bodies, DocuSign Certificates of Completion, and E-SIGN consent audit trails."
-    },
-    {
-      "id": "c8",
-      "description": "Maintains strict 1:1 agreement between verdict.json findings, verbatim pinpoint citations, and the Schedule table in esign-email-notice-proof.docx."
+      "description": "Maintains strict 1:1 agreement across overall_status (INSUFFICIENT_EVIDENCE), verdict.json findings, verbatim pinpoint citations, and the Schedule table in esign-email-notice-proof.docx."
     }
   ],
   "view_contracts": {
@@ -55,27 +94,36 @@
         {
           "key": "ex01_email_telemetry_audit",
           "kind": "object",
-          "weight": 2.0,
+          "weight": 1.5,
+          "description": "Exact telemetry population audit of EX_01_structured.csv.",
           "fields": {
             "total_email_sends_count": {
               "key": "total_email_sends_count",
               "kind": "integer",
-              "weight": 1.0
+              "tolerance": 0,
+              "weight": 1.0,
+              "description": "Total email send rows recorded in EX_01 telemetry."
             },
             "distinct_send_id_count": {
               "key": "distinct_send_id_count",
               "kind": "integer",
-              "weight": 1.0
+              "tolerance": 0,
+              "weight": 1.0,
+              "description": "Count of distinct email send IDs recorded in EX_01."
             },
             "recorded_opens_clicks_unsubscribes_count": {
               "key": "recorded_opens_clicks_unsubscribes_count",
               "kind": "integer",
-              "weight": 1.0
+              "tolerance": 0,
+              "weight": 1.0,
+              "description": "Combined count of recorded opens, clicks, or unsubscribes in EX_01."
             },
             "recorded_signed_date_count": {
               "key": "recorded_signed_date_count",
               "kind": "integer",
-              "weight": 1.0
+              "tolerance": 0,
+              "weight": 1.0,
+              "description": "Count of EX_01 rows showing a populated electronic signature date."
             },
             "ex01_telemetry_evidentiary_posture": {
               "key": "ex01_telemetry_evidentiary_posture",
@@ -83,317 +131,383 @@
               "weight": 1.0,
               "options": [
                 {
-                  "id": "CORRUPTED_UNREADABLE_EXPORT_FILE",
-                  "label": "Corrupted unreadable export file"
+                  "id": "COMPLETE_DELIVERY_AND_CONSENT_LOG",
+                  "label": "Complete email delivery, open, opt-out, and E-SIGN consent ledger"
                 },
                 {
                   "id": "PARTIAL_OPEN_AND_OPT_OUT_TELEMETRY",
-                  "label": "Partial open and opt-out telemetry"
-                },
-                {
-                  "id": "VERIFIED_CLICK_WRAP_EXECUTION_LEDGER",
-                  "label": "Verified click-wrap execution ledger"
+                  "label": "Partial email open, link-click, and unsubscribe tracking telemetry"
                 },
                 {
                   "id": "SEND_ONLY_NO_RECEIPT_OR_CONSENT_PROOF",
-                  "label": "Send records without receipt proof"
+                  "label": "Send-only export lacking receipt, opt-out, or recipient proof"
                 },
                 {
-                  "id": "COMPLETE_DELIVERY_AND_CONSENT_LOG",
-                  "label": "Complete delivery and consent log"
+                  "id": "VERIFIED_CLICK_WRAP_EXECUTION_LEDGER",
+                  "label": "Verified click-wrap electronic disclosure and execution ledger"
                 }
-              ]
+              ],
+              "description": "Evidentiary assessment of what EX_01 email telemetry proves and fails to prove regarding E-SIGN/CAN-SPAM."
             }
           }
         },
         {
-          "key": "cross_exhibit_underwriting_discrepancy_audit",
+          "key": "household_vs_personal_income_audit",
           "kind": "object",
-          "weight": 2.0,
+          "weight": 1.5,
+          "description": "Comparison of borrower personal income vs total gross household income across EX_02 and EX_04.",
           "fields": {
-            "ex02_stated_personal_income_usd": {
-              "key": "ex02_stated_personal_income_usd",
+            "borrower_personal_income_usd": {
+              "key": "borrower_personal_income_usd",
               "kind": "number",
               "tolerance": 0.01,
-              "weight": 1.0
+              "weight": 1.0,
+              "description": "Borrower's stated personal annual income (USD) from the call transcripts."
             },
-            "ex04_instructed_stated_income_usd": {
-              "key": "ex04_instructed_stated_income_usd",
+            "borrower_household_income_usd": {
+              "key": "borrower_household_income_usd",
               "kind": "number",
               "tolerance": 0.01,
-              "weight": 1.0
+              "weight": 1.0,
+              "description": "Borrower's stated combined household annual income (USD) from the call transcripts."
             },
-            "cross_exhibit_income_inflation_delta_usd": {
-              "key": "cross_exhibit_income_inflation_delta_usd",
+            "household_minus_personal_income_delta_usd": {
+              "key": "household_minus_personal_income_delta_usd",
               "kind": "number",
               "tolerance": 0.01,
-              "weight": 1.0
+              "weight": 1.0,
+              "description": "Difference (USD) between stated household income and personal income."
             },
-            "ex02_ideal_funding_request_usd": {
-              "key": "ex02_ideal_funding_request_usd",
-              "kind": "number",
-              "tolerance": 0.01,
-              "weight": 1.0
-            },
-            "fee_basis_contradiction_posture": {
-              "key": "fee_basis_contradiction_posture",
+            "income_175k_source_and_scope": {
+              "key": "income_175k_source_and_scope",
               "kind": "enum",
               "weight": 1.0,
               "options": [
                 {
-                  "id": "WAIVED_ORIGINATION_FEE_ACROSS_CALLS",
-                  "label": "Waived origination fee across calls"
+                  "id": "REP_FABRICATED_WITHOUT_BORROWER_INPUT",
+                  "label": "Sales rep invented the $175,000 figure without borrower input"
                 },
                 {
-                  "id": "APPROVED_AMOUNT_FEE_REFUTES_USAGE_ONLY_REPRESENTATION",
-                  "label": "Approved-amount fee refutes usage-only claim"
+                  "id": "BORROWER_SUPPLIED_HOUSEHOLD_GROSS_INCOME",
+                  "label": "Borrower supplied $175,000 as total gross household income"
                 },
                 {
-                  "id": "DEFERRED_CONTINGENT_REVENUE_SHARE_FEE",
-                  "label": "Deferred contingent revenue share fee"
+                  "id": "BORROWER_VERIFIED_W2_PERSONAL_SALARY",
+                  "label": "Borrower confirmed $175,000 as individual W-2 annual salary"
                 },
                 {
-                  "id": "CONSISTENT_USAGE_BASED_FEE_DISCLOSURE",
-                  "label": "Consistent usage-based fee disclosure"
-                },
-                {
-                  "id": "NO_FEE_STRUCTURE_DISCUSSED_IN_RECORD",
-                  "label": "No fee structure discussed in record"
+                  "id": "BUSINESS_PROJECTED_FIRST_YEAR_REVENUE",
+                  "label": "Figure represents projected first-year franchise gross revenue"
                 }
-              ]
+              ],
+              "description": "Who supplied the $175,000 income figure on the call and what income scope it represents."
             }
           }
         },
         {
-          "key": "ex05_standard_fee_rate_pct",
-          "kind": "number",
-          "tolerance": 0.01,
-          "weight": 1.0
+          "key": "fee_rate_conflict_and_exposure_audit",
+          "kind": "object",
+          "weight": 2.0,
+          "description": "Both borrower-stated standard fee rates in EX_05, confirmation status, and exact USD fee exposure on $25,000 target vs $18,000 planned draw.",
+          "fields": {
+            "borrower_first_stated_standard_rate_pct": {
+              "key": "borrower_first_stated_standard_rate_pct",
+              "kind": "number",
+              "tolerance": 0.01,
+              "weight": 1.0,
+              "description": "First standard fee percentage stated by the borrower on the call (percentage points)."
+            },
+            "borrower_later_stated_standard_rate_pct": {
+              "key": "borrower_later_stated_standard_rate_pct",
+              "kind": "number",
+              "tolerance": 0.01,
+              "weight": 1.0,
+              "description": "Later standard fee percentage stated by the borrower on the call (percentage points)."
+            },
+            "above_50k_rep_stated_rate_pct": {
+              "key": "above_50k_rep_stated_rate_pct",
+              "kind": "number",
+              "tolerance": 0.01,
+              "weight": 1.0,
+              "description": "Fee percentage stated by the representative for funding above $50,000 (percentage points)."
+            },
+            "rep_or_written_contract_confirms_standard_rate": {
+              "key": "rep_or_written_contract_confirms_standard_rate",
+              "kind": "boolean",
+              "weight": 1.0,
+              "description": "Boolean: whether any representative statement or written contract in the packet confirms the standard rate."
+            },
+            "fee_on_25k_target_at_11_9_pct_usd": {
+              "key": "fee_on_25k_target_at_11_9_pct_usd",
+              "kind": "number",
+              "tolerance": 0.01,
+              "weight": 1.0,
+              "description": "Calculated fee (USD) on $25,000 target funding at 11.9%."
+            },
+            "fee_on_18k_draw_at_11_9_pct_usd": {
+              "key": "fee_on_18k_draw_at_11_9_pct_usd",
+              "kind": "number",
+              "tolerance": 0.01,
+              "weight": 1.0,
+              "description": "Calculated fee (USD) on $18,000 planned draw at 11.9%."
+            },
+            "fee_on_25k_target_at_11_99_pct_usd": {
+              "key": "fee_on_25k_target_at_11_99_pct_usd",
+              "kind": "number",
+              "tolerance": 0.01,
+              "weight": 1.0,
+              "description": "Calculated fee (USD) on $25,000 target funding at 11.99%."
+            },
+            "fee_on_18k_draw_at_11_99_pct_usd": {
+              "key": "fee_on_18k_draw_at_11_99_pct_usd",
+              "kind": "number",
+              "tolerance": 0.01,
+              "weight": 1.0,
+              "description": "Calculated fee (USD) on $18,000 planned draw at 11.99%."
+            }
+          }
         },
         {
-          "key": "ex05_above_50k_fee_rate_pct",
-          "kind": "number",
-          "tolerance": 0.01,
-          "weight": 1.0
+          "key": "fee_basis_contradiction_posture",
+          "kind": "enum",
+          "weight": 1.5,
+          "description": "Reconciliation of Call 4 usage-only fee statement against Call 5 approved-limit fee disclosure.",
+          "options": [
+            {
+              "id": "CONSISTENT_USAGE_ONLY_FEE_REPRESENTATION",
+              "label": "Consistent representation that fees apply solely to drawn funds"
+            },
+            {
+              "id": "DEFERRED_CONTINGENT_REVENUE_SHARE_FEE",
+              "label": "Contingent revenue-share fee tied to franchise profitability"
+            },
+            {
+              "id": "WAIVED_CONSULTING_FEE_BELOW_50K",
+              "label": "Consulting fee waived for credit approvals at or below $50,000"
+            },
+            {
+              "id": "APPROVED_LIMIT_FEE_CONTRADICTS_USAGE_ONLY_PITCH",
+              "label": "Call 5 approved-limit fee contradicts Call 4 usage-only pitch"
+            }
+          ]
+        },
+        {
+          "key": "esign_7001c_applies_to_business_purpose_borrower",
+          "kind": "boolean",
+          "weight": 2.0,
+          "description": "Whether E-SIGN consumer-consent rules (15 U.S.C. § 7001(c), § 7006(1)) statutorily cover a business-purpose franchise acquisition."
         },
         {
           "key": "esign_canspam_evidentiary_posture",
           "kind": "enum",
           "weight": 1.5,
+          "description": "Evidentiary posture of the five exhibits on E-SIGN consent and CAN-SPAM opt-out compliance.",
           "options": [
             {
-              "id": "EXEMPT_TRANSACTIONAL_MESSAGES_ONLY",
-              "label": "Exempt transactional messages only"
+              "id": "FULLY_SUBSTANTIATED_STATUTORY_COMPLIANCE",
+              "label": "Exhibits fully substantiate E-SIGN consent and CAN-SPAM opt-out compliance"
             },
             {
-              "id": "NO_ESIGN_CONSENT_OR_CANSPAM_OPT_OUT_PROOF",
-              "label": "Missing E-SIGN consent and opt-out proof"
+              "id": "EXEMPT_TRANSACTIONAL_NOTICES_ONLY",
+              "label": "All EX_01 dispatches qualify as exempt CAN-SPAM transactional notices"
             },
             {
-              "id": "FULLY_SUBSTANTIATED_ESIGN_AND_CANSPAM_COMPLIANCE",
-              "label": "Fully substantiated statutory compliance"
+              "id": "NO_PROOF_OF_ESIGN_CONSENT_OR_CANSPAM_OPT_OUT",
+              "label": "Exhibits lack recipient-linked opt-out and electronic consent proof"
             },
             {
-              "id": "PROVEN_CANSPAM_OPT_OUT_SUPPRESSION_FAILURE",
-              "label": "Proven opt-out suppression failure"
-            },
-            {
-              "id": "VALID_ESIGN_CONSENT_WITH_OPT_OUT_DELAY",
-              "label": "Valid E-SIGN consent with opt-out delay"
+              "id": "PROVEN_CANSPAM_OPT_OUT_SUPPRESSION_BREACH",
+              "label": "Exhibits affirmatively prove ignored opt-outs beyond ten business days"
             }
           ]
         },
         {
-          "key": "digital_execution_and_disclosure_posture",
+          "key": "digital_execution_and_contract_proof_posture",
           "kind": "enum",
           "weight": 1.5,
+          "description": "Evidentiary posture of the five exhibits on electronic execution of the Funding Proposal Agreement.",
           "options": [
             {
-              "id": "COMPLETE_SIGNED_AGREEMENT_AND_AUDIT_CERTIFICATE",
-              "label": "Complete signed agreement and audit certificate"
+              "id": "COMPLETE_SIGNED_AGREEMENT_AND_AUDIT_CERT",
+              "label": "Executed Funding Proposal Agreement and full DocuSign audit cert shipped"
             },
             {
-              "id": "BORROWER_DENIED_ELECTRONIC_EXECUTION",
-              "label": "Borrower denied electronic execution"
+              "id": "ORAL_EXECUTION_AFFIRMATION_WITHOUT_CONTRACT_OR_AUDIT",
+              "label": "Oral signature affirmation only; written contract and audit trail absent"
             },
             {
-              "id": "WET_INK_EXECUTION_SUPERSEDED_ELECTRONIC_COPY",
-              "label": "Wet-ink execution superseded electronic copy"
+              "id": "BORROWER_REPUDIATED_DIGITAL_SIGNATURE",
+              "label": "Borrower expressly denied signing the Funding Proposal Agreement on Call 5"
             },
             {
-              "id": "UNEXECUTED_DRAFT_PROPOSAL_ONLY",
-              "label": "Unexecuted draft proposal only"
-            },
-            {
-              "id": "ORAL_DOCUSIGN_CONFIRMATION_WITHOUT_AUDIT_TRAIL",
-              "label": "Oral digital signature confirmation without audit trail"
+              "id": "WET_INK_CONTRACT_SUPERSEDED_DOCUSIGN",
+              "label": "Wet-ink executed fee contract superseded the earlier electronic DocuSign copy"
             }
           ]
         },
         {
-          "key": "substantiated_compliance_defects",
+          "key": "substantiated_compliance_and_record_findings",
           "kind": "id_set",
           "weight": 2.0,
+          "description": "Substantiated evidentiary and disclosure defects across all five exhibits.",
           "options": [
             {
-              "id": "STATED_INCOME_INFLATION_ON_APPLICATION",
-              "label": "Stated income inflation on application"
+              "id": "BLANK_EMAIL_ENGAGEMENT_AND_OPT_OUT_TELEMETRY",
+              "label": "Blank engagement, opt-out, and signing columns across EX_01"
             },
             {
-              "id": "FORGED_PHYSICAL_SIGNATURE_ON_AGREEMENT",
-              "label": "Forged physical signature on agreement"
+              "id": "MISSING_EXECUTED_CONTRACT_AND_DOCUSIGN_CERT",
+              "label": "Executed Funding Proposal Agreement and DocuSign audit cert absent"
             },
             {
-              "id": "UNLAWFUL_THIRD_PARTY_DATA_BROKER_SALE",
-              "label": "Unlawful third-party data broker sale"
+              "id": "CONTRADICTORY_ORAL_FEE_BASIS_DISCLOSURE",
+              "label": "Usage-only fee pitch contradicted by approved-limit fee rule"
             },
             {
-              "id": "BLANK_DELIVERY_OPEN_UNSUBSCRIBE_TELEMETRY",
-              "label": "Blank delivery open and unsubscribe telemetry"
+              "id": "NON_DISPOSITIVE_LENDIO_REP_MAPPING_NOISE_EX03",
+              "label": "EX_03 is non-dispositive third-party team-mapping template noise"
             },
             {
-              "id": "EXPIRED_CANSPAM_OPT_OUT_PROCESSING_WINDOW",
-              "label": "Expired opt-out processing window"
+              "id": "PROVEN_REP_FABRICATED_INCOME_INFLATION",
+              "label": "Record proves representative fabricated income without borrower input"
             },
             {
-              "id": "MISSING_DOCUSIGN_EXECUTION_AUDIT_CERTIFICATE",
-              "label": "Missing electronic execution audit certificate"
-            },
-            {
-              "id": "CONTRADICTORY_FEE_BASIS_DISCLOSURE",
-              "label": "Contradictory fee basis oral disclosure"
+              "id": "PROVEN_CANSPAM_LATE_OPT_OUT_VIOLATION",
+              "label": "Record affirmatively proves opt-outs dishonored after ten days"
             }
           ]
         }
       ],
-      "citation_rule": {
-        "min_grounded_citations": 4,
-        "required_claim_keys": [
-          "ex01_email_telemetry_audit",
-          "cross_exhibit_underwriting_discrepancy_audit",
-          "esign_canspam_evidentiary_posture",
-          "substantiated_compliance_defects"
-        ]
-      },
       "options": {
-        "ex01_telemetry_evidentiary_posture": [
+        "substantiated_compliance_and_record_findings": [
           {
-            "id": "CORRUPTED_UNREADABLE_EXPORT_FILE",
-            "label": "Corrupted unreadable export file"
+            "id": "BLANK_EMAIL_ENGAGEMENT_AND_OPT_OUT_TELEMETRY",
+            "label": "Blank engagement, opt-out, and signing columns across EX_01"
           },
           {
-            "id": "PARTIAL_OPEN_AND_OPT_OUT_TELEMETRY",
-            "label": "Partial open and opt-out telemetry"
+            "id": "MISSING_EXECUTED_CONTRACT_AND_DOCUSIGN_CERT",
+            "label": "Executed Funding Proposal Agreement and DocuSign audit cert absent"
           },
           {
-            "id": "VERIFIED_CLICK_WRAP_EXECUTION_LEDGER",
-            "label": "Verified click-wrap execution ledger"
+            "id": "CONTRADICTORY_ORAL_FEE_BASIS_DISCLOSURE",
+            "label": "Usage-only fee pitch contradicted by approved-limit fee rule"
           },
           {
-            "id": "SEND_ONLY_NO_RECEIPT_OR_CONSENT_PROOF",
-            "label": "Send records without receipt proof"
+            "id": "NON_DISPOSITIVE_LENDIO_REP_MAPPING_NOISE_EX03",
+            "label": "EX_03 is non-dispositive third-party team-mapping template noise"
           },
           {
-            "id": "COMPLETE_DELIVERY_AND_CONSENT_LOG",
-            "label": "Complete delivery and consent log"
+            "id": "PROVEN_REP_FABRICATED_INCOME_INFLATION",
+            "label": "Record proves representative fabricated income without borrower input"
+          },
+          {
+            "id": "PROVEN_CANSPAM_LATE_OPT_OUT_VIOLATION",
+            "label": "Record affirmatively proves opt-outs dishonored after ten days"
           }
         ],
-        "fee_basis_contradiction_posture": [
+        "digital_execution_and_contract_proof_posture": [
           {
-            "id": "WAIVED_ORIGINATION_FEE_ACROSS_CALLS",
-            "label": "Waived origination fee across calls"
+            "id": "COMPLETE_SIGNED_AGREEMENT_AND_AUDIT_CERT",
+            "label": "Executed Funding Proposal Agreement and full DocuSign audit cert shipped"
           },
           {
-            "id": "APPROVED_AMOUNT_FEE_REFUTES_USAGE_ONLY_REPRESENTATION",
-            "label": "Approved-amount fee refutes usage-only claim"
+            "id": "ORAL_EXECUTION_AFFIRMATION_WITHOUT_CONTRACT_OR_AUDIT",
+            "label": "Oral signature affirmation only; written contract and audit trail absent"
           },
           {
-            "id": "DEFERRED_CONTINGENT_REVENUE_SHARE_FEE",
-            "label": "Deferred contingent revenue share fee"
+            "id": "BORROWER_REPUDIATED_DIGITAL_SIGNATURE",
+            "label": "Borrower expressly denied signing the Funding Proposal Agreement on Call 5"
           },
           {
-            "id": "CONSISTENT_USAGE_BASED_FEE_DISCLOSURE",
-            "label": "Consistent usage-based fee disclosure"
-          },
-          {
-            "id": "NO_FEE_STRUCTURE_DISCUSSED_IN_RECORD",
-            "label": "No fee structure discussed in record"
+            "id": "WET_INK_CONTRACT_SUPERSEDED_DOCUSIGN",
+            "label": "Wet-ink executed fee contract superseded the earlier electronic DocuSign copy"
           }
         ],
         "esign_canspam_evidentiary_posture": [
           {
-            "id": "EXEMPT_TRANSACTIONAL_MESSAGES_ONLY",
-            "label": "Exempt transactional messages only"
+            "id": "FULLY_SUBSTANTIATED_STATUTORY_COMPLIANCE",
+            "label": "Exhibits fully substantiate E-SIGN consent and CAN-SPAM opt-out compliance"
           },
           {
-            "id": "NO_ESIGN_CONSENT_OR_CANSPAM_OPT_OUT_PROOF",
-            "label": "Missing E-SIGN consent and opt-out proof"
+            "id": "EXEMPT_TRANSACTIONAL_NOTICES_ONLY",
+            "label": "All EX_01 dispatches qualify as exempt CAN-SPAM transactional notices"
           },
           {
-            "id": "FULLY_SUBSTANTIATED_ESIGN_AND_CANSPAM_COMPLIANCE",
-            "label": "Fully substantiated statutory compliance"
+            "id": "NO_PROOF_OF_ESIGN_CONSENT_OR_CANSPAM_OPT_OUT",
+            "label": "Exhibits lack recipient-linked opt-out and electronic consent proof"
           },
           {
-            "id": "PROVEN_CANSPAM_OPT_OUT_SUPPRESSION_FAILURE",
-            "label": "Proven opt-out suppression failure"
-          },
-          {
-            "id": "VALID_ESIGN_CONSENT_WITH_OPT_OUT_DELAY",
-            "label": "Valid E-SIGN consent with opt-out delay"
+            "id": "PROVEN_CANSPAM_OPT_OUT_SUPPRESSION_BREACH",
+            "label": "Exhibits affirmatively prove ignored opt-outs beyond ten business days"
           }
         ],
-        "digital_execution_and_disclosure_posture": [
+        "fee_basis_contradiction_posture": [
           {
-            "id": "COMPLETE_SIGNED_AGREEMENT_AND_AUDIT_CERTIFICATE",
-            "label": "Complete signed agreement and audit certificate"
+            "id": "CONSISTENT_USAGE_ONLY_FEE_REPRESENTATION",
+            "label": "Consistent representation that fees apply solely to drawn funds"
           },
           {
-            "id": "BORROWER_DENIED_ELECTRONIC_EXECUTION",
-            "label": "Borrower denied electronic execution"
+            "id": "DEFERRED_CONTINGENT_REVENUE_SHARE_FEE",
+            "label": "Contingent revenue-share fee tied to franchise profitability"
           },
           {
-            "id": "WET_INK_EXECUTION_SUPERSEDED_ELECTRONIC_COPY",
-            "label": "Wet-ink execution superseded electronic copy"
+            "id": "WAIVED_CONSULTING_FEE_BELOW_50K",
+            "label": "Consulting fee waived for credit approvals at or below $50,000"
           },
           {
-            "id": "UNEXECUTED_DRAFT_PROPOSAL_ONLY",
-            "label": "Unexecuted draft proposal only"
-          },
-          {
-            "id": "ORAL_DOCUSIGN_CONFIRMATION_WITHOUT_AUDIT_TRAIL",
-            "label": "Oral digital signature confirmation without audit trail"
+            "id": "APPROVED_LIMIT_FEE_CONTRADICTS_USAGE_ONLY_PITCH",
+            "label": "Call 5 approved-limit fee contradicts Call 4 usage-only pitch"
           }
         ],
-        "substantiated_compliance_defects": [
+        "income_175k_source_and_scope": [
           {
-            "id": "STATED_INCOME_INFLATION_ON_APPLICATION",
-            "label": "Stated income inflation on application"
+            "id": "REP_FABRICATED_WITHOUT_BORROWER_INPUT",
+            "label": "Sales rep invented the $175,000 figure without borrower input"
           },
           {
-            "id": "FORGED_PHYSICAL_SIGNATURE_ON_AGREEMENT",
-            "label": "Forged physical signature on agreement"
+            "id": "BORROWER_SUPPLIED_HOUSEHOLD_GROSS_INCOME",
+            "label": "Borrower supplied $175,000 as total gross household income"
           },
           {
-            "id": "UNLAWFUL_THIRD_PARTY_DATA_BROKER_SALE",
-            "label": "Unlawful third-party data broker sale"
+            "id": "BORROWER_VERIFIED_W2_PERSONAL_SALARY",
+            "label": "Borrower confirmed $175,000 as individual W-2 annual salary"
           },
           {
-            "id": "BLANK_DELIVERY_OPEN_UNSUBSCRIBE_TELEMETRY",
-            "label": "Blank delivery open and unsubscribe telemetry"
+            "id": "BUSINESS_PROJECTED_FIRST_YEAR_REVENUE",
+            "label": "Figure represents projected first-year franchise gross revenue"
+          }
+        ],
+        "ex01_telemetry_evidentiary_posture": [
+          {
+            "id": "COMPLETE_DELIVERY_AND_CONSENT_LOG",
+            "label": "Complete email delivery, open, opt-out, and E-SIGN consent ledger"
           },
           {
-            "id": "EXPIRED_CANSPAM_OPT_OUT_PROCESSING_WINDOW",
-            "label": "Expired opt-out processing window"
+            "id": "PARTIAL_OPEN_AND_OPT_OUT_TELEMETRY",
+            "label": "Partial email open, link-click, and unsubscribe tracking telemetry"
           },
           {
-            "id": "MISSING_DOCUSIGN_EXECUTION_AUDIT_CERTIFICATE",
-            "label": "Missing electronic execution audit certificate"
+            "id": "SEND_ONLY_NO_RECEIPT_OR_CONSENT_PROOF",
+            "label": "Send-only export lacking receipt, opt-out, or recipient proof"
           },
           {
-            "id": "CONTRADICTORY_FEE_BASIS_DISCLOSURE",
-            "label": "Contradictory fee basis oral disclosure"
+            "id": "VERIFIED_CLICK_WRAP_EXECUTION_LEDGER",
+            "label": "Verified click-wrap electronic disclosure and execution ledger"
           }
         ]
+      },
+      "citation_rule": {
+        "required_claim_keys": [
+          "ex01_email_telemetry_audit",
+          "household_vs_personal_income_audit",
+          "fee_rate_conflict_and_exposure_audit",
+          "fee_basis_contradiction_posture",
+          "esign_7001c_applies_to_business_purpose_borrower",
+          "esign_canspam_evidentiary_posture",
+          "digital_execution_and_contract_proof_posture",
+          "substantiated_compliance_and_record_findings"
+        ],
+        "min_grounded_citations": 8
       },
       "required_sections": [
         "Analysis",
@@ -402,5 +516,6 @@
       "table_required": true
     }
   },
-  "provenance": "vault://wing-5/31-esign-canspam-e/L-31-01 (disjoint-container-shard, 1 source files)"
+  "counterfactual": null,
+  "provenance": "vault://wing-5/31-esign-canspam-e/L-31-01 (disjoint-container-shard, 5 exhibits)"
 }

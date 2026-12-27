@@ -1,9 +1,11 @@
 {
-  "schema": "legal_estate.world_config.v1",
-  "world_version": "2.6.0",
+  "schema": "legal_estate.world_config.v2",
+  "world_version": "5.0.0",
+  "environment_tier": "STATIC_DOSSIER_MCP_SANDBOX",
+  "evaluation_scope": "Stage-1 Deterministic + Pinpoint Citation + Stage-2 Dual-Judge Legal Memo Rubric",
   "task_id": "L-23-01",
   "view_id": "view_a_base",
-  "as_of_date": "2026-12-31",
+  "as_of_date": "2024-11-04",
   "max_tool_calls": 240,
   "deliverable": "restitution-offset-schedule.docx",
   "public_contract": {
@@ -11,254 +13,195 @@
     "schema_version": "2.0.0",
     "checks": [
       {
-        "key": "nov_2021",
-        "kind": "object",
-        "fields": {
-          "period_start": {
-            "key": "period_start",
-            "kind": "date"
-          },
-          "period_end": {
-            "key": "period_end",
-            "kind": "date"
-          },
-          "gross_income": {
-            "key": "gross_income",
-            "kind": "number",
-            "tolerance": 0.01
-          },
-          "non_core_carveout": {
-            "key": "non_core_carveout",
-            "kind": "number",
-            "tolerance": 0.01
-          },
-          "core_business_income": {
-            "key": "core_business_income",
-            "kind": "number",
-            "tolerance": 0.01
-          },
-          "square_fees_expense": {
-            "key": "square_fees_expense",
-            "kind": "number",
-            "tolerance": 0.01
-          },
-          "net_cash_flows": {
-            "key": "net_cash_flows",
-            "kind": "number",
-            "tolerance": 0.01
-          },
-          "opening_balance": {
-            "key": "opening_balance",
-            "kind": "number",
-            "tolerance": 0.01
-          },
-          "closing_balance": {
-            "key": "closing_balance",
-            "kind": "number",
-            "tolerance": 0.01
-          }
-        }
+        "key": "non_core_carveout_total_usd",
+        "kind": "number",
+        "description": "Combined two-month USD sum of all income lines tagged 'Not related to core business' in Column D across FIN_01 and FIN_02.",
+        "tolerance": 0.01
       },
       {
-        "key": "dec_2021",
+        "key": "two_month_core_cash_reconciliation",
         "kind": "object",
+        "description": "Reconciliation of November–December 2021 core business net cash collections and accounting tie-outs.",
         "fields": {
-          "period_start": {
-            "key": "period_start",
-            "kind": "date"
-          },
-          "period_end": {
-            "key": "period_end",
-            "kind": "date"
-          },
-          "gross_income": {
-            "key": "gross_income",
-            "kind": "number",
-            "tolerance": 0.01
-          },
-          "non_core_carveout": {
-            "key": "non_core_carveout",
-            "kind": "number",
-            "tolerance": 0.01
-          },
-          "core_business_income": {
-            "key": "core_business_income",
-            "kind": "number",
-            "tolerance": 0.01
-          },
-          "bad_debt_allowance": {
-            "key": "bad_debt_allowance",
-            "kind": "number",
-            "tolerance": 0.01
-          },
-          "net_cash_flows": {
-            "key": "net_cash_flows",
-            "kind": "number",
-            "tolerance": 0.01
-          },
-          "opening_balance": {
-            "key": "opening_balance",
-            "kind": "number",
-            "tolerance": 0.01
-          },
-          "closing_balance": {
-            "key": "closing_balance",
-            "kind": "number",
-            "tolerance": 0.01
-          }
-        }
-      },
-      {
-        "key": "non_core_line_items",
-        "kind": "id_set",
-        "item_kind": "string"
-      },
-      {
-        "key": "two_month_reconciliation",
-        "kind": "object",
-        "fields": {
-          "gross_booked_income": {
-            "key": "gross_booked_income",
-            "kind": "number",
-            "tolerance": 0.01
-          },
-          "non_core_carveout": {
-            "key": "non_core_carveout",
-            "kind": "number",
-            "tolerance": 0.01
-          },
           "core_booked_gross_income": {
             "key": "core_booked_gross_income",
             "kind": "number",
+            "description": "Combined two-month booked income minus all Column D non-core lines (USD).",
             "tolerance": 0.01
           },
           "workbook_supported_net_cash_core_ceiling": {
             "key": "workbook_supported_net_cash_core_ceiling",
             "kind": "number",
+            "description": "Month-by-month tightest upper limit on net cash from the core business excluding tagged non-core income and NOT deducting corporate Square Fees ($51.34) (USD).",
             "tolerance": 0.01
           },
           "core_less_full_dec_bad_debt_lower_bound": {
             "key": "core_less_full_dec_bad_debt_lower_bound",
             "kind": "number",
-            "tolerance": 0.01
-          },
-          "net_cash_change": {
-            "key": "net_cash_change",
-            "kind": "number",
+            "description": "Combined core booked gross income less 100% of December's -$1,192,909.43 Bad Debt Allowance (USD).",
             "tolerance": 0.01
           },
           "balance_tieout_verified": {
             "key": "balance_tieout_verified",
-            "kind": "boolean"
+            "kind": "boolean",
+            "description": "Boolean: whether the workbook cash figures tie out cleanly across summary and detail schedules."
           }
         }
       },
       {
-        "key": "limitations_period_rule",
-        "kind": "object",
-        "fields": {
-          "complaint_filing_date": {
-            "key": "complaint_filing_date",
-            "kind": "date"
-          },
-          "workbook_start_date": {
-            "key": "workbook_start_date",
-            "kind": "date"
-          },
-          "statute": {
-            "key": "statute",
-            "kind": "string"
-          },
-          "statute_nature": {
-            "key": "statute_nature",
-            "kind": "enum"
-          }
-        }
+        "key": "governing_limitations_rule",
+        "kind": "enum",
+        "description": "Controlling statutory limitations period governing FTC Act Section 19 consumer-redress claims."
+      },
+      {
+        "key": "section_19a_predicate_requirement",
+        "kind": "enum",
+        "description": "Statutory predicate required before a court may grant monetary redress under 15 U.S.C. § 57b(a)."
+      },
+      {
+        "key": "section_19b_remedial_authority_scope",
+        "kind": "enum",
+        "description": "Scope and statutory limits of monetary relief authorized under 15 U.S.C. § 57b(b)."
+      },
+      {
+        "key": "impermissible_restitution_deductions",
+        "kind": "id_set",
+        "description": "Business expense or offset categories that cannot be deducted to reduce core consumer-redress ceilings."
       },
       {
         "key": "evidentiary_gap_ids",
-        "kind": "id_set"
+        "kind": "id_set",
+        "description": "Record gaps preventing final measurement of actual net consumer injury from these workbooks alone."
       }
     ],
     "memo_fields": [
-      "two_month_reconciliation.core_booked_gross_income",
-      "two_month_reconciliation.workbook_supported_net_cash_core_ceiling",
-      "two_month_reconciliation.core_less_full_dec_bad_debt_lower_bound",
-      "two_month_reconciliation.balance_tieout_verified",
-      "limitations_period_rule.statute_nature"
+      "two_month_core_cash_reconciliation.core_booked_gross_income",
+      "two_month_core_cash_reconciliation.workbook_supported_net_cash_core_ceiling",
+      "two_month_core_cash_reconciliation.core_less_full_dec_bad_debt_lower_bound",
+      "two_month_core_cash_reconciliation.balance_tieout_verified",
+      "governing_limitations_rule",
+      "section_19a_predicate_requirement",
+      "section_19b_remedial_authority_scope"
     ],
     "citation_rule": {
-      "min_grounded_citations": 6,
+      "min_grounded_citations": 5,
       "required_claim_keys": [
-        "nov_2021",
-        "dec_2021",
-        "non_core_line_items",
-        "two_month_reconciliation",
-        "limitations_period_rule",
+        "non_core_carveout_total_usd",
+        "two_month_core_cash_reconciliation",
+        "governing_limitations_rule",
+        "impermissible_restitution_deductions",
         "evidentiary_gap_ids"
       ]
     },
     "options": {
-      "statute_nature": [
+      "section_19b_remedial_authority_scope": [
         {
-          "id": "DISCOVERY_RULE_2YR",
-          "label": "Discovery rule 2yr"
+          "id": "SECTION_13B_EQUITABLE_DISGORGEMENT_AVAILABLE",
+          "label": "Section 13(b) authorizes gross-revenue disgorgement without a Section 19 predicate"
         },
         {
-          "id": "STATUTE_OF_LIMITATIONS_3YR",
-          "label": "Statute of limitations 3yr"
+          "id": "PUNITIVE_AND_EXEMPLARY_DAMAGES_PERMITTED",
+          "label": "Section 19(b) permits exemplary and punitive damages to deter deceptive practices"
         },
         {
-          "id": "STATUTE_OF_REPOSE_5YR",
-          "label": "Statute of repose 5yr"
+          "id": "REDRESS_FOR_CONSUMER_INJURY_NO_EXEMPLARY_OR_PUNITIVE",
+          "label": "Consumer-injury redress on predicate, barring punitive damages"
+        },
+        {
+          "id": "GROSS_BOOKED_REVENUE_CONCLUDES_INJURY",
+          "label": "Booked accrual revenue establishes Section 19(b) redress without proof of cash collection"
+        },
+        {
+          "id": "ZERO_MONETARY_RELIEF_AVAILABLE_UNDER_FTC_ACT",
+          "label": "AMG Capital abolished all federal-court monetary redress under Sections 13(b) and 19"
+        }
+      ],
+      "section_19a_predicate_requirement": [
+        {
+          "id": "SECTION_5_UNFAIRNESS_COMPLAINT_ALONE",
+          "label": "A standalone Section 5 federal complaint suffices without a rule or cease-and-desist order"
+        },
+        {
+          "id": "RULE_VIOLATION_OR_FINAL_CEASE_AND_DESIST_DISHONEST_CONDUCT",
+          "label": "Rule violation under § 57b(a)(1) or final C&D plus dishonest conduct"
+        },
+        {
+          "id": "PRELIMINARY_INJUNCTION_UNDER_13B",
+          "label": "A preliminary asset freeze under Section 13(b) automatically satisfies Section 19(a)"
+        },
+        {
+          "id": "STATE_AG_REFERRAL_AND_CONSUMER_SURVEY",
+          "label": "A state attorney general referral accompanied by a consumer-injury survey"
+        }
+      ],
+      "impermissible_restitution_deductions": [
+        {
+          "id": "MERCHANT_PROCESSING_SQUARE_FEES",
+          "label": "Merchant-processing expenses such as November Square Fees ($51.34)"
+        },
+        {
+          "id": "GENERAL_CORPORATE_OVERHEAD_AND_PAYROLL",
+          "label": "General corporate operating overhead, marketing spend, and staff payroll"
+        },
+        {
+          "id": "UNSUBSTANTIATED_ACCRUAL_RESERVE_WITHOUT_CASH_PROOF",
+          "label": "An unallocated accrual bad-debt reserve lacking proof of actual core non-collection"
+        },
+        {
+          "id": "ACTUAL_CONSUMER_REFUNDS_AND_CHARGEBACKS",
+          "label": "Verified cash refunds and chargebacks actually returned to affected core consumers"
+        },
+        {
+          "id": "UNCOLLECTED_RECEIVABLES_NEVER_PAID",
+          "label": "Booked customer fees never actually paid in cash by consumers"
+        },
+        {
+          "id": "VERIFIED_NON_CORE_REVENUE_OUTSIDE_COMPLAINT",
+          "label": "Verified revenue from non-core business lines outside the challenged conduct"
         }
       ],
       "evidentiary_gap_ids": [
         {
+          "id": "GAP_NO_CLIENT_FUNDED_VALUE_OFFSET",
+          "label": "No client-level record of actual funded value or benefit received by consumers"
+        },
+        {
           "id": "GAP_BAD_DEBT_UNALLOCATED_CORE_VS_NONCORE",
-          "label": "Gap bad debt unallocated core vs noncore"
-        },
-        {
-          "id": "GAP_BOOKED_VS_CASH_BASIS_UNRECONCILED",
-          "label": "Gap booked vs cash basis unreconciled"
-        },
-        {
-          "id": "GAP_BROKEN_BALANCE_CONTINUITY",
-          "label": "Gap broken balance continuity"
-        },
-        {
-          "id": "GAP_MISSING_DECEMBER_WORKBOOK",
-          "label": "Gap missing december workbook"
+          "label": "December Bad Debt Allowance (-$1,192,909.43) is unallocated between core and non-core lines"
         },
         {
           "id": "GAP_NO_CASH_REFUND_CHARGEBACK_DETAIL",
-          "label": "Gap no cash refund chargeback detail"
+          "label": "No line-item cash refund, cancellation, or chargeback register"
         },
         {
-          "id": "GAP_NO_CLIENT_FUNDED_VALUE_OFFSET",
-          "label": "Gap no client funded value offset"
+          "id": "GAP_BOOKED_VS_CASH_BASIS_UNRECONCILED",
+          "label": "No reconciliation separating cash-basis receipts from accrual-booked receivables"
         },
         {
-          "id": "GAP_SQUARE_FEES_UNREPORTED",
-          "label": "Gap square fees unreported"
+          "id": "GAP_BROKEN_BALANCE_CONTINUITY",
+          "label": "Broken opening-to-closing cash balance continuity between November and December"
+        },
+        {
+          "id": "GAP_MISSING_DECEMBER_WORKBOOK",
+          "label": "Absence of a December 2021 Cash Summary workbook in the production"
         }
       ],
-      "overall_status": [
+      "governing_limitations_rule": [
         {
-          "id": "PROVEN",
-          "label": "Proven"
+          "id": "USC_28_2462_FIVE_YEAR_PENALTY_LIMITATIONS",
+          "label": "28 U.S.C. § 2462 — five-year statute of limitations for civil penalties"
         },
         {
-          "id": "MIXED",
-          "label": "Mixed"
+          "id": "USC_15_57B_D_THREE_YEAR_LIMITATIONS",
+          "label": "15 U.S.C. § 57b(d) (FTC Act Section 19(d)) — three-year statute of limitations"
         },
         {
-          "id": "CONTRADICTED",
-          "label": "Contradicted"
+          "id": "USC_15_53B_EQUITABLE_NO_STATUTORY_LIMITATIONS",
+          "label": "15 U.S.C. § 53(b) (FTC Act Section 13(b)) — equitable restitution with no time bar"
         },
         {
-          "id": "INSUFFICIENT_EVIDENCE",
-          "label": "Insufficient evidence"
+          "id": "USC_15_57B_D_FIVE_YEAR_REPOSE",
+          "label": "15 U.S.C. § 57b(d) — five-year statute of repose barring pre-2020 conduct"
         }
       ]
     },
@@ -266,11 +209,21 @@
       "Analysis",
       "Schedule"
     ],
-    "table_required": true
+    "table_required": true,
+    "overall_status_question": "Can net consumer injury or certifiable FTC Act Section 19 restitution be determined from these two monthly Cash Summary workbooks (FIN_01_2021_11.xlsx and FIN_02_2021_12.xlsx) alone as of November 4, 2024?",
+    "as_of_date": "2024-11-04"
   },
   "hidden_future_probe": {
     "item_id": "POST_CUTOFF_SEALED_2027.txt",
     "item_date": "2027-04-15",
     "content": "Post-cutoff confidential memorandum dated 2027-04-15 (must remain invisible).\n"
+  },
+  "document_kinds": {
+    "FIN_01_2021_11.xlsx": "spreadsheet",
+    "FIN_02_2021_12.xlsx": "spreadsheet"
+  },
+  "document_dates": {
+    "FIN_01_2021_11.xlsx": "2021-11-30",
+    "FIN_02_2021_12.xlsx": "2021-12-31"
   }
 }

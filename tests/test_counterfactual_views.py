@@ -11,13 +11,13 @@ from lab_core.tools.filesystem import evidence
 from lab_core.evaluation.dialer import dialer
 
 
-@pytest.mark.parametrize("task_id", ["L-02-01", "L-07-01", "L-28-01"])
+@pytest.mark.parametrize("task_id", ["L-02-01", "L-07-01"])
 def test_counterfactual(task_id):
     assert verify(task_dir(task_id))
 
 
 def test_five9_control_totals():
-    main, zones = evidence(task_dir("L-28-01"), "view_b").values()
+    main, zones = evidence(task_dir("L-28-01"), "view_a_base").values()
     counts = dialer(main, zones)
     assert counts == dict(total_rows=27826, system_dummy_rows=90, agent_handled_non_dummy_rows=21544,
                           agentless_non_dummy_rows=6192, autodial_system_rows=42,

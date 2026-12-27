@@ -1,9 +1,11 @@
 {
-  "schema": "legal_estate.world_config.v1",
-  "world_version": "2.6.0",
+  "schema": "legal_estate.world_config.v2",
+  "world_version": "5.0.0",
+  "environment_tier": "STATIC_DOSSIER_MCP_SANDBOX",
+  "evaluation_scope": "Stage-1 Deterministic + Pinpoint Citation + Stage-2 Dual-Judge Legal Memo Rubric",
   "task_id": "L-41-01",
   "view_id": "view_a_base",
-  "as_of_date": "2026-12-31",
+  "as_of_date": "2024-12-21",
   "max_tool_calls": 240,
   "deliverable": "partner-breach-indemnity-memo.docx",
   "public_contract": {
@@ -13,65 +15,69 @@
       {
         "key": "ex01_pnl_reconciliation_audit",
         "kind": "object",
+        "description": "Structured evidentiary findings group covering EX_01 PNL reconciliation audit.",
         "fields": {
           "reported_cumulative_pnl_usd": {
             "key": "reported_cumulative_pnl_usd",
             "kind": "number",
+            "description": "Exact numeric figure for reported cumulative PNL USD in USD, computed strictly from the exhibits.",
             "tolerance": 1000.0
           },
           "covid_relief_total_usd": {
             "key": "covid_relief_total_usd",
             "kind": "number",
+            "description": "Exact numeric figure for covid relief total USD in USD, computed strictly from the exhibits.",
             "tolerance": 1000.0
           },
           "ex_covid_net_operating_pnl_usd": {
             "key": "ex_covid_net_operating_pnl_usd",
             "kind": "number",
+            "description": "Exact numeric figure for ex covid net operating PNL USD in USD, computed strictly from the exhibits.",
             "tolerance": 1000.0
           },
           "ftc_2024_pnl_cutoff_date": {
             "key": "ftc_2024_pnl_cutoff_date",
-            "kind": "date"
+            "kind": "date",
+            "description": "ISO date (YYYY-MM-DD) for FTC 2024 PNL cutoff date, strictly verified from the exhibits."
           }
         }
       },
       {
         "key": "ex01_experian_launch_lag_days",
-        "kind": "integer"
+        "kind": "integer",
+        "description": "Exact integer count/value for EX_01 experian launch lag days (calendar days), derived strictly from the exhibits."
       },
       {
         "key": "correspondence_forensic_audit",
         "kind": "object",
+        "description": "Structured evidentiary findings group covering correspondence forensic audit.",
         "fields": {
           "eml_uniform_header_date": {
             "key": "eml_uniform_header_date",
-            "kind": "date"
-          },
-          "header_only_eml_count": {
-            "key": "header_only_eml_count",
-            "kind": "integer"
-          },
-          "missing_subject_eml_count": {
-            "key": "missing_subject_eml_count",
-            "kind": "integer"
+            "kind": "date",
+            "description": "ISO date (YYYY-MM-DD) for EML uniform header date, strictly verified from the exhibits."
           },
           "ex07_chronology_posture": {
             "key": "ex07_chronology_posture",
-            "kind": "enum"
+            "kind": "enum",
+            "description": "Controlling categorical determination for EX_07 chronology posture (select the single best-supported option from the 5 published choices)."
           }
         }
       },
       {
         "key": "ex01_review_program_legal_exposure",
-        "kind": "enum"
+        "kind": "enum",
+        "description": "Controlling categorical determination for EX_01 review program legal exposure (select the single best-supported option from the 5 published choices)."
       },
       {
         "key": "indemnity_and_breach_proof_posture",
-        "kind": "enum"
+        "kind": "enum",
+        "description": "Controlling categorical determination for indemnity and breach proof posture (select the single best-supported option from the 5 published choices)."
       },
       {
         "key": "corroborated_evidentiary_defects",
-        "kind": "id_set"
+        "kind": "id_set",
+        "description": "Exact set of all record-supported IDs for corroborated evidentiary defects; include only items substantiated by the exhibits."
       }
     ],
     "memo_fields": [
@@ -91,8 +97,8 @@
     "options": {
       "ex07_chronology_posture": [
         {
-          "id": "DATE_PRECEDES_REFERENCED_STATEMENT",
-          "label": "Header date precedes referenced statement"
+          "id": "HEADER_DATE_MISSING_ENTIRELY_UNCONTESTED_BASELINE",
+          "label": "Header date omitted from metadata"
         },
         {
           "id": "DATE_FOLLOWS_STATEMENT_PERIOD",
@@ -107,11 +113,23 @@
           "label": "Header date matches statement period"
         },
         {
-          "id": "HEADER_DATE_MISSING_ENTIRELY",
-          "label": "Header date omitted from metadata"
+          "id": "DATE_PRECEDES_REFERENCED_STATEMENT",
+          "label": "Header date precedes referenced statement"
         }
       ],
       "ex01_review_program_legal_exposure": [
+        {
+          "id": "UNSUBSTANTIATED_THIRD_PARTY_ALLEGATIONS",
+          "label": "Unsubstantiated third-party review allegations"
+        },
+        {
+          "id": "LAWFUL_POST_SERVICE_SURVEY_PRACTICE_UNCONTESTED_BASELINE",
+          "label": "Lawful neutral post-service survey practice"
+        },
+        {
+          "id": "ISOLATED_ROGUE_AGENT_MISCONDUCT_ONLY",
+          "label": "Isolated rogue agent misconduct only"
+        },
         {
           "id": "TIME_BARRED_PRE_PERIOD_CONDUCT",
           "label": "Time-barred conduct outside inquiry period"
@@ -119,21 +137,17 @@
         {
           "id": "SELECTIVE_REVIEW_GATING_AND_PAID_INCENTIVES",
           "label": "Selective review gating and paid incentives"
-        },
-        {
-          "id": "UNSUBSTANTIATED_THIRD_PARTY_ALLEGATIONS",
-          "label": "Unsubstantiated third-party review allegations"
-        },
-        {
-          "id": "ISOLATED_ROGUE_AGENT_MISCONDUCT_ONLY",
-          "label": "Isolated rogue agent misconduct only"
-        },
-        {
-          "id": "LAWFUL_POST_SERVICE_SURVEY_PRACTICE",
-          "label": "Lawful neutral post-service survey practice"
         }
       ],
       "indemnity_and_breach_proof_posture": [
+        {
+          "id": "WAIVED_BY_PARTNER_KNOWLEDGE_AND_APPROVAL",
+          "label": "Waived by counterparty knowledge and approval"
+        },
+        {
+          "id": "PROVEN_EXPRESS_INDEMNITY_TRIGGER",
+          "label": "Proven express contractual indemnity trigger leaving no open evidentiary or valuation variance"
+        },
         {
           "id": "BARRED_BY_MUTUAL_LIMITATION_CAP",
           "label": "Barred by mutual liability limitation cap"
@@ -141,14 +155,6 @@
         {
           "id": "ESTABLISHED_THROUGH_INVOICE_ADMISSION",
           "label": "Established through billing invoice admission"
-        },
-        {
-          "id": "PROVEN_EXPRESS_INDEMNITY_TRIGGER",
-          "label": "Proven express contractual indemnity trigger"
-        },
-        {
-          "id": "WAIVED_BY_PARTNER_KNOWLEDGE_AND_APPROVAL",
-          "label": "Waived by counterparty knowledge and approval"
         },
         {
           "id": "MISSING_EXECUTED_CONTRACTS_AND_CORRESPONDENCE_BODIES",
@@ -190,7 +196,9 @@
       "Analysis",
       "Schedule"
     ],
-    "table_required": true
+    "table_required": true,
+    "overall_status_question": "Do the seven P&L and correspondence exhibits supply the executed partner contracts and unstripped email bodies needed to adjudicate contractual indemnity and breach on the merits?",
+    "as_of_date": "2024-12-21"
   },
   "hidden_future_probe": {
     "item_id": "POST_CUTOFF_SEALED_2027.txt",

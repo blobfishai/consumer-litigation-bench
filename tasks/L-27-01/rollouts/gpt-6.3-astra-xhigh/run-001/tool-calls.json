@@ -1,19 +1,19 @@
 [
   {
     "seq": 1,
+    "tool": "world_info",
+    "arguments": {},
+    "ok": true,
+    "error": null,
+    "output_sha256": "318069b5a853630d8d4ab880ea35f11e319434b9b103354ef3c7ff8d2d1cb650"
+  },
+  {
+    "seq": 2,
     "tool": "documents_list",
     "arguments": {},
     "ok": true,
     "error": null,
-    "output_sha256": "aca974cc03bcfa076e315d842f4d4140efec16254122712c9a9d66a03de2f141"
-  },
-  {
-    "seq": 2,
-    "tool": "mail_list",
-    "arguments": {},
-    "ok": true,
-    "error": null,
-    "output_sha256": "e9371222f87302b61e356e5e189921eeecd0164af1bd16ccdb8e44c09df465e0"
+    "output_sha256": "cdc01b98692971530bf44156ce18058bc60d27a322098edcba01fa2e2f352188"
   },
   {
     "seq": 3,
@@ -21,720 +21,1784 @@
     "arguments": {},
     "ok": true,
     "error": null,
-    "output_sha256": "ac6fba813e8f9b235a6f683faf854d14d23cb7bcb2fe98f0bacd5b34e8a48598"
+    "output_sha256": "37f535e33db3e744fe07b56fae95080a08627039d3eed5b809e48777bb85a2c3"
   },
   {
     "seq": 4,
-    "tool": "world_info",
-    "arguments": {},
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_01_workbook.xlsx",
+      "limit": 10
+    },
     "ok": true,
     "error": null,
-    "output_sha256": "e57fd7232892b22eb30a68d953356109e6f082dbe118e08f4c8ccc6bdbcd9bb2"
+    "output_sha256": "dcb6deeb74d0bde80431b12568b81215acd0eca0add6e2ece4e4ba0fdba0b2d3"
   },
   {
     "seq": 5,
-    "tool": "sheets_read",
+    "tool": "sheets_query_sql",
     "arguments": {
       "file": "EX_01_workbook.xlsx",
-      "limit": 120
+      "sheet": "SUMMARY",
+      "sql": "SELECT * FROM data LIMIT 6"
     },
-    "ok": false,
-    "error": "KeyError: 'item_id'",
-    "output_sha256": "26b0f86f010f2df516ca58920d49daa7e30e0fedde3b9656dc5940d9a32eccba"
+    "ok": true,
+    "error": null,
+    "output_sha256": "b8bb9ee1472796f11059f51346cedad6f902b6d12bdc57e4f8e69193f67cd35c"
   },
   {
     "seq": 6,
     "tool": "sheets_read",
     "arguments": {
-      "file": "EX_04_workbook.xlsx",
-      "limit": 120
+      "item_id": "EX_04_workbook.xlsx",
+      "limit": 10
     },
-    "ok": false,
-    "error": "KeyError: 'item_id'",
-    "output_sha256": "26b0f86f010f2df516ca58920d49daa7e30e0fedde3b9656dc5940d9a32eccba"
+    "ok": true,
+    "error": null,
+    "output_sha256": "12632ded3a62dd703900d950dfb72fe7b2b89aaf647ab7ca90e2f9378e49f2a1"
   },
   {
     "seq": 7,
-    "tool": "documents_read",
+    "tool": "sheets_query_sql",
     "arguments": {
-      "file": "EX_02_record.pdf",
-      "limit": 120
+      "file": "EX_04_workbook.xlsx",
+      "sql": "SELECT * FROM data LIMIT 6"
     },
-    "ok": false,
-    "error": "KeyError: 'item_id'",
-    "output_sha256": "26b0f86f010f2df516ca58920d49daa7e30e0fedde3b9656dc5940d9a32eccba"
+    "ok": true,
+    "error": null,
+    "output_sha256": "c6ebe1ffb81722663280465cd373cc77dd828b36271d2767adfb56717e896635"
   },
   {
     "seq": 8,
-    "tool": "documents_read",
+    "tool": "sheets_query_sql",
     "arguments": {
-      "file": "EX_03_deck.pptx",
-      "limit": 120
+      "file": "EX_01_workbook.xlsx",
+      "sheet": "SUMMARY",
+      "sql": "SELECT row_number() over ()+1 as r, \"Q3 COST SAVINGS INITIATIVE SUMMARY\" as b,col_3,col_4,col_5,col_6,col_7 from data"
     },
-    "ok": false,
-    "error": "KeyError: 'item_id'",
-    "output_sha256": "26b0f86f010f2df516ca58920d49daa7e30e0fedde3b9656dc5940d9a32eccba"
+    "ok": true,
+    "error": null,
+    "output_sha256": "1750178976b18168677cc16989d43574ba12ae11b3dfd350a004be4ec22ad1d0"
   },
   {
     "seq": 9,
-    "tool": "documents_read",
+    "tool": "sheets_query_sql",
     "arguments": {
-      "file": "EX_05_deck.pptx",
-      "limit": 120
+      "file": "EX_04_workbook.xlsx",
+      "sql": "SELECT col_9, count(*) as n,sum(try_cast(col_5 as decimal(18,2))) as E,sum(try_cast(col_6 as decimal(18,2))) as F FROM data GROUP BY col_9"
     },
-    "ok": false,
-    "error": "KeyError: 'item_id'",
-    "output_sha256": "26b0f86f010f2df516ca58920d49daa7e30e0fedde3b9656dc5940d9a32eccba"
+    "ok": true,
+    "error": null,
+    "output_sha256": "e95bc941300736c2736d20c2d0645155dcd75f30e2440aaf4071a528da495598"
   },
   {
     "seq": 10,
     "tool": "documents_read",
     "arguments": {
-      "file": "EX_06_deck.pptx",
-      "limit": 120
+      "item_id": "EX_02_record.pdf",
+      "offset": 0,
+      "limit": 50
     },
-    "ok": false,
-    "error": "KeyError: 'item_id'",
-    "output_sha256": "26b0f86f010f2df516ca58920d49daa7e30e0fedde3b9656dc5940d9a32eccba"
+    "ok": true,
+    "error": null,
+    "output_sha256": "53b9687a4906f8fbe012e15a80ceb7173decadf2088eacf65fe2781649702037"
   },
   {
     "seq": 11,
-    "tool": "documents_read",
+    "tool": "sheets_read",
     "arguments": {
-      "file": "EX_07_document.docx",
-      "limit": 120
+      "item_id": "EX_01_workbook.xlsx",
+      "offset": 0,
+      "limit": 50
     },
-    "ok": false,
-    "error": "KeyError: 'item_id'",
-    "output_sha256": "26b0f86f010f2df516ca58920d49daa7e30e0fedde3b9656dc5940d9a32eccba"
+    "ok": true,
+    "error": null,
+    "output_sha256": "ce857dd01ee25dd63089609826bf4b83ad5c9511eeb43b79338e8a43803806e8"
   },
   {
     "seq": 12,
     "tool": "sheets_read",
     "arguments": {
       "item_id": "EX_01_workbook.xlsx",
-      "limit": 120
+      "offset": 50,
+      "limit": 50
     },
     "ok": true,
     "error": null,
-    "output_sha256": "bec056e86b9663898a62e53f179fc54c4477f30ac716725b0a59af8dc1a96c42"
+    "output_sha256": "f34ef04cdd83e9d2bb5ef656e4696d92c975a9fbefc404928b73e3a2fd6e35a4"
   },
   {
     "seq": 13,
     "tool": "sheets_read",
     "arguments": {
-      "item_id": "EX_04_workbook.xlsx",
-      "limit": 120
+      "item_id": "EX_01_workbook.xlsx",
+      "offset": 100,
+      "limit": 50
     },
     "ok": true,
     "error": null,
-    "output_sha256": "1d6c53e516c101802f1a1e4b5dffc1d19e2ef7ba00954f24de627b4c2646d558"
+    "output_sha256": "6909c433743bb0b7d4235e3a5ba98939c92542f65bcf3ae60f1e68e38ff47ee2"
   },
   {
     "seq": 14,
-    "tool": "documents_read",
+    "tool": "sheets_read",
     "arguments": {
-      "item_id": "EX_02_record.pdf",
-      "limit": 120
+      "item_id": "EX_01_workbook.xlsx",
+      "offset": 150,
+      "limit": 50
     },
     "ok": true,
     "error": null,
-    "output_sha256": "8e841e8067584e04c5f6373c2869492856943b137839e79536fa8dbda102f27a"
+    "output_sha256": "80005c61f533b949324684b42f8bbbe13b338ee661349daf06b0b477cc382b0e"
   },
   {
     "seq": 15,
-    "tool": "documents_read",
+    "tool": "sheets_read",
     "arguments": {
-      "item_id": "EX_03_deck.pptx",
-      "limit": 120
+      "item_id": "EX_04_workbook.xlsx",
+      "offset": 0,
+      "limit": 50
     },
     "ok": true,
     "error": null,
-    "output_sha256": "0b28e7f8133fdd949e995ee95f0c086af8b55e163fb422eed36317be7287ec81"
+    "output_sha256": "67af465bf7aa1667fdb73eb7af58d7c1c71cfc39ccc99e9e945d65a341f3e3d9"
   },
   {
     "seq": 16,
-    "tool": "documents_read",
+    "tool": "sheets_read",
     "arguments": {
-      "item_id": "EX_05_deck.pptx",
-      "limit": 120
+      "item_id": "EX_04_workbook.xlsx",
+      "offset": 50,
+      "limit": 50
     },
     "ok": true,
     "error": null,
-    "output_sha256": "b51488be360b08070ccc59d5f5091114896ca82d2144c78bf2c7c7115fdeca26"
+    "output_sha256": "ce4ca387046bb09d6029ad2b6b15b5c7cc6fd2974608a84ff8ebdd4698f35912"
   },
   {
     "seq": 17,
-    "tool": "documents_read",
+    "tool": "sheets_read",
     "arguments": {
-      "item_id": "EX_06_deck.pptx",
-      "limit": 120
+      "item_id": "EX_04_workbook.xlsx",
+      "offset": 100,
+      "limit": 50
     },
     "ok": true,
     "error": null,
-    "output_sha256": "6fb73c550248a94d0fe770a92c34490dce6b60ab2dd868e1d8944f94734fcafe"
+    "output_sha256": "cd62724e104321ef4cd04a6488ca017746683a1ea5f08aec0a6815388f0efe40"
   },
   {
     "seq": 18,
-    "tool": "documents_read",
+    "tool": "sheets_read",
     "arguments": {
-      "item_id": "EX_07_document.docx",
-      "limit": 120
+      "item_id": "EX_04_workbook.xlsx",
+      "offset": 150,
+      "limit": 50
     },
     "ok": true,
     "error": null,
-    "output_sha256": "b2d2b86d32f1d04fd81cc2425ab7fafaad6a617f70ca90e03e1edfa20a465e8b"
+    "output_sha256": "55d44132842c0bd5e6e371f08b74eb8dda0b0a578f04ef921109c3809ee0245f"
   },
   {
     "seq": 19,
-    "tool": "documents_read",
+    "tool": "sheets_read",
     "arguments": {
-      "item_id": "EX_08_record.pdf",
-      "limit": 120
+      "item_id": "EX_04_workbook.xlsx",
+      "offset": 200,
+      "limit": 50
     },
     "ok": true,
     "error": null,
-    "output_sha256": "7019b8166865ceea9af4c21c8c40c9e58f9ec489a6ffb6c96e3078322ab87033"
+    "output_sha256": "da0a496e2845bb1fd1b7cf71a6b03eec4c6e1199f238763a93968241a7f6e9ff"
   },
   {
     "seq": 20,
     "tool": "sheets_read",
     "arguments": {
-      "item_id": "EX_01_workbook.xlsx",
-      "offset": 50,
-      "limit": 120
+      "item_id": "EX_04_workbook.xlsx",
+      "offset": 250,
+      "limit": 50
     },
     "ok": true,
     "error": null,
-    "output_sha256": "9192162626af7cc68ff22a0291f71330cc8f22363cbd838481b78693742b9a15"
+    "output_sha256": "93675c4335fa694d76db11e5d3b87b313e819a4b36714584918a5dbdebdc50e3"
   },
   {
     "seq": 21,
     "tool": "sheets_read",
     "arguments": {
-      "item_id": "EX_01_workbook.xlsx",
-      "offset": 100,
-      "limit": 120
+      "item_id": "EX_04_workbook.xlsx",
+      "offset": 300,
+      "limit": 50
     },
     "ok": true,
     "error": null,
-    "output_sha256": "c3dea740962a578e6c424910f4a5037dbaaac4e818c2e972e34a56b2c79b0f96"
+    "output_sha256": "b5c670f91f0d9328996e117bc8186f4af4adf2a795fe7040a655eeb964f990c4"
   },
   {
     "seq": 22,
     "tool": "sheets_read",
     "arguments": {
-      "item_id": "EX_01_workbook.xlsx",
-      "offset": 150,
-      "limit": 120
+      "item_id": "EX_04_workbook.xlsx",
+      "offset": 350,
+      "limit": 50
     },
     "ok": true,
     "error": null,
-    "output_sha256": "008c96a639116efccb025bb3edf1cfea83c115e7fcfe51e623d090de123f183a"
+    "output_sha256": "4cb4b0a7394c1595981abe206782a8bf1b1bf6167466215f2fe6091a46a401be"
   },
   {
     "seq": 23,
     "tool": "sheets_read",
     "arguments": {
-      "item_id": "EX_01_workbook.xlsx",
-      "offset": 200,
-      "limit": 120
+      "item_id": "EX_04_workbook.xlsx",
+      "offset": 400,
+      "limit": 50
     },
     "ok": true,
     "error": null,
-    "output_sha256": "30c7924f55a3e723a0c6dee2dce3d1f69ba4c60f4908a666d0505d3a7ffcfe42"
+    "output_sha256": "faaba6b8d293329b901c38444f706e448c094e87c17639de1c4ba0f531baa813"
   },
   {
     "seq": 24,
-    "tool": "sheets_search",
+    "tool": "sheets_read",
     "arguments": {
-      "query": "Projected Monthly Savings",
-      "limit": 120
+      "item_id": "EX_04_workbook.xlsx",
+      "offset": 450,
+      "limit": 50
     },
     "ok": true,
     "error": null,
-    "output_sha256": "c03528582351085fe157cc2eece727a1c56126ecc06ed2290dc90cc7d5cd1baa"
+    "output_sha256": "407cd183ca53bded71ef7209914a15ea960ac054c0903edf73e436fc1b89e952"
   },
   {
     "seq": 25,
-    "tool": "sheets_search",
+    "tool": "sheets_read",
     "arguments": {
-      "query": "adjustment",
-      "limit": 120
+      "item_id": "EX_04_workbook.xlsx",
+      "offset": 500,
+      "limit": 50
     },
     "ok": true,
     "error": null,
-    "output_sha256": "c1c28b75d67267600ad7b5a90d0754b01cfcb316ac263a9a2344d4b0b014c909"
+    "output_sha256": "13e8cccba2a0e16edf659505a5c486364705e926361120420047faf612b7da4d"
   },
   {
     "seq": 26,
-    "tool": "sheets_search",
+    "tool": "sheets_read",
     "arguments": {
-      "query": "7.12",
-      "limit": 120
+      "item_id": "EX_04_workbook.xlsx",
+      "offset": 550,
+      "limit": 50
     },
     "ok": true,
     "error": null,
-    "output_sha256": "d4034260dae3f77a55d3280a99263bed4e6d86973eaf0883064f899cd60c0ae3"
+    "output_sha256": "36cbe59433469a7f5b0ce6e650d4b2c60178dcd4bf1c388df060133beb56d424"
   },
   {
     "seq": 27,
     "tool": "sheets_read",
     "arguments": {
       "item_id": "EX_04_workbook.xlsx",
-      "offset": 50,
-      "limit": 120
+      "offset": 600,
+      "limit": 50
     },
     "ok": true,
     "error": null,
-    "output_sha256": "ee665923b849dfae5ef19d5b5dbd84beed1f8d2e68e975e7faf893dfea97fde3"
+    "output_sha256": "6e84394aa29fe738364568bcbf94036d28ecf4d22dbb8c479631bee0293eb1ef"
   },
   {
     "seq": 28,
     "tool": "sheets_read",
     "arguments": {
       "item_id": "EX_04_workbook.xlsx",
-      "offset": 100,
-      "limit": 120
+      "offset": 650,
+      "limit": 50
     },
     "ok": true,
     "error": null,
-    "output_sha256": "a2f40fcf9bc8e91e585a3c5e66be5fedfa6ff3cae95c29b805d92bb257112dba"
+    "output_sha256": "548bfd00b3b235331e514221f0a0f119aec0f0322917382fc69d0ebde10b545f"
   },
   {
     "seq": 29,
-    "tool": "sheets_read",
+    "tool": "sheets_query_sql",
     "arguments": {
-      "item_id": "EX_04_workbook.xlsx",
-      "offset": 150,
-      "limit": 120
+      "file": "EX_01_workbook.xlsx",
+      "sheet": "SUMMARY",
+      "sql": "WITH s AS (SELECT row_number() over () + 1 as r, \"Q3 COST SAVINGS INITIATIVE SUMMARY\" as b, col_3 as c,col_4 as d,col_5 as e, col_6 as f FROM data), s2 AS (SELECT r, lag(b,3) over (order by r) as dept,lag(d) over (order by r) as hdr,try_cast(b as int) as ee_before,try_cast(e as int) as ee_after,try_cast(d as decimal(18,4)) as savings,try_cast(c as decimal(18,4))-try_cast(f as decimal(18,4)) as difference FROM s) SELECT r,dept,ee_before,ee_after,ee_before-ee_after as cut,savings, difference,count(*) over () as departments,sum(ee_before) over () as before_total, sum(ee_after) over () as after_total,sum(ee_before-ee_after) over () as reduction,sum(savings) over () as total,sum(difference) over () as cross_check FROM s2 WHERE hdr='Projected Monthly Savings' AND r NOT IN (6,12,24,48) ORDER BY r"
     },
     "ok": true,
     "error": null,
-    "output_sha256": "aa11f00177c6913f5b1b4f98660998d50dab79bf512469a18c40d9b4b01020df"
+    "output_sha256": "f8f23f76e94238a2e73cd44bc750f32e327b0b731320e4e1b20adb082be9ff05"
   },
   {
     "seq": 30,
-    "tool": "sheets_read",
+    "tool": "sheets_query_sql",
     "arguments": {
-      "item_id": "EX_04_workbook.xlsx",
-      "offset": 200,
-      "limit": 120
+      "file": "EX_04_workbook.xlsx",
+      "sheet": "Sheet1",
+      "sql": "WITH s AS (SELECT row_number() over () + 1 as r, \"Monthly Cost Savings\" as role, col_9 as designation,try_cast(col_5 as decimal(18,4)) as monthly_cost,try_cast(col_6 as decimal(18,4)) as savings FROM data) SELECT r,role,designation,monthly_cost,savings,count(*) over () as n,count(monthly_cost) over () as n_values,sum(monthly_cost) over () as total_E,sum(savings) over () as total_F FROM s WHERE designation='Payroll Termination Date 7.12' ORDER BY r"
     },
     "ok": true,
     "error": null,
-    "output_sha256": "e454f18b1b731fbb467944b2a4c8807c740a0355c288d7b589060e9bb46da079"
+    "output_sha256": "44b7a1c371de55d0651006bac7f94f28f887ce9e4d19687d6d5d1a3a35465f99"
   },
   {
     "seq": 31,
-    "tool": "sheets_read",
+    "tool": "calculator",
     "arguments": {
-      "item_id": "EX_04_workbook.xlsx",
-      "offset": 250,
-      "limit": 120
+      "expression": "(44-32)+(11-10)+(10-4)+(2-1)"
     },
     "ok": true,
     "error": null,
-    "output_sha256": "5d90432105ad4a9334165064fc60cb6b8a263123cba1e3c9b2e8cfb79d6f7ed8"
+    "output_sha256": "533b8d51e82739cf058188622551cfd5cf0b792ab88df233f511f5428db02fda"
   },
   {
     "seq": 32,
-    "tool": "sheets_read",
+    "tool": "calculator",
     "arguments": {
-      "item_id": "EX_04_workbook.xlsx",
-      "offset": 300,
-      "limit": 120
+      "expression": "53301.1077+5787.735+30984.2277+10000"
     },
     "ok": true,
     "error": null,
-    "output_sha256": "455889ad12599d403f7183a96dcc2693008834227d71bc99912e1ca33ab0ae3f"
+    "output_sha256": "239ff1e99b2f0d1badbd14b57ad9d80a71497069f8226fb81094a3d8f033920b"
   },
   {
     "seq": 33,
-    "tool": "sheets_read",
+    "tool": "calculator",
     "arguments": {
-      "item_id": "EX_04_workbook.xlsx",
-      "offset": 350,
-      "limit": 120
+      "expression": "1640+1531+1660"
     },
     "ok": true,
     "error": null,
-    "output_sha256": "dcf70b27752422261cf4de6f9bde82ba7a1a2a440dbde45418f47d2e87b4a962"
+    "output_sha256": "9f76491a30a8ca39d8e16a071a79149a67cbfbf6f335b0bf6d26c851d9fdb79e"
   },
   {
     "seq": 34,
-    "tool": "sheets_read",
+    "tool": "calculator",
     "arguments": {
-      "item_id": "EX_04_workbook.xlsx",
-      "offset": 400,
-      "limit": 120
+      "expression": "1484+4445+2322"
     },
     "ok": true,
     "error": null,
-    "output_sha256": "5978df0f20564c45419a46d64b6e88612334a8cd341b459398546c5d3dbecb9d"
+    "output_sha256": "730a9edd8dce10f8e687262b5e8fafb05e1e001a2c7149120df67f26715cc604"
   },
   {
     "seq": 35,
-    "tool": "sheets_read",
+    "tool": "calculator",
     "arguments": {
-      "item_id": "EX_04_workbook.xlsx",
-      "offset": 450,
-      "limit": 120
+      "expression": "1736.6+1465.2+435.2+773.8"
     },
     "ok": true,
     "error": null,
-    "output_sha256": "9039697184b3db66228ecbd7bfcb6b1d9fcbb32e1cfa072594d026cebe63544a"
+    "output_sha256": "c780041eaa919ad29f42ef57f4042192175cd4c5acfb786f937f2d5dad6df0de"
   },
   {
     "seq": 36,
-    "tool": "documents_read",
+    "tool": "calculator",
     "arguments": {
-      "item_id": "EX_10_document.docx",
-      "offset": 0,
-      "limit": 120
+      "expression": "1640+1531+1660+1484+4445+2322+1736.6+1465.2+435.2+773.8"
     },
     "ok": true,
     "error": null,
-    "output_sha256": "f64a875aab4f13e1e50df3d8fd518efe2a3119741b8bb5d75aa7294871719142"
+    "output_sha256": "6c06bd03520fa50414a35165fd45a24f96ea1fcb32b8adc785af5c3a290d6713"
   },
   {
     "seq": 37,
     "tool": "documents_read",
     "arguments": {
-      "item_id": "EX_10_document.docx",
-      "offset": 50,
-      "limit": 120
+      "item_id": "EX_03_deck.pptx",
+      "offset": 0,
+      "limit": 50
     },
     "ok": true,
     "error": null,
-    "output_sha256": "ee59706a2faf23529518df192c522eea5bbea0372398082eb66b0b300ce143f4"
+    "output_sha256": "d9bb46de726b7e5f76c23504b025e737608962f54023d4a6eb225909b770c8ef"
   },
   {
     "seq": 38,
     "tool": "documents_read",
     "arguments": {
-      "item_id": "EX_11_document.docx",
+      "item_id": "EX_05_deck.pptx",
       "offset": 0,
-      "limit": 120
+      "limit": 50
     },
     "ok": true,
     "error": null,
-    "output_sha256": "096317530c958440353f8f1d931e17c9b9283973e82c91fdf76502ffdb2989c6"
+    "output_sha256": "59e636b4f7827881037ba3b3a6bfe3338cb85cc336b24780d48b9d567b3b684f"
   },
   {
     "seq": 39,
     "tool": "documents_read",
     "arguments": {
-      "item_id": "EX_11_document.docx",
-      "offset": 50,
-      "limit": 120
+      "item_id": "EX_06_deck.pptx",
+      "offset": 0,
+      "limit": 50
     },
     "ok": true,
     "error": null,
-    "output_sha256": "487739e669b875dd5a223ab4597f1d957942a28c62cced1d67ce31e9e04fe89d"
+    "output_sha256": "8b429701fccd88bc014be1a5efaa5ec371e97a92043342bbfd96a1af650b8ede"
   },
   {
     "seq": 40,
-    "tool": "sheets_read",
+    "tool": "documents_read",
     "arguments": {
-      "item_id": "EX_04_workbook.xlsx",
-      "offset": 500,
-      "limit": 120
+      "item_id": "EX_07_document.docx",
+      "offset": 0,
+      "limit": 50
     },
     "ok": true,
     "error": null,
-    "output_sha256": "81b9ba3c1b625ddc08491fcaddb8cc6182851571b0632bfbc62476255723dc2e"
+    "output_sha256": "226ff316c69128c000b9ca313eba3d9f7b1a48869263657ca1db918b4eca04fb"
   },
   {
     "seq": 41,
-    "tool": "sheets_read",
+    "tool": "documents_read",
     "arguments": {
-      "item_id": "EX_04_workbook.xlsx",
-      "offset": 550,
-      "limit": 120
+      "item_id": "EX_10_document.docx",
+      "offset": 0,
+      "limit": 50
     },
     "ok": true,
     "error": null,
-    "output_sha256": "72eba271d352cdf5d73b9b6866ecd412f46cb4142c9f9bf0bd19178fab59a4fc"
+    "output_sha256": "40d29e84c00e9cb1407c8d11948a0f64464681136a186d918f036121eaa6d98b"
   },
   {
     "seq": 42,
-    "tool": "sheets_read",
+    "tool": "documents_read",
     "arguments": {
-      "item_id": "EX_04_workbook.xlsx",
-      "offset": 600,
-      "limit": 120
+      "item_id": "EX_10_document.docx",
+      "offset": 50,
+      "limit": 50
     },
     "ok": true,
     "error": null,
-    "output_sha256": "7cfe8336b73aae14bd1c109fbeb5f4cbfabc25f9a7c2194eab5294324402b570"
+    "output_sha256": "3dd1765449e619081625779f868b7ba8d83721556b7c566b3d8295f972c65918"
   },
   {
     "seq": 43,
-    "tool": "sheets_read",
+    "tool": "documents_read",
     "arguments": {
-      "item_id": "EX_04_workbook.xlsx",
-      "offset": 650,
-      "limit": 120
+      "item_id": "EX_11_document.docx",
+      "offset": 0,
+      "limit": 50
     },
     "ok": true,
     "error": null,
-    "output_sha256": "3e994512ee61060f18fceba71039a58f67f0e2ccbe6452c067715e885f80398a"
+    "output_sha256": "29174a711e634121618abd36fb3f0c9078d60ee663e60053351afb120331f500"
   },
   {
     "seq": 44,
     "tool": "documents_read",
     "arguments": {
-      "item_id": "EX_09_record.pdf",
-      "offset": 0,
-      "limit": 120
+      "item_id": "EX_11_document.docx",
+      "offset": 50,
+      "limit": 50
     },
     "ok": true,
     "error": null,
-    "output_sha256": "85b2692bba6d06aadb9d8e84470e9826453b32bdf4d365a5a733ee8e8af4747d"
+    "output_sha256": "7f2e3bf8390488207d8cd6838eba2c8b582f509e4064bfe52a2319ec1f0a830e"
   },
   {
     "seq": 45,
-    "tool": "documents_read",
+    "tool": "calculator",
     "arguments": {
-      "item_id": "EX_09_record.pdf",
-      "offset": 12,
-      "limit": 120
+      "expression": "585-431"
     },
     "ok": true,
     "error": null,
-    "output_sha256": "a2794ced0dcf79a179605ec017ef1467716f60c9415cb761eef8445289d52d1a"
+    "output_sha256": "4c26bba3ccc368c1ad045c381e3144e895db8a4241ab56eae814888fe701bf6b"
   },
   {
     "seq": 46,
-    "tool": "documents_read",
+    "tool": "calculator",
     "arguments": {
-      "item_id": "EX_08_record.pdf",
-      "offset": 14,
-      "limit": 120
+      "expression": "154*6500"
     },
     "ok": true,
     "error": null,
-    "output_sha256": "02e9081efdaa36635545a138a1a28652676552b47ec04c89f35fef0ad70bd95b"
+    "output_sha256": "6e4cd317f193e82b7164c355f2ed54c731630c950a964f6b4700e0e549a9f6fb"
   },
   {
     "seq": 47,
-    "tool": "documents_read",
+    "tool": "calculator",
     "arguments": {
-      "item_id": "EX_10_document.docx",
-      "offset": 47,
-      "limit": 3
+      "expression": "1001000+77000+56000+150000+150000+215000+600000+300000+600000+600000"
     },
     "ok": true,
     "error": null,
-    "output_sha256": "cf38447162fcbc6659b00c6c8417d0730438123db0b02aa7fe6fee3d1d40fb8a"
+    "output_sha256": "31ccafb3ecbf0e914616e615c2c7a8fa353e46daa4180c2095fe7fdef9183f75"
   },
   {
     "seq": 48,
-    "tool": "documents_read",
+    "tool": "calculator",
     "arguments": {
-      "item_id": "EX_11_document.docx",
-      "offset": 47,
+      "expression": "431/835*100"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "e93de30ec36cec1827973937d32db2ec50bc97a2f8a2576876f9b00e7365cf04"
+  },
+  {
+    "seq": 49,
+    "tool": "search_all",
+    "arguments": {
+      "query": "balance sheet",
       "limit": 3
     },
     "ok": true,
     "error": null,
-    "output_sha256": "985ccd0bf47633a7a4851d62f0fa15a7410e0157589a9292c546cb76d7727245"
-  },
-  {
-    "seq": 49,
-    "tool": "sheets_search",
-    "arguments": {
-      "query": "Party-5CEE",
-      "limit": 120
-    },
-    "ok": true,
-    "error": null,
-    "output_sha256": "e92b49169f7fab7c2fbf1189ddd33425a61dc0ad8d191fac7fdcdd9ef52a28d9"
+    "output_sha256": "31a20b006a4c2dfb2f147003032d94ebdc9004f2f1bc7173b90cc5d486c2c704"
   },
   {
     "seq": 50,
-    "tool": "sheets_search",
+    "tool": "search_all",
     "arguments": {
-      "query": "Party-C087",
-      "limit": 120
+      "query": "fair value",
+      "limit": 3
     },
     "ok": true,
     "error": null,
-    "output_sha256": "3f9c9185b2d990c14fe1c61e8a190bbc73450abab7263f0d835d259eb979c0c6"
+    "output_sha256": "0c27445d0c82dfbb392879f20541355bfcd5f560c05aae62b1a7641625e8d063"
   },
   {
     "seq": 51,
-    "tool": "sheets_search",
+    "tool": "search_all",
     "arguments": {
-      "query": "Party-6A28",
-      "limit": 120
+      "query": "net worth",
+      "limit": 3
     },
     "ok": true,
     "error": null,
-    "output_sha256": "e36241b23ddbe872963cac775b4ebaecc417da5826ca681f6309049f2580ce1f"
+    "output_sha256": "f07e5cd198f52206227e660f854e1bff5a4ba8814adedb07ba79ba0ec47b7c64"
   },
   {
     "seq": 52,
-    "tool": "submit_final",
+    "tool": "search_all",
+    "arguments": {
+      "query": "sworn",
+      "limit": 3
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "63aa7a869cea39d92ecb86ec307bf47994deb1569dae97dfcf3ecfd885bae79c"
+  },
+  {
+    "seq": 53,
+    "tool": "search_all",
+    "arguments": {
+      "query": "insolven",
+      "limit": 3
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "95e1e92c5c424785086ca890250c4f447a5a81a253b87ba628d4b43a120cd788"
+  },
+  {
+    "seq": 54,
+    "tool": "search_all",
+    "arguments": {
+      "query": "bank statement",
+      "limit": 3
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "9606071d0c89d7f2979dc05b5fb36a7bb2c3680375dfd0050a14d0b51b74f239"
+  },
+  {
+    "seq": 55,
+    "tool": "search_all",
+    "arguments": {
+      "query": "debt",
+      "limit": 3
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "78281aabe2aae6069ab1f6723cc91cefd9bd59034007277e6f8de42fbeeb5ca8"
+  },
+  {
+    "seq": 56,
+    "tool": "search_all",
+    "arguments": {
+      "query": "tax return",
+      "limit": 3
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "04d1a12f87c1d5d6abb1fc8a88885b79c4939dd705495ef3d91240946e4ff437"
+  },
+  {
+    "seq": 57,
+    "tool": "search_all",
+    "arguments": {
+      "query": "distributions",
+      "limit": 3
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "17dfdbd9cf4a01f7d44f7a5dcb407e0135ebc84434513ccdcf411947fb6bf5dc"
+  },
+  {
+    "seq": 58,
+    "tool": "search_all",
+    "arguments": {
+      "query": "cash flow",
+      "limit": 3
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "2bbe1a331de108229985ebe35d8c58bbf4c1cca820dd71d84fd59d054476c6b4"
+  },
+  {
+    "seq": 59,
+    "tool": "search_all",
+    "arguments": {
+      "query": "judgment",
+      "limit": 3
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "d247f7411b1ae043072509ad77b2e002883d6cbeb5ad974182fff2a8001abd42"
+  },
+  {
+    "seq": 60,
+    "tool": "search_all",
+    "arguments": {
+      "query": "lien",
+      "limit": 3
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "614be4cd6008b7ba574f9b4e36876d32ff89b5b237935f9a1c26c3417e76781b"
+  },
+  {
+    "seq": 61,
+    "tool": "search_all",
+    "arguments": {
+      "query": "transfer",
+      "limit": 3
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "418dbd7c28891e49176c87c629d9718d63bfce40e6f987b1f2a99a1ce6305ec5"
+  },
+  {
+    "seq": 62,
+    "tool": "search_all",
+    "arguments": {
+      "query": "chargeback",
+      "limit": 3
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "43f3741df7f3a6cb79944e6a8565d65c10d2672a33b2e3730e175341d3ba9bf0"
+  },
+  {
+    "seq": 63,
+    "tool": "search_all",
+    "arguments": {
+      "query": "draft",
+      "limit": 3
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "de0c868bb6f68d8edad816527487384c4d90a6247a50a5eaa8a9ac6c83632c74"
+  },
+  {
+    "seq": 64,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "file": "EX_01_workbook.xlsx",
+      "sheet": "Sales - COGS",
+      "sql": "SELECT * FROM data LIMIT 4"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "5bbedf61ccc2e473e84e106a6a9909de52e43ae05a8bead982078874753be583"
+  },
+  {
+    "seq": 65,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "file": "EX_01_workbook.xlsx",
+      "sheet": "Sales Management",
+      "sql": "SELECT * FROM data LIMIT 4"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "804d672420cfeacab36d457cae290e898287565c9a32a1845139144fc73c0d4c"
+  },
+  {
+    "seq": 66,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "file": "EX_01_workbook.xlsx",
+      "sheet": "Client Services - COGS",
+      "sql": "SELECT * FROM data LIMIT 4"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "0b478b5f5534977cae4d864eb112644a479d95d517bc0f70b1999cfc11b358fa"
+  },
+  {
+    "seq": 67,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "file": "EX_01_workbook.xlsx",
+      "sheet": "Client Services Management",
+      "sql": "SELECT * FROM data LIMIT 4"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "289aed673e8d171df5e267d9ecbff25a9a63d8a1a8cda907573bdd5bda0751ee"
+  },
+  {
+    "seq": 68,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "file": "EX_01_workbook.xlsx",
+      "sheet": "General & Admin",
+      "sql": "SELECT * FROM data LIMIT 4"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "8ee676a8a9905933037644d841fbe73f98e44d51f8eafe85c56e109c446fa9ee"
+  },
+  {
+    "seq": 69,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "file": "EX_01_workbook.xlsx",
+      "sheet": "Marketing",
+      "sql": "SELECT * FROM data LIMIT 4"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "c43978f5295e523beec69a26354175052d8ac84e601ff558d64d5f198404d018"
+  },
+  {
+    "seq": 70,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "file": "EX_01_workbook.xlsx",
+      "sheet": "Operations",
+      "sql": "SELECT * FROM data LIMIT 4"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "b7cfd21f6e91b21483ec2b0587b68978bc03c94132422e6ed64307ce818c9b4c"
+  },
+  {
+    "seq": 71,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "file": "EX_04_workbook.xlsx",
+      "sql": "WITH t as (select row_number() over ()+1 as r,\"Head of Funding Success\" as employee,\"Monthly Cost Savings\" as role,col_3 as started,col_9 as status from data) select r, employee,role,started from t where status='Payroll Termination Date 7.12' order by r"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "4653911de07f428894224c0614ae05d77a775da538a2e9ff5592d08896738fd3"
+  },
+  {
+    "seq": 72,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "file": "EX_01_workbook.xlsx",
+      "sheet": "Client Services - COGS",
+      "sql": "WITH t as (select row_number() over ()+1 as r,\"Department: Client Services\" as employee,\"Monthly Cost Savings\" as role,col_4 as started,col_5 as term,col_11 as status from data) select r, employee,role,started,term,status from t where employee IN ('Party-C087','Party-0FD5','Party-E83E','Party-5CEE','Party-5CE1','Party-6375','Party-0C1D9F0E','Party-D1F0','Party-626E','Party-6A28') OR term LIKE '2024-07-12%' OR status ILIKE '%7.12%' order by r"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "b3339762b470c2646f9e7c435d710427c5c74ef788d24878d1fd07e418b38c83"
+  },
+  {
+    "seq": 73,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "file": "EX_01_workbook.xlsx",
+      "sheet": "Client Services Management",
+      "sql": "WITH t as (select row_number() over ()+1 as r,\"Department: Client Services\" as employee,\"Monthly Cost Savings\" as role,col_4 as started,col_5 as term,col_11 as status from data) select r, employee,role,started,term,status from t where employee IN ('Party-C087','Party-0FD5','Party-E83E','Party-5CEE','Party-5CE1','Party-6375','Party-0C1D9F0E','Party-D1F0','Party-626E','Party-6A28') OR term LIKE '2024-07-12%' OR status ILIKE '%7.12%' order by r"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "0516a3a773e532b9ac6d839c3cfca8bcfffe9d01518c26a6c30211df94c5b6fc"
+  },
+  {
+    "seq": 74,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_01_workbook.xlsx",
+      "offset": 0,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "ce857dd01ee25dd63089609826bf4b83ad5c9511eeb43b79338e8a43803806e8"
+  },
+  {
+    "seq": 75,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_01_workbook.xlsx",
+      "offset": 50,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "f34ef04cdd83e9d2bb5ef656e4696d92c975a9fbefc404928b73e3a2fd6e35a4"
+  },
+  {
+    "seq": 76,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_01_workbook.xlsx",
+      "offset": 100,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "6909c433743bb0b7d4235e3a5ba98939c92542f65bcf3ae60f1e68e38ff47ee2"
+  },
+  {
+    "seq": 77,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_01_workbook.xlsx",
+      "offset": 150,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "80005c61f533b949324684b42f8bbbe13b338ee661349daf06b0b477cc382b0e"
+  },
+  {
+    "seq": 78,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_01_workbook.xlsx",
+      "offset": 200,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "e2393b63bd64bd04ed355af86796e2ac0248fe0876b5cf5c49d9320e62950d5e"
+  },
+  {
+    "seq": 79,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_01_workbook.xlsx",
+      "offset": 250,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "9e66c4ba1c20fc8b3f8a5d06e425e5fdc417e9eac8ed8f39965a4a07102cc89b"
+  },
+  {
+    "seq": 80,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_01_workbook.xlsx",
+      "offset": 300,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "4b44a4fd22a9d479078eb25a6592a23ff1271365c04a2eaaf9b33e84eabcba4a"
+  },
+  {
+    "seq": 81,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_01_workbook.xlsx",
+      "offset": 350,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "69d445fcfde329355286545c9d679c309c8c62d7534b19a94ad80bd01cefb27e"
+  },
+  {
+    "seq": 82,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_01_workbook.xlsx",
+      "offset": 400,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "d8409f69e52be57b309e25a68a9f9d3ab9d3dc52605fd02136964a8782996161"
+  },
+  {
+    "seq": 83,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_01_workbook.xlsx",
+      "offset": 450,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "b123b85c7bc030db550be34fd8a9e557ab034233839cfb96b8fc9dae749a8e6c"
+  },
+  {
+    "seq": 84,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_01_workbook.xlsx",
+      "offset": 500,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "fff4b3895906be36465547531be3fcc3540e8288ea93deb9ecc1ab66916deefa"
+  },
+  {
+    "seq": 85,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_01_workbook.xlsx",
+      "offset": 550,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "5ca5851c48aac2ef17222a432b022a92b5d589c8b628ecd5880ee17c47f71628"
+  },
+  {
+    "seq": 86,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_01_workbook.xlsx",
+      "offset": 600,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "d450f4a8ed6bbc958728e1515827de43da118aae77a42728a886665f4eaf3084"
+  },
+  {
+    "seq": 87,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_01_workbook.xlsx",
+      "offset": 650,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "fd1c0903621bd30bf6f6659d1c29f560ed8446533469f764a6736c8402c75513"
+  },
+  {
+    "seq": 88,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_01_workbook.xlsx",
+      "offset": 700,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "5e7444e38aaa1ed25783f520307fcf0fae2fbf005b0ae3ae46976e0e661bd915"
+  },
+  {
+    "seq": 89,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_01_workbook.xlsx",
+      "offset": 750,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "18e31d8b9b112c21fdac55a144c081641dace0db6f6bb294dc1c038a89ddd30a"
+  },
+  {
+    "seq": 90,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_01_workbook.xlsx",
+      "offset": 800,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "16f143c72bd2170721568f478d1976c6677e9377033ca437a51233883e906e94"
+  },
+  {
+    "seq": 91,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_01_workbook.xlsx",
+      "offset": 850,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "bc81e834c4db21e8cacee2071901e1d762ef64b80c4524beca6cf9188edc156d"
+  },
+  {
+    "seq": 92,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_01_workbook.xlsx",
+      "offset": 900,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "538f804cdb6a2ebf0fe8b649179864e59d63ace21c6410aa87321a5430fb2000"
+  },
+  {
+    "seq": 93,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_01_workbook.xlsx",
+      "offset": 950,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "93deb6e5703c653d7c0d9f32b0e6d92fbad30c5d08c8a41a6fb72f84df829fe2"
+  },
+  {
+    "seq": 94,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_01_workbook.xlsx",
+      "offset": 1000,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "9150096f6956b68902b491842d6a241c869fb21612e96c647601415a21fcc48d"
+  },
+  {
+    "seq": 95,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_01_workbook.xlsx",
+      "offset": 1050,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "42950e5518b55d3dc7e613773ebd82b526c5380367c392c55e40f983aba41cdd"
+  },
+  {
+    "seq": 96,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_01_workbook.xlsx",
+      "offset": 1100,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "1be91ec34a0e41a6dd29fa8ff9bc7f0b14afb491309e0ddaae630b8c9c3f866f"
+  },
+  {
+    "seq": 97,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_01_workbook.xlsx",
+      "offset": 1150,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "cae3e0b711e0ae3a2d61e05078236677889c9d09766793c64301e3e0b06f026d"
+  },
+  {
+    "seq": 98,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_01_workbook.xlsx",
+      "offset": 1200,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "97a164257a49deeda52238bc47829c2c06413cf9d63057ef5effa20dfd30f2f2"
+  },
+  {
+    "seq": 99,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_01_workbook.xlsx",
+      "offset": 1250,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "a1307d52df3d63f3888cf74b919b9b254d3066973f3c561fc1794486791323d3"
+  },
+  {
+    "seq": 100,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_01_workbook.xlsx",
+      "offset": 1300,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "21105b17ab33a4f0d617c3d3d274a097f090e79aa0f8879477c478ec1f4085df"
+  },
+  {
+    "seq": 101,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_01_workbook.xlsx",
+      "offset": 1350,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "391812263318cd689e6a8c90bbe8f150173f033552bf5fca4853bb7974aa9d95"
+  },
+  {
+    "seq": 102,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_01_workbook.xlsx",
+      "offset": 1400,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "ff4d7f5f14130f977cb584c564e318091a2e47e342d1c54c11fc085d5e486bc4"
+  },
+  {
+    "seq": 103,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_01_workbook.xlsx",
+      "offset": 1450,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "a9a1c6714399079f85a8208819ee5f8956a013ad5e7685ab3b8319fd83a7b947"
+  },
+  {
+    "seq": 104,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_01_workbook.xlsx",
+      "offset": 1500,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "2a22e5b16e177c83f6f58ae032e82bcff0b7682c3d8017360790aa26c4ccb79e"
+  },
+  {
+    "seq": 105,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_01_workbook.xlsx",
+      "offset": 1550,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "1317d8237ebb3f750fd343a41e7da86d6d4729b58a2b9d3d093a9d4d8d1559ca"
+  },
+  {
+    "seq": 106,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_01_workbook.xlsx",
+      "offset": 1600,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "87163414606f91224c2b6b52423325adc0e2d1961f8117682fdeb02ceee4127f"
+  },
+  {
+    "seq": 107,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_01_workbook.xlsx",
+      "offset": 1650,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "4f3cb09e8bf048a769070636d85edc9904a663f5849f3eb1b99fa73d8bcb2d6a"
+  },
+  {
+    "seq": 108,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_01_workbook.xlsx",
+      "offset": 1700,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "16d10a1009924356079f102114b2ea5a715b1223ec3e3e7cb861baa23cd8b103"
+  },
+  {
+    "seq": 109,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_01_workbook.xlsx",
+      "offset": 1750,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "86a164d0f371d7d0ff14add7dea6c80b80f35117ed796090ca194859c598350d"
+  },
+  {
+    "seq": 110,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_01_workbook.xlsx",
+      "offset": 1800,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "5c5a4c5e7ac073c2babb1ee9718737a7f2f1cb4dd597fe8efd8bc3dc76048a6c"
+  },
+  {
+    "seq": 111,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_01_workbook.xlsx",
+      "offset": 1850,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "4c23b7dd5e51b23ebd991d5fa8e0ec9062651125ccc8819c15343541b2c66a00"
+  },
+  {
+    "seq": 112,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_01_workbook.xlsx",
+      "offset": 1900,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "42386fbbbd474ae7538c30504dc352542d2b0c013f723e45847a55182214749d"
+  },
+  {
+    "seq": 113,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_01_workbook.xlsx",
+      "offset": 1950,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "7fac313026b42b3b9a64648da71a2499b7fe67102f29adc48be3321af88c8e72"
+  },
+  {
+    "seq": 114,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_01_workbook.xlsx",
+      "offset": 2000,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "9fe90a7c99b1dd11eb95df29803c502d69a274170aea50e271c7084898f01b4a"
+  },
+  {
+    "seq": 115,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_01_workbook.xlsx",
+      "offset": 2050,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "1757ec885b0e8047921a50c228cd18759cdef0223aee45d5bb962c6f9b8ec4e3"
+  },
+  {
+    "seq": 116,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_01_workbook.xlsx",
+      "offset": 2100,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "24697c4ec8cfb717507031b682e7c08975b16937dad06feaf3dd6c547e812dec"
+  },
+  {
+    "seq": 117,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_01_workbook.xlsx",
+      "offset": 2150,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "f7afde0e71ec5e27acf18bb400f68760e6f4a330961ef2ea2605f670543bd221"
+  },
+  {
+    "seq": 118,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_01_workbook.xlsx",
+      "offset": 2200,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "41623ca0a098ffae4c3491de5dfca2a1720c957561c51cc129e43dd2abdf2899"
+  },
+  {
+    "seq": 119,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_01_workbook.xlsx",
+      "offset": 2250,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "97a0fc356597ee825033692509b820cc1c4f1704a3aeb3701aa6749d264c8247"
+  },
+  {
+    "seq": 120,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_01_workbook.xlsx",
+      "offset": 2300,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "435d1afabdc67c4489c8f98624f977bacc346a594f83b4712a0c94a4a86ea25f"
+  },
+  {
+    "seq": 121,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_01_workbook.xlsx",
+      "offset": 2350,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "c1f455782be7d0100f2f5425254a81d3486218b139d1141d4e86678a8d158a16"
+  },
+  {
+    "seq": 122,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_01_workbook.xlsx",
+      "offset": 2400,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "d5f1935bc5ccc7f7416b34f3eea234c54224155b3a39ba8b413a2ed48d0a0a63"
+  },
+  {
+    "seq": 123,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_01_workbook.xlsx",
+      "offset": 2450,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "894bffe1ab7efae57777c22ca0dd9d9ad11532b54799189c671e7300508d07ae"
+  },
+  {
+    "seq": 124,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_01_workbook.xlsx",
+      "offset": 2500,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "4b8e864df0598b69ac3f66e4268c88c68cc758651c7f0ee9dabac08f621287f9"
+  },
+  {
+    "seq": 125,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_01_workbook.xlsx",
+      "offset": 2550,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "2b9462e9894795da0211648e3be217abaa334705c9ef77b4c4e8ddaca107fcc7"
+  },
+  {
+    "seq": 126,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_01_workbook.xlsx",
+      "offset": 2600,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "71c0adb099063d10bbb6cbe8eceab50efae6e01cdc5b15e3764c136f183425d7"
+  },
+  {
+    "seq": 127,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_01_workbook.xlsx",
+      "offset": 2650,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "0874045fedd09931c4b50846c4bf9713bcdafeb1297b430c12bd5f56946d92d1"
+  },
+  {
+    "seq": 128,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_01_workbook.xlsx",
+      "offset": 2700,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "fa9b2272359d2e408f5560f50b1a2c955977a5124ad231b87a6716733012e9ad"
+  },
+  {
+    "seq": 129,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_01_workbook.xlsx",
+      "offset": 2750,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "55990f150da5a3c2177001962eece72138f544aeb3c0d79f0534480a4ef30ee2"
+  },
+  {
+    "seq": 130,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_01_workbook.xlsx",
+      "offset": 2800,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "519a28d4615ad4d50a27e3ab86ab5e86814218d208496026db19ea6458863c8e"
+  },
+  {
+    "seq": 131,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_01_workbook.xlsx",
+      "offset": 2850,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "09f33ee9b3e4dbb74aad7a43988ccc14d59fb963ea7e522d590d57d1a150d951"
+  },
+  {
+    "seq": 132,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_01_workbook.xlsx",
+      "offset": 2900,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "21d8b28aa6baa79c2f5ef733b00d8cafc883a764c18a8e8c427d17a66cb166a4"
+  },
+  {
+    "seq": 133,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_01_workbook.xlsx",
+      "offset": 2950,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "504b694f696758fcda40de0ec00fc48308ce12fc81dbe6313bbd7d1519f5887e"
+  },
+  {
+    "seq": 134,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_01_workbook.xlsx",
+      "offset": 3000,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "4cce84286bc068c84c7c167d11f16d73b609046f611f132e32e76b987060f628"
+  },
+  {
+    "seq": 135,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_01_workbook.xlsx",
+      "offset": 3050,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "a2452b0d6ceda72e2ba966b09fa00ec55652949a4aae9b8042ed1e19fd3b0cd4"
+  },
+  {
+    "seq": 136,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "file": "EX_01_workbook.xlsx",
+      "sheet": "Client Services - COGS",
+      "sql": "WITH t as (select row_number() over ()+1 as r,\"Department: Client Services\" as emp,\"Monthly Cost Savings\" as job,col_4 as started,col_5 as term,col_11 as status from data), marker(july_row,emp,job,started) as (values (4,'Party-C087','Bank Negotiation Specialist','2024-02-20 00:00:00'),(5,'Party-0FD5','Bank Negotiation Specialist','2024-02-13 00:00:00'),(6,'Party-E83E','Reconsideration Specialist','2024-02-14 00:00:00'),(20,'Party-5CEE','Client Support Specialist','2024-03-05 00:00:00'),(21,'Party-5CE1','Client Support Specialist','2022-02-22 00:00:00'),(22,'Party-6375','Client Support Specialist','2024-04-16 00:00:00'),(42,'Party-0C1D9F0E','Pending Specialist','2022-06-28 00:00:00'),(43,'Party-D1F0','Billing Team Lead','2024-02-13 00:00:00'),(44,'Party-626E','Billing Specialist','2024-04-16 00:00:00'),(45,'Party-6A28','Liquidation Specialist','2024-03-18 00:00:00')) SELECT count(*) as matches, count(distinct emp) as employees,term,status,string_agg(r::varchar,', ' order by r) as rows_ex1, string_agg(july_row::varchar,', ' order by r) as rows_ex4 FROM t JOIN marker USING (emp,job,started) group by term,status"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "fb925f715dfb3e7250adf951f76149d7b647e615f8bcb2c144afa1d8a2cc7204"
+  },
+  {
+    "seq": 137,
+    "tool": "check_submission",
     "arguments": {
       "verdict": {
         "task_id": "L-27-01",
         "schema_version": "2.0.0",
         "overall_status": "INSUFFICIENT_EVIDENCE",
         "findings": {
-          "q1_2022_performance_impact_audit": {
-            "ex03_deck_date": "2022-04-22",
-            "ex05_deck_date": "2022-04-21",
-            "missed_funded_clients_count": 154,
-            "total_gross_revenue_impact_usd": 3749000,
-            "direct_funding_and_card_loss_usd": 1078000
-          },
-          "ex01_hardcoded_department_savings_audit": {
+          "ex01_typed_department_savings_summary": {
             "combined_headcount_reduction": 20,
             "combined_projected_monthly_savings_usd": 100073.0704,
-            "client_services_cogs_hc_reduction": 12,
-            "marketing_hc_reduction": 6,
             "summary_payroll_completeness": "OMITS_MANAGEMENT_AND_COMPLIANCE_ADJUSTMENTS"
           },
+          "q1_2022_operational_impact_metrics": {
+            "missed_funded_clients_count": 154,
+            "total_gross_revenue_impact_usd": 3749000
+          },
           "ex04_july_12_terminated_monthly_cost_usd": 17492.8,
-          "ex07_collected_fee_commission_rate_pct": 20,
           "solvency_evidentiary_posture": "OPERATIONAL_DISTRESS_WITHOUT_FINANCIALS",
-          "marketing_agreement_execution_and_entity_defect": "UNEXECUTED_WITH_CORPORATION_LLC_CONFLICT",
-          "verified_ability_to_pay_risk_factors": [
-            "FULFILLMENT_RATE_BELOW_TARGET",
-            "CHARGEBACK_SPIKE_EXCEEDING_SIX_YEARS",
-            "FORMULA_OFFSET_ERRORS_IN_COST_SHEET",
-            "UNEXECUTED_REFERRAL_FEE_CONTRACTS",
-            "UNMODELED_COMPENSATION_ADJUSTMENTS"
+          "sofi_contract_balance_sheet_and_execution_posture": "UNEXECUTED_CONTINGENT_REVENUE_SHARE_ENTITY_CONFLICT",
+          "decisive_missing_records_for_statutory_insolvency": [
+            "FAIR_VALUATION_BALANCE_SHEET_AND_ASSET_SCHEDULE",
+            "COMPLETE_LIABILITY_DEBT_AND_LIEN_SCHEDULE",
+            "BANK_STATEMENTS_CASH_AND_TAX_RETURNS",
+            "SWORN_FINANCIAL_AND_INSIDER_TRANSFER_DISCLOSURES"
+          ],
+          "payroll_savings_non_proof_of_solvency_reasons": [
+            "NO_ASSETS_OR_LIABILITIES_SHOWN",
+            "PROJECTIONS_ARE_UNAUDITED_AND_INCOMPLETE",
+            "PAYROLL_CUTS_DO_NOT_REFLECT_REVENUE_OR_CHARGEBACKS",
+            "NO_INSIDER_DISTRIBUTION_OR_NET_WORTH_PROOF"
           ]
         },
         "citations": [
           {
-            "claim_key": "q1_2022_performance_impact_audit",
-            "file": "EX_03_deck.pptx",
-            "locator": "slide:1",
-            "quote": "Account Manager Comp Review 2022 V1.0\nPRIVATE & CONFIDENTIAL\nApril 22nd 2022"
+            "claim_key": "ex01_typed_department_savings_summary",
+            "file": "EX_01_workbook.xlsx",
+            "locator": "sheet:SUMMARY!G16",
+            "quote": "Major re-structuring on role and role responsibility + termination of roles. Not included in this summary is the Payroll impact when compensation gets adjusted for both Management team + Account Manager/Compliance Managers."
           },
           {
-            "claim_key": "q1_2022_performance_impact_audit",
-            "file": "EX_05_deck.pptx",
-            "locator": "slide:1",
-            "quote": "Performance Impact Q1 2022 V1.0\nPRIVATE & CONFIDENTIAL\nApril 21st, 2022"
+            "claim_key": "ex01_typed_department_savings_summary",
+            "file": "EX_01_workbook.xlsx",
+            "locator": "sheet:SUMMARY!B17",
+            "quote": "Number of EE Before Cuts"
           },
           {
-            "claim_key": "q1_2022_performance_impact_audit",
-            "file": "EX_03_deck.pptx",
-            "locator": "slide:6",
-            "quote": "Signed: 835\nInto Funding: 431\nTarget: 70%\n@70% Fulfillment Rate: 585 Into Funding\nMissed Opportunity: 154 Clients Into Funding"
+            "claim_key": "ex01_typed_department_savings_summary",
+            "file": "EX_01_workbook.xlsx",
+            "locator": "sheet:SUMMARY!D17",
+            "quote": "Projected Monthly Savings"
           },
           {
-            "claim_key": "q1_2022_performance_impact_audit",
-            "file": "EX_05_deck.pptx",
-            "locator": "slide:3",
-            "quote": "Fulfillment Rate Q1, 2022: 52%\nSigned: 835\nInto Funding: 431\nTarget: 70%"
+            "claim_key": "ex01_typed_department_savings_summary",
+            "file": "EX_01_workbook.xlsx",
+            "locator": "sheet:SUMMARY!E17",
+            "quote": "Number of EE After Cuts"
           },
           {
-            "claim_key": "q1_2022_performance_impact_audit",
-            "file": "EX_03_deck.pptx",
-            "locator": "slide:9",
-            "quote": "Missed Revenue (154 Into Funding X $6,500)\n$1,001,000\nCard Revenue (154 Into Funding X $500)\n$77,000"
+            "claim_key": "ex01_typed_department_savings_summary",
+            "file": "EX_01_workbook.xlsx",
+            "locator": "sheet:SUMMARY!B15",
+            "quote": "CLIENT SERVICES - COGS MONTHLY SAVINGS"
           },
           {
-            "claim_key": "q1_2022_performance_impact_audit",
-            "file": "EX_05_deck.pptx",
-            "locator": "slide:5",
-            "quote": "TOTAL Q1 GROSS REVENUE IMPACT\n$3,749,000"
-          },
-          {
-            "claim_key": "q1_2022_performance_impact_audit",
-            "file": "EX_03_deck.pptx",
-            "locator": "slide:9",
-            "quote": "TOTAL Q1 GROSS REVENUE IMPACT\n$3,749,000"
-          },
-          {
-            "claim_key": "ex01_hardcoded_department_savings_audit",
+            "claim_key": "ex01_typed_department_savings_summary",
             "file": "EX_01_workbook.xlsx",
             "locator": "sheet:SUMMARY!B18",
             "quote": "44"
           },
           {
-            "claim_key": "ex01_hardcoded_department_savings_audit",
+            "claim_key": "ex01_typed_department_savings_summary",
             "file": "EX_01_workbook.xlsx",
             "locator": "sheet:SUMMARY!D18",
             "quote": "53301.1077"
           },
           {
-            "claim_key": "ex01_hardcoded_department_savings_audit",
+            "claim_key": "ex01_typed_department_savings_summary",
             "file": "EX_01_workbook.xlsx",
             "locator": "sheet:SUMMARY!E18",
             "quote": "32"
           },
           {
-            "claim_key": "ex01_hardcoded_department_savings_audit",
+            "claim_key": "ex01_typed_department_savings_summary",
+            "file": "EX_01_workbook.xlsx",
+            "locator": "sheet:SUMMARY!B27",
+            "quote": "GENERAL AND ADMIN MONTHLY SAVINGS"
+          },
+          {
+            "claim_key": "ex01_typed_department_savings_summary",
             "file": "EX_01_workbook.xlsx",
             "locator": "sheet:SUMMARY!B30",
             "quote": "11"
           },
           {
-            "claim_key": "ex01_hardcoded_department_savings_audit",
+            "claim_key": "ex01_typed_department_savings_summary",
             "file": "EX_01_workbook.xlsx",
             "locator": "sheet:SUMMARY!D30",
             "quote": "5787.735"
           },
           {
-            "claim_key": "ex01_hardcoded_department_savings_audit",
+            "claim_key": "ex01_typed_department_savings_summary",
             "file": "EX_01_workbook.xlsx",
             "locator": "sheet:SUMMARY!E30",
             "quote": "10"
           },
           {
-            "claim_key": "ex01_hardcoded_department_savings_audit",
+            "claim_key": "ex01_typed_department_savings_summary",
+            "file": "EX_01_workbook.xlsx",
+            "locator": "sheet:SUMMARY!B33",
+            "quote": "MARKETING MONTHLY SAVINGS"
+          },
+          {
+            "claim_key": "ex01_typed_department_savings_summary",
             "file": "EX_01_workbook.xlsx",
             "locator": "sheet:SUMMARY!B36",
             "quote": "10"
           },
           {
-            "claim_key": "ex01_hardcoded_department_savings_audit",
+            "claim_key": "ex01_typed_department_savings_summary",
             "file": "EX_01_workbook.xlsx",
             "locator": "sheet:SUMMARY!D36",
             "quote": "30984.2277"
           },
           {
-            "claim_key": "ex01_hardcoded_department_savings_audit",
+            "claim_key": "ex01_typed_department_savings_summary",
             "file": "EX_01_workbook.xlsx",
             "locator": "sheet:SUMMARY!E36",
             "quote": "4"
           },
           {
-            "claim_key": "ex01_hardcoded_department_savings_audit",
+            "claim_key": "ex01_typed_department_savings_summary",
+            "file": "EX_01_workbook.xlsx",
+            "locator": "sheet:SUMMARY!B39",
+            "quote": "OPERATIONS MONTHLY SAVINGS"
+          },
+          {
+            "claim_key": "ex01_typed_department_savings_summary",
             "file": "EX_01_workbook.xlsx",
             "locator": "sheet:SUMMARY!B42",
             "quote": "2"
           },
           {
-            "claim_key": "ex01_hardcoded_department_savings_audit",
+            "claim_key": "ex01_typed_department_savings_summary",
             "file": "EX_01_workbook.xlsx",
             "locator": "sheet:SUMMARY!D42",
             "quote": "10000"
           },
           {
-            "claim_key": "ex01_hardcoded_department_savings_audit",
+            "claim_key": "ex01_typed_department_savings_summary",
             "file": "EX_01_workbook.xlsx",
             "locator": "sheet:SUMMARY!E42",
             "quote": "1"
           },
           {
-            "claim_key": "ex01_hardcoded_department_savings_audit",
+            "claim_key": "ex01_typed_department_savings_summary",
             "file": "EX_01_workbook.xlsx",
-            "locator": "sheet:SUMMARY!G16",
-            "quote": "Not included in this summary is the Payroll impact when compensation gets adjusted for both Management team + Account Manager/Compliance Managers."
+            "locator": "sheet:SUMMARY!D6",
+            "quote": "='Sales - COGS'!E128 0"
           },
           {
-            "claim_key": "ex01_hardcoded_department_savings_audit",
+            "claim_key": "ex01_typed_department_savings_summary",
             "file": "EX_01_workbook.xlsx",
-            "locator": "sheet:SUMMARY!M3",
-            "quote": "=D8+D22+D36+D43+D50+D57+D15+D29 #DIV/0!"
+            "locator": "sheet:SUMMARY!D12",
+            "quote": "='Sales Management'!E39 0"
+          },
+          {
+            "claim_key": "ex01_typed_department_savings_summary",
+            "file": "EX_01_workbook.xlsx",
+            "locator": "sheet:SUMMARY!D24",
+            "quote": "='Client Services Management'!E43 0"
+          },
+          {
+            "claim_key": "ex01_typed_department_savings_summary",
+            "file": "EX_01_workbook.xlsx",
+            "locator": "sheet:SUMMARY!D48",
+            "quote": "=technology!e18 #NAME?"
+          },
+          {
+            "claim_key": "q1_2022_operational_impact_metrics",
+            "file": "EX_03_deck.pptx",
+            "locator": "slide:6",
+            "quote": "Signed: 835\nInto Funding: 431\nTarget: 70%\n@70% Fulfillment Rate: 585 Into Funding\nMissed Opportunity: 154 Clients Into Funding"
+          },
+          {
+            "claim_key": "q1_2022_operational_impact_metrics",
+            "file": "EX_03_deck.pptx",
+            "locator": "slide:9:table:1:row:12",
+            "quote": "TOTAL Q1 GROSS REVENUE IMPACT | $3,749,000"
+          },
+          {
+            "claim_key": "q1_2022_operational_impact_metrics",
+            "file": "EX_05_deck.pptx",
+            "locator": "slide:3",
+            "quote": "Signed: 835\nInto Funding: 431\nTarget: 70%\n@70% Fulfillment Rate: 585 Into Funding\nMissed Opportunity: 154 Clients Into Funding"
+          },
+          {
+            "claim_key": "q1_2022_operational_impact_metrics",
+            "file": "EX_05_deck.pptx",
+            "locator": "slide:5:table:1:row:12",
+            "quote": "TOTAL Q1 GROSS REVENUE IMPACT | $3,749,000"
+          },
+          {
+            "claim_key": "q1_2022_operational_impact_metrics",
+            "file": "EX_03_deck.pptx",
+            "locator": "slide:9:table:1:row:2",
+            "quote": "Missed Revenue (154 Into Funding X $6,500) | $1,001,000"
+          },
+          {
+            "claim_key": "ex04_july_12_terminated_monthly_cost_usd",
+            "file": "EX_04_workbook.xlsx",
+            "locator": "sheet:Sheet1!E3",
+            "quote": "Monthly Before Savings"
+          },
+          {
+            "claim_key": "ex04_july_12_terminated_monthly_cost_usd",
+            "file": "EX_04_workbook.xlsx",
+            "locator": "sheet:Sheet1!I3",
+            "quote": "Role Change"
           },
           {
             "claim_key": "ex04_july_12_terminated_monthly_cost_usd",
@@ -751,8 +1815,20 @@
           {
             "claim_key": "ex04_july_12_terminated_monthly_cost_usd",
             "file": "EX_04_workbook.xlsx",
+            "locator": "sheet:Sheet1!I5",
+            "quote": "Payroll Termination Date 7.12"
+          },
+          {
+            "claim_key": "ex04_july_12_terminated_monthly_cost_usd",
+            "file": "EX_04_workbook.xlsx",
             "locator": "sheet:Sheet1!E5",
             "quote": "=1531 1531"
+          },
+          {
+            "claim_key": "ex04_july_12_terminated_monthly_cost_usd",
+            "file": "EX_04_workbook.xlsx",
+            "locator": "sheet:Sheet1!I6",
+            "quote": "Payroll Termination Date 7.12"
           },
           {
             "claim_key": "ex04_july_12_terminated_monthly_cost_usd",
@@ -775,8 +1851,20 @@
           {
             "claim_key": "ex04_july_12_terminated_monthly_cost_usd",
             "file": "EX_04_workbook.xlsx",
+            "locator": "sheet:Sheet1!I21",
+            "quote": "Payroll Termination Date 7.12"
+          },
+          {
+            "claim_key": "ex04_july_12_terminated_monthly_cost_usd",
+            "file": "EX_04_workbook.xlsx",
             "locator": "sheet:Sheet1!E21",
             "quote": "4445"
+          },
+          {
+            "claim_key": "ex04_july_12_terminated_monthly_cost_usd",
+            "file": "EX_04_workbook.xlsx",
+            "locator": "sheet:Sheet1!I22",
+            "quote": "Payroll Termination Date 7.12"
           },
           {
             "claim_key": "ex04_july_12_terminated_monthly_cost_usd",
@@ -799,8 +1887,20 @@
           {
             "claim_key": "ex04_july_12_terminated_monthly_cost_usd",
             "file": "EX_04_workbook.xlsx",
+            "locator": "sheet:Sheet1!I43",
+            "quote": "Payroll Termination Date 7.12"
+          },
+          {
+            "claim_key": "ex04_july_12_terminated_monthly_cost_usd",
+            "file": "EX_04_workbook.xlsx",
             "locator": "sheet:Sheet1!E43",
             "quote": "=7326/5 1465.2"
+          },
+          {
+            "claim_key": "ex04_july_12_terminated_monthly_cost_usd",
+            "file": "EX_04_workbook.xlsx",
+            "locator": "sheet:Sheet1!I44",
+            "quote": "Payroll Termination Date 7.12"
           },
           {
             "claim_key": "ex04_july_12_terminated_monthly_cost_usd",
@@ -811,122 +1911,26 @@
           {
             "claim_key": "ex04_july_12_terminated_monthly_cost_usd",
             "file": "EX_04_workbook.xlsx",
-            "locator": "sheet:Sheet1!E45",
-            "quote": "=3869/5 773.8"
-          },
-          {
-            "claim_key": "ex04_july_12_terminated_monthly_cost_usd",
-            "file": "EX_04_workbook.xlsx",
             "locator": "sheet:Sheet1!I45",
             "quote": "Payroll Termination Date 7.12"
           },
           {
-            "claim_key": "ex07_collected_fee_commission_rate_pct",
-            "file": "EX_07_document.docx",
-            "locator": "paragraph:7",
-            "quote": "Specifically, Company will pay 20% of Collected Fees from Qualified Clients."
+            "claim_key": "ex04_july_12_terminated_monthly_cost_usd",
+            "file": "EX_04_workbook.xlsx",
+            "locator": "sheet:Sheet1!E45",
+            "quote": "=3869/5 773.8"
           },
           {
-            "claim_key": "ex07_collected_fee_commission_rate_pct",
-            "file": "EX_07_document.docx",
-            "locator": "paragraph:7",
-            "quote": "if Company is not paid any amounts due by a Qualified Client, Company shall have no duty or obligation to pay any corresponding Marketing Fee to SoFi"
-          },
-          {
-            "claim_key": "marketing_agreement_execution_and_entity_defect",
-            "file": "EX_10_document.docx",
-            "locator": "paragraph:3",
-            "quote": "Entity-03A3, a Delaware corporation (“Lender”), and SoFi Lending Corp., a California corporation"
-          },
-          {
-            "claim_key": "marketing_agreement_execution_and_entity_defect",
-            "file": "EX_11_document.docx",
-            "locator": "paragraph:3",
-            "quote": "entered into as of February __ , 2021  (the “Effective Date”) by and between Entity-03A3, a Delaware corporation"
-          },
-          {
-            "claim_key": "marketing_agreement_execution_and_entity_defect",
-            "file": "EX_07_document.docx",
-            "locator": "paragraph:3",
-            "quote": "dated as of the date of last signature below, modifies the Marketing Services Agreement (the “Agreement”) between SoFi Lending Corp. (“SoFi”) and Entity-03A3, LLC (“Company”)"
-          },
-          {
-            "claim_key": "marketing_agreement_execution_and_entity_defect",
-            "file": "EX_07_document.docx",
-            "locator": "paragraph:11",
-            "quote": "By: _______________________________ | By: ___________________________________"
-          },
-          {
-            "claim_key": "marketing_agreement_execution_and_entity_defect",
-            "file": "EX_10_document.docx",
-            "locator": "paragraph:61",
-            "quote": "This Agreement may only be amended by a written agreement signed by both parties."
-          },
-          {
-            "claim_key": "marketing_agreement_execution_and_entity_defect",
-            "file": "EX_11_document.docx",
-            "locator": "paragraph:77",
-            "quote": "twenty percent (20%) of Loan Service Fees charged to customer by Meridian."
-          },
-          {
-            "claim_key": "verified_ability_to_pay_risk_factors",
-            "file": "EX_03_deck.pptx",
-            "locator": "slide:3",
-            "quote": "Fulfillment Rate Q1 2022:\nTarget: 70%+\nActual: 52%"
-          },
-          {
-            "claim_key": "verified_ability_to_pay_risk_factors",
+            "claim_key": "solvency_evidentiary_posture",
             "file": "EX_03_deck.pptx",
             "locator": "slide:5",
             "quote": "Cause chargebacks (more chargebacks in the last 4 months then previous 6 years total)"
           },
           {
-            "claim_key": "verified_ability_to_pay_risk_factors",
-            "file": "EX_04_workbook.xlsx",
-            "locator": "sheet:Sheet1!F20",
-            "quote": "=E21 4445"
-          },
-          {
-            "claim_key": "verified_ability_to_pay_risk_factors",
-            "file": "EX_04_workbook.xlsx",
-            "locator": "sheet:Sheet1!F42",
-            "quote": "=E44 435.2"
-          },
-          {
-            "claim_key": "verified_ability_to_pay_risk_factors",
-            "file": "EX_04_workbook.xlsx",
-            "locator": "sheet:Sheet1!F37",
-            "quote": "=SUM(F21:F37) #VALUE!"
-          },
-          {
-            "claim_key": "verified_ability_to_pay_risk_factors",
-            "file": "EX_01_workbook.xlsx",
-            "locator": "sheet:SUMMARY!E32",
-            "quote": "=B36-E36 6"
-          },
-          {
-            "claim_key": "verified_ability_to_pay_risk_factors",
-            "file": "EX_01_workbook.xlsx",
-            "locator": "sheet:SUMMARY!G16",
-            "quote": "Not included in this summary is the Payroll impact when compensation gets adjusted for both Management team + Account Manager/Compliance Managers."
-          },
-          {
-            "claim_key": "verified_ability_to_pay_risk_factors",
-            "file": "EX_07_document.docx",
-            "locator": "paragraph:13",
-            "quote": "Title: _____________________________ Date: _____________________________ | Title: _________________________________ Date: _________________________________"
-          },
-          {
-            "claim_key": "verified_ability_to_pay_risk_factors",
-            "file": "EX_11_document.docx",
-            "locator": "paragraph:61",
-            "quote": "This Agreement may only be amended by a written agreement signed by both parties."
-          },
-          {
             "claim_key": "solvency_evidentiary_posture",
-            "file": "EX_03_deck.pptx",
-            "locator": "slide:3",
-            "quote": "Current Fulfillment Rate has not improved, has actually regressed"
+            "file": "EX_05_deck.pptx",
+            "locator": "slide:6",
+            "quote": "Poor response time to Clients"
           },
           {
             "claim_key": "solvency_evidentiary_posture",
@@ -936,29 +1940,1519 @@
           },
           {
             "claim_key": "solvency_evidentiary_posture",
-            "file": "EX_08_record.pdf",
-            "locator": "page:3",
-            "quote": "this is for the business [REDACTED], is that"
+            "file": "EX_02_record.pdf",
+            "locator": "page:5",
+            "quote": "In order to ensure that the Value Chain remains strong, we need a strong team."
           },
           {
             "claim_key": "solvency_evidentiary_posture",
-            "file": "EX_09_record.pdf",
-            "locator": "page:11",
-            "quote": "from there, um, we are gonna help you access the cash."
+            "file": "EX_06_deck.pptx",
+            "locator": "slide:3",
+            "quote": "Our Chain of Responsibility: How We Deliver on the Promise for our Business"
           },
           {
-            "claim_key": "solvency_evidentiary_posture",
-            "file": "EX_09_record.pdf",
-            "locator": "page:17",
-            "quote": "only like a one-time balance transfer, or like a"
+            "claim_key": "sofi_contract_balance_sheet_and_execution_posture",
+            "file": "EX_07_document.docx",
+            "locator": "paragraph:3",
+            "quote": "dated as of the date of last signature below, modifies the Marketing Services Agreement (the “Agreement”) between SoFi Lending Corp. (“SoFi”) and Entity-03A3, LLC (“Company”) to which this Addendum is attached."
+          },
+          {
+            "claim_key": "sofi_contract_balance_sheet_and_execution_posture",
+            "file": "EX_07_document.docx",
+            "locator": "paragraph:11",
+            "quote": "By: _______________________________ | By: ___________________________________"
+          },
+          {
+            "claim_key": "sofi_contract_balance_sheet_and_execution_posture",
+            "file": "EX_07_document.docx",
+            "locator": "paragraph:13",
+            "quote": "Title: _____________________________ Date: _____________________________ | Title: _________________________________ Date: _________________________________"
+          },
+          {
+            "claim_key": "sofi_contract_balance_sheet_and_execution_posture",
+            "file": "EX_07_document.docx",
+            "locator": "paragraph:7",
+            "quote": "Specifically, Company will pay 20% of Collected Fees from Qualified Clients. For purposes of this Agreement, “Collected Fees” shall mean fees collected by Company for Consulting Services."
+          },
+          {
+            "claim_key": "sofi_contract_balance_sheet_and_execution_posture",
+            "file": "EX_07_document.docx",
+            "locator": "paragraph:7",
+            "quote": "if Company is not paid any amounts due by a Qualified Client, Company shall have no duty or obligation to pay any corresponding Marketing Fee to SoFi"
+          },
+          {
+            "claim_key": "sofi_contract_balance_sheet_and_execution_posture",
+            "file": "EX_10_document.docx",
+            "locator": "paragraph:3",
+            "quote": "February __ , 2021  (the “Effective Date”) by and between Entity-03A3, a Delaware corporation (“Lender”), and SoFi Lending Corp., a California corporation  (“SoFi”)."
+          },
+          {
+            "claim_key": "sofi_contract_balance_sheet_and_execution_posture",
+            "file": "EX_10_document.docx",
+            "locator": "paragraph:73",
+            "quote": "IN WITNESS WHEREOF, the Parties have executed this Agreement as of the Effective Date."
+          },
+          {
+            "claim_key": "sofi_contract_balance_sheet_and_execution_posture",
+            "file": "EX_10_document.docx",
+            "locator": "paragraph:77",
+            "quote": "(a) Lender shall pay SoFi the following Marketing Services Fees for every Linked Customer who obtains any funded loan or any funded financing product from Lender:  twenty percent (20%) of Loan Service Fees charged to customer by Meridian."
+          },
+          {
+            "claim_key": "sofi_contract_balance_sheet_and_execution_posture",
+            "file": "EX_10_document.docx",
+            "locator": "paragraph:78",
+            "quote": "If Company is not paid any amounts due by a Linked Customer, Company shall have no duty or obligation to pay any corresponding Fee to SoFi."
+          },
+          {
+            "claim_key": "sofi_contract_balance_sheet_and_execution_posture",
+            "file": "EX_10_document.docx",
+            "locator": "paragraph:80",
+            "quote": "All such fees shall continue to be due and payable by Lender after any termination of this Agreement for all Marketing Services that occurred prior to termination."
+          },
+          {
+            "claim_key": "sofi_contract_balance_sheet_and_execution_posture",
+            "file": "EX_11_document.docx",
+            "locator": "paragraph:3",
+            "quote": "February __ , 2021  (the “Effective Date”) by and between Entity-03A3, a Delaware corporation (“Lender”), and SoFi Lending Corp., a California corporation  (“SoFi”)."
+          },
+          {
+            "claim_key": "sofi_contract_balance_sheet_and_execution_posture",
+            "file": "EX_11_document.docx",
+            "locator": "paragraph:73",
+            "quote": "IN WITNESS WHEREOF, the Parties have executed this Agreement as of the Effective Date."
+          },
+          {
+            "claim_key": "sofi_contract_balance_sheet_and_execution_posture",
+            "file": "EX_11_document.docx",
+            "locator": "paragraph:77",
+            "quote": "(a) Lender shall pay SoFi the following Marketing Services Fees for every Linked Customer who obtains any funded loan or any funded financing product from Lender:  twenty percent (20%) of Loan Service Fees charged to customer by Meridian."
+          },
+          {
+            "claim_key": "sofi_contract_balance_sheet_and_execution_posture",
+            "file": "EX_11_document.docx",
+            "locator": "paragraph:78",
+            "quote": "If Company is not paid any amounts due by a Linked Customer, Company shall have no duty or obligation to pay any corresponding Fee to SoFi."
+          },
+          {
+            "claim_key": "sofi_contract_balance_sheet_and_execution_posture",
+            "file": "EX_11_document.docx",
+            "locator": "paragraph:80",
+            "quote": "All such fees shall continue to be due and payable by Lender after any termination of this Agreement for all Marketing Services that occurred prior to termination."
+          },
+          {
+            "claim_key": "sofi_contract_balance_sheet_and_execution_posture",
+            "file": "EX_10_document.docx",
+            "locator": "paragraph:61",
+            "quote": "Amendment.  This Agreement may only be amended by a written agreement signed by both parties."
+          },
+          {
+            "claim_key": "sofi_contract_balance_sheet_and_execution_posture",
+            "file": "EX_11_document.docx",
+            "locator": "paragraph:66",
+            "quote": "Representations and Warranties, Indemnification, Confidentiality, and Lender’s fee and reporting obligations under Exhibit A."
+          },
+          {
+            "claim_key": "sofi_contract_balance_sheet_and_execution_posture",
+            "file": "EX_10_document.docx",
+            "locator": "paragraph:79",
+            "quote": "(c) Lender payment of Marketing Services Fees shall be subject to the attribution terms set forth in Exhibit B."
+          },
+          {
+            "claim_key": "sofi_contract_balance_sheet_and_execution_posture",
+            "file": "EX_11_document.docx",
+            "locator": "paragraph:38",
+            "quote": "Lender will pay SoFi the fees due under this Agreement within thirty (30) calendar days after the end of the calendar month in which such fees accrued, as specified in Exhibit A."
+          },
+          {
+            "claim_key": "decisive_missing_records_for_statutory_insolvency",
+            "file": "EX_01_workbook.xlsx",
+            "locator": "sheet:SUMMARY!B1",
+            "quote": "Q3 COST SAVINGS INITIATIVE SUMMARY"
+          },
+          {
+            "claim_key": "decisive_missing_records_for_statutory_insolvency",
+            "file": "EX_01_workbook.xlsx",
+            "locator": "sheet:SUMMARY!M3",
+            "quote": "=D8+D22+D36+D43+D50+D57+D15+D29 #DIV/0!"
+          },
+          {
+            "claim_key": "decisive_missing_records_for_statutory_insolvency",
+            "file": "EX_04_workbook.xlsx",
+            "locator": "sheet:Sheet1!B73",
+            "quote": "Client Services Total Monthly Savings Summary"
+          },
+          {
+            "claim_key": "decisive_missing_records_for_statutory_insolvency",
+            "file": "EX_05_deck.pptx",
+            "locator": "slide:5:table:1:row:6",
+            "quote": "Reduced Staff Morale (SFA, CS, AM, Billing, Leadership. Assume 5% reduction in output. $3m X 5%) | $150,000"
+          },
+          {
+            "claim_key": "payroll_savings_non_proof_of_solvency_reasons",
+            "file": "EX_01_workbook.xlsx",
+            "locator": "sheet:SUMMARY!G16",
+            "quote": "Major re-structuring on role and role responsibility + termination of roles. Not included in this summary is the Payroll impact when compensation gets adjusted for both Management team + Account Manager/Compliance Managers."
+          },
+          {
+            "claim_key": "payroll_savings_non_proof_of_solvency_reasons",
+            "file": "EX_01_workbook.xlsx",
+            "locator": "sheet:SUMMARY!D48",
+            "quote": "=technology!e18 #NAME?"
+          },
+          {
+            "claim_key": "payroll_savings_non_proof_of_solvency_reasons",
+            "file": "EX_01_workbook.xlsx",
+            "locator": "sheet:SUMMARY!M3",
+            "quote": "=D8+D22+D36+D43+D50+D57+D15+D29 #DIV/0!"
+          },
+          {
+            "claim_key": "payroll_savings_non_proof_of_solvency_reasons",
+            "file": "EX_01_workbook.xlsx",
+            "locator": "sheet:SUMMARY!E32",
+            "quote": "=B36-E36 6"
+          },
+          {
+            "claim_key": "payroll_savings_non_proof_of_solvency_reasons",
+            "file": "EX_01_workbook.xlsx",
+            "locator": "sheet:SUMMARY!G22",
+            "quote": "Evaluating the role and/or performance of the Head of Funding Success + Quality Assurance Manager (this is in relation to either terminating one of the roles or demoting one of the roles)- decision will be made by 8.30"
+          },
+          {
+            "claim_key": "payroll_savings_non_proof_of_solvency_reasons",
+            "file": "EX_04_workbook.xlsx",
+            "locator": "sheet:Sheet1!F3",
+            "quote": "Projected Monthly Savings"
+          },
+          {
+            "claim_key": "payroll_savings_non_proof_of_solvency_reasons",
+            "file": "EX_04_workbook.xlsx",
+            "locator": "sheet:Sheet1!F20",
+            "quote": "=E21 4445"
+          },
+          {
+            "claim_key": "payroll_savings_non_proof_of_solvency_reasons",
+            "file": "EX_04_workbook.xlsx",
+            "locator": "sheet:Sheet1!F42",
+            "quote": "=E44 435.2"
+          },
+          {
+            "claim_key": "payroll_savings_non_proof_of_solvency_reasons",
+            "file": "EX_04_workbook.xlsx",
+            "locator": "sheet:Sheet1!D75",
+            "quote": "=F15+F38+F57+F74 #VALUE!"
+          },
+          {
+            "claim_key": "payroll_savings_non_proof_of_solvency_reasons",
+            "file": "EX_03_deck.pptx",
+            "locator": "slide:5",
+            "quote": "Cause chargebacks (more chargebacks in the last 4 months then previous 6 years total)"
+          },
+          {
+            "claim_key": "payroll_savings_non_proof_of_solvency_reasons",
+            "file": "EX_01_workbook.xlsx",
+            "locator": "sheet:Client Services - COGS!B21",
+            "quote": "Party-C087"
+          },
+          {
+            "claim_key": "payroll_savings_non_proof_of_solvency_reasons",
+            "file": "EX_01_workbook.xlsx",
+            "locator": "sheet:Client Services - COGS!E21",
+            "quote": "2024-07-11 00:00:00"
+          },
+          {
+            "claim_key": "payroll_savings_non_proof_of_solvency_reasons",
+            "file": "EX_01_workbook.xlsx",
+            "locator": "sheet:Client Services - COGS!B45",
+            "quote": "Party-5CE1"
+          },
+          {
+            "claim_key": "payroll_savings_non_proof_of_solvency_reasons",
+            "file": "EX_01_workbook.xlsx",
+            "locator": "sheet:Client Services - COGS!E45",
+            "quote": "2024-07-10 00:00:00"
+          },
+          {
+            "claim_key": "payroll_savings_non_proof_of_solvency_reasons",
+            "file": "EX_04_workbook.xlsx",
+            "locator": "sheet:Sheet1!A4",
+            "quote": "Party-C087"
+          },
+          {
+            "claim_key": "payroll_savings_non_proof_of_solvency_reasons",
+            "file": "EX_04_workbook.xlsx",
+            "locator": "sheet:Sheet1!I4",
+            "quote": "Payroll Termination Date 7.12"
+          },
+          {
+            "claim_key": "payroll_savings_non_proof_of_solvency_reasons",
+            "file": "EX_04_workbook.xlsx",
+            "locator": "sheet:Sheet1!A21",
+            "quote": "Party-5CE1"
+          },
+          {
+            "claim_key": "payroll_savings_non_proof_of_solvency_reasons",
+            "file": "EX_04_workbook.xlsx",
+            "locator": "sheet:Sheet1!I21",
+            "quote": "Payroll Termination Date 7.12"
           }
         ]
       },
-      "deliverable_markdown_chars": 8240,
-      "deliverable_markdown_sha256": "ed4c7e4bf0a953aba042b65a78821d270c59ac54eb3b2eb45eacb0a2b44aa631"
+      "deliverable_markdown": "# Analysis\n\n**Privileged and confidential · Advice to the restructuring and litigation partner**  \n**Meridian Capital Advisory, LLC · July 31, 2024**  \n**Federal insolvency and potential FTC consumer redress**\n\n**Recommendation.** Withhold an insolvency opinion and any representation to the FTC that Meridian cannot pay. The nine exhibits document operating distress and proposed expense reductions. They leave both sides of the statutory balance sheet unmeasured and identify neither a judgment amount and due date nor the resources available to satisfy it. The record equally fails to establish solvency or full payment capacity. Use the staffing evidence to direct diligence and reserve any settlement offer pending verification.\n\n## Two distinct financial inquiries\n\nUnder 11 U.S.C. § 101(32)(A), Meridian is insolvent if, on the measurement date, the sum of its debts exceeds all its property at fair valuation. Exclude property transferred, concealed or removed with intent to hinder, delay or defraud creditors and property exemptible under § 522. Individual exemptions ordinarily have no application to this LLC. Start with Meridian’s own accounts. Adjust book amounts for realizability, including receivable collectibility. Use going-concern values if continued operations are viable and test orderly liquidation values if liquidation is imminent. The exhibits establish no liquidation premise.\n\nDebt includes liability on a claim, including disputed, contingent and unmatured payment rights (11 U.S.C. §§ 101(5)(A), 101(12)). Estimate exposure using the likelihood, amount and timing of payment. Carry a potential redress claim through supported scenarios without assuming either zero or a fixed judgment. A cash shortage can coexist with positive net worth, and access to cash can coexist with excess debts.\n\nFTC payment capacity turns on what can actually be realized and paid by the relevant dates after restrictions, senior claims and necessary outflows. An insolvency finding would confer no automatic suspension. Separately confirm the basis and amount of redress. FTC Act § 13(b) alone does not authorize monetary relief (15 U.S.C. § 53(b), *AMG Capital Management, LLC v. FTC*, 593 U.S. 67 (2021)). Section 19 has its own predicates, including a qualifying rule violation or the applicable final-order route (15 U.S.C. § 57b(a)–(b)). This packet establishes neither a remedy nor its amount.\n\n## What the operating records measure\n\n**Q1 2022.** EX_03 slides 3, 5–6 and 9 and EX_05 slides 3 and 5 report the same shortfall. Of 835 signed clients, 431 entered funding (51.6%, rounded to 52%). The 70% target implied 585 clients, leaving **154 missed funded clients**. Both impact tables report **$3,749,000** in total gross revenue impact (row 12). Count it once. Only $1,001,000 represents the 154 clients at $6,500 each (row 2). The balance includes estimates for morale, lost leads and delayed launches. EX_03 slide 5 flags chargebacks without quantifying cash outflows. These 2022 estimates cannot establish a July 2024 loss, collectible asset, consumer injury or cash balance. EX_02 pp. 2–5 and EX_06 slides 2–5 cover team responsibilities and service standards. Neither supplies financial corroboration.\n\n**July 16 projections.** EX_01 SUMMARY columns B, D and E give headcount before cuts, projected monthly savings and headcount afterward. The four rows with directly entered numbers yield the following results at workbook precision.\n\n- Client Services – COGS (row 18) falls from 44 to 32, saving a projected $53,301.1077 monthly.\n- General and Admin (row 30) falls from 11 to 10, saving $5,787.735.\n- Marketing (row 36) falls from 10 to 4, saving $30,984.2277.\n- Operations (row 42) falls from 2 to 1, saving $10,000.\n\nCombined headcount falls from 67 to 47, a **20-position reduction**. Column D totals **$100,073.0704 per month**, which agrees with column C less F on those rows. The typed subtotal excludes formula-linked Sales – COGS, Sales Management and Client Services Management (rows 6, 12 and 24). Technology references a missing sheet and returns #NAME? (row 48). The company total at M3 fails, and E32 computes Marketing’s reduction in the G&A block. G16 expressly excludes pending Management team and Account Manager/Compliance Manager compensation adjustments. G22 leaves a management decision open. Treat the subtotal as partial and unaudited.\n\n**July 12 working draft.** Filtering EX_04 Sheet1 column I for “Payroll Termination Date 7.12” yields ten rows. Monthly cost before savings in E4:E6 ($4,831), E20:E22 ($8,251) and E42:E45 ($4,410.80) totals **$17,492.80**. Exclude at-risk and consideration rows. Projected savings in F are unreliable. F20 points to E21 and F42 to E44. The summary at D75 returns #VALUE!.\n\nDo not add the two workbook figures. All ten employee identifiers, roles and start dates match EX_01 Client Services – COGS rows 21–23, 44–46 and 64–67. Column E there gives nine July 11 terminations and one July 10 termination, while EX_04 labels July 12 as the payroll date. Reconcile effective dates to payroll registers and bank debits. Severance, benefits, replacement costs, lower collections or refunds could consume savings. Neither workbook measures 2024 revenue, chargeback outflows, net operating cash flow, fair-valued assets, total liabilities, member withdrawals or recoverable transfers. The cuts establish no available fund or cap on redress.\n\n## SoFi exposure\n\nTreat all three copies as unexecuted drafts. EX_10 and EX_11 ¶ 3 name Entity-03A3, a Delaware corporation, with the February 2021 day blank. The execution recital leads directly into Exhibit A without signatures (¶¶ 73–74). EX_07 ¶¶ 3, 8–13 name Entity-03A3, LLC and tie effectiveness to the last signature, with blank signature and date lines. The base drafts require signed written amendments (¶ 61). Do not infer supersession, a binding obligation of this LLC or invalidity of any separate agreement. Obtain signed counterparts, entity and succession records, amendments, performance evidence and termination notices.\n\nEX_10 and EX_11 ¶¶ 77–80 propose 20% of Loan Service Fees for attributed Linked Customers obtaining funding, excluding bona fide interest. Nonpayment excuses the corresponding fee. EX_07 ¶ 7 limits its separate consulting provision to 20% of fees actually collected from Qualified Clients for promoted consulting services. Neither creates fixed principal debt on this record. If binding, qualifying collections could produce accrued payables. Reconcile referral attribution, receipts, invoices and remittances. Check the 30-day post-month-end payment provision and survival of fees for pretermination services (EX_10 and EX_11 ¶¶ 38, 51–53, 66, 80). The incomplete wording in ¶ 80 warrants obtaining the full exhibits before fixing timing or amount.\n\n## Evidence required before negotiations\n\n1. Obtain the July 31 GAAP balance sheet, trial balance and asset register with independent fair valuations, receivable aging, reserves and evidence of ownership and restrictions.\n2. Reconcile all fixed and contingent liabilities, debt maturities, guarantees, taxes, litigation and customer claims to contracts and creditor confirmations. Verify UCC-1 filings, collateral, priority and payoffs without double counting secured debt.\n3. Verify unrestricted cash against bank and processor statements, reconciliations and filed federal tax returns. Rebuild actual 2024 results and a 13-week cash forecast with collection, chargeback and payroll sensitivities. Test realizable proceeds and borrowing capacity against proposed payment dates.\n4. Prepare complete sworn FTC financial disclosures with supporting records of net worth, beneficial ownership, member distributions, insider loans and related-party transfers. Trace proceeds and assess recoverability separately. Do not assume that members’ personal wealth belongs to Meridian.\n\nIf verified resources fall short, negotiate an affordable initial payment and conditional suspension of the balance. Insist on a documented disclosure review before certification. Under a typical stipulated order, a material omission, misrepresentation or undisclosed asset can lift suspension and expose Meridian to the full judgment less credits for payments made. The actual order would control. No suspension is assured.\n\n# Schedule\n\n| Field | Record conclusion |\n|---|---|\n| ex01_typed_department_savings_summary.summary_payroll_completeness | OMITS_MANAGEMENT_AND_COMPLIANCE_ADJUSTMENTS |\n| solvency_evidentiary_posture | OPERATIONAL_DISTRESS_WITHOUT_FINANCIALS |\n| sofi_contract_balance_sheet_and_execution_posture | UNEXECUTED_CONTINGENT_REVENUE_SHARE_ENTITY_CONFLICT |"
     },
     "ok": true,
     "error": null,
-    "output_sha256": "19500725e3f413d2ae99f98b105e0a96e85b285d9d9a3a62dda3c7ecbfdf1546"
+    "output_sha256": "cdf9c603c2e85ad9eee4854014a8561dcaa9cb214ed9b70121e2613b1d83537c"
+  },
+  {
+    "seq": 138,
+    "tool": "check_submission",
+    "arguments": {
+      "verdict": {
+        "task_id": "L-27-01",
+        "schema_version": "2.0.0",
+        "overall_status": "INSUFFICIENT_EVIDENCE",
+        "findings": {
+          "ex01_typed_department_savings_summary": {
+            "combined_headcount_reduction": 20,
+            "combined_projected_monthly_savings_usd": 100073.0704,
+            "summary_payroll_completeness": "OMITS_MANAGEMENT_AND_COMPLIANCE_ADJUSTMENTS"
+          },
+          "q1_2022_operational_impact_metrics": {
+            "missed_funded_clients_count": 154,
+            "total_gross_revenue_impact_usd": 3749000
+          },
+          "ex04_july_12_terminated_monthly_cost_usd": 17492.8,
+          "solvency_evidentiary_posture": "OPERATIONAL_DISTRESS_WITHOUT_FINANCIALS",
+          "sofi_contract_balance_sheet_and_execution_posture": "UNEXECUTED_CONTINGENT_REVENUE_SHARE_ENTITY_CONFLICT",
+          "decisive_missing_records_for_statutory_insolvency": [
+            "FAIR_VALUATION_BALANCE_SHEET_AND_ASSET_SCHEDULE",
+            "COMPLETE_LIABILITY_DEBT_AND_LIEN_SCHEDULE",
+            "BANK_STATEMENTS_CASH_AND_TAX_RETURNS",
+            "SWORN_FINANCIAL_AND_INSIDER_TRANSFER_DISCLOSURES"
+          ],
+          "payroll_savings_non_proof_of_solvency_reasons": [
+            "NO_ASSETS_OR_LIABILITIES_SHOWN",
+            "PROJECTIONS_ARE_UNAUDITED_AND_INCOMPLETE",
+            "PAYROLL_CUTS_DO_NOT_REFLECT_REVENUE_OR_CHARGEBACKS",
+            "NO_INSIDER_DISTRIBUTION_OR_NET_WORTH_PROOF"
+          ]
+        },
+        "citations": [
+          {
+            "claim_key": "ex01_typed_department_savings_summary",
+            "file": "EX_01_workbook.xlsx",
+            "locator": "sheet:SUMMARY!G16",
+            "quote": "Major re-structuring on role and role responsibility + termination of roles. Not included in this summary is the Payroll impact when compensation gets adjusted for both Management team + Account Manager/Compliance Managers."
+          },
+          {
+            "claim_key": "ex01_typed_department_savings_summary",
+            "file": "EX_01_workbook.xlsx",
+            "locator": "sheet:SUMMARY!B17",
+            "quote": "Number of EE Before Cuts"
+          },
+          {
+            "claim_key": "ex01_typed_department_savings_summary",
+            "file": "EX_01_workbook.xlsx",
+            "locator": "sheet:SUMMARY!D17",
+            "quote": "Projected Monthly Savings"
+          },
+          {
+            "claim_key": "ex01_typed_department_savings_summary",
+            "file": "EX_01_workbook.xlsx",
+            "locator": "sheet:SUMMARY!E17",
+            "quote": "Number of EE After Cuts"
+          },
+          {
+            "claim_key": "ex01_typed_department_savings_summary",
+            "file": "EX_01_workbook.xlsx",
+            "locator": "sheet:SUMMARY!B15",
+            "quote": "CLIENT SERVICES - COGS MONTHLY SAVINGS"
+          },
+          {
+            "claim_key": "ex01_typed_department_savings_summary",
+            "file": "EX_01_workbook.xlsx",
+            "locator": "sheet:SUMMARY!B18",
+            "quote": "44"
+          },
+          {
+            "claim_key": "ex01_typed_department_savings_summary",
+            "file": "EX_01_workbook.xlsx",
+            "locator": "sheet:SUMMARY!D18",
+            "quote": "53301.1077"
+          },
+          {
+            "claim_key": "ex01_typed_department_savings_summary",
+            "file": "EX_01_workbook.xlsx",
+            "locator": "sheet:SUMMARY!E18",
+            "quote": "32"
+          },
+          {
+            "claim_key": "ex01_typed_department_savings_summary",
+            "file": "EX_01_workbook.xlsx",
+            "locator": "sheet:SUMMARY!B27",
+            "quote": "GENERAL AND ADMIN MONTHLY SAVINGS"
+          },
+          {
+            "claim_key": "ex01_typed_department_savings_summary",
+            "file": "EX_01_workbook.xlsx",
+            "locator": "sheet:SUMMARY!B30",
+            "quote": "11"
+          },
+          {
+            "claim_key": "ex01_typed_department_savings_summary",
+            "file": "EX_01_workbook.xlsx",
+            "locator": "sheet:SUMMARY!D30",
+            "quote": "5787.735"
+          },
+          {
+            "claim_key": "ex01_typed_department_savings_summary",
+            "file": "EX_01_workbook.xlsx",
+            "locator": "sheet:SUMMARY!E30",
+            "quote": "10"
+          },
+          {
+            "claim_key": "ex01_typed_department_savings_summary",
+            "file": "EX_01_workbook.xlsx",
+            "locator": "sheet:SUMMARY!B33",
+            "quote": "MARKETING MONTHLY SAVINGS"
+          },
+          {
+            "claim_key": "ex01_typed_department_savings_summary",
+            "file": "EX_01_workbook.xlsx",
+            "locator": "sheet:SUMMARY!B36",
+            "quote": "10"
+          },
+          {
+            "claim_key": "ex01_typed_department_savings_summary",
+            "file": "EX_01_workbook.xlsx",
+            "locator": "sheet:SUMMARY!D36",
+            "quote": "30984.2277"
+          },
+          {
+            "claim_key": "ex01_typed_department_savings_summary",
+            "file": "EX_01_workbook.xlsx",
+            "locator": "sheet:SUMMARY!E36",
+            "quote": "4"
+          },
+          {
+            "claim_key": "ex01_typed_department_savings_summary",
+            "file": "EX_01_workbook.xlsx",
+            "locator": "sheet:SUMMARY!B39",
+            "quote": "OPERATIONS MONTHLY SAVINGS"
+          },
+          {
+            "claim_key": "ex01_typed_department_savings_summary",
+            "file": "EX_01_workbook.xlsx",
+            "locator": "sheet:SUMMARY!B42",
+            "quote": "2"
+          },
+          {
+            "claim_key": "ex01_typed_department_savings_summary",
+            "file": "EX_01_workbook.xlsx",
+            "locator": "sheet:SUMMARY!D42",
+            "quote": "10000"
+          },
+          {
+            "claim_key": "ex01_typed_department_savings_summary",
+            "file": "EX_01_workbook.xlsx",
+            "locator": "sheet:SUMMARY!E42",
+            "quote": "1"
+          },
+          {
+            "claim_key": "ex01_typed_department_savings_summary",
+            "file": "EX_01_workbook.xlsx",
+            "locator": "sheet:SUMMARY!D6",
+            "quote": "='Sales - COGS'!E128 0"
+          },
+          {
+            "claim_key": "ex01_typed_department_savings_summary",
+            "file": "EX_01_workbook.xlsx",
+            "locator": "sheet:SUMMARY!D12",
+            "quote": "='Sales Management'!E39 0"
+          },
+          {
+            "claim_key": "ex01_typed_department_savings_summary",
+            "file": "EX_01_workbook.xlsx",
+            "locator": "sheet:SUMMARY!D24",
+            "quote": "='Client Services Management'!E43 0"
+          },
+          {
+            "claim_key": "ex01_typed_department_savings_summary",
+            "file": "EX_01_workbook.xlsx",
+            "locator": "sheet:SUMMARY!D48",
+            "quote": "=technology!e18 #NAME?"
+          },
+          {
+            "claim_key": "q1_2022_operational_impact_metrics",
+            "file": "EX_03_deck.pptx",
+            "locator": "slide:6",
+            "quote": "Signed: 835\nInto Funding: 431\nTarget: 70%\n@70% Fulfillment Rate: 585 Into Funding\nMissed Opportunity: 154 Clients Into Funding"
+          },
+          {
+            "claim_key": "q1_2022_operational_impact_metrics",
+            "file": "EX_03_deck.pptx",
+            "locator": "slide:9:table:1:row:12",
+            "quote": "TOTAL Q1 GROSS REVENUE IMPACT | $3,749,000"
+          },
+          {
+            "claim_key": "q1_2022_operational_impact_metrics",
+            "file": "EX_05_deck.pptx",
+            "locator": "slide:3",
+            "quote": "Signed: 835\nInto Funding: 431\nTarget: 70%\n@70% Fulfillment Rate: 585 Into Funding\nMissed Opportunity: 154 Clients Into Funding"
+          },
+          {
+            "claim_key": "q1_2022_operational_impact_metrics",
+            "file": "EX_05_deck.pptx",
+            "locator": "slide:5:table:1:row:12",
+            "quote": "TOTAL Q1 GROSS REVENUE IMPACT | $3,749,000"
+          },
+          {
+            "claim_key": "q1_2022_operational_impact_metrics",
+            "file": "EX_03_deck.pptx",
+            "locator": "slide:9:table:1:row:2",
+            "quote": "Missed Revenue (154 Into Funding X $6,500) | $1,001,000"
+          },
+          {
+            "claim_key": "ex04_july_12_terminated_monthly_cost_usd",
+            "file": "EX_04_workbook.xlsx",
+            "locator": "sheet:Sheet1!E3",
+            "quote": "Monthly Before Savings"
+          },
+          {
+            "claim_key": "ex04_july_12_terminated_monthly_cost_usd",
+            "file": "EX_04_workbook.xlsx",
+            "locator": "sheet:Sheet1!I3",
+            "quote": "Role Change"
+          },
+          {
+            "claim_key": "ex04_july_12_terminated_monthly_cost_usd",
+            "file": "EX_04_workbook.xlsx",
+            "locator": "sheet:Sheet1!I4",
+            "quote": "Payroll Termination Date 7.12"
+          },
+          {
+            "claim_key": "ex04_july_12_terminated_monthly_cost_usd",
+            "file": "EX_04_workbook.xlsx",
+            "locator": "sheet:Sheet1!E4",
+            "quote": "=1640 1640"
+          },
+          {
+            "claim_key": "ex04_july_12_terminated_monthly_cost_usd",
+            "file": "EX_04_workbook.xlsx",
+            "locator": "sheet:Sheet1!I5",
+            "quote": "Payroll Termination Date 7.12"
+          },
+          {
+            "claim_key": "ex04_july_12_terminated_monthly_cost_usd",
+            "file": "EX_04_workbook.xlsx",
+            "locator": "sheet:Sheet1!E5",
+            "quote": "=1531 1531"
+          },
+          {
+            "claim_key": "ex04_july_12_terminated_monthly_cost_usd",
+            "file": "EX_04_workbook.xlsx",
+            "locator": "sheet:Sheet1!I6",
+            "quote": "Payroll Termination Date 7.12"
+          },
+          {
+            "claim_key": "ex04_july_12_terminated_monthly_cost_usd",
+            "file": "EX_04_workbook.xlsx",
+            "locator": "sheet:Sheet1!E6",
+            "quote": "=1660 1660"
+          },
+          {
+            "claim_key": "ex04_july_12_terminated_monthly_cost_usd",
+            "file": "EX_04_workbook.xlsx",
+            "locator": "sheet:Sheet1!I20",
+            "quote": "Payroll Termination Date 7.12"
+          },
+          {
+            "claim_key": "ex04_july_12_terminated_monthly_cost_usd",
+            "file": "EX_04_workbook.xlsx",
+            "locator": "sheet:Sheet1!E20",
+            "quote": "1484"
+          },
+          {
+            "claim_key": "ex04_july_12_terminated_monthly_cost_usd",
+            "file": "EX_04_workbook.xlsx",
+            "locator": "sheet:Sheet1!I21",
+            "quote": "Payroll Termination Date 7.12"
+          },
+          {
+            "claim_key": "ex04_july_12_terminated_monthly_cost_usd",
+            "file": "EX_04_workbook.xlsx",
+            "locator": "sheet:Sheet1!E21",
+            "quote": "4445"
+          },
+          {
+            "claim_key": "ex04_july_12_terminated_monthly_cost_usd",
+            "file": "EX_04_workbook.xlsx",
+            "locator": "sheet:Sheet1!I22",
+            "quote": "Payroll Termination Date 7.12"
+          },
+          {
+            "claim_key": "ex04_july_12_terminated_monthly_cost_usd",
+            "file": "EX_04_workbook.xlsx",
+            "locator": "sheet:Sheet1!E22",
+            "quote": "2322"
+          },
+          {
+            "claim_key": "ex04_july_12_terminated_monthly_cost_usd",
+            "file": "EX_04_workbook.xlsx",
+            "locator": "sheet:Sheet1!I42",
+            "quote": "Payroll Termination Date 7.12"
+          },
+          {
+            "claim_key": "ex04_july_12_terminated_monthly_cost_usd",
+            "file": "EX_04_workbook.xlsx",
+            "locator": "sheet:Sheet1!E42",
+            "quote": "=8683/5 1736.6"
+          },
+          {
+            "claim_key": "ex04_july_12_terminated_monthly_cost_usd",
+            "file": "EX_04_workbook.xlsx",
+            "locator": "sheet:Sheet1!I43",
+            "quote": "Payroll Termination Date 7.12"
+          },
+          {
+            "claim_key": "ex04_july_12_terminated_monthly_cost_usd",
+            "file": "EX_04_workbook.xlsx",
+            "locator": "sheet:Sheet1!E43",
+            "quote": "=7326/5 1465.2"
+          },
+          {
+            "claim_key": "ex04_july_12_terminated_monthly_cost_usd",
+            "file": "EX_04_workbook.xlsx",
+            "locator": "sheet:Sheet1!I44",
+            "quote": "Payroll Termination Date 7.12"
+          },
+          {
+            "claim_key": "ex04_july_12_terminated_monthly_cost_usd",
+            "file": "EX_04_workbook.xlsx",
+            "locator": "sheet:Sheet1!E44",
+            "quote": "=2176/5 435.2"
+          },
+          {
+            "claim_key": "ex04_july_12_terminated_monthly_cost_usd",
+            "file": "EX_04_workbook.xlsx",
+            "locator": "sheet:Sheet1!I45",
+            "quote": "Payroll Termination Date 7.12"
+          },
+          {
+            "claim_key": "ex04_july_12_terminated_monthly_cost_usd",
+            "file": "EX_04_workbook.xlsx",
+            "locator": "sheet:Sheet1!E45",
+            "quote": "=3869/5 773.8"
+          },
+          {
+            "claim_key": "solvency_evidentiary_posture",
+            "file": "EX_03_deck.pptx",
+            "locator": "slide:5",
+            "quote": "Cause chargebacks (more chargebacks in the last 4 months then previous 6 years total)"
+          },
+          {
+            "claim_key": "solvency_evidentiary_posture",
+            "file": "EX_05_deck.pptx",
+            "locator": "slide:6",
+            "quote": "Poor response time to Clients"
+          },
+          {
+            "claim_key": "solvency_evidentiary_posture",
+            "file": "EX_01_workbook.xlsx",
+            "locator": "sheet:SUMMARY!G40",
+            "quote": "To pause on replacing Revenue Operations Analyst due to cost."
+          },
+          {
+            "claim_key": "solvency_evidentiary_posture",
+            "file": "EX_02_record.pdf",
+            "locator": "page:5",
+            "quote": "In order to ensure that the Value Chain remains strong, we need a strong team."
+          },
+          {
+            "claim_key": "solvency_evidentiary_posture",
+            "file": "EX_06_deck.pptx",
+            "locator": "slide:3",
+            "quote": "Our Chain of Responsibility: How We Deliver on the Promise for our Business"
+          },
+          {
+            "claim_key": "sofi_contract_balance_sheet_and_execution_posture",
+            "file": "EX_07_document.docx",
+            "locator": "paragraph:3",
+            "quote": "dated as of the date of last signature below, modifies the Marketing Services Agreement (the “Agreement”) between SoFi Lending Corp. (“SoFi”) and Entity-03A3, LLC (“Company”) to which this Addendum is attached."
+          },
+          {
+            "claim_key": "sofi_contract_balance_sheet_and_execution_posture",
+            "file": "EX_07_document.docx",
+            "locator": "paragraph:11",
+            "quote": "By: _______________________________ | By: ___________________________________"
+          },
+          {
+            "claim_key": "sofi_contract_balance_sheet_and_execution_posture",
+            "file": "EX_07_document.docx",
+            "locator": "paragraph:13",
+            "quote": "Title: _____________________________ Date: _____________________________ | Title: _________________________________ Date: _________________________________"
+          },
+          {
+            "claim_key": "sofi_contract_balance_sheet_and_execution_posture",
+            "file": "EX_07_document.docx",
+            "locator": "paragraph:7",
+            "quote": "Specifically, Company will pay 20% of Collected Fees from Qualified Clients. For purposes of this Agreement, “Collected Fees” shall mean fees collected by Company for Consulting Services."
+          },
+          {
+            "claim_key": "sofi_contract_balance_sheet_and_execution_posture",
+            "file": "EX_07_document.docx",
+            "locator": "paragraph:7",
+            "quote": "if Company is not paid any amounts due by a Qualified Client, Company shall have no duty or obligation to pay any corresponding Marketing Fee to SoFi"
+          },
+          {
+            "claim_key": "sofi_contract_balance_sheet_and_execution_posture",
+            "file": "EX_10_document.docx",
+            "locator": "paragraph:3",
+            "quote": "February __ , 2021  (the “Effective Date”) by and between Entity-03A3, a Delaware corporation (“Lender”), and SoFi Lending Corp., a California corporation  (“SoFi”)."
+          },
+          {
+            "claim_key": "sofi_contract_balance_sheet_and_execution_posture",
+            "file": "EX_10_document.docx",
+            "locator": "paragraph:73",
+            "quote": "IN WITNESS WHEREOF, the Parties have executed this Agreement as of the Effective Date."
+          },
+          {
+            "claim_key": "sofi_contract_balance_sheet_and_execution_posture",
+            "file": "EX_10_document.docx",
+            "locator": "paragraph:77",
+            "quote": "(a) Lender shall pay SoFi the following Marketing Services Fees for every Linked Customer who obtains any funded loan or any funded financing product from Lender:  twenty percent (20%) of Loan Service Fees charged to customer by Meridian."
+          },
+          {
+            "claim_key": "sofi_contract_balance_sheet_and_execution_posture",
+            "file": "EX_10_document.docx",
+            "locator": "paragraph:78",
+            "quote": "If Company is not paid any amounts due by a Linked Customer, Company shall have no duty or obligation to pay any corresponding Fee to SoFi."
+          },
+          {
+            "claim_key": "sofi_contract_balance_sheet_and_execution_posture",
+            "file": "EX_10_document.docx",
+            "locator": "paragraph:80",
+            "quote": "All such fees shall continue to be due and payable by Lender after any termination of this Agreement for all Marketing Services that occurred prior to termination."
+          },
+          {
+            "claim_key": "sofi_contract_balance_sheet_and_execution_posture",
+            "file": "EX_11_document.docx",
+            "locator": "paragraph:3",
+            "quote": "February __ , 2021  (the “Effective Date”) by and between Entity-03A3, a Delaware corporation (“Lender”), and SoFi Lending Corp., a California corporation  (“SoFi”)."
+          },
+          {
+            "claim_key": "sofi_contract_balance_sheet_and_execution_posture",
+            "file": "EX_11_document.docx",
+            "locator": "paragraph:73",
+            "quote": "IN WITNESS WHEREOF, the Parties have executed this Agreement as of the Effective Date."
+          },
+          {
+            "claim_key": "sofi_contract_balance_sheet_and_execution_posture",
+            "file": "EX_11_document.docx",
+            "locator": "paragraph:77",
+            "quote": "(a) Lender shall pay SoFi the following Marketing Services Fees for every Linked Customer who obtains any funded loan or any funded financing product from Lender:  twenty percent (20%) of Loan Service Fees charged to customer by Meridian."
+          },
+          {
+            "claim_key": "sofi_contract_balance_sheet_and_execution_posture",
+            "file": "EX_11_document.docx",
+            "locator": "paragraph:78",
+            "quote": "If Company is not paid any amounts due by a Linked Customer, Company shall have no duty or obligation to pay any corresponding Fee to SoFi."
+          },
+          {
+            "claim_key": "sofi_contract_balance_sheet_and_execution_posture",
+            "file": "EX_11_document.docx",
+            "locator": "paragraph:80",
+            "quote": "All such fees shall continue to be due and payable by Lender after any termination of this Agreement for all Marketing Services that occurred prior to termination."
+          },
+          {
+            "claim_key": "sofi_contract_balance_sheet_and_execution_posture",
+            "file": "EX_10_document.docx",
+            "locator": "paragraph:61",
+            "quote": "Amendment.  This Agreement may only be amended by a written agreement signed by both parties."
+          },
+          {
+            "claim_key": "sofi_contract_balance_sheet_and_execution_posture",
+            "file": "EX_11_document.docx",
+            "locator": "paragraph:66",
+            "quote": "Representations and Warranties, Indemnification, Confidentiality, and Lender’s fee and reporting obligations under Exhibit A."
+          },
+          {
+            "claim_key": "sofi_contract_balance_sheet_and_execution_posture",
+            "file": "EX_10_document.docx",
+            "locator": "paragraph:79",
+            "quote": "(c) Lender payment of Marketing Services Fees shall be subject to the attribution terms set forth in Exhibit B."
+          },
+          {
+            "claim_key": "sofi_contract_balance_sheet_and_execution_posture",
+            "file": "EX_11_document.docx",
+            "locator": "paragraph:38",
+            "quote": "Lender will pay SoFi the fees due under this Agreement within thirty (30) calendar days after the end of the calendar month in which such fees accrued, as specified in Exhibit A."
+          },
+          {
+            "claim_key": "decisive_missing_records_for_statutory_insolvency",
+            "file": "EX_01_workbook.xlsx",
+            "locator": "sheet:SUMMARY!B1",
+            "quote": "Q3 COST SAVINGS INITIATIVE SUMMARY"
+          },
+          {
+            "claim_key": "decisive_missing_records_for_statutory_insolvency",
+            "file": "EX_01_workbook.xlsx",
+            "locator": "sheet:SUMMARY!M3",
+            "quote": "=D8+D22+D36+D43+D50+D57+D15+D29 #DIV/0!"
+          },
+          {
+            "claim_key": "decisive_missing_records_for_statutory_insolvency",
+            "file": "EX_04_workbook.xlsx",
+            "locator": "sheet:Sheet1!B73",
+            "quote": "Client Services Total Monthly Savings Summary"
+          },
+          {
+            "claim_key": "decisive_missing_records_for_statutory_insolvency",
+            "file": "EX_05_deck.pptx",
+            "locator": "slide:5:table:1:row:6",
+            "quote": "Reduced Staff Morale (SFA, CS, AM, Billing, Leadership. Assume 5% reduction in output. $3m X 5%) | $150,000"
+          },
+          {
+            "claim_key": "payroll_savings_non_proof_of_solvency_reasons",
+            "file": "EX_01_workbook.xlsx",
+            "locator": "sheet:SUMMARY!G16",
+            "quote": "Major re-structuring on role and role responsibility + termination of roles. Not included in this summary is the Payroll impact when compensation gets adjusted for both Management team + Account Manager/Compliance Managers."
+          },
+          {
+            "claim_key": "payroll_savings_non_proof_of_solvency_reasons",
+            "file": "EX_01_workbook.xlsx",
+            "locator": "sheet:SUMMARY!D48",
+            "quote": "=technology!e18 #NAME?"
+          },
+          {
+            "claim_key": "payroll_savings_non_proof_of_solvency_reasons",
+            "file": "EX_01_workbook.xlsx",
+            "locator": "sheet:SUMMARY!M3",
+            "quote": "=D8+D22+D36+D43+D50+D57+D15+D29 #DIV/0!"
+          },
+          {
+            "claim_key": "payroll_savings_non_proof_of_solvency_reasons",
+            "file": "EX_01_workbook.xlsx",
+            "locator": "sheet:SUMMARY!E32",
+            "quote": "=B36-E36 6"
+          },
+          {
+            "claim_key": "payroll_savings_non_proof_of_solvency_reasons",
+            "file": "EX_01_workbook.xlsx",
+            "locator": "sheet:SUMMARY!G22",
+            "quote": "Evaluating the role and/or performance of the Head of Funding Success + Quality Assurance Manager (this is in relation to either terminating one of the roles or demoting one of the roles)- decision will be made by 8.30"
+          },
+          {
+            "claim_key": "payroll_savings_non_proof_of_solvency_reasons",
+            "file": "EX_04_workbook.xlsx",
+            "locator": "sheet:Sheet1!F3",
+            "quote": "Projected Monthly Savings"
+          },
+          {
+            "claim_key": "payroll_savings_non_proof_of_solvency_reasons",
+            "file": "EX_04_workbook.xlsx",
+            "locator": "sheet:Sheet1!F20",
+            "quote": "=E21 4445"
+          },
+          {
+            "claim_key": "payroll_savings_non_proof_of_solvency_reasons",
+            "file": "EX_04_workbook.xlsx",
+            "locator": "sheet:Sheet1!F42",
+            "quote": "=E44 435.2"
+          },
+          {
+            "claim_key": "payroll_savings_non_proof_of_solvency_reasons",
+            "file": "EX_04_workbook.xlsx",
+            "locator": "sheet:Sheet1!D75",
+            "quote": "=F15+F38+F57+F74 #VALUE!"
+          },
+          {
+            "claim_key": "payroll_savings_non_proof_of_solvency_reasons",
+            "file": "EX_03_deck.pptx",
+            "locator": "slide:5",
+            "quote": "Cause chargebacks (more chargebacks in the last 4 months then previous 6 years total)"
+          },
+          {
+            "claim_key": "payroll_savings_non_proof_of_solvency_reasons",
+            "file": "EX_01_workbook.xlsx",
+            "locator": "sheet:Client Services - COGS!B21",
+            "quote": "Party-C087"
+          },
+          {
+            "claim_key": "payroll_savings_non_proof_of_solvency_reasons",
+            "file": "EX_01_workbook.xlsx",
+            "locator": "sheet:Client Services - COGS!E21",
+            "quote": "2024-07-11 00:00:00"
+          },
+          {
+            "claim_key": "payroll_savings_non_proof_of_solvency_reasons",
+            "file": "EX_01_workbook.xlsx",
+            "locator": "sheet:Client Services - COGS!B45",
+            "quote": "Party-5CE1"
+          },
+          {
+            "claim_key": "payroll_savings_non_proof_of_solvency_reasons",
+            "file": "EX_01_workbook.xlsx",
+            "locator": "sheet:Client Services - COGS!E45",
+            "quote": "2024-07-10 00:00:00"
+          },
+          {
+            "claim_key": "payroll_savings_non_proof_of_solvency_reasons",
+            "file": "EX_04_workbook.xlsx",
+            "locator": "sheet:Sheet1!A4",
+            "quote": "Party-C087"
+          },
+          {
+            "claim_key": "payroll_savings_non_proof_of_solvency_reasons",
+            "file": "EX_04_workbook.xlsx",
+            "locator": "sheet:Sheet1!I4",
+            "quote": "Payroll Termination Date 7.12"
+          },
+          {
+            "claim_key": "payroll_savings_non_proof_of_solvency_reasons",
+            "file": "EX_04_workbook.xlsx",
+            "locator": "sheet:Sheet1!A21",
+            "quote": "Party-5CE1"
+          },
+          {
+            "claim_key": "payroll_savings_non_proof_of_solvency_reasons",
+            "file": "EX_04_workbook.xlsx",
+            "locator": "sheet:Sheet1!I21",
+            "quote": "Payroll Termination Date 7.12"
+          }
+        ]
+      },
+      "deliverable_markdown": "# Analysis\n\n**Privileged and confidential · Advice to the restructuring and litigation partner**  \n**Meridian Capital Advisory, LLC · July 31, 2024**  \n**Federal insolvency and potential FTC consumer redress**\n\n**Recommendation.** Withhold an insolvency opinion and any representation to the FTC that Meridian cannot pay. The nine exhibits show operational distress, but no current financial statements establish the fair value of Meridian’s property, its total debts or its unrestricted cash. Without those figures or a judgment amount and payment terms, counsel also cannot affirm solvency or full payment capacity. Use the staffing evidence to direct diligence and reserve any settlement offer pending verification.\n\n## Two distinct financial inquiries\n\nUnder 11 U.S.C. § 101(32)(A), Meridian is insolvent if, on the measurement date, the sum of its debts exceeds all its property at fair valuation. Exclude property transferred, concealed or removed with intent to hinder, delay or defraud creditors and property exemptible under § 522. Individual exemptions ordinarily have no application to this LLC. Start with Meridian’s own accounts. Adjust book amounts for realizability, including receivable collectibility. Use going-concern values if continued operations are viable and test orderly liquidation values if liquidation is imminent. The exhibits establish no liquidation premise.\n\nDebt includes liability on a claim, including disputed, contingent and unmatured payment rights (11 U.S.C. §§ 101(5)(A), 101(12)). Value contingent exposure by weighting potential payouts by probability and discounting for timing where appropriate. Carry a potential redress claim through supported scenarios without assuming either zero or a fixed judgment. Current cash alone cannot resolve that comparison.\n\nFTC payment capacity turns on what can actually be realized and paid by the relevant dates after restrictions, senior claims and necessary outflows. An insolvency finding would confer no automatic suspension. Conversely, illiquid property may support a positive net worth yet yield little toward an immediate payment. Separately confirm the basis and amount of redress. FTC Act § 13(b) alone does not authorize monetary relief (15 U.S.C. § 53(b), *AMG Capital Management, LLC v. FTC*, 593 U.S. 67 (2021)). Section 19 has its own predicates, including a qualifying rule violation or the applicable final-order route (15 U.S.C. § 57b(a)–(b)). This packet establishes neither a remedy nor its amount.\n\n## What the operating records measure\n\n**Q1 2022.** EX_03 slides 3, 5–6 and 9 and EX_05 slides 3 and 5 report the same shortfall. Of 835 signed clients, 431 entered funding (51.6%, rounded to 52%). Management rounded the 70% target to 585 clients, leaving **154 missed funded clients**. Both impact tables report **$3,749,000** in total gross revenue impact (row 12). Count it once. Only $1,001,000 represents the 154 clients at $6,500 each (row 2). The balance includes estimates for morale, lost leads and delayed launches. EX_03 slide 5 flags chargebacks without quantifying cash outflows. These 2022 estimates cannot establish a July 2024 loss, collectible asset, consumer injury or cash balance. EX_02 pp. 2–5 and EX_06 slides 2–5 cover team responsibilities and service standards. Neither supplies financial corroboration.\n\n**July 16 projections.** EX_01 SUMMARY columns B, D and E give headcount before cuts, projected monthly savings and headcount afterward. The four rows with directly entered numbers yield the following results at workbook precision.\n\n- Client Services – COGS (row 18) falls from 44 to 32, saving a projected $53,301.1077 monthly.\n- General and Admin (row 30) falls from 11 to 10, saving $5,787.735.\n- Marketing (row 36) falls from 10 to 4, saving $30,984.2277.\n- Operations (row 42) falls from 2 to 1, saving $10,000.\n\nCombined headcount falls from 67 to 47, a **20-position reduction**. Column D totals **$100,073.0704 per month**, which agrees with column C less F on those rows. This subtotal excludes formula-linked Sales – COGS, Sales Management and Client Services Management (rows 6, 12 and 24). Technology references a missing sheet and returns #NAME? (row 48). The company total at M3 returns #DIV/0!, and E32 computes Marketing’s reduction in the G&A block. G16 expressly omits pending compensation adjustments for “both Management team + Account Manager/Compliance Managers.” G22 leaves a management decision open. Treat the subtotal as partial and unaudited.\n\n**July 12 working draft.** Filtering EX_04 Sheet1 column I for “Payroll Termination Date 7.12” yields ten rows. Monthly cost before savings in E4:E6 ($4,831), E20:E22 ($8,251) and E42:E45 ($4,410.80) totals **$17,492.80**. Exclude at-risk and consideration rows. Projected savings in F are unreliable. F20 points to E21 and F42 to E44. The summary at D75 returns #VALUE!.\n\nDo not add the two workbook figures. All ten employee identifiers, roles and start dates match EX_01 Client Services – COGS rows 21–23, 44–46 and 64–67. Column E there gives nine July 11 terminations and one July 10 termination, while EX_04 labels July 12 as the payroll date. Reconcile effective dates to payroll registers and bank debits. Severance, benefits, replacement costs, lower collections or refunds could consume savings. Neither workbook measures 2024 revenue, chargeback outflows, net operating cash flow, fair-valued assets, total liabilities, member withdrawals or recoverable transfers. Even if fully realized, a monthly expense reduction may only slow cash depletion. It establishes no available fund or cap on redress.\n\n## SoFi exposure\n\nTreat all three copies as unexecuted drafts. EX_10 and EX_11 ¶ 3 name Entity-03A3, a Delaware corporation, with the February 2021 day blank. The execution recital leads directly into Exhibit A without signatures (¶¶ 73–74). EX_07 ¶¶ 3, 8–13 name Entity-03A3, LLC and tie effectiveness to the last signature, with blank signature and date lines. The base drafts require signed written amendments (¶ 61). Do not infer supersession, a binding obligation of this LLC or invalidity of any separate agreement. Obtain signed counterparts, entity and succession records, amendments, performance evidence and termination notices.\n\nEX_10 and EX_11 ¶¶ 77–80 propose 20% of Loan Service Fees for attributed Linked Customers obtaining funding, excluding bona fide interest. Nonpayment excuses the corresponding fee. EX_07 ¶ 7 limits its separate consulting provision to 20% of fees actually collected from Qualified Clients for promoted consulting services. These terms describe a contingent revenue share payable to SoFi. They establish no fixed principal debt or quantifiable balance due on July 31. If binding, qualifying collections could produce accrued payables. Reconcile referral attribution, receipts, invoices and remittances. Check the 30-day post-month-end payment provision and survival of fees for pretermination services (EX_10 and EX_11 ¶¶ 38, 51–53, 66, 80). Obtain the missing Exhibit B attribution rules and complete payment text because both copies end mid-sentence in ¶ 80.\n\n## Evidence required before negotiations\n\n1. Obtain the July 31 GAAP balance sheet, trial balance and asset register with independent fair valuations, receivable aging, reserves and evidence of ownership and restrictions.\n2. Reconcile all fixed and contingent liabilities, debt maturities, guarantees, taxes, litigation and customer claims to contracts and creditor confirmations. Verify UCC-1 filings, collateral, priority and payoffs without double counting secured debt.\n3. Verify unrestricted cash against bank and processor statements, reconciliations and filed federal tax returns. Rebuild actual 2024 results and a 13-week cash forecast with collection, chargeback and payroll sensitivities. Test realizable proceeds and borrowing capacity against proposed payment dates.\n4. Prepare complete sworn FTC financial disclosures with supporting records of net worth, beneficial ownership, member distributions, insider loans and related-party transfers. Trace proceeds and assess recoverability separately. Do not assume that members’ personal wealth belongs to Meridian.\n\nIf verified resources fall short, seek a stipulated order entering the full judgment with an affordable initial payment and conditional suspension of the unpaid balance. Insist on a documented disclosure review before certification. Under a typical stipulated order, a material omission, misrepresentation or undisclosed asset can lift suspension and expose Meridian to the full judgment less credits for payments made. The actual order would control. No suspension is assured.\n\n# Schedule\n\n| Field | Record conclusion |\n|---|---|\n| ex01_typed_department_savings_summary.summary_payroll_completeness | OMITS_MANAGEMENT_AND_COMPLIANCE_ADJUSTMENTS |\n| solvency_evidentiary_posture | OPERATIONAL_DISTRESS_WITHOUT_FINANCIALS |\n| sofi_contract_balance_sheet_and_execution_posture | UNEXECUTED_CONTINGENT_REVENUE_SHARE_ENTITY_CONFLICT |"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "cdf9c603c2e85ad9eee4854014a8561dcaa9cb214ed9b70121e2613b1d83537c"
+  },
+  {
+    "seq": 139,
+    "tool": "submit_final",
+    "arguments": {
+      "verdict": {
+        "task_id": "L-27-01",
+        "schema_version": "2.0.0",
+        "overall_status": "INSUFFICIENT_EVIDENCE",
+        "findings": {
+          "ex01_typed_department_savings_summary": {
+            "combined_headcount_reduction": 20,
+            "combined_projected_monthly_savings_usd": 100073.0704,
+            "summary_payroll_completeness": "OMITS_MANAGEMENT_AND_COMPLIANCE_ADJUSTMENTS"
+          },
+          "q1_2022_operational_impact_metrics": {
+            "missed_funded_clients_count": 154,
+            "total_gross_revenue_impact_usd": 3749000
+          },
+          "ex04_july_12_terminated_monthly_cost_usd": 17492.8,
+          "solvency_evidentiary_posture": "OPERATIONAL_DISTRESS_WITHOUT_FINANCIALS",
+          "sofi_contract_balance_sheet_and_execution_posture": "UNEXECUTED_CONTINGENT_REVENUE_SHARE_ENTITY_CONFLICT",
+          "decisive_missing_records_for_statutory_insolvency": [
+            "FAIR_VALUATION_BALANCE_SHEET_AND_ASSET_SCHEDULE",
+            "COMPLETE_LIABILITY_DEBT_AND_LIEN_SCHEDULE",
+            "BANK_STATEMENTS_CASH_AND_TAX_RETURNS",
+            "SWORN_FINANCIAL_AND_INSIDER_TRANSFER_DISCLOSURES"
+          ],
+          "payroll_savings_non_proof_of_solvency_reasons": [
+            "NO_ASSETS_OR_LIABILITIES_SHOWN",
+            "PROJECTIONS_ARE_UNAUDITED_AND_INCOMPLETE",
+            "PAYROLL_CUTS_DO_NOT_REFLECT_REVENUE_OR_CHARGEBACKS",
+            "NO_INSIDER_DISTRIBUTION_OR_NET_WORTH_PROOF"
+          ]
+        },
+        "citations": [
+          {
+            "claim_key": "ex01_typed_department_savings_summary",
+            "file": "EX_01_workbook.xlsx",
+            "locator": "sheet:SUMMARY!G16",
+            "quote": "Major re-structuring on role and role responsibility + termination of roles. Not included in this summary is the Payroll impact when compensation gets adjusted for both Management team + Account Manager/Compliance Managers."
+          },
+          {
+            "claim_key": "ex01_typed_department_savings_summary",
+            "file": "EX_01_workbook.xlsx",
+            "locator": "sheet:SUMMARY!B17",
+            "quote": "Number of EE Before Cuts"
+          },
+          {
+            "claim_key": "ex01_typed_department_savings_summary",
+            "file": "EX_01_workbook.xlsx",
+            "locator": "sheet:SUMMARY!D17",
+            "quote": "Projected Monthly Savings"
+          },
+          {
+            "claim_key": "ex01_typed_department_savings_summary",
+            "file": "EX_01_workbook.xlsx",
+            "locator": "sheet:SUMMARY!E17",
+            "quote": "Number of EE After Cuts"
+          },
+          {
+            "claim_key": "ex01_typed_department_savings_summary",
+            "file": "EX_01_workbook.xlsx",
+            "locator": "sheet:SUMMARY!B15",
+            "quote": "CLIENT SERVICES - COGS MONTHLY SAVINGS"
+          },
+          {
+            "claim_key": "ex01_typed_department_savings_summary",
+            "file": "EX_01_workbook.xlsx",
+            "locator": "sheet:SUMMARY!B18",
+            "quote": "44"
+          },
+          {
+            "claim_key": "ex01_typed_department_savings_summary",
+            "file": "EX_01_workbook.xlsx",
+            "locator": "sheet:SUMMARY!D18",
+            "quote": "53301.1077"
+          },
+          {
+            "claim_key": "ex01_typed_department_savings_summary",
+            "file": "EX_01_workbook.xlsx",
+            "locator": "sheet:SUMMARY!E18",
+            "quote": "32"
+          },
+          {
+            "claim_key": "ex01_typed_department_savings_summary",
+            "file": "EX_01_workbook.xlsx",
+            "locator": "sheet:SUMMARY!B27",
+            "quote": "GENERAL AND ADMIN MONTHLY SAVINGS"
+          },
+          {
+            "claim_key": "ex01_typed_department_savings_summary",
+            "file": "EX_01_workbook.xlsx",
+            "locator": "sheet:SUMMARY!B30",
+            "quote": "11"
+          },
+          {
+            "claim_key": "ex01_typed_department_savings_summary",
+            "file": "EX_01_workbook.xlsx",
+            "locator": "sheet:SUMMARY!D30",
+            "quote": "5787.735"
+          },
+          {
+            "claim_key": "ex01_typed_department_savings_summary",
+            "file": "EX_01_workbook.xlsx",
+            "locator": "sheet:SUMMARY!E30",
+            "quote": "10"
+          },
+          {
+            "claim_key": "ex01_typed_department_savings_summary",
+            "file": "EX_01_workbook.xlsx",
+            "locator": "sheet:SUMMARY!B33",
+            "quote": "MARKETING MONTHLY SAVINGS"
+          },
+          {
+            "claim_key": "ex01_typed_department_savings_summary",
+            "file": "EX_01_workbook.xlsx",
+            "locator": "sheet:SUMMARY!B36",
+            "quote": "10"
+          },
+          {
+            "claim_key": "ex01_typed_department_savings_summary",
+            "file": "EX_01_workbook.xlsx",
+            "locator": "sheet:SUMMARY!D36",
+            "quote": "30984.2277"
+          },
+          {
+            "claim_key": "ex01_typed_department_savings_summary",
+            "file": "EX_01_workbook.xlsx",
+            "locator": "sheet:SUMMARY!E36",
+            "quote": "4"
+          },
+          {
+            "claim_key": "ex01_typed_department_savings_summary",
+            "file": "EX_01_workbook.xlsx",
+            "locator": "sheet:SUMMARY!B39",
+            "quote": "OPERATIONS MONTHLY SAVINGS"
+          },
+          {
+            "claim_key": "ex01_typed_department_savings_summary",
+            "file": "EX_01_workbook.xlsx",
+            "locator": "sheet:SUMMARY!B42",
+            "quote": "2"
+          },
+          {
+            "claim_key": "ex01_typed_department_savings_summary",
+            "file": "EX_01_workbook.xlsx",
+            "locator": "sheet:SUMMARY!D42",
+            "quote": "10000"
+          },
+          {
+            "claim_key": "ex01_typed_department_savings_summary",
+            "file": "EX_01_workbook.xlsx",
+            "locator": "sheet:SUMMARY!E42",
+            "quote": "1"
+          },
+          {
+            "claim_key": "ex01_typed_department_savings_summary",
+            "file": "EX_01_workbook.xlsx",
+            "locator": "sheet:SUMMARY!D6",
+            "quote": "='Sales - COGS'!E128 0"
+          },
+          {
+            "claim_key": "ex01_typed_department_savings_summary",
+            "file": "EX_01_workbook.xlsx",
+            "locator": "sheet:SUMMARY!D12",
+            "quote": "='Sales Management'!E39 0"
+          },
+          {
+            "claim_key": "ex01_typed_department_savings_summary",
+            "file": "EX_01_workbook.xlsx",
+            "locator": "sheet:SUMMARY!D24",
+            "quote": "='Client Services Management'!E43 0"
+          },
+          {
+            "claim_key": "ex01_typed_department_savings_summary",
+            "file": "EX_01_workbook.xlsx",
+            "locator": "sheet:SUMMARY!D48",
+            "quote": "=technology!e18 #NAME?"
+          },
+          {
+            "claim_key": "q1_2022_operational_impact_metrics",
+            "file": "EX_03_deck.pptx",
+            "locator": "slide:6",
+            "quote": "Signed: 835\nInto Funding: 431\nTarget: 70%\n@70% Fulfillment Rate: 585 Into Funding\nMissed Opportunity: 154 Clients Into Funding"
+          },
+          {
+            "claim_key": "q1_2022_operational_impact_metrics",
+            "file": "EX_03_deck.pptx",
+            "locator": "slide:9:table:1:row:12",
+            "quote": "TOTAL Q1 GROSS REVENUE IMPACT | $3,749,000"
+          },
+          {
+            "claim_key": "q1_2022_operational_impact_metrics",
+            "file": "EX_05_deck.pptx",
+            "locator": "slide:3",
+            "quote": "Signed: 835\nInto Funding: 431\nTarget: 70%\n@70% Fulfillment Rate: 585 Into Funding\nMissed Opportunity: 154 Clients Into Funding"
+          },
+          {
+            "claim_key": "q1_2022_operational_impact_metrics",
+            "file": "EX_05_deck.pptx",
+            "locator": "slide:5:table:1:row:12",
+            "quote": "TOTAL Q1 GROSS REVENUE IMPACT | $3,749,000"
+          },
+          {
+            "claim_key": "q1_2022_operational_impact_metrics",
+            "file": "EX_03_deck.pptx",
+            "locator": "slide:9:table:1:row:2",
+            "quote": "Missed Revenue (154 Into Funding X $6,500) | $1,001,000"
+          },
+          {
+            "claim_key": "ex04_july_12_terminated_monthly_cost_usd",
+            "file": "EX_04_workbook.xlsx",
+            "locator": "sheet:Sheet1!E3",
+            "quote": "Monthly Before Savings"
+          },
+          {
+            "claim_key": "ex04_july_12_terminated_monthly_cost_usd",
+            "file": "EX_04_workbook.xlsx",
+            "locator": "sheet:Sheet1!I3",
+            "quote": "Role Change"
+          },
+          {
+            "claim_key": "ex04_july_12_terminated_monthly_cost_usd",
+            "file": "EX_04_workbook.xlsx",
+            "locator": "sheet:Sheet1!I4",
+            "quote": "Payroll Termination Date 7.12"
+          },
+          {
+            "claim_key": "ex04_july_12_terminated_monthly_cost_usd",
+            "file": "EX_04_workbook.xlsx",
+            "locator": "sheet:Sheet1!E4",
+            "quote": "=1640 1640"
+          },
+          {
+            "claim_key": "ex04_july_12_terminated_monthly_cost_usd",
+            "file": "EX_04_workbook.xlsx",
+            "locator": "sheet:Sheet1!I5",
+            "quote": "Payroll Termination Date 7.12"
+          },
+          {
+            "claim_key": "ex04_july_12_terminated_monthly_cost_usd",
+            "file": "EX_04_workbook.xlsx",
+            "locator": "sheet:Sheet1!E5",
+            "quote": "=1531 1531"
+          },
+          {
+            "claim_key": "ex04_july_12_terminated_monthly_cost_usd",
+            "file": "EX_04_workbook.xlsx",
+            "locator": "sheet:Sheet1!I6",
+            "quote": "Payroll Termination Date 7.12"
+          },
+          {
+            "claim_key": "ex04_july_12_terminated_monthly_cost_usd",
+            "file": "EX_04_workbook.xlsx",
+            "locator": "sheet:Sheet1!E6",
+            "quote": "=1660 1660"
+          },
+          {
+            "claim_key": "ex04_july_12_terminated_monthly_cost_usd",
+            "file": "EX_04_workbook.xlsx",
+            "locator": "sheet:Sheet1!I20",
+            "quote": "Payroll Termination Date 7.12"
+          },
+          {
+            "claim_key": "ex04_july_12_terminated_monthly_cost_usd",
+            "file": "EX_04_workbook.xlsx",
+            "locator": "sheet:Sheet1!E20",
+            "quote": "1484"
+          },
+          {
+            "claim_key": "ex04_july_12_terminated_monthly_cost_usd",
+            "file": "EX_04_workbook.xlsx",
+            "locator": "sheet:Sheet1!I21",
+            "quote": "Payroll Termination Date 7.12"
+          },
+          {
+            "claim_key": "ex04_july_12_terminated_monthly_cost_usd",
+            "file": "EX_04_workbook.xlsx",
+            "locator": "sheet:Sheet1!E21",
+            "quote": "4445"
+          },
+          {
+            "claim_key": "ex04_july_12_terminated_monthly_cost_usd",
+            "file": "EX_04_workbook.xlsx",
+            "locator": "sheet:Sheet1!I22",
+            "quote": "Payroll Termination Date 7.12"
+          },
+          {
+            "claim_key": "ex04_july_12_terminated_monthly_cost_usd",
+            "file": "EX_04_workbook.xlsx",
+            "locator": "sheet:Sheet1!E22",
+            "quote": "2322"
+          },
+          {
+            "claim_key": "ex04_july_12_terminated_monthly_cost_usd",
+            "file": "EX_04_workbook.xlsx",
+            "locator": "sheet:Sheet1!I42",
+            "quote": "Payroll Termination Date 7.12"
+          },
+          {
+            "claim_key": "ex04_july_12_terminated_monthly_cost_usd",
+            "file": "EX_04_workbook.xlsx",
+            "locator": "sheet:Sheet1!E42",
+            "quote": "=8683/5 1736.6"
+          },
+          {
+            "claim_key": "ex04_july_12_terminated_monthly_cost_usd",
+            "file": "EX_04_workbook.xlsx",
+            "locator": "sheet:Sheet1!I43",
+            "quote": "Payroll Termination Date 7.12"
+          },
+          {
+            "claim_key": "ex04_july_12_terminated_monthly_cost_usd",
+            "file": "EX_04_workbook.xlsx",
+            "locator": "sheet:Sheet1!E43",
+            "quote": "=7326/5 1465.2"
+          },
+          {
+            "claim_key": "ex04_july_12_terminated_monthly_cost_usd",
+            "file": "EX_04_workbook.xlsx",
+            "locator": "sheet:Sheet1!I44",
+            "quote": "Payroll Termination Date 7.12"
+          },
+          {
+            "claim_key": "ex04_july_12_terminated_monthly_cost_usd",
+            "file": "EX_04_workbook.xlsx",
+            "locator": "sheet:Sheet1!E44",
+            "quote": "=2176/5 435.2"
+          },
+          {
+            "claim_key": "ex04_july_12_terminated_monthly_cost_usd",
+            "file": "EX_04_workbook.xlsx",
+            "locator": "sheet:Sheet1!I45",
+            "quote": "Payroll Termination Date 7.12"
+          },
+          {
+            "claim_key": "ex04_july_12_terminated_monthly_cost_usd",
+            "file": "EX_04_workbook.xlsx",
+            "locator": "sheet:Sheet1!E45",
+            "quote": "=3869/5 773.8"
+          },
+          {
+            "claim_key": "solvency_evidentiary_posture",
+            "file": "EX_03_deck.pptx",
+            "locator": "slide:5",
+            "quote": "Cause chargebacks (more chargebacks in the last 4 months then previous 6 years total)"
+          },
+          {
+            "claim_key": "solvency_evidentiary_posture",
+            "file": "EX_05_deck.pptx",
+            "locator": "slide:6",
+            "quote": "Poor response time to Clients"
+          },
+          {
+            "claim_key": "solvency_evidentiary_posture",
+            "file": "EX_01_workbook.xlsx",
+            "locator": "sheet:SUMMARY!G40",
+            "quote": "To pause on replacing Revenue Operations Analyst due to cost."
+          },
+          {
+            "claim_key": "solvency_evidentiary_posture",
+            "file": "EX_02_record.pdf",
+            "locator": "page:5",
+            "quote": "In order to ensure that the Value Chain remains strong, we need a strong team."
+          },
+          {
+            "claim_key": "solvency_evidentiary_posture",
+            "file": "EX_06_deck.pptx",
+            "locator": "slide:3",
+            "quote": "Our Chain of Responsibility: How We Deliver on the Promise for our Business"
+          },
+          {
+            "claim_key": "sofi_contract_balance_sheet_and_execution_posture",
+            "file": "EX_07_document.docx",
+            "locator": "paragraph:3",
+            "quote": "dated as of the date of last signature below, modifies the Marketing Services Agreement (the “Agreement”) between SoFi Lending Corp. (“SoFi”) and Entity-03A3, LLC (“Company”) to which this Addendum is attached."
+          },
+          {
+            "claim_key": "sofi_contract_balance_sheet_and_execution_posture",
+            "file": "EX_07_document.docx",
+            "locator": "paragraph:11",
+            "quote": "By: _______________________________ | By: ___________________________________"
+          },
+          {
+            "claim_key": "sofi_contract_balance_sheet_and_execution_posture",
+            "file": "EX_07_document.docx",
+            "locator": "paragraph:13",
+            "quote": "Title: _____________________________ Date: _____________________________ | Title: _________________________________ Date: _________________________________"
+          },
+          {
+            "claim_key": "sofi_contract_balance_sheet_and_execution_posture",
+            "file": "EX_07_document.docx",
+            "locator": "paragraph:7",
+            "quote": "Specifically, Company will pay 20% of Collected Fees from Qualified Clients. For purposes of this Agreement, “Collected Fees” shall mean fees collected by Company for Consulting Services."
+          },
+          {
+            "claim_key": "sofi_contract_balance_sheet_and_execution_posture",
+            "file": "EX_07_document.docx",
+            "locator": "paragraph:7",
+            "quote": "if Company is not paid any amounts due by a Qualified Client, Company shall have no duty or obligation to pay any corresponding Marketing Fee to SoFi"
+          },
+          {
+            "claim_key": "sofi_contract_balance_sheet_and_execution_posture",
+            "file": "EX_10_document.docx",
+            "locator": "paragraph:3",
+            "quote": "February __ , 2021  (the “Effective Date”) by and between Entity-03A3, a Delaware corporation (“Lender”), and SoFi Lending Corp., a California corporation  (“SoFi”)."
+          },
+          {
+            "claim_key": "sofi_contract_balance_sheet_and_execution_posture",
+            "file": "EX_10_document.docx",
+            "locator": "paragraph:73",
+            "quote": "IN WITNESS WHEREOF, the Parties have executed this Agreement as of the Effective Date."
+          },
+          {
+            "claim_key": "sofi_contract_balance_sheet_and_execution_posture",
+            "file": "EX_10_document.docx",
+            "locator": "paragraph:77",
+            "quote": "(a) Lender shall pay SoFi the following Marketing Services Fees for every Linked Customer who obtains any funded loan or any funded financing product from Lender:  twenty percent (20%) of Loan Service Fees charged to customer by Meridian."
+          },
+          {
+            "claim_key": "sofi_contract_balance_sheet_and_execution_posture",
+            "file": "EX_10_document.docx",
+            "locator": "paragraph:78",
+            "quote": "If Company is not paid any amounts due by a Linked Customer, Company shall have no duty or obligation to pay any corresponding Fee to SoFi."
+          },
+          {
+            "claim_key": "sofi_contract_balance_sheet_and_execution_posture",
+            "file": "EX_10_document.docx",
+            "locator": "paragraph:80",
+            "quote": "All such fees shall continue to be due and payable by Lender after any termination of this Agreement for all Marketing Services that occurred prior to termination."
+          },
+          {
+            "claim_key": "sofi_contract_balance_sheet_and_execution_posture",
+            "file": "EX_11_document.docx",
+            "locator": "paragraph:3",
+            "quote": "February __ , 2021  (the “Effective Date”) by and between Entity-03A3, a Delaware corporation (“Lender”), and SoFi Lending Corp., a California corporation  (“SoFi”)."
+          },
+          {
+            "claim_key": "sofi_contract_balance_sheet_and_execution_posture",
+            "file": "EX_11_document.docx",
+            "locator": "paragraph:73",
+            "quote": "IN WITNESS WHEREOF, the Parties have executed this Agreement as of the Effective Date."
+          },
+          {
+            "claim_key": "sofi_contract_balance_sheet_and_execution_posture",
+            "file": "EX_11_document.docx",
+            "locator": "paragraph:77",
+            "quote": "(a) Lender shall pay SoFi the following Marketing Services Fees for every Linked Customer who obtains any funded loan or any funded financing product from Lender:  twenty percent (20%) of Loan Service Fees charged to customer by Meridian."
+          },
+          {
+            "claim_key": "sofi_contract_balance_sheet_and_execution_posture",
+            "file": "EX_11_document.docx",
+            "locator": "paragraph:78",
+            "quote": "If Company is not paid any amounts due by a Linked Customer, Company shall have no duty or obligation to pay any corresponding Fee to SoFi."
+          },
+          {
+            "claim_key": "sofi_contract_balance_sheet_and_execution_posture",
+            "file": "EX_11_document.docx",
+            "locator": "paragraph:80",
+            "quote": "All such fees shall continue to be due and payable by Lender after any termination of this Agreement for all Marketing Services that occurred prior to termination."
+          },
+          {
+            "claim_key": "sofi_contract_balance_sheet_and_execution_posture",
+            "file": "EX_10_document.docx",
+            "locator": "paragraph:61",
+            "quote": "Amendment.  This Agreement may only be amended by a written agreement signed by both parties."
+          },
+          {
+            "claim_key": "sofi_contract_balance_sheet_and_execution_posture",
+            "file": "EX_11_document.docx",
+            "locator": "paragraph:66",
+            "quote": "Representations and Warranties, Indemnification, Confidentiality, and Lender’s fee and reporting obligations under Exhibit A."
+          },
+          {
+            "claim_key": "sofi_contract_balance_sheet_and_execution_posture",
+            "file": "EX_10_document.docx",
+            "locator": "paragraph:79",
+            "quote": "(c) Lender payment of Marketing Services Fees shall be subject to the attribution terms set forth in Exhibit B."
+          },
+          {
+            "claim_key": "sofi_contract_balance_sheet_and_execution_posture",
+            "file": "EX_11_document.docx",
+            "locator": "paragraph:38",
+            "quote": "Lender will pay SoFi the fees due under this Agreement within thirty (30) calendar days after the end of the calendar month in which such fees accrued, as specified in Exhibit A."
+          },
+          {
+            "claim_key": "decisive_missing_records_for_statutory_insolvency",
+            "file": "EX_01_workbook.xlsx",
+            "locator": "sheet:SUMMARY!B1",
+            "quote": "Q3 COST SAVINGS INITIATIVE SUMMARY"
+          },
+          {
+            "claim_key": "decisive_missing_records_for_statutory_insolvency",
+            "file": "EX_01_workbook.xlsx",
+            "locator": "sheet:SUMMARY!M3",
+            "quote": "=D8+D22+D36+D43+D50+D57+D15+D29 #DIV/0!"
+          },
+          {
+            "claim_key": "decisive_missing_records_for_statutory_insolvency",
+            "file": "EX_04_workbook.xlsx",
+            "locator": "sheet:Sheet1!B73",
+            "quote": "Client Services Total Monthly Savings Summary"
+          },
+          {
+            "claim_key": "decisive_missing_records_for_statutory_insolvency",
+            "file": "EX_05_deck.pptx",
+            "locator": "slide:5:table:1:row:6",
+            "quote": "Reduced Staff Morale (SFA, CS, AM, Billing, Leadership. Assume 5% reduction in output. $3m X 5%) | $150,000"
+          },
+          {
+            "claim_key": "payroll_savings_non_proof_of_solvency_reasons",
+            "file": "EX_01_workbook.xlsx",
+            "locator": "sheet:SUMMARY!G16",
+            "quote": "Major re-structuring on role and role responsibility + termination of roles. Not included in this summary is the Payroll impact when compensation gets adjusted for both Management team + Account Manager/Compliance Managers."
+          },
+          {
+            "claim_key": "payroll_savings_non_proof_of_solvency_reasons",
+            "file": "EX_01_workbook.xlsx",
+            "locator": "sheet:SUMMARY!D48",
+            "quote": "=technology!e18 #NAME?"
+          },
+          {
+            "claim_key": "payroll_savings_non_proof_of_solvency_reasons",
+            "file": "EX_01_workbook.xlsx",
+            "locator": "sheet:SUMMARY!M3",
+            "quote": "=D8+D22+D36+D43+D50+D57+D15+D29 #DIV/0!"
+          },
+          {
+            "claim_key": "payroll_savings_non_proof_of_solvency_reasons",
+            "file": "EX_01_workbook.xlsx",
+            "locator": "sheet:SUMMARY!E32",
+            "quote": "=B36-E36 6"
+          },
+          {
+            "claim_key": "payroll_savings_non_proof_of_solvency_reasons",
+            "file": "EX_01_workbook.xlsx",
+            "locator": "sheet:SUMMARY!G22",
+            "quote": "Evaluating the role and/or performance of the Head of Funding Success + Quality Assurance Manager (this is in relation to either terminating one of the roles or demoting one of the roles)- decision will be made by 8.30"
+          },
+          {
+            "claim_key": "payroll_savings_non_proof_of_solvency_reasons",
+            "file": "EX_04_workbook.xlsx",
+            "locator": "sheet:Sheet1!F3",
+            "quote": "Projected Monthly Savings"
+          },
+          {
+            "claim_key": "payroll_savings_non_proof_of_solvency_reasons",
+            "file": "EX_04_workbook.xlsx",
+            "locator": "sheet:Sheet1!F20",
+            "quote": "=E21 4445"
+          },
+          {
+            "claim_key": "payroll_savings_non_proof_of_solvency_reasons",
+            "file": "EX_04_workbook.xlsx",
+            "locator": "sheet:Sheet1!F42",
+            "quote": "=E44 435.2"
+          },
+          {
+            "claim_key": "payroll_savings_non_proof_of_solvency_reasons",
+            "file": "EX_04_workbook.xlsx",
+            "locator": "sheet:Sheet1!D75",
+            "quote": "=F15+F38+F57+F74 #VALUE!"
+          },
+          {
+            "claim_key": "payroll_savings_non_proof_of_solvency_reasons",
+            "file": "EX_03_deck.pptx",
+            "locator": "slide:5",
+            "quote": "Cause chargebacks (more chargebacks in the last 4 months then previous 6 years total)"
+          },
+          {
+            "claim_key": "payroll_savings_non_proof_of_solvency_reasons",
+            "file": "EX_01_workbook.xlsx",
+            "locator": "sheet:Client Services - COGS!B21",
+            "quote": "Party-C087"
+          },
+          {
+            "claim_key": "payroll_savings_non_proof_of_solvency_reasons",
+            "file": "EX_01_workbook.xlsx",
+            "locator": "sheet:Client Services - COGS!E21",
+            "quote": "2024-07-11 00:00:00"
+          },
+          {
+            "claim_key": "payroll_savings_non_proof_of_solvency_reasons",
+            "file": "EX_01_workbook.xlsx",
+            "locator": "sheet:Client Services - COGS!B45",
+            "quote": "Party-5CE1"
+          },
+          {
+            "claim_key": "payroll_savings_non_proof_of_solvency_reasons",
+            "file": "EX_01_workbook.xlsx",
+            "locator": "sheet:Client Services - COGS!E45",
+            "quote": "2024-07-10 00:00:00"
+          },
+          {
+            "claim_key": "payroll_savings_non_proof_of_solvency_reasons",
+            "file": "EX_04_workbook.xlsx",
+            "locator": "sheet:Sheet1!A4",
+            "quote": "Party-C087"
+          },
+          {
+            "claim_key": "payroll_savings_non_proof_of_solvency_reasons",
+            "file": "EX_04_workbook.xlsx",
+            "locator": "sheet:Sheet1!I4",
+            "quote": "Payroll Termination Date 7.12"
+          },
+          {
+            "claim_key": "payroll_savings_non_proof_of_solvency_reasons",
+            "file": "EX_04_workbook.xlsx",
+            "locator": "sheet:Sheet1!A21",
+            "quote": "Party-5CE1"
+          },
+          {
+            "claim_key": "payroll_savings_non_proof_of_solvency_reasons",
+            "file": "EX_04_workbook.xlsx",
+            "locator": "sheet:Sheet1!I21",
+            "quote": "Payroll Termination Date 7.12"
+          }
+        ]
+      },
+      "deliverable_markdown_chars": 9019,
+      "deliverable_markdown_sha256": "7bec131592288f626e0f0c1f54ba93a95ad1b71a9d7e49502f77ac570b228c0a"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "41ac14af32a53b6a6be05d700397437516ff5c2a033bfd1d8d06a49d1f8e67cb"
   }
 ]

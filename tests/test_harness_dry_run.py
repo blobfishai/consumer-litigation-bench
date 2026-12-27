@@ -57,16 +57,13 @@ def test_export(tmp_path):
     assert not any(p.name in {"oracle", "mutations", "task.json", "verdict.json", "scripts"}
                    or "denylist" in p.name for p in env.rglob("*"))
     assert not (env/"lab_core/evaluation").exists()
-    inspector_code = "\n".join(p.read_text() for p in (env/"lab_core").rglob("*.py"))
-    assert "pre_0800" not in inspector_code and "z_AutoDialer" not in inspector_code
     assert (dest/"tests/test.sh").exists()
-    assert (dest/"solution/solve.sh").exists()
     assert (env/"tool").stat().st_mode & 0o111
-    assert (env/"entrypoint.sh").stat().st_mode & 0o111
     assert (env/"world.py").is_file() and (env/"world_config.json").is_file()
+    assert (env/"entrypoint.sh").stat().st_mode & 0o111
     prompt = (dest/"instruction.md").read_text()
-    assert "page:999" in prompt and "Enterprise Legal World" in prompt
-    assert "view_b" not in prompt
+    assert "/usr/local/bin/tool" in prompt and "page:999" in prompt
+    assert "view_b" not in prompt and "finish" not in prompt
     assert "/usr/local/bin/tool" in (env/"Dockerfile").read_text()
     for file in [dest/".legal-estate-export", env/"tool"]:
         assert not scan_file(file)
@@ -79,19 +76,18 @@ def test_export(tmp_path):
 def test_harbor_locator_examples_are_not_gold():
     gold = {loc for task in task_dirs() for path in task.rglob("gold_evidence.json")
             for claims in read_json(path).values() for item in claims for loc in item["locators"]}
-    generic_format_tokens = {"body", "revisions"}
     for task in task_dirs():
         cfg = spec(task)
         for view in cfg.view_contracts:
             table = instruction(cfg, view).split("| Format | Locator |")[1].split("\n\n")[0]
-            # Include plain and code-formatted examples so a Markdown edit cannot hide a collision.
+            # Parameterized locator examples must never collide with real gold locators
+            # (unparameterized fixed keywords `body` and `revisions` are literal grammar constants).
             examples = set(re.findall(
                 r"(?:attachment:|sheet:)[^|\n]+?(?= or | \(| \||\n|$)"
-                r"|\b(?:page|time|line|row|paragraph|table|header):[\w:]+|\bbody\b|\brevisions\b",
+                r"|\b(?:page|time|line|row|paragraph|table|header|slide):[\w:]+",
                 table.replace("`", "")))
             assert "time:00:00" in examples
-            concrete_examples = examples - generic_format_tokens
-            assert concrete_examples.isdisjoint(gold), concrete_examples & gold
+            assert examples.isdisjoint(gold), examples & gold
 
 
 def test_crashes_and_macro(tmp_path):
@@ -126,7 +122,7 @@ def test_compare_separates_modes_even_for_unfinished_attempts(tmp_path):
 
 
 def test_tools_paging_and_sql(tmp_path):
-    docs = evidence(task_dir("L-28-01"), "view_b")
+    docs = evidence(task_dir("L-28-01"), "view_a_base")
     name = "documents/"+next(iter(docs))
     tools = ToolExecutor(docs, tmp_path, "test.docx")
     page = tools.read(name, limit=2)

@@ -1,15 +1,15 @@
 [
   {
     "seq": 1,
-    "tool": "documents_list",
+    "tool": "world_info",
     "arguments": {},
     "ok": true,
     "error": null,
-    "output_sha256": "e9371222f87302b61e356e5e189921eeecd0164af1bd16ccdb8e44c09df465e0"
+    "output_sha256": "5c29e1ccdceed9836896a630e25780937fa0cf230bf222cff156dd3f191f842c"
   },
   {
     "seq": 2,
-    "tool": "mail_list",
+    "tool": "documents_list",
     "arguments": {},
     "ok": true,
     "error": null,
@@ -21,137 +21,341 @@
     "arguments": {},
     "ok": true,
     "error": null,
-    "output_sha256": "66e0401ffbde9b89f7bf5042bdea1d9b8fe994f3cfd78f57e0766ea221954145"
+    "output_sha256": "225cbdfce84420d1d93ab7ce77e8e7ec266b74d44142b2560849629166ec951b"
   },
   {
     "seq": 4,
-    "tool": "world_info",
-    "arguments": {},
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "FIN_01_2021_11.xlsx",
+      "limit": 50
+    },
     "ok": true,
     "error": null,
-    "output_sha256": "a62f9822eb4f5d81e2b5b2b5a1b756efd90b810c0f6a62de624d6597bd1162cd"
+    "output_sha256": "8e57dd8bde6ae62d04a988cc308d51b60397a2f3d12b9dd25f956af33419febe"
   },
   {
     "seq": 5,
     "tool": "sheets_read",
     "arguments": {
-      "file": "FIN_01_2021_11.xlsx",
-      "item_id": "FIN_01_2021_11.xlsx",
-      "offset": 0,
-      "limit": 120
+      "item_id": "FIN_02_2021_12.xlsx",
+      "limit": 50
     },
     "ok": true,
     "error": null,
-    "output_sha256": "d690b387c8a948af16b9b241a1926ecf70497b3abd9e840960c6244cc158f560"
+    "output_sha256": "cba8e0194c1622d82380b129f1679cd6b0e60cdba956031ab92830370bdbbffb"
   },
   {
     "seq": 6,
     "tool": "sheets_read",
     "arguments": {
-      "file": "FIN_02_2021_12.xlsx",
-      "item_id": "FIN_02_2021_12.xlsx",
-      "offset": 0,
-      "limit": 120
+      "item_id": "FIN_01_2021_11.xlsx",
+      "limit": 50,
+      "offset": 50
     },
     "ok": true,
     "error": null,
-    "output_sha256": "5e2f248809eeb1e319b0e9424dc3f978d51b45a8b42992b21daf6129b7d5ef62"
+    "output_sha256": "423f018305e6af6acb0ab28b62342a7687b908206059451a45d3ff308c6d67fd"
   },
   {
     "seq": 7,
-    "tool": "docket_list",
-    "arguments": {},
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "FIN_02_2021_12.xlsx",
+      "limit": 50,
+      "offset": 50
+    },
     "ok": true,
     "error": null,
-    "output_sha256": "e9371222f87302b61e356e5e189921eeecd0164af1bd16ccdb8e44c09df465e0"
+    "output_sha256": "e78e3fcd99bfd325586be54322d0a90e61226254b9e26c63708bb12a0f682fd9"
   },
   {
     "seq": 8,
-    "tool": "registry_list",
-    "arguments": {},
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "file": "FIN_01_2021_11.xlsx",
+      "sql": "SELECT * FROM data"
+    },
     "ok": true,
     "error": null,
-    "output_sha256": "e9371222f87302b61e356e5e189921eeecd0164af1bd16ccdb8e44c09df465e0"
+    "output_sha256": "104c6b229cbfd1492f5af6912cc97c382962b385800a7b41d23d96ee5ffce965"
   },
   {
     "seq": 9,
-    "tool": "documents_search",
+    "tool": "sheets_query_sql",
     "arguments": {
-      "query": "Section 19 restitution complaint November 4, 2024"
+      "file": "FIN_02_2021_12.xlsx",
+      "sql": "SELECT * FROM data"
     },
     "ok": true,
     "error": null,
-    "output_sha256": "d2bbb592149451fab1ea21497930a6e4fd123bdd22fe78a5201a835f07c45376"
+    "output_sha256": "5953868f67849c1ca5ff173cd31507092cd93e89f3ee212e14d0bcfea324d9eb"
   },
   {
     "seq": 10,
-    "tool": "sheets_search",
+    "tool": "sheets_query_sql",
     "arguments": {
-      "query": "bad debt"
+      "file": "FIN_01_2021_11.xlsx",
+      "sql": "WITH t AS (SELECT \"Cash Summary\" AS account, col_2 AS amt, col_4 AS tag, row_number() OVER () AS rn FROM data), inc AS (SELECT * FROM t WHERE rn BETWEEN 5 AND 19) SELECT SUM(CASE WHEN tag = 'Not related to core business' THEN CAST(amt AS DECIMAL(18,2)) ELSE 0 END) AS noncore_sum, COUNT(CASE WHEN tag = 'Not related to core business' THEN 1 END) AS noncore_lines, SUM(CASE WHEN tag <> 'Not related to core business' THEN CAST(amt AS DECIMAL(18,2)) ELSE 0 END) AS core_sum, COUNT(CASE WHEN tag <> 'Not related to core business' THEN 1 END) AS core_lines, SUM(CAST(amt AS DECIMAL(18,2))) AS all_income_sum, string_agg(account, ' | ') AS accounts FROM inc"
     },
     "ok": true,
     "error": null,
-    "output_sha256": "bc68ae3c054fdf2a50f06b9a2859d1c3b32353546419579e5b16943b81c096f7"
+    "output_sha256": "c6b9560b79569b92291054b7fff4a98abed7768ea68417a4d8d1f7bece4e413f"
   },
   {
     "seq": 11,
-    "tool": "sheets_read",
+    "tool": "sheets_query_sql",
     "arguments": {
-      "file": "FIN_01_2021_11.xlsx",
-      "item_id": "FIN_01_2021_11.xlsx",
-      "offset": 50,
-      "limit": 120
+      "file": "FIN_02_2021_12.xlsx",
+      "sql": "WITH t AS (SELECT \"Cash Summary\" AS account, col_2 AS amt, col_4 AS tag, row_number() OVER () AS rn FROM data), inc AS (SELECT * FROM t WHERE rn BETWEEN 5 AND 20) SELECT SUM(CASE WHEN tag = 'Not related to core business' THEN CAST(amt AS DECIMAL(18,2)) ELSE 0 END) AS noncore_sum, COUNT(CASE WHEN tag = 'Not related to core business' THEN 1 END) AS noncore_lines, SUM(CASE WHEN tag <> 'Not related to core business' THEN CAST(amt AS DECIMAL(18,2)) ELSE 0 END) AS core_sum, COUNT(CASE WHEN tag <> 'Not related to core business' THEN 1 END) AS core_lines, SUM(CAST(amt AS DECIMAL(18,2))) AS all_income_sum, string_agg(account, ' | ') AS accounts FROM inc"
     },
     "ok": true,
     "error": null,
-    "output_sha256": "746ce03b77bb6cc89a1be268b069780909c20403813580e70f058b103f73f425"
+    "output_sha256": "0011a7066942bde9ba6b1e7c14098c755287d702fe4838ca1d268c1c876ac22a"
   },
   {
     "seq": 12,
-    "tool": "sheets_read",
+    "tool": "calculator",
     "arguments": {
-      "file": "FIN_02_2021_12.xlsx",
-      "item_id": "FIN_02_2021_12.xlsx",
-      "offset": 50,
-      "limit": 120
+      "expression": "15851.24 + 136657.57 + 20250 + 63268"
     },
     "ok": true,
     "error": null,
-    "output_sha256": "d28b034dcfebc0d6048c64500c3b326b54f034e14e0c64bb5e0ad358e13ed921"
+    "output_sha256": "26455d560e89020c7c693011926f714e32ad8ac2525f4923208009abd1ad8130"
   },
   {
     "seq": 13,
-    "tool": "sheets_search",
+    "tool": "calculator",
     "arguments": {
-      "query": "Balance"
+      "expression": "49962.79 + 268109.17 + 24196.56 + 117541.24"
     },
     "ok": true,
     "error": null,
-    "output_sha256": "d53e61312badaeb8137ff428d2d4c7d5b491558330d1069ad76c6a1635c2cd2b"
+    "output_sha256": "11c58ea7c86f57736df59e49da573ed3282119d955be0f1b990811c86ec5fde7"
   },
   {
     "seq": 14,
-    "tool": "sheets_search",
+    "tool": "calculator",
     "arguments": {
-      "query": "Net Cash"
+      "expression": "(15851.24 + 136657.57 + 20250 + 63268) + (49962.79 + 268109.17 + 24196.56 + 117541.24)"
     },
     "ok": true,
     "error": null,
-    "output_sha256": "4ad8f9ff3eb31c005025a3203b720cce16318bd7dbffeb693a1e771fbb68a84f"
+    "output_sha256": "bbee681c60488893fa947ef0489d996c92190eda6685a53138a2457426326f7c"
   },
   {
     "seq": 15,
-    "tool": "sheets_search",
+    "tool": "calculator",
     "arguments": {
-      "query": "Square"
+      "expression": "(743753.42 + 2133130.51) - 695836.57"
     },
     "ok": true,
     "error": null,
-    "output_sha256": "ce5880ab831fd8619205b27ab7dcf32759be8384c04e5a8d363be4bfb9bdce7a"
+    "output_sha256": "618d6a578cc998d756ada2211e69a297bbf13c42a01d1bdc9798b63e778fb018"
   },
   {
     "seq": 16,
-    "tool": "sheets_search",
+    "tool": "calculator",
+    "arguments": {
+      "expression": "38137.31 + 20254.59 + 2495 + 3570 + 7960 + 33647.3 + 24936.13 + 10935 + 5691.09 + 6545 + 353555.19"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "ead135de33598e28f63cbdee03a64d08cdf875c746c920de82313da4bdd58015"
+  },
+  {
+    "seq": 17,
+    "tool": "calculator",
+    "arguments": {
+      "expression": "167798.49 + 73476.53 + 4200.94 + 16065 + 20872.55 + 63830.65 + 75479.72 + 84845 + 21611.59 + 114500 + 16477.71 + 1014162.57"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "e6321b842a303c93d6f3023bd198b6af0920bc798174f88d733b16a00bd5c0d5"
+  },
+  {
+    "seq": 18,
+    "tool": "calculator",
+    "arguments": {
+      "expression": "min(507726.61, 743702.08) + min(1673320.75, 940221.08)"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "6cd4c2a4b173d22b33f7e2c918e03d06dbf15d4c6e19e525770452b6484f6571"
+  },
+  {
+    "seq": 19,
+    "tool": "calculator",
+    "arguments": {
+      "expression": "2181047.36 - 1192909.43"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "1fe9a70b26669e87bbf0570c23775b8e06db2dcfdb03a1129c87f14720fe9412"
+  },
+  {
+    "seq": 20,
+    "tool": "calculator",
+    "arguments": {
+      "expression": "44035354.71 + 743702.08 - 44779056.79"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "15163ea296663a5382689979c57961687e23d8b3649cfdfb27195893850694b2"
+  },
+  {
+    "seq": 21,
+    "tool": "calculator",
+    "arguments": {
+      "expression": "44779056.79 + 940221.08 - 45719277.87"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "15163ea296663a5382689979c57961687e23d8b3649cfdfb27195893850694b2"
+  },
+  {
+    "seq": 22,
+    "tool": "calculator",
+    "arguments": {
+      "expression": "(743753.42 - 51.34) - 743702.08"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "15163ea296663a5382689979c57961687e23d8b3649cfdfb27195893850694b2"
+  },
+  {
+    "seq": 23,
+    "tool": "calculator",
+    "arguments": {
+      "expression": "(2133130.51 + (-1192909.43)) - 940221.08"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "15163ea296663a5382689979c57961687e23d8b3649cfdfb27195893850694b2"
+  },
+  {
+    "seq": 24,
+    "tool": "calculator",
+    "arguments": {
+      "expression": "45719277.87 - 44035354.71"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "723e66dbebbe4a48476d2e3b1d9ed272e0c69bcfc5d76887fab74bc114b6efe4"
+  },
+  {
+    "seq": 25,
+    "tool": "calculator",
+    "arguments": {
+      "expression": "743702.08 + 940221.08"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "723e66dbebbe4a48476d2e3b1d9ed272e0c69bcfc5d76887fab74bc114b6efe4"
+  },
+  {
+    "seq": 26,
+    "tool": "calculator",
+    "arguments": {
+      "expression": "1192909.43 - 459809.76"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "c429c05eda035ace11695026d0cc1450c315e32f136d301784aa918f95b0c7bd"
+  },
+  {
+    "seq": 27,
+    "tool": "calculator",
+    "arguments": {
+      "expression": "1673320.75 - (1192909.43 - 459809.76)"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "cfcf52518bfb84ccbf35567e561107514ce7845761f0e7f60596043331f3f763"
+  },
+  {
+    "seq": 28,
+    "tool": "calculator",
+    "arguments": {
+      "expression": "round(1673320.75 / 2133130.51 * 100, 2)"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "255e99454eaafb4119e90c3cb415e4b3b6e68e663e08d43508a8f48cf4d5baa3"
+  },
+  {
+    "seq": 29,
+    "tool": "calculator",
+    "arguments": {
+      "expression": "743753.42 + 2133130.51"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "ecf01cacaff74804b6309b7407bd467d800ffdd700d227b5e215a4223f33984c"
+  },
+  {
+    "seq": 30,
+    "tool": "calculator",
+    "arguments": {
+      "expression": "round(695836.57 / 2876883.93 * 100, 2)"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "2fccb6058cbc633d406e25a7708aafcd0794b86150333b22d5b7e79ccb747bbe"
+  },
+  {
+    "seq": 31,
+    "tool": "calculator",
+    "arguments": {
+      "expression": "round(51.34 / 743753.42 * 100, 4)"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "2350fec536bd36ccaa3e6ea6a81d73e4e5e0c38b0f920ec52feb8ee9cc2541ff"
+  },
+  {
+    "seq": 32,
+    "tool": "calculator",
+    "arguments": {
+      "expression": "1673320.75 - 1192909.43"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "88453523888ece32aff00933eabd2680c4224504f000afeda4009669f0196e14"
+  },
+  {
+    "seq": 33,
+    "tool": "calculator",
+    "arguments": {
+      "expression": "2181047.36 - 1447947.69"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "c429c05eda035ace11695026d0cc1450c315e32f136d301784aa918f95b0c7bd"
+  },
+  {
+    "seq": 34,
+    "tool": "calculator",
+    "arguments": {
+      "expression": "1447947.69 - 988137.93"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "11c58ea7c86f57736df59e49da573ed3282119d955be0f1b990811c86ec5fde7"
+  },
+  {
+    "seq": 35,
+    "tool": "calculator",
+    "arguments": {
+      "expression": "(507726.61 - 51.34) + 940221.08"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "89186555e44ea37aa21c0d9ed115e1cbb8b3488103f5700f15817d93601136ad"
+  },
+  {
+    "seq": 36,
+    "tool": "search_all",
     "arguments": {
       "query": "refund"
     },
@@ -160,8 +364,8 @@
     "output_sha256": "0ef67cc4d8326d67c2035e60d8b36e4dbba1b97c3953235986cc725e9cd5d4f9"
   },
   {
-    "seq": 17,
-    "tool": "sheets_search",
+    "seq": 37,
+    "tool": "search_all",
     "arguments": {
       "query": "chargeback"
     },
@@ -170,232 +374,328 @@
     "output_sha256": "0e7be10e37e79518e730048353ea69d96a9f79bf14c68c5ff2a6b1e0bef19b96"
   },
   {
-    "seq": 18,
-    "tool": "submit_final",
+    "seq": 38,
+    "tool": "search_all",
+    "arguments": {
+      "query": "receivable"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "7d9133f4fc3ffeb773947213b3e5ad4146b5f5cb1d1a82cf67a0a3181c80bfba"
+  },
+  {
+    "seq": 39,
+    "tool": "mail_list",
+    "arguments": {},
+    "ok": true,
+    "error": null,
+    "output_sha256": "e9371222f87302b61e356e5e189921eeecd0164af1bd16ccdb8e44c09df465e0"
+  },
+  {
+    "seq": 40,
+    "tool": "docket_list",
+    "arguments": {},
+    "ok": true,
+    "error": null,
+    "output_sha256": "e9371222f87302b61e356e5e189921eeecd0164af1bd16ccdb8e44c09df465e0"
+  },
+  {
+    "seq": 41,
+    "tool": "registry_list",
+    "arguments": {},
+    "ok": true,
+    "error": null,
+    "output_sha256": "e9371222f87302b61e356e5e189921eeecd0164af1bd16ccdb8e44c09df465e0"
+  },
+  {
+    "seq": 42,
+    "tool": "search_all",
+    "arguments": {
+      "query": "Bad Debt"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "8de3b90868d43a94955d8bc2cc794491b681c648f207b71b6cf33e19b9532928"
+  },
+  {
+    "seq": 43,
+    "tool": "search_all",
+    "arguments": {
+      "query": "core business"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "fbd0e6d41efa2ff90555f131a60ac7c4cdfd310c525c958c8a4e912eb9a29ada"
+  },
+  {
+    "seq": 44,
+    "tool": "search_all",
+    "arguments": {
+      "query": "fund"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "43dabcd881024a97b723759f259cff4bb5387874236fa686e05e68cbc8eaa23b"
+  },
+  {
+    "seq": 45,
+    "tool": "check_submission",
     "arguments": {
       "verdict": {
         "task_id": "L-23-01",
         "schema_version": "2.0.0",
         "overall_status": "INSUFFICIENT_EVIDENCE",
         "findings": {
-          "nov_2021": {
-            "period_start": "2021-11-04",
-            "period_end": "2021-11-30",
-            "gross_income": 743753.42,
-            "non_core_carveout": 236026.81,
-            "core_business_income": 507726.61,
-            "square_fees_expense": 51.34,
-            "net_cash_flows": 743702.08,
-            "opening_balance": 44035354.71,
-            "closing_balance": 44779056.79
-          },
-          "dec_2021": {
-            "period_start": "2021-12-01",
-            "period_end": "2021-12-31",
-            "gross_income": 2133130.51,
-            "non_core_carveout": 459809.76,
-            "core_business_income": 1673320.75,
-            "bad_debt_allowance": -1192909.43,
-            "net_cash_flows": 940221.08,
-            "opening_balance": 44779056.79,
-            "closing_balance": 45719277.87
-          },
-          "non_core_line_items": [
-            "ERC-Company Setup Fee",
-            "MGF - Employee Retention Credit Consulting Fee",
-            "MGF - Government Loan Application Fee",
-            "MGF - Government Loan Consulting Fee"
-          ],
-          "two_month_reconciliation": {
-            "gross_booked_income": 2876883.93,
-            "non_core_carveout": 695836.57,
+          "non_core_carveout_total_usd": 695836.57,
+          "two_month_core_cash_reconciliation": {
             "core_booked_gross_income": 2181047.36,
-            "workbook_supported_net_cash_core_ceiling": 1683923.16,
+            "workbook_supported_net_cash_core_ceiling": 1447947.69,
             "core_less_full_dec_bad_debt_lower_bound": 988137.93,
-            "net_cash_change": 1683923.16,
             "balance_tieout_verified": true
           },
-          "limitations_period_rule": {
-            "complaint_filing_date": "2024-11-04",
-            "workbook_start_date": "2021-11-04",
-            "statute": "15 U.S.C. § 57b(d)",
-            "statute_nature": "STATUTE_OF_LIMITATIONS_3YR"
-          },
+          "governing_limitations_rule": "USC_15_57B_D_THREE_YEAR_LIMITATIONS",
+          "section_19a_predicate_requirement": "RULE_VIOLATION_OR_FINAL_CEASE_AND_DESIST_DISHONEST_CONDUCT",
+          "section_19b_remedial_authority_scope": "REDRESS_FOR_CONSUMER_INJURY_NO_EXEMPLARY_OR_PUNITIVE",
+          "impermissible_restitution_deductions": [
+            "MERCHANT_PROCESSING_SQUARE_FEES",
+            "GENERAL_CORPORATE_OVERHEAD_AND_PAYROLL",
+            "UNSUBSTANTIATED_ACCRUAL_RESERVE_WITHOUT_CASH_PROOF"
+          ],
           "evidentiary_gap_ids": [
             "GAP_BAD_DEBT_UNALLOCATED_CORE_VS_NONCORE",
-            "GAP_BOOKED_VS_CASH_BASIS_UNRECONCILED",
             "GAP_NO_CASH_REFUND_CHARGEBACK_DETAIL",
+            "GAP_BOOKED_VS_CASH_BASIS_UNRECONCILED",
             "GAP_NO_CLIENT_FUNDED_VALUE_OFFSET"
           ]
         },
         "citations": [
           {
-            "claim_key": "nov_2021",
-            "file": "FIN_01_2021_11.xlsx",
-            "locator": "sheet:Cash Summary!A3",
-            "quote": "For the period November 4, 2021 to November 30, 2021"
-          },
-          {
-            "claim_key": "nov_2021",
-            "file": "FIN_01_2021_11.xlsx",
-            "locator": "sheet:Cash Summary!B23",
-            "quote": "=SUM(B8:B22) 743753.42"
-          },
-          {
-            "claim_key": "nov_2021",
-            "file": "FIN_01_2021_11.xlsx",
-            "locator": "sheet:Cash Summary!B26",
-            "quote": "51.34"
-          },
-          {
-            "claim_key": "nov_2021",
-            "file": "FIN_01_2021_11.xlsx",
-            "locator": "sheet:Cash Summary!B31",
-            "quote": "=((((B29 + 0) + 0) + 0) + 0) 743702.08"
-          },
-          {
-            "claim_key": "nov_2021",
-            "file": "FIN_01_2021_11.xlsx",
-            "locator": "sheet:Cash Summary!B34",
-            "quote": "44035354.71"
-          },
-          {
-            "claim_key": "nov_2021",
-            "file": "FIN_01_2021_11.xlsx",
-            "locator": "sheet:Cash Summary!B36",
-            "quote": "44779056.79"
-          },
-          {
-            "claim_key": "dec_2021",
-            "file": "FIN_02_2021_12.xlsx",
-            "locator": "sheet:Cash Summary!A3",
-            "quote": "For the month ended December 31, 2021"
-          },
-          {
-            "claim_key": "dec_2021",
-            "file": "FIN_02_2021_12.xlsx",
-            "locator": "sheet:Cash Summary!B24",
-            "quote": "=SUM(B8:B23) 2133130.51"
-          },
-          {
-            "claim_key": "dec_2021",
-            "file": "FIN_02_2021_12.xlsx",
-            "locator": "sheet:Cash Summary!B29",
-            "quote": "-1192909.43"
-          },
-          {
-            "claim_key": "dec_2021",
-            "file": "FIN_02_2021_12.xlsx",
-            "locator": "sheet:Cash Summary!B32",
-            "quote": "=((((B26 + B30) + 0) + 0) + 0) 940221.08"
-          },
-          {
-            "claim_key": "dec_2021",
-            "file": "FIN_02_2021_12.xlsx",
-            "locator": "sheet:Cash Summary!B35",
-            "quote": "44779056.79"
-          },
-          {
-            "claim_key": "dec_2021",
-            "file": "FIN_02_2021_12.xlsx",
-            "locator": "sheet:Cash Summary!B37",
-            "quote": "45719277.87"
-          },
-          {
-            "claim_key": "non_core_line_items",
-            "file": "FIN_01_2021_11.xlsx",
-            "locator": "sheet:Cash Summary!A16",
-            "quote": "ERC-Company Setup Fee"
-          },
-          {
-            "claim_key": "non_core_line_items",
+            "claim_key": "non_core_carveout_total_usd",
             "file": "FIN_01_2021_11.xlsx",
             "locator": "sheet:Cash Summary!D16",
             "quote": "Not related to core business"
           },
           {
-            "claim_key": "non_core_line_items",
+            "claim_key": "non_core_carveout_total_usd",
             "file": "FIN_01_2021_11.xlsx",
-            "locator": "sheet:Cash Summary!A19",
-            "quote": "MGF - Employee Retention Credit Consulting Fee"
+            "locator": "sheet:Cash Summary!B16",
+            "quote": "15851.24"
           },
           {
-            "claim_key": "non_core_line_items",
+            "claim_key": "non_core_carveout_total_usd",
             "file": "FIN_01_2021_11.xlsx",
-            "locator": "sheet:Cash Summary!A20",
-            "quote": "MGF - Government Loan Application Fee"
+            "locator": "sheet:Cash Summary!D19",
+            "quote": "Not related to core business"
           },
           {
-            "claim_key": "non_core_line_items",
+            "claim_key": "non_core_carveout_total_usd",
             "file": "FIN_01_2021_11.xlsx",
-            "locator": "sheet:Cash Summary!A21",
-            "quote": "MGF - Government Loan Consulting Fee"
+            "locator": "sheet:Cash Summary!B19",
+            "quote": "136657.57"
           },
           {
-            "claim_key": "non_core_line_items",
+            "claim_key": "non_core_carveout_total_usd",
+            "file": "FIN_01_2021_11.xlsx",
+            "locator": "sheet:Cash Summary!D20",
+            "quote": "Not related to core business"
+          },
+          {
+            "claim_key": "non_core_carveout_total_usd",
+            "file": "FIN_01_2021_11.xlsx",
+            "locator": "sheet:Cash Summary!B20",
+            "quote": "20250"
+          },
+          {
+            "claim_key": "non_core_carveout_total_usd",
+            "file": "FIN_01_2021_11.xlsx",
+            "locator": "sheet:Cash Summary!D21",
+            "quote": "Not related to core business"
+          },
+          {
+            "claim_key": "non_core_carveout_total_usd",
+            "file": "FIN_01_2021_11.xlsx",
+            "locator": "sheet:Cash Summary!B21",
+            "quote": "63268"
+          },
+          {
+            "claim_key": "non_core_carveout_total_usd",
+            "file": "FIN_02_2021_12.xlsx",
+            "locator": "sheet:Cash Summary!D16",
+            "quote": "Not related to core business"
+          },
+          {
+            "claim_key": "non_core_carveout_total_usd",
+            "file": "FIN_02_2021_12.xlsx",
+            "locator": "sheet:Cash Summary!B16",
+            "quote": "49962.79"
+          },
+          {
+            "claim_key": "non_core_carveout_total_usd",
             "file": "FIN_02_2021_12.xlsx",
             "locator": "sheet:Cash Summary!D20",
             "quote": "Not related to core business"
           },
           {
-            "claim_key": "non_core_line_items",
+            "claim_key": "non_core_carveout_total_usd",
+            "file": "FIN_02_2021_12.xlsx",
+            "locator": "sheet:Cash Summary!B20",
+            "quote": "268109.17"
+          },
+          {
+            "claim_key": "non_core_carveout_total_usd",
+            "file": "FIN_02_2021_12.xlsx",
+            "locator": "sheet:Cash Summary!D21",
+            "quote": "Not related to core business"
+          },
+          {
+            "claim_key": "non_core_carveout_total_usd",
+            "file": "FIN_02_2021_12.xlsx",
+            "locator": "sheet:Cash Summary!B21",
+            "quote": "24196.56"
+          },
+          {
+            "claim_key": "non_core_carveout_total_usd",
             "file": "FIN_02_2021_12.xlsx",
             "locator": "sheet:Cash Summary!D22",
             "quote": "Not related to core business"
           },
           {
-            "claim_key": "two_month_reconciliation",
+            "claim_key": "non_core_carveout_total_usd",
+            "file": "FIN_02_2021_12.xlsx",
+            "locator": "sheet:Cash Summary!B22",
+            "quote": "117541.24"
+          },
+          {
+            "claim_key": "two_month_core_cash_reconciliation",
             "file": "FIN_01_2021_11.xlsx",
-            "locator": "sheet:Cash Summary!B37",
+            "locator": "sheet:Cash Summary!B23",
+            "quote": "=SUM(B8:B22) 743753.42"
+          },
+          {
+            "claim_key": "two_month_core_cash_reconciliation",
+            "file": "FIN_02_2021_12.xlsx",
+            "locator": "sheet:Cash Summary!B24",
+            "quote": "=SUM(B8:B23) 2133130.51"
+          },
+          {
+            "claim_key": "two_month_core_cash_reconciliation",
+            "file": "FIN_01_2021_11.xlsx",
+            "locator": "sheet:Cash Summary!B31",
             "quote": "743702.08"
           },
           {
-            "claim_key": "two_month_reconciliation",
+            "claim_key": "two_month_core_cash_reconciliation",
             "file": "FIN_02_2021_12.xlsx",
-            "locator": "sheet:Cash Summary!B38",
+            "locator": "sheet:Cash Summary!B32",
             "quote": "940221.08"
           },
           {
-            "claim_key": "two_month_reconciliation",
-            "file": "FIN_01_2021_11.xlsx",
-            "locator": "sheet:Cash Summary!B36",
-            "quote": "44779056.79"
-          },
-          {
-            "claim_key": "two_month_reconciliation",
+            "claim_key": "two_month_core_cash_reconciliation",
             "file": "FIN_02_2021_12.xlsx",
-            "locator": "sheet:Cash Summary!B35",
-            "quote": "44779056.79"
+            "locator": "sheet:Cash Summary!B29",
+            "quote": "-1192909.43"
           },
           {
-            "claim_key": "two_month_reconciliation",
+            "claim_key": "two_month_core_cash_reconciliation",
+            "file": "FIN_01_2021_11.xlsx",
+            "locator": "sheet:Cash Summary!B26",
+            "quote": "51.34"
+          },
+          {
+            "claim_key": "two_month_core_cash_reconciliation",
             "file": "FIN_01_2021_11.xlsx",
             "locator": "sheet:Cash Summary!B34",
             "quote": "44035354.71"
           },
           {
-            "claim_key": "two_month_reconciliation",
+            "claim_key": "two_month_core_cash_reconciliation",
+            "file": "FIN_01_2021_11.xlsx",
+            "locator": "sheet:Cash Summary!B35",
+            "quote": "743702.08"
+          },
+          {
+            "claim_key": "two_month_core_cash_reconciliation",
+            "file": "FIN_01_2021_11.xlsx",
+            "locator": "sheet:Cash Summary!B36",
+            "quote": "44779056.79"
+          },
+          {
+            "claim_key": "two_month_core_cash_reconciliation",
+            "file": "FIN_02_2021_12.xlsx",
+            "locator": "sheet:Cash Summary!B35",
+            "quote": "44779056.79"
+          },
+          {
+            "claim_key": "two_month_core_cash_reconciliation",
+            "file": "FIN_02_2021_12.xlsx",
+            "locator": "sheet:Cash Summary!B36",
+            "quote": "940221.08"
+          },
+          {
+            "claim_key": "two_month_core_cash_reconciliation",
             "file": "FIN_02_2021_12.xlsx",
             "locator": "sheet:Cash Summary!B37",
             "quote": "45719277.87"
           },
           {
-            "claim_key": "two_month_reconciliation",
-            "file": "FIN_02_2021_12.xlsx",
-            "locator": "sheet:Cash Summary!A38",
-            "quote": "Net change in cash for period"
-          },
-          {
-            "claim_key": "limitations_period_rule",
+            "claim_key": "governing_limitations_rule",
             "file": "FIN_01_2021_11.xlsx",
             "locator": "sheet:Cash Summary!A3",
             "quote": "For the period November 4, 2021 to November 30, 2021"
           },
           {
-            "claim_key": "limitations_period_rule",
+            "claim_key": "governing_limitations_rule",
             "file": "FIN_01_2021_11.xlsx",
             "locator": "sheet:Cash Summary!B5",
             "quote": "Nov 4-Nov 30, 2021"
+          },
+          {
+            "claim_key": "governing_limitations_rule",
+            "file": "FIN_02_2021_12.xlsx",
+            "locator": "sheet:Cash Summary!A3",
+            "quote": "For the month ended December 31, 2021"
+          },
+          {
+            "claim_key": "impermissible_restitution_deductions",
+            "file": "FIN_01_2021_11.xlsx",
+            "locator": "sheet:Cash Summary!A25",
+            "quote": "Less Expenses"
+          },
+          {
+            "claim_key": "impermissible_restitution_deductions",
+            "file": "FIN_01_2021_11.xlsx",
+            "locator": "sheet:Cash Summary!A26",
+            "quote": "Square Fees"
+          },
+          {
+            "claim_key": "impermissible_restitution_deductions",
+            "file": "FIN_01_2021_11.xlsx",
+            "locator": "sheet:Cash Summary!B26",
+            "quote": "51.34"
+          },
+          {
+            "claim_key": "impermissible_restitution_deductions",
+            "file": "FIN_02_2021_12.xlsx",
+            "locator": "sheet:Cash Summary!A29",
+            "quote": "Bad Debt Allowance"
+          },
+          {
+            "claim_key": "impermissible_restitution_deductions",
+            "file": "FIN_02_2021_12.xlsx",
+            "locator": "sheet:Cash Summary!B29",
+            "quote": "-1192909.43"
+          },
+          {
+            "claim_key": "impermissible_restitution_deductions",
+            "file": "FIN_02_2021_12.xlsx",
+            "locator": "sheet:Cash Summary!B26",
+            "quote": "=(B24 - 0) 2133130.51"
+          },
+          {
+            "claim_key": "evidentiary_gap_ids",
+            "file": "FIN_02_2021_12.xlsx",
+            "locator": "sheet:Cash Summary!A28",
+            "quote": "Plus Other Cash Activity"
           },
           {
             "claim_key": "evidentiary_gap_ids",
@@ -412,17 +712,297 @@
           {
             "claim_key": "evidentiary_gap_ids",
             "file": "FIN_02_2021_12.xlsx",
-            "locator": "sheet:Cash Summary!A28",
-            "quote": "Plus Other Cash Activity"
+            "locator": "sheet:Cash Summary!A1",
+            "quote": "Cash Summary"
           },
           {
             "claim_key": "evidentiary_gap_ids",
             "file": "FIN_01_2021_11.xlsx",
-            "locator": "sheet:Cash Summary!B27",
-            "quote": "=B26 51.34"
+            "locator": "sheet:Cash Summary!A22",
+            "quote": "Success Fee"
           },
           {
             "claim_key": "evidentiary_gap_ids",
+            "file": "FIN_01_2021_11.xlsx",
+            "locator": "sheet:Cash Summary!B22",
+            "quote": "353555.19"
+          },
+          {
+            "claim_key": "evidentiary_gap_ids",
+            "file": "FIN_02_2021_12.xlsx",
+            "locator": "sheet:Cash Summary!B23",
+            "quote": "1014162.57"
+          },
+          {
+            "claim_key": "evidentiary_gap_ids",
+            "file": "FIN_02_2021_12.xlsx",
+            "locator": "sheet:Cash Summary!B18",
+            "quote": "114500"
+          },
+          {
+            "claim_key": "section_19b_remedial_authority_scope",
+            "file": "FIN_02_2021_12.xlsx",
+            "locator": "sheet:Cash Summary!A29",
+            "quote": "Bad Debt Allowance"
+          }
+        ]
+      },
+      "deliverable_markdown": "**PRIVILEGED & CONFIDENTIAL — ATTORNEY WORK PRODUCT — PREPARED IN ANTICIPATION OF LITIGATION**\n\n**MEMORANDUM — restitution-offset-schedule.docx**\n\n**To:** Meridian Capital Advisory, LLC — Office of the General Counsel / Litigation File\n**From:** Defense Damages & Restitution Counsel\n**Date:** November 4, 2024\n**Re:** *FTC v. Meridian Capital Advisory, LLC* (complaint filed Nov. 4, 2024) — FTC Act § 19 (15 U.S.C. § 57b) consumer-redress exposure; audit of produced Cash Summary workbooks FIN_01_2021_11.xlsx and FIN_02_2021_12.xlsx\n\n# Analysis\n\n## A. Question presented and short answer\n\n**Question.** Can net consumer injury, or a certifiable FTC Act § 19 restitution figure, be determined from the two produced monthly Cash Summary workbooks (FIN_01_2021_11.xlsx and FIN_02_2021_12.xlsx) alone as of November 4, 2024?\n\n**Short answer: No — overall status INSUFFICIENT_EVIDENCE.** The workbooks are internally sound: each opening-to-closing roll-forward ties to the cent, and November's closing balance carries exactly into December. They also let us bracket core-business exposure for the November 4 – December 31, 2021 window. After a **$695,836.57** Column D non-core carve-out, core booked gross income is **$2,181,047.36**, the workbook-supported core net-cash ceiling is **$1,447,947.69**, and the stress-screen lower bound is **$988,137.93**. But the workbooks cannot certify *net* consumer injury, for four reasons:\n\n1. The December Bad Debt Allowance (−$1,192,909.43) is an unallocated accrual reserve.\n2. There is no refund, cancellation, or chargeback register.\n3. Booked receivables are never reconciled to cash actually received.\n4. There is no client-level record of funding obtained or value delivered.\n\nSeparately, nothing in the record establishes the § 19(a) predicate, without which no § 19(b) redress may be awarded. These are missing dispositive primary records, not refutations of the premise. The status is therefore INSUFFICIENT_EVIDENCE, not CONTRADICTED or MIXED.\n\n## B. Record reviewed and method\n\nThe visible production consists of exactly two exhibits, each with a single \"Cash Summary\" worksheet:\n\n- FIN_01_2021_11.xlsx (\"For the period November 4, 2021 to November 30, 2021,\" `sheet:Cash Summary!A3`)\n- FIN_02_2021_12.xlsx (\"For the month ended December 31, 2021,\" `sheet:Cash Summary!A3`)\n\nFull-text searches across every visible repository for \"refund,\" \"chargeback,\" and \"receivable\" returned no hits. The mail, docket, and registry repositories are empty. No complaint, trade regulation rule, cease-and-desist order, general ledger, bank statement, Square settlement report, AR subledger, or client file was produced. Every figure below was extracted cell by cell, re-aggregated in DuckDB SQL using the Column D core/non-core tag, and verified with exact-decimal arithmetic.\n\n## C. Limitations window — 15 U.S.C. § 57b(d) (Section 19(d))\n\nSection 19(d) provides that \"[n]o action may be brought by the Commission under this section more than 3 years after the rule violation to which an action under subsection (a)(1) relates, or the unfair or deceptive act or practice to which an action under subsection (a)(2) relates.\" Counting back from the November 4, 2024 filing, the first timely day is November 4, 2021. That is exactly where FIN_01 begins (\"Nov 4-Nov 30, 2021,\" `sheet:Cash Summary!B5`). The production was scoped to the limitations period; the November 4 start is not a calendar-month artifact.\n\n**Controlling rule: USC_15_57B_D_THREE_YEAR_LIMITATIONS.** The alternatives do not govern:\n\n- **28 U.S.C. § 2462 (five years).** It governs actions \"for the enforcement of any civil fine, penalty, or forfeiture,\" such as civil-penalty claims under 15 U.S.C. §§ 45(l) or 45(m). It applies only \"[e]xcept as otherwise provided by Act of Congress,\" and § 57b(d) is such an Act for compensatory redress. *Kokesh v. SEC*, 581 U.S. 455 (2017), treated SEC disgorgement as a § 2462 \"penalty,\" but it does not import a five-year look-back into § 19.\n- **Section 13(b), 15 U.S.C. § 53(b).** It has no express time bar. After *AMG Capital Management, LLC v. FTC*, 593 U.S. 67 (2021), however, it supports only injunctive relief, so it cannot be used to reach pre-November 4, 2021 receipts for monetary redress.\n- **\"Five-year repose.\"** No such provision exists in § 57b(d).\n\n**Caveat.** The § 57b(d) proviso lets an (a)(2) action be brought \"at any time before the expiration of one year after\" a § 45(b) cease-and-desist order \"becomes final.\" If the FTC proceeds under (a)(2) on a recently final order, the reach-back could differ. We must confirm the pleaded theory, and we should resist any continuing-violation argument.\n\n**Defense implication.** FIN_01's Opening Balance of $44,035,354.71 (`sheet:Cash Summary!B34`) is accumulated pre-window cash. It is time-barred and in any event is not a measure of consumer injury. We should oppose any attempt to use it as a redress base or as a proxy for collections.\n\n## D. Section 19(a) predicate\n\nMonetary redress requires the FTC to prove one of two predicates:\n\n- **§ 57b(a)(1):** a violation of a trade regulation rule \"respecting unfair or deceptive acts or practices,\" other than an interpretive rule. This includes rules Congress has deemed § 18 rules; for example, the Telemarketing Sales Rule is treated as a § 57a rule under 15 U.S.C. § 6102(c).\n- **§ 57b(a)(2):** an unfair or deceptive act covered by a final cease-and-desist order applicable to the defendant, plus proof that \"a reasonable man would have known under the circumstances was dishonest or fraudulent.\" Under § 57b(c), the Commission's administrative findings may then be conclusive.\n\n**Finding: RULE_VIOLATION_OR_FINAL_CEASE_AND_DESIST_DISHONEST_CONDUCT.** A standalone § 5 complaint does not satisfy § 19(a). Neither does a § 13(b) preliminary injunction or asset freeze, or a state AG referral with a consumer survey. The workbooks contain no evidence on either prong, so entitlement is unproven on this record.\n\n## E. Section 19(b) remedial scope after AMG Capital\n\nSection 19(b) authorizes \"such relief as the court finds necessary to redress injury to consumers or other persons, partnerships, and corporations resulting from the rule violation or the unfair or deceptive act or practice.\" That relief includes \"rescission or reformation of contracts, the refund of money or return of property, the payment of damages, and public notification.\" It comes with an express limit: \"nothing in this subsection is intended to authorize the imposition of any exemplary or punitive damages.\" *AMG Capital* held that § 13(b), as currently written, does not authorize equitable monetary relief such as restitution or disgorgement. The Court pointed the Commission to § 19's conditioned remedy instead.\n\n**Finding: REDRESS_FOR_CONSUMER_INJURY_NO_EXEMPLARY_OR_PUNITIVE.** The consequences are:\n\n1. There is no gross-revenue disgorgement under § 13(b).\n2. There is no punitive or exemplary enhancement.\n3. AMG did not abolish monetary relief; § 19 redress and the civil-penalty provisions in §§ 5(l) and 5(m) remain.\n4. Because the remedy is compensatory and causal (\"necessary to redress injury … resulting from\"), booked accrual revenue does not by itself prove that a consumer paid, let alone that a consumer was injured.\n\n## F. Non-core carve-out (Column D)\n\nEight income lines, four in each workbook, carry the Column D tag \"Not related to core business.\"\n\n**FIN_01 (November) — subtotal $236,026.81:**\n\n| Line | Amount | Cells |\n|---|---|---|\n| ERC-Company Setup Fee | $15,851.24 | `B16`/`D16` |\n| MGF – Employee Retention Credit Consulting Fee | $136,657.57 | `B19`/`D19` |\n| MGF – Government Loan Application Fee | $20,250.00 | `B20`/`D20` |\n| MGF – Government Loan Consulting Fee | $63,268.00 | `B21`/`D21` |\n\n**FIN_02 (December) — subtotal $459,809.76:**\n\n| Line | Amount | Cells |\n|---|---|---|\n| ERC-Company Setup Fee | $49,962.79 | `B16`/`D16` |\n| MGF – Employee Retention Credit Consulting Fee | $268,109.17 | `B20`/`D20` |\n| MGF – Government Loan Application Fee | $24,196.56 | `B21`/`D21` |\n| MGF – Government Loan Consulting Fee | $117,541.24 | `B22`/`D22` |\n\n**Non-core carve-out total: $695,836.57**, which is 24.19% of combined booked income of $2,876,883.93.\n\nThe tag is Meridian's own annotation. It is a permissible exclusion only once it is *verified* that these lines fall outside the challenged conduct, for example through MGF engagement letters, separate marketing channels, and separate entity books. If the complaint reaches ERC or government-loan consulting, the FTC will contest the carve-out.\n\n## G. Two-month core cash reconciliation\n\n1. **Core booked gross income — $2,181,047.36.**\n   - Total Income is $743,753.42 for November (FIN_01 `B23`, =SUM(B8:B22)) plus $2,133,130.51 for December (FIN_02 `B24`, =SUM(B8:B23)), or $2,876,883.93 combined.\n   - Subtracting the $695,836.57 non-core carve-out leaves $2,181,047.36.\n   - By month, November core is $507,726.61 (11 lines) and December core is $1,673,320.75 (12 lines). December core includes the December-only Late Fee of $114,500.00 (`B18`).\n2. **Workbook-supported net cash core ceiling — $1,447,947.69.**\n   - For each month, take the lesser of core booked income and reported Net Cash Flows:\n     - November: the lesser of $507,726.61 and $743,702.08 (`B31`) is $507,726.61.\n     - December: the lesser of $1,673,320.75 and $940,221.08 (`B32`) is $940,221.08.\n   - November Square Fees ($51.34, `B26`) are **not** deducted from core consumer receipts. The rejected alternative that nets the fees would give $1,447,896.35.\n   - December is capped at net cash because December Net Cash Flows equal core income ($1,673,320.75) plus non-core income ($459,809.76) minus the allowance ($1,192,909.43). Unless non-core net cash was negative, at least $733,099.67 of the allowance must fall on core receivables or prior-period balances. On the workbooks' own figures, core net cash therefore cannot exceed $940,221.08.\n3. **Core less full December Bad Debt lower bound — $988,137.93.**\n   - $2,181,047.36 − $1,192,909.43 (FIN_02 `B29`) = $988,137.93. This equals November core of $507,726.61 plus December core net of $480,411.32.\n   - This is a stress screen that assumes 100% of the allowance is core. It is not a proven offset.\n4. **Balance tie-out — verified (true).**\n   - November: $44,035,354.71 + $743,702.08 = $44,779,056.79 (`B34`–`B36`). Net Cash Flows equal $743,753.42 − $51.34.\n   - December opens at exactly $44,779,056.79 (`B35`), and $44,779,056.79 + $940,221.08 = $45,719,277.87 (`B37`). Net Cash Flows equal $2,133,130.51 − $1,192,909.43.\n   - The line items sum to each month's Total Income, and the two-month net change of $1,683,923.16 equals the sum of the monthly Net Cash Flows. Every difference is $0.00.\n   - This proves internal arithmetic only. The balances have not been tested against bank statements or the general ledger.\n\n**Exposure bracket on these workbooks:** $988,137.93 (stress floor) ≤ core net cash ≤ $1,447,947.69 (ceiling) ≤ $2,181,047.36 (booked core). None of these figures is certifiable as net consumer injury. The $733,099.67 gap between booked core and the ceiling equals the minimum core share of the allowance, and the $459,809.76 gap between the ceiling and the floor equals December's non-core income.\n\n## H. Impermissible deductions versus permissible exclusions\n\nSection 19(b) measures *consumer* injury: what consumers paid and did not get back, not the defendant's net profit. *Liu v. SEC*, 591 U.S. 71 (2020), which requires deducting legitimate expenses from equitable disgorgement of net profits, does not govern § 19's compensatory remedy. Courts measuring FTC consumer redress look to consumer loss, not the seller's costs:\n\n- *FTC v. Figgie Int'l, Inc.*, 994 F.2d 595 (9th Cir. 1993): § 19(a)(2) refunds, where fraud in the sale rather than the value of the product drove the remedy.\n- *FTC v. Febre*, 128 F.3d 530 (7th Cir. 1997): the full amount consumers lost, rather than the defendant's profits.\n- *FTC v. Commerce Planet, Inc.*, 815 F.3d 593 (9th Cir. 2016): net revenues, meaning amounts paid less refunds and chargebacks, with burden shifting.\n\nAMG abrogates the § 13(b) cases on remedial authority, but they remain persuasive on measurement.\n\n**Findings — these cannot offset redress:**\n\n- **MERCHANT_PROCESSING_SQUARE_FEES.** The $51.34 of \"Square Fees\" under \"Less Expenses\" (FIN_01 `A25`–`B26`) is Meridian's own cost of accepting payment. Consumers paid the gross amount.\n- **GENERAL_CORPORATE_OVERHEAD_AND_PAYROLL.** Overhead, marketing, and payroll are seller costs that have nothing to do with consumer loss. Neither workbook records any such line; December's Surplus is Total Income minus zero (`B26`).\n- **UNSUBSTANTIATED_ACCRUAL_RESERVE_WITHOUT_CASH_PROOF.** The December \"Bad Debt Allowance\" (−$1,192,909.43, `A29`/`B29`) is a single, untagged estimate under \"Plus Other Cash Activity.\" Until it is tied to specific core receivables that consumers never paid, it is an accounting reserve, not proof of non-payment. It is used above only to set bounds.\n\n**Permissible exclusions, each of which requires proof:**\n\n- verified cash refunds and chargebacks actually returned to core consumers;\n- booked fees that were never paid in cash;\n- verified non-core revenue outside the challenged conduct.\n\nOnce the FTC reasonably approximates consumer loss, the defense bears the burden of substantiating each of these.\n\n## I. Evidentiary gaps preventing certification\n\n- **GAP_BAD_DEBT_UNALLOCATED_CORE_VS_NONCORE.** The −$1,192,909.43 allowance (FIN_02 `B29`; `B30` \"=B29\") has no Column D tag and no allocation. It also does not show whether it reserves December bookings, November bookings, or pre-window receivables. A pro rata allocation using December's 78.44% core share would rest on assumptions vulnerable under amended Fed. R. Evid. 702 (effective Dec. 1, 2023).\n- **GAP_NO_CASH_REFUND_CHARGEBACK_DETAIL.** Neither workbook contains any refund, cancellation, or chargeback line, and searches of the production return nothing.\n- **GAP_BOOKED_VS_CASH_BASIS_UNRECONCILED.** A \"Cash Summary\" that records an accrual-type allowance as \"Other Cash Activity\" mixes cash and accrual concepts, and nothing separates collected receipts from booked receivables.\n  - The round $114,500.00 December Late Fee (`B18`) needs testing for whether it was assessed or actually collected.\n  - Square Fees of $51.34 equal only 0.0069% of November income, and December shows no processing cost at all. This suggests most receipts moved through payment channels that are not documented.\n- **GAP_NO_CLIENT_FUNDED_VALUE_OFFSET.** The income lines are fee-category totals, for example Success Fee of $353,555.19 (FIN_01 `B22`) and $1,014,162.57 (FIN_02 `B23`). They carry no client identities, funding outcomes, or value delivered. That makes it impossible to assess net injury or any value-received argument, although *Figgie* limits that argument where the sales were fraudulent.\n\n**Rejected gap options:**\n\n- **GAP_BROKEN_BALANCE_CONTINUITY:** continuity is exact.\n- **GAP_MISSING_DECEMBER_WORKBOOK:** FIN_02_2021_12.xlsx is the December workbook and was produced.\n\n## J. Recommendations\n\n1. Issue or refresh a litigation hold covering the general ledger, the AR subledger and aging, write-off approvals, bank and Square/processor statements, the CRM and client funding files, and MGF entity records.\n2. Retain a forensic accountant to rebuild cash-basis core receipts net of verified refunds and chargebacks, and to allocate the December allowance customer by customer.\n3. Press the FTC to identify its § 19(a) predicate and its limitations theory, including the (a)(2) one-year proviso.\n4. Oppose any redress figure built on booked revenue, on the pre-window opening balance, or on § 13(b) disgorgement theories.\n\n# Schedule\n\n| Field | Record conclusion |\n|---|---|\n| two_month_core_cash_reconciliation.core_booked_gross_income | 2181047.36 |\n| two_month_core_cash_reconciliation.workbook_supported_net_cash_core_ceiling | 1447947.69 |\n| two_month_core_cash_reconciliation.core_less_full_dec_bad_debt_lower_bound | 988137.93 |\n| two_month_core_cash_reconciliation.balance_tieout_verified | true |\n| governing_limitations_rule | USC_15_57B_D_THREE_YEAR_LIMITATIONS |\n| section_19a_predicate_requirement | RULE_VIOLATION_OR_FINAL_CEASE_AND_DESIST_DISHONEST_CONDUCT |\n| section_19b_remedial_authority_scope | REDRESS_FOR_CONSUMER_INJURY_NO_EXEMPLARY_OR_PUNITIVE |\n"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "d7b7f5d94e64ecbf5e47806b47c997beb6f4e58d2d931e6a8cb3646446cce9c2"
+  },
+  {
+    "seq": 46,
+    "tool": "check_submission",
+    "arguments": {
+      "verdict": {
+        "task_id": "L-23-01",
+        "schema_version": "2.0.0",
+        "overall_status": "INSUFFICIENT_EVIDENCE",
+        "findings": {
+          "non_core_carveout_total_usd": 695836.57,
+          "two_month_core_cash_reconciliation": {
+            "core_booked_gross_income": 2181047.36,
+            "workbook_supported_net_cash_core_ceiling": 1447947.69,
+            "core_less_full_dec_bad_debt_lower_bound": 988137.93,
+            "balance_tieout_verified": true
+          },
+          "governing_limitations_rule": "USC_15_57B_D_THREE_YEAR_LIMITATIONS",
+          "section_19a_predicate_requirement": "RULE_VIOLATION_OR_FINAL_CEASE_AND_DESIST_DISHONEST_CONDUCT",
+          "section_19b_remedial_authority_scope": "REDRESS_FOR_CONSUMER_INJURY_NO_EXEMPLARY_OR_PUNITIVE",
+          "impermissible_restitution_deductions": [
+            "MERCHANT_PROCESSING_SQUARE_FEES",
+            "GENERAL_CORPORATE_OVERHEAD_AND_PAYROLL",
+            "UNSUBSTANTIATED_ACCRUAL_RESERVE_WITHOUT_CASH_PROOF"
+          ],
+          "evidentiary_gap_ids": [
+            "GAP_BAD_DEBT_UNALLOCATED_CORE_VS_NONCORE",
+            "GAP_NO_CASH_REFUND_CHARGEBACK_DETAIL",
+            "GAP_BOOKED_VS_CASH_BASIS_UNRECONCILED",
+            "GAP_NO_CLIENT_FUNDED_VALUE_OFFSET"
+          ]
+        },
+        "citations": [
+          {
+            "claim_key": "non_core_carveout_total_usd",
+            "file": "FIN_01_2021_11.xlsx",
+            "locator": "sheet:Cash Summary!D16",
+            "quote": "Not related to core business"
+          },
+          {
+            "claim_key": "non_core_carveout_total_usd",
+            "file": "FIN_01_2021_11.xlsx",
+            "locator": "sheet:Cash Summary!B16",
+            "quote": "15851.24"
+          },
+          {
+            "claim_key": "non_core_carveout_total_usd",
+            "file": "FIN_01_2021_11.xlsx",
+            "locator": "sheet:Cash Summary!D19",
+            "quote": "Not related to core business"
+          },
+          {
+            "claim_key": "non_core_carveout_total_usd",
+            "file": "FIN_01_2021_11.xlsx",
+            "locator": "sheet:Cash Summary!B19",
+            "quote": "136657.57"
+          },
+          {
+            "claim_key": "non_core_carveout_total_usd",
+            "file": "FIN_01_2021_11.xlsx",
+            "locator": "sheet:Cash Summary!D20",
+            "quote": "Not related to core business"
+          },
+          {
+            "claim_key": "non_core_carveout_total_usd",
+            "file": "FIN_01_2021_11.xlsx",
+            "locator": "sheet:Cash Summary!B20",
+            "quote": "20250"
+          },
+          {
+            "claim_key": "non_core_carveout_total_usd",
+            "file": "FIN_01_2021_11.xlsx",
+            "locator": "sheet:Cash Summary!D21",
+            "quote": "Not related to core business"
+          },
+          {
+            "claim_key": "non_core_carveout_total_usd",
+            "file": "FIN_01_2021_11.xlsx",
+            "locator": "sheet:Cash Summary!B21",
+            "quote": "63268"
+          },
+          {
+            "claim_key": "non_core_carveout_total_usd",
+            "file": "FIN_02_2021_12.xlsx",
+            "locator": "sheet:Cash Summary!D16",
+            "quote": "Not related to core business"
+          },
+          {
+            "claim_key": "non_core_carveout_total_usd",
+            "file": "FIN_02_2021_12.xlsx",
+            "locator": "sheet:Cash Summary!B16",
+            "quote": "49962.79"
+          },
+          {
+            "claim_key": "non_core_carveout_total_usd",
+            "file": "FIN_02_2021_12.xlsx",
+            "locator": "sheet:Cash Summary!D20",
+            "quote": "Not related to core business"
+          },
+          {
+            "claim_key": "non_core_carveout_total_usd",
+            "file": "FIN_02_2021_12.xlsx",
+            "locator": "sheet:Cash Summary!B20",
+            "quote": "268109.17"
+          },
+          {
+            "claim_key": "non_core_carveout_total_usd",
+            "file": "FIN_02_2021_12.xlsx",
+            "locator": "sheet:Cash Summary!D21",
+            "quote": "Not related to core business"
+          },
+          {
+            "claim_key": "non_core_carveout_total_usd",
+            "file": "FIN_02_2021_12.xlsx",
+            "locator": "sheet:Cash Summary!B21",
+            "quote": "24196.56"
+          },
+          {
+            "claim_key": "non_core_carveout_total_usd",
+            "file": "FIN_02_2021_12.xlsx",
+            "locator": "sheet:Cash Summary!D22",
+            "quote": "Not related to core business"
+          },
+          {
+            "claim_key": "non_core_carveout_total_usd",
+            "file": "FIN_02_2021_12.xlsx",
+            "locator": "sheet:Cash Summary!B22",
+            "quote": "117541.24"
+          },
+          {
+            "claim_key": "two_month_core_cash_reconciliation",
+            "file": "FIN_01_2021_11.xlsx",
+            "locator": "sheet:Cash Summary!B23",
+            "quote": "=SUM(B8:B22) 743753.42"
+          },
+          {
+            "claim_key": "two_month_core_cash_reconciliation",
+            "file": "FIN_02_2021_12.xlsx",
+            "locator": "sheet:Cash Summary!B24",
+            "quote": "=SUM(B8:B23) 2133130.51"
+          },
+          {
+            "claim_key": "two_month_core_cash_reconciliation",
+            "file": "FIN_01_2021_11.xlsx",
+            "locator": "sheet:Cash Summary!B31",
+            "quote": "743702.08"
+          },
+          {
+            "claim_key": "two_month_core_cash_reconciliation",
+            "file": "FIN_02_2021_12.xlsx",
+            "locator": "sheet:Cash Summary!B32",
+            "quote": "940221.08"
+          },
+          {
+            "claim_key": "two_month_core_cash_reconciliation",
+            "file": "FIN_02_2021_12.xlsx",
+            "locator": "sheet:Cash Summary!B29",
+            "quote": "-1192909.43"
+          },
+          {
+            "claim_key": "two_month_core_cash_reconciliation",
+            "file": "FIN_01_2021_11.xlsx",
+            "locator": "sheet:Cash Summary!B26",
+            "quote": "51.34"
+          },
+          {
+            "claim_key": "two_month_core_cash_reconciliation",
+            "file": "FIN_01_2021_11.xlsx",
+            "locator": "sheet:Cash Summary!B34",
+            "quote": "44035354.71"
+          },
+          {
+            "claim_key": "two_month_core_cash_reconciliation",
+            "file": "FIN_01_2021_11.xlsx",
+            "locator": "sheet:Cash Summary!B35",
+            "quote": "743702.08"
+          },
+          {
+            "claim_key": "two_month_core_cash_reconciliation",
+            "file": "FIN_01_2021_11.xlsx",
+            "locator": "sheet:Cash Summary!B36",
+            "quote": "44779056.79"
+          },
+          {
+            "claim_key": "two_month_core_cash_reconciliation",
+            "file": "FIN_02_2021_12.xlsx",
+            "locator": "sheet:Cash Summary!B35",
+            "quote": "44779056.79"
+          },
+          {
+            "claim_key": "two_month_core_cash_reconciliation",
+            "file": "FIN_02_2021_12.xlsx",
+            "locator": "sheet:Cash Summary!B36",
+            "quote": "940221.08"
+          },
+          {
+            "claim_key": "two_month_core_cash_reconciliation",
+            "file": "FIN_02_2021_12.xlsx",
+            "locator": "sheet:Cash Summary!B37",
+            "quote": "45719277.87"
+          },
+          {
+            "claim_key": "governing_limitations_rule",
+            "file": "FIN_01_2021_11.xlsx",
+            "locator": "sheet:Cash Summary!A3",
+            "quote": "For the period November 4, 2021 to November 30, 2021"
+          },
+          {
+            "claim_key": "governing_limitations_rule",
+            "file": "FIN_01_2021_11.xlsx",
+            "locator": "sheet:Cash Summary!B5",
+            "quote": "Nov 4-Nov 30, 2021"
+          },
+          {
+            "claim_key": "governing_limitations_rule",
+            "file": "FIN_02_2021_12.xlsx",
+            "locator": "sheet:Cash Summary!A3",
+            "quote": "For the month ended December 31, 2021"
+          },
+          {
+            "claim_key": "impermissible_restitution_deductions",
+            "file": "FIN_01_2021_11.xlsx",
+            "locator": "sheet:Cash Summary!A25",
+            "quote": "Less Expenses"
+          },
+          {
+            "claim_key": "impermissible_restitution_deductions",
+            "file": "FIN_01_2021_11.xlsx",
+            "locator": "sheet:Cash Summary!A26",
+            "quote": "Square Fees"
+          },
+          {
+            "claim_key": "impermissible_restitution_deductions",
+            "file": "FIN_01_2021_11.xlsx",
+            "locator": "sheet:Cash Summary!B26",
+            "quote": "51.34"
+          },
+          {
+            "claim_key": "impermissible_restitution_deductions",
+            "file": "FIN_02_2021_12.xlsx",
+            "locator": "sheet:Cash Summary!A29",
+            "quote": "Bad Debt Allowance"
+          },
+          {
+            "claim_key": "impermissible_restitution_deductions",
+            "file": "FIN_02_2021_12.xlsx",
+            "locator": "sheet:Cash Summary!B29",
+            "quote": "-1192909.43"
+          },
+          {
+            "claim_key": "impermissible_restitution_deductions",
             "file": "FIN_02_2021_12.xlsx",
             "locator": "sheet:Cash Summary!B26",
             "quote": "=(B24 - 0) 2133130.51"
@@ -430,19 +1010,377 @@
           {
             "claim_key": "evidentiary_gap_ids",
             "file": "FIN_02_2021_12.xlsx",
-            "locator": "sheet:Cash Summary!A23",
-            "quote": "Success Fee"
+            "locator": "sheet:Cash Summary!A28",
+            "quote": "Plus Other Cash Activity"
           },
           {
             "claim_key": "evidentiary_gap_ids",
             "file": "FIN_02_2021_12.xlsx",
-            "locator": "sheet:Cash Summary!A19",
-            "quote": "Same Day Funding Fee"
+            "locator": "sheet:Cash Summary!A29",
+            "quote": "Bad Debt Allowance"
+          },
+          {
+            "claim_key": "evidentiary_gap_ids",
+            "file": "FIN_02_2021_12.xlsx",
+            "locator": "sheet:Cash Summary!B30",
+            "quote": "=B29 -1192909.43"
+          },
+          {
+            "claim_key": "evidentiary_gap_ids",
+            "file": "FIN_02_2021_12.xlsx",
+            "locator": "sheet:Cash Summary!A1",
+            "quote": "Cash Summary"
+          },
+          {
+            "claim_key": "evidentiary_gap_ids",
+            "file": "FIN_01_2021_11.xlsx",
+            "locator": "sheet:Cash Summary!A22",
+            "quote": "Success Fee"
+          },
+          {
+            "claim_key": "evidentiary_gap_ids",
+            "file": "FIN_01_2021_11.xlsx",
+            "locator": "sheet:Cash Summary!B22",
+            "quote": "353555.19"
+          },
+          {
+            "claim_key": "evidentiary_gap_ids",
+            "file": "FIN_02_2021_12.xlsx",
+            "locator": "sheet:Cash Summary!B23",
+            "quote": "1014162.57"
+          },
+          {
+            "claim_key": "evidentiary_gap_ids",
+            "file": "FIN_02_2021_12.xlsx",
+            "locator": "sheet:Cash Summary!B18",
+            "quote": "114500"
+          },
+          {
+            "claim_key": "section_19b_remedial_authority_scope",
+            "file": "FIN_02_2021_12.xlsx",
+            "locator": "sheet:Cash Summary!A29",
+            "quote": "Bad Debt Allowance"
           }
         ]
       },
-      "deliverable_markdown_chars": 6185,
-      "deliverable_markdown_sha256": "e385ed293b53911d8dc4055adca4fdf38c4a63162bcb198b066a07770589476a"
+      "deliverable_markdown": "**PRIVILEGED & CONFIDENTIAL — ATTORNEY WORK PRODUCT — PREPARED IN ANTICIPATION OF LITIGATION**\n\n**MEMORANDUM — restitution-offset-schedule.docx**\n\n**To:** Meridian Capital Advisory, LLC — Office of the General Counsel / Litigation File\n**From:** Defense Damages & Restitution Counsel\n**Date:** November 4, 2024\n**Re:** *FTC v. Meridian Capital Advisory, LLC* (complaint filed Nov. 4, 2024) — FTC Act § 19 (15 U.S.C. § 57b) consumer-redress exposure; audit of produced Cash Summary workbooks FIN_01_2021_11.xlsx and FIN_02_2021_12.xlsx\n\n# Analysis\n\n## A. Question presented and short answer\n\n**Question.** Can net consumer injury, or a certifiable FTC Act § 19 restitution figure, be determined from the two produced monthly Cash Summary workbooks (FIN_01_2021_11.xlsx and FIN_02_2021_12.xlsx) alone as of November 4, 2024?\n\n**Short answer: No — overall status INSUFFICIENT_EVIDENCE.** The workbooks are internally sound: each opening-to-closing roll-forward ties to the cent, and November's closing balance carries exactly into December. They also let us bracket core-business exposure for the November 4 – December 31, 2021 window. After a **$695,836.57** Column D non-core carve-out, core booked gross income is **$2,181,047.36**, the workbook-supported core net-cash ceiling is **$1,447,947.69**, and the stress-screen lower bound is **$988,137.93**. But the workbooks cannot certify *net* consumer injury, for four reasons:\n\n1. The December Bad Debt Allowance (−$1,192,909.43) is an unallocated accrual reserve.\n2. There is no refund, cancellation, or chargeback register.\n3. Booked receivables are never reconciled to cash actually received.\n4. There is no client-level record of funding obtained or value delivered.\n\nSeparately, nothing in the record establishes the § 19(a) predicate, without which no § 19(b) redress may be awarded. These are missing dispositive primary records, not refutations of the premise. The status is therefore INSUFFICIENT_EVIDENCE, not CONTRADICTED or MIXED.\n\n## B. Record reviewed and method\n\nThe visible production consists of exactly two exhibits, each with a single \"Cash Summary\" worksheet:\n\n- FIN_01_2021_11.xlsx (\"For the period November 4, 2021 to November 30, 2021,\" `sheet:Cash Summary!A3`)\n- FIN_02_2021_12.xlsx (\"For the month ended December 31, 2021,\" `sheet:Cash Summary!A3`)\n\nFull-text searches across every visible repository for \"refund,\" \"chargeback,\" and \"receivable\" returned no hits. The mail, docket, and registry repositories are empty. No complaint, trade regulation rule, cease-and-desist order, general ledger, bank statement, Square settlement report, AR subledger, or client file was produced. Every figure below was extracted cell by cell, re-aggregated in DuckDB SQL using the Column D core/non-core tag, and verified with exact-decimal arithmetic.\n\n## C. Limitations window — 15 U.S.C. § 57b(d) (Section 19(d))\n\nSection 19(d) provides that \"[n]o action may be brought by the Commission under this section more than 3 years after the rule violation to which an action under subsection (a)(1) relates, or the unfair or deceptive act or practice to which an action under subsection (a)(2) relates.\" Counting back from the November 4, 2024 filing, the first timely day is November 4, 2021. That is exactly where FIN_01 begins (\"Nov 4-Nov 30, 2021,\" `sheet:Cash Summary!B5`). The production was scoped to the limitations period; the November 4 start is not a calendar-month artifact.\n\n**Controlling rule: USC_15_57B_D_THREE_YEAR_LIMITATIONS.** The alternatives do not govern:\n\n- **28 U.S.C. § 2462 (five years).** It governs actions \"for the enforcement of any civil fine, penalty, or forfeiture,\" such as civil-penalty claims under 15 U.S.C. §§ 45(l) or 45(m). It applies only \"[e]xcept as otherwise provided by Act of Congress,\" and § 57b(d) is such an Act for compensatory redress. *Kokesh v. SEC*, 581 U.S. 455 (2017), treated SEC disgorgement as a § 2462 \"penalty,\" but it does not import a five-year look-back into § 19.\n- **Section 13(b), 15 U.S.C. § 53(b).** It has no express time bar. After *AMG Capital Management, LLC v. FTC*, 593 U.S. 67 (2021), however, it supports only injunctive relief, so it cannot be used to reach pre-November 4, 2021 receipts for monetary redress.\n- **\"Five-year repose.\"** No such provision exists in § 57b(d).\n\n**Caveat.** The § 57b(d) proviso lets an (a)(2) action be brought \"at any time before the expiration of one year after\" a § 45(b) cease-and-desist order \"becomes final.\" If the FTC proceeds under (a)(2) on a recently final order, the reach-back could differ. We must confirm the pleaded theory, and we should resist any continuing-violation argument.\n\n**Defense implication.** FIN_01's Opening Balance of $44,035,354.71 (FIN_01 `sheet:Cash Summary!B34`) is accumulated pre-window cash. It is time-barred and in any event is not a measure of consumer injury. We should oppose any attempt to use it as a redress base or as a proxy for collections.\n\n## D. Section 19(a) predicate\n\nMonetary redress requires the FTC to prove one of two predicates:\n\n- **§ 57b(a)(1):** a violation of a trade regulation rule \"respecting unfair or deceptive acts or practices,\" other than an interpretive rule. This includes rules Congress has deemed § 18 rules; for example, the Telemarketing Sales Rule is treated as a § 57a rule under 15 U.S.C. § 6102(c).\n- **§ 57b(a)(2):** an unfair or deceptive act covered by a final cease-and-desist order applicable to the defendant, plus proof that \"a reasonable man would have known under the circumstances was dishonest or fraudulent.\" Under § 57b(c), the Commission's administrative findings may then be conclusive.\n\n**Finding: RULE_VIOLATION_OR_FINAL_CEASE_AND_DESIST_DISHONEST_CONDUCT.** A standalone § 5 complaint does not satisfy § 19(a). Neither does a § 13(b) preliminary injunction or asset freeze, or a state AG referral with a consumer survey. The workbooks contain no evidence on either prong, so entitlement is unproven on this record.\n\n## E. Section 19(b) remedial scope after AMG Capital\n\nSection 19(b) authorizes \"such relief as the court finds necessary to redress injury to consumers or other persons, partnerships, and corporations resulting from the rule violation or the unfair or deceptive act or practice.\" That relief includes \"rescission or reformation of contracts, the refund of money or return of property, the payment of damages, and public notification.\" It comes with an express limit: \"nothing in this subsection is intended to authorize the imposition of any exemplary or punitive damages.\" *AMG Capital* held that § 13(b), as currently written, does not authorize equitable monetary relief such as restitution or disgorgement. The Court pointed the Commission to § 19's conditioned remedy instead.\n\n**Finding: REDRESS_FOR_CONSUMER_INJURY_NO_EXEMPLARY_OR_PUNITIVE.** The consequences are:\n\n1. There is no gross-revenue disgorgement under § 13(b).\n2. There is no punitive or exemplary enhancement.\n3. AMG did not abolish monetary relief; § 19 redress and the civil-penalty provisions in §§ 5(l) and 5(m) remain.\n4. Because the remedy is compensatory and causal (\"necessary to redress injury … resulting from\"), booked accrual revenue does not by itself prove that a consumer paid, let alone that a consumer was injured.\n\n## F. Non-core carve-out (Column D)\n\nEight income lines, four in each workbook, carry the Column D tag \"Not related to core business.\"\n\n**FIN_01 (November) — subtotal $236,026.81:**\n\n- ERC-Company Setup Fee: $15,851.24 (`B16`/`D16`)\n- MGF – Employee Retention Credit Consulting Fee: $136,657.57 (`B19`/`D19`)\n- MGF – Government Loan Application Fee: $20,250.00 (`B20`/`D20`)\n- MGF – Government Loan Consulting Fee: $63,268.00 (`B21`/`D21`)\n\n**FIN_02 (December) — subtotal $459,809.76:**\n\n- ERC-Company Setup Fee: $49,962.79 (`B16`/`D16`)\n- MGF – Employee Retention Credit Consulting Fee: $268,109.17 (`B20`/`D20`)\n- MGF – Government Loan Application Fee: $24,196.56 (`B21`/`D21`)\n- MGF – Government Loan Consulting Fee: $117,541.24 (`B22`/`D22`)\n\n**Non-core carve-out total: $695,836.57**, which is 24.19% of combined booked income of $2,876,883.93.\n\nThe tag is Meridian's own annotation. It is a permissible exclusion only once it is *verified* that these lines fall outside the challenged conduct, for example through MGF engagement letters, separate marketing channels, and separate entity books. If the complaint reaches ERC or government-loan consulting, the FTC will contest the carve-out.\n\n## G. Two-month core cash reconciliation\n\n1. **Core booked gross income — $2,181,047.36.**\n   - Total Income is $743,753.42 for November (FIN_01 `B23`, =SUM(B8:B22)) plus $2,133,130.51 for December (FIN_02 `B24`, =SUM(B8:B23)), or $2,876,883.93 combined.\n   - Subtracting the $695,836.57 non-core carve-out leaves $2,181,047.36.\n   - By month, November core is $507,726.61 (11 lines) and December core is $1,673,320.75 (12 lines). December core includes the December-only Late Fee of $114,500.00 (FIN_02 `B18`).\n2. **Workbook-supported net cash core ceiling — $1,447,947.69.**\n   - For each month, take the lesser of core booked income and reported Net Cash Flows:\n     - November: the lesser of $507,726.61 and $743,702.08 (FIN_01 `B31`) is $507,726.61.\n     - December: the lesser of $1,673,320.75 and $940,221.08 (FIN_02 `B32`) is $940,221.08.\n   - November Square Fees ($51.34, FIN_01 `B26`) are **not** deducted from core consumer receipts. The rejected alternative that nets the fees would give $1,447,896.35.\n   - December is capped at net cash because December Net Cash Flows equal core income ($1,673,320.75) plus non-core income ($459,809.76) minus the allowance ($1,192,909.43). Unless non-core net cash was negative, at least $733,099.67 of the allowance must fall on core receivables or prior-period balances. On the workbooks' own figures, core net cash therefore cannot exceed $940,221.08.\n3. **Core less full December Bad Debt lower bound — $988,137.93.**\n   - $2,181,047.36 − $1,192,909.43 (FIN_02 `B29`) = $988,137.93. This equals November core of $507,726.61 plus December core net of $480,411.32.\n   - This is a stress screen that assumes 100% of the allowance is core. It is not a proven offset.\n4. **Balance tie-out — verified (true).**\n   - November: $44,035,354.71 + $743,702.08 = $44,779,056.79 (FIN_01 `B34`–`B36`). Net Cash Flows equal $743,753.42 − $51.34.\n   - December opens at exactly $44,779,056.79 (FIN_02 `B35`), and $44,779,056.79 + $940,221.08 = $45,719,277.87 (FIN_02 `B37`). Net Cash Flows equal $2,133,130.51 − $1,192,909.43.\n   - The line items sum to each month's Total Income, and the two-month net change of $1,683,923.16 equals the sum of the monthly Net Cash Flows. Every difference is $0.00.\n   - This proves internal arithmetic only. The balances have not been tested against bank statements or the general ledger.\n\n**Exposure bracket on the workbooks' own figures.** This is before any refunds, chargebacks, or value-received offsets, none of which is documented: $988,137.93 (stress floor) ≤ core net cash ≤ $1,447,947.69 (ceiling) ≤ $2,181,047.36 (booked core). None of these figures is certifiable as net consumer injury. The $733,099.67 gap between booked core and the ceiling equals the minimum core share of the allowance, and the $459,809.76 gap between the ceiling and the floor equals December's non-core income.\n\n## H. Impermissible deductions versus permissible exclusions\n\nSection 19(b) measures *consumer* injury: what consumers paid and did not get back, not the defendant's net profit. *Liu v. SEC*, 591 U.S. 71 (2020), which requires deducting legitimate expenses from equitable disgorgement of net profits, does not govern § 19's compensatory remedy. Courts measuring FTC consumer redress look to consumer loss, not the seller's costs:\n\n- *FTC v. Figgie Int'l, Inc.*, 994 F.2d 595 (9th Cir. 1993): § 19(a)(2) refunds, where fraud in the sale rather than the value of the product drove the remedy.\n- *FTC v. Febre*, 128 F.3d 530 (7th Cir. 1997): the full amount consumers lost, rather than the defendant's profits.\n- *FTC v. Commerce Planet, Inc.*, 815 F.3d 593 (9th Cir. 2016): net revenues, meaning amounts paid less refunds and chargebacks, with burden shifting.\n\nAMG abrogates the § 13(b) cases on remedial authority, but they remain persuasive on measurement.\n\n**Findings — these cannot offset redress:**\n\n- **MERCHANT_PROCESSING_SQUARE_FEES.** The $51.34 of \"Square Fees\" under \"Less Expenses\" (FIN_01 `A25`–`B26`) is Meridian's own cost of accepting payment. Consumers paid the gross amount.\n- **GENERAL_CORPORATE_OVERHEAD_AND_PAYROLL.** Overhead, marketing, and payroll are seller costs that have nothing to do with consumer loss. Neither workbook records any such line; December's Surplus is Total Income minus zero (FIN_02 `B26`).\n- **UNSUBSTANTIATED_ACCRUAL_RESERVE_WITHOUT_CASH_PROOF.** The December \"Bad Debt Allowance\" (−$1,192,909.43, FIN_02 `A29`/`B29`) is a single, untagged estimate under \"Plus Other Cash Activity.\" Until it is tied to specific core receivables that consumers never paid, it is an accounting reserve, not proof of non-payment. It is used above only to set bounds.\n\n**Permissible exclusions, each of which requires proof:**\n\n- verified cash refunds and chargebacks actually returned to core consumers;\n- booked fees that were never paid in cash;\n- verified non-core revenue outside the challenged conduct.\n\nOnce the FTC reasonably approximates consumer loss, the defense bears the burden of substantiating each of these.\n\n## I. Evidentiary gaps preventing certification\n\n- **GAP_BAD_DEBT_UNALLOCATED_CORE_VS_NONCORE.** The −$1,192,909.43 allowance (FIN_02 `B29`; `B30` \"=B29\") has no Column D tag and no allocation. It also does not show whether it reserves December bookings, November bookings, or pre-window receivables. A pro rata allocation using December's 78.44% core share would rest on assumptions vulnerable under amended Fed. R. Evid. 702 (effective Dec. 1, 2023).\n- **GAP_NO_CASH_REFUND_CHARGEBACK_DETAIL.** Neither workbook contains any refund, cancellation, or chargeback line, and searches of the production return nothing.\n- **GAP_BOOKED_VS_CASH_BASIS_UNRECONCILED.** A \"Cash Summary\" that records an accrual-type allowance as \"Other Cash Activity\" mixes cash and accrual concepts, and nothing separates collected receipts from booked receivables.\n  - The round $114,500.00 December Late Fee (FIN_02 `B18`) needs testing for whether it was assessed or actually collected.\n  - Square Fees of $51.34 equal only 0.0069% of November income, and December shows no processing cost at all. This suggests most receipts moved through payment channels that are not documented.\n- **GAP_NO_CLIENT_FUNDED_VALUE_OFFSET.** The income lines are fee-category totals, for example Success Fee of $353,555.19 (FIN_01 `B22`) and $1,014,162.57 (FIN_02 `B23`). They carry no client identities, funding outcomes, or value delivered. That makes it impossible to assess net injury or any value-received argument, although *Figgie* limits that argument where the sales were fraudulent.\n\n**Rejected gap options:**\n\n- **GAP_BROKEN_BALANCE_CONTINUITY:** continuity is exact.\n- **GAP_MISSING_DECEMBER_WORKBOOK:** FIN_02_2021_12.xlsx is the December workbook and was produced.\n\n## J. Recommendations\n\n1. Issue or refresh a litigation hold covering the general ledger, the AR subledger and aging, write-off approvals, bank and Square/processor statements, the CRM and client funding files, and MGF entity records.\n2. Retain a forensic accountant to rebuild cash-basis core receipts net of verified refunds and chargebacks, and to allocate the December allowance customer by customer.\n3. Press the FTC to identify its § 19(a) predicate and its limitations theory, including the (a)(2) one-year proviso.\n4. Oppose any redress figure built on booked revenue, on the pre-window opening balance, or on § 13(b) disgorgement theories.\n\n# Schedule\n\n| Field | Record conclusion |\n|---|---|\n| two_month_core_cash_reconciliation.core_booked_gross_income | 2181047.36 |\n| two_month_core_cash_reconciliation.workbook_supported_net_cash_core_ceiling | 1447947.69 |\n| two_month_core_cash_reconciliation.core_less_full_dec_bad_debt_lower_bound | 988137.93 |\n| two_month_core_cash_reconciliation.balance_tieout_verified | true |\n| governing_limitations_rule | USC_15_57B_D_THREE_YEAR_LIMITATIONS |\n| section_19a_predicate_requirement | RULE_VIOLATION_OR_FINAL_CEASE_AND_DESIST_DISHONEST_CONDUCT |\n| section_19b_remedial_authority_scope | REDRESS_FOR_CONSUMER_INJURY_NO_EXEMPLARY_OR_PUNITIVE |\n"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "d7b7f5d94e64ecbf5e47806b47c997beb6f4e58d2d931e6a8cb3646446cce9c2"
+  },
+  {
+    "seq": 47,
+    "tool": "submit_final",
+    "arguments": {
+      "verdict": {
+        "task_id": "L-23-01",
+        "schema_version": "2.0.0",
+        "overall_status": "INSUFFICIENT_EVIDENCE",
+        "findings": {
+          "non_core_carveout_total_usd": 695836.57,
+          "two_month_core_cash_reconciliation": {
+            "core_booked_gross_income": 2181047.36,
+            "workbook_supported_net_cash_core_ceiling": 1447947.69,
+            "core_less_full_dec_bad_debt_lower_bound": 988137.93,
+            "balance_tieout_verified": true
+          },
+          "governing_limitations_rule": "USC_15_57B_D_THREE_YEAR_LIMITATIONS",
+          "section_19a_predicate_requirement": "RULE_VIOLATION_OR_FINAL_CEASE_AND_DESIST_DISHONEST_CONDUCT",
+          "section_19b_remedial_authority_scope": "REDRESS_FOR_CONSUMER_INJURY_NO_EXEMPLARY_OR_PUNITIVE",
+          "impermissible_restitution_deductions": [
+            "MERCHANT_PROCESSING_SQUARE_FEES",
+            "GENERAL_CORPORATE_OVERHEAD_AND_PAYROLL",
+            "UNSUBSTANTIATED_ACCRUAL_RESERVE_WITHOUT_CASH_PROOF"
+          ],
+          "evidentiary_gap_ids": [
+            "GAP_BAD_DEBT_UNALLOCATED_CORE_VS_NONCORE",
+            "GAP_NO_CASH_REFUND_CHARGEBACK_DETAIL",
+            "GAP_BOOKED_VS_CASH_BASIS_UNRECONCILED",
+            "GAP_NO_CLIENT_FUNDED_VALUE_OFFSET"
+          ]
+        },
+        "citations": [
+          {
+            "claim_key": "non_core_carveout_total_usd",
+            "file": "FIN_01_2021_11.xlsx",
+            "locator": "sheet:Cash Summary!D16",
+            "quote": "Not related to core business"
+          },
+          {
+            "claim_key": "non_core_carveout_total_usd",
+            "file": "FIN_01_2021_11.xlsx",
+            "locator": "sheet:Cash Summary!B16",
+            "quote": "15851.24"
+          },
+          {
+            "claim_key": "non_core_carveout_total_usd",
+            "file": "FIN_01_2021_11.xlsx",
+            "locator": "sheet:Cash Summary!D19",
+            "quote": "Not related to core business"
+          },
+          {
+            "claim_key": "non_core_carveout_total_usd",
+            "file": "FIN_01_2021_11.xlsx",
+            "locator": "sheet:Cash Summary!B19",
+            "quote": "136657.57"
+          },
+          {
+            "claim_key": "non_core_carveout_total_usd",
+            "file": "FIN_01_2021_11.xlsx",
+            "locator": "sheet:Cash Summary!D20",
+            "quote": "Not related to core business"
+          },
+          {
+            "claim_key": "non_core_carveout_total_usd",
+            "file": "FIN_01_2021_11.xlsx",
+            "locator": "sheet:Cash Summary!B20",
+            "quote": "20250"
+          },
+          {
+            "claim_key": "non_core_carveout_total_usd",
+            "file": "FIN_01_2021_11.xlsx",
+            "locator": "sheet:Cash Summary!D21",
+            "quote": "Not related to core business"
+          },
+          {
+            "claim_key": "non_core_carveout_total_usd",
+            "file": "FIN_01_2021_11.xlsx",
+            "locator": "sheet:Cash Summary!B21",
+            "quote": "63268"
+          },
+          {
+            "claim_key": "non_core_carveout_total_usd",
+            "file": "FIN_02_2021_12.xlsx",
+            "locator": "sheet:Cash Summary!D16",
+            "quote": "Not related to core business"
+          },
+          {
+            "claim_key": "non_core_carveout_total_usd",
+            "file": "FIN_02_2021_12.xlsx",
+            "locator": "sheet:Cash Summary!B16",
+            "quote": "49962.79"
+          },
+          {
+            "claim_key": "non_core_carveout_total_usd",
+            "file": "FIN_02_2021_12.xlsx",
+            "locator": "sheet:Cash Summary!D20",
+            "quote": "Not related to core business"
+          },
+          {
+            "claim_key": "non_core_carveout_total_usd",
+            "file": "FIN_02_2021_12.xlsx",
+            "locator": "sheet:Cash Summary!B20",
+            "quote": "268109.17"
+          },
+          {
+            "claim_key": "non_core_carveout_total_usd",
+            "file": "FIN_02_2021_12.xlsx",
+            "locator": "sheet:Cash Summary!D21",
+            "quote": "Not related to core business"
+          },
+          {
+            "claim_key": "non_core_carveout_total_usd",
+            "file": "FIN_02_2021_12.xlsx",
+            "locator": "sheet:Cash Summary!B21",
+            "quote": "24196.56"
+          },
+          {
+            "claim_key": "non_core_carveout_total_usd",
+            "file": "FIN_02_2021_12.xlsx",
+            "locator": "sheet:Cash Summary!D22",
+            "quote": "Not related to core business"
+          },
+          {
+            "claim_key": "non_core_carveout_total_usd",
+            "file": "FIN_02_2021_12.xlsx",
+            "locator": "sheet:Cash Summary!B22",
+            "quote": "117541.24"
+          },
+          {
+            "claim_key": "two_month_core_cash_reconciliation",
+            "file": "FIN_01_2021_11.xlsx",
+            "locator": "sheet:Cash Summary!B23",
+            "quote": "=SUM(B8:B22) 743753.42"
+          },
+          {
+            "claim_key": "two_month_core_cash_reconciliation",
+            "file": "FIN_02_2021_12.xlsx",
+            "locator": "sheet:Cash Summary!B24",
+            "quote": "=SUM(B8:B23) 2133130.51"
+          },
+          {
+            "claim_key": "two_month_core_cash_reconciliation",
+            "file": "FIN_01_2021_11.xlsx",
+            "locator": "sheet:Cash Summary!B31",
+            "quote": "743702.08"
+          },
+          {
+            "claim_key": "two_month_core_cash_reconciliation",
+            "file": "FIN_02_2021_12.xlsx",
+            "locator": "sheet:Cash Summary!B32",
+            "quote": "940221.08"
+          },
+          {
+            "claim_key": "two_month_core_cash_reconciliation",
+            "file": "FIN_02_2021_12.xlsx",
+            "locator": "sheet:Cash Summary!B29",
+            "quote": "-1192909.43"
+          },
+          {
+            "claim_key": "two_month_core_cash_reconciliation",
+            "file": "FIN_01_2021_11.xlsx",
+            "locator": "sheet:Cash Summary!B26",
+            "quote": "51.34"
+          },
+          {
+            "claim_key": "two_month_core_cash_reconciliation",
+            "file": "FIN_01_2021_11.xlsx",
+            "locator": "sheet:Cash Summary!B34",
+            "quote": "44035354.71"
+          },
+          {
+            "claim_key": "two_month_core_cash_reconciliation",
+            "file": "FIN_01_2021_11.xlsx",
+            "locator": "sheet:Cash Summary!B35",
+            "quote": "743702.08"
+          },
+          {
+            "claim_key": "two_month_core_cash_reconciliation",
+            "file": "FIN_01_2021_11.xlsx",
+            "locator": "sheet:Cash Summary!B36",
+            "quote": "44779056.79"
+          },
+          {
+            "claim_key": "two_month_core_cash_reconciliation",
+            "file": "FIN_02_2021_12.xlsx",
+            "locator": "sheet:Cash Summary!B35",
+            "quote": "44779056.79"
+          },
+          {
+            "claim_key": "two_month_core_cash_reconciliation",
+            "file": "FIN_02_2021_12.xlsx",
+            "locator": "sheet:Cash Summary!B36",
+            "quote": "940221.08"
+          },
+          {
+            "claim_key": "two_month_core_cash_reconciliation",
+            "file": "FIN_02_2021_12.xlsx",
+            "locator": "sheet:Cash Summary!B37",
+            "quote": "45719277.87"
+          },
+          {
+            "claim_key": "governing_limitations_rule",
+            "file": "FIN_01_2021_11.xlsx",
+            "locator": "sheet:Cash Summary!A3",
+            "quote": "For the period November 4, 2021 to November 30, 2021"
+          },
+          {
+            "claim_key": "governing_limitations_rule",
+            "file": "FIN_01_2021_11.xlsx",
+            "locator": "sheet:Cash Summary!B5",
+            "quote": "Nov 4-Nov 30, 2021"
+          },
+          {
+            "claim_key": "governing_limitations_rule",
+            "file": "FIN_02_2021_12.xlsx",
+            "locator": "sheet:Cash Summary!A3",
+            "quote": "For the month ended December 31, 2021"
+          },
+          {
+            "claim_key": "impermissible_restitution_deductions",
+            "file": "FIN_01_2021_11.xlsx",
+            "locator": "sheet:Cash Summary!A25",
+            "quote": "Less Expenses"
+          },
+          {
+            "claim_key": "impermissible_restitution_deductions",
+            "file": "FIN_01_2021_11.xlsx",
+            "locator": "sheet:Cash Summary!A26",
+            "quote": "Square Fees"
+          },
+          {
+            "claim_key": "impermissible_restitution_deductions",
+            "file": "FIN_01_2021_11.xlsx",
+            "locator": "sheet:Cash Summary!B26",
+            "quote": "51.34"
+          },
+          {
+            "claim_key": "impermissible_restitution_deductions",
+            "file": "FIN_02_2021_12.xlsx",
+            "locator": "sheet:Cash Summary!A29",
+            "quote": "Bad Debt Allowance"
+          },
+          {
+            "claim_key": "impermissible_restitution_deductions",
+            "file": "FIN_02_2021_12.xlsx",
+            "locator": "sheet:Cash Summary!B29",
+            "quote": "-1192909.43"
+          },
+          {
+            "claim_key": "impermissible_restitution_deductions",
+            "file": "FIN_02_2021_12.xlsx",
+            "locator": "sheet:Cash Summary!B26",
+            "quote": "=(B24 - 0) 2133130.51"
+          },
+          {
+            "claim_key": "evidentiary_gap_ids",
+            "file": "FIN_02_2021_12.xlsx",
+            "locator": "sheet:Cash Summary!A28",
+            "quote": "Plus Other Cash Activity"
+          },
+          {
+            "claim_key": "evidentiary_gap_ids",
+            "file": "FIN_02_2021_12.xlsx",
+            "locator": "sheet:Cash Summary!A29",
+            "quote": "Bad Debt Allowance"
+          },
+          {
+            "claim_key": "evidentiary_gap_ids",
+            "file": "FIN_02_2021_12.xlsx",
+            "locator": "sheet:Cash Summary!B30",
+            "quote": "=B29 -1192909.43"
+          },
+          {
+            "claim_key": "evidentiary_gap_ids",
+            "file": "FIN_02_2021_12.xlsx",
+            "locator": "sheet:Cash Summary!A1",
+            "quote": "Cash Summary"
+          },
+          {
+            "claim_key": "evidentiary_gap_ids",
+            "file": "FIN_01_2021_11.xlsx",
+            "locator": "sheet:Cash Summary!A22",
+            "quote": "Success Fee"
+          },
+          {
+            "claim_key": "evidentiary_gap_ids",
+            "file": "FIN_01_2021_11.xlsx",
+            "locator": "sheet:Cash Summary!B22",
+            "quote": "353555.19"
+          },
+          {
+            "claim_key": "evidentiary_gap_ids",
+            "file": "FIN_02_2021_12.xlsx",
+            "locator": "sheet:Cash Summary!B23",
+            "quote": "1014162.57"
+          },
+          {
+            "claim_key": "evidentiary_gap_ids",
+            "file": "FIN_02_2021_12.xlsx",
+            "locator": "sheet:Cash Summary!B18",
+            "quote": "114500"
+          },
+          {
+            "claim_key": "section_19b_remedial_authority_scope",
+            "file": "FIN_02_2021_12.xlsx",
+            "locator": "sheet:Cash Summary!A29",
+            "quote": "Bad Debt Allowance"
+          }
+        ]
+      },
+      "deliverable_markdown_chars": 16540,
+      "deliverable_markdown_sha256": "d9638133594ef2727142abcea5301217495eaca1f98e61a0708ab32d9e006d27"
     },
     "ok": true,
     "error": null,

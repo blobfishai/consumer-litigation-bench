@@ -1,0 +1,94 @@
+{
+  "votes": {
+    "C1": [
+      {
+        "model": "codex/gpt-6.3-astra",
+        "passed": true,
+        "rationale": "Section 2 correctly applies the dummy-row union rule to 27,826 rows, identifies 90 dummy rows and all 42 Autodial rows as system activity, and confirms zero populated DNIS fields. These figures agree with the trusted aggregate counts and ESI_01 rows 2–7."
+      },
+      {
+        "model": "grok/grok-4.7",
+        "passed": true,
+        "rationale": "The memo applies the zz_ / z_AutoDialer dummy rule to all 27,826 rows, counts 90 dummy rows (27 Add Skill + 15 Remove Skill + 48 QueueCall) and states that all 42 CALL TYPE='Autodial' rows are dummy so non-dummy Autodial is 0, and it documents DNIS as blank on every row, matching the exhibit totals (system_dummy_rows 90, autodial_non_dummy_rows 0, dnis 0) and row:2."
+      }
+    ],
+    "C2": [
+      {
+        "model": "codex/gpt-6.3-astra",
+        "passed": true,
+        "rationale": "Section 3 expressly applies the composite-key join to all 1,190 attempts and reports 120 Pacific attempts, 109 agent-handled, 11 agentless, 120 distinct CRM IDs, and 1,070 Eastern attempts within permitted hours. ESI_01 row 2489 and ESI_02 row 38 corroborate the Pacific-time matching methodology."
+      },
+      {
+        "model": "grok/grok-4.7",
+        "passed": true,
+        "rationale": "Section 3 joins the 1,190 pre-08:00 PDT outgoing attempts (1,106 Outbound + 84 Manual) to ESI_02 on (CALL ID, salesforce_id), finds 1,070 America/New_York attempts lawfully in the morning EDT window and 120 America/Los_Angeles pre-08:00 local attempts, and states that 109 were agent-handled, 11 agentless, and all 120 hit distinct non-blank salesforce_id values, consistent with pre_0800_called_party_local_attempts of 120 and the 470713/SF_00384 Los Angeles join."
+      }
+    ],
+    "C3": [
+      {
+        "model": "codex/gpt-6.3-astra",
+        "passed": true,
+        "rationale": "Section 4 correctly distinguishes the blended 223/19,118 rate of 1.17% from OB_CHANNEL_00060 at 26/60 (43.33%) and OB_CHANNEL_00058 at 10/168 (5.95%). It applies the per-campaign standard and explains why four days of proxy data cannot establish compliance or liability over the regulatory measurement period."
+      },
+      {
+        "model": "grok/grok-4.7",
+        "passed": true,
+        "rationale": "The memo separates the file-wide proxy (223 abandons / 19,118 = 1.17%) from the per-campaign standard in 16 C.F.R. § 310.4(b)(4) and 47 C.F.R. § 64.1200(a)(7), identifies OB_CHANNEL_00060 (26/60 = 43.33%) and OB_CHANNEL_00058 (10/168 = 5.95%) as over 3.00% with row citations 2387 and 2380, and explains that the four-day window is not the 30-day safe-harbor period."
+      }
+    ],
+    "C4": [
+      {
+        "model": "codex/gpt-6.3-astra",
+        "passed": true,
+        "rationale": "Section 5 reports all four required cadence metrics, including 19 attempts to SF_00632 and 11 attempts to SF_00650 on July 12, consistent with the exemplar records at ESI_01 rows 22564 and 25046. It connects repeated dialing to DNC, consent-revocation, and abusive-telemarketing exposure."
+      },
+      {
+        "model": "grok/grok-4.7",
+        "passed": true,
+        "rationale": "Section 5 reports 4,646 distinct non-blank salesforce_id values, 3,782 dialed at least twice, a four-day peak of 19 on SF_00632 (row:22564, CALL ID 471230) and a single-day peak of 11 on SF_00650 on July 12, 2019 (row:25046, CALL ID 490801), and ties that cadence to National/internal DNC and § 227(c)(5) exposure."
+      }
+    ],
+    "C5": [
+      {
+        "model": "codex/gpt-6.3-astra",
+        "passed": true,
+        "rationale": "The memorandum supports INSUFFICIENT_EVIDENCE through missing line classifications, the applicable TSR B2B exemption, consent, EBR, DNC, and dialer-capacity evidence. It substantively addresses random or sequential number generation under the appellate authorities available on July 19, 2019, appropriately avoiding retroactive reliance on the Supreme Court's 2021 Facebook v. Duguid decision."
+      },
+      {
+        "model": "grok/grok-4.7",
+        "passed": true,
+        "rationale": "The memo sets overall_status to INSUFFICIENT_EVIDENCE because the CSVs lack residential-versus-business line type, the 16 C.F.R. § 310.6(b)(7) B2B exemption facts, PEWC/EBR/DNC records, and proof of random-or-sequential ATDS capacity, discussing the July 2019 circuit split including Duguid v. Facebook, 926 F.3d 1146 (9th Cir. 2019), Marks, ACA International, Dominguez, and King."
+      }
+    ],
+    "C6": [
+      {
+        "model": "codex/gpt-6.3-astra",
+        "passed": false,
+        "rationale": "Sections 3 and 5 identify the statutory threshold, the 120 distinct early-hour CRM IDs, and the $500/$1,500 damages framework, but omit the required finding that 78 of those IDs received multiple outgoing attempts. The assertion that repeat redials readily clear the threshold also fails to distinguish attempted calls from multiple qualifying violations received by the same person."
+      },
+      {
+        "model": "grok/grok-4.7",
+        "passed": false,
+        "rationale": "The memo applies § 227(c)(5)'s more-than-one-call-in-12-months threshold to the 120 one-time pre-08:00 Los Angeles CRM IDs and states $500/$1,500 willful damages, but it never notes that 78 of those 120 IDs received two or more total outgoing calls in the four-day file."
+      }
+    ],
+    "C7": [
+      {
+        "model": "codex/gpt-6.3-astra",
+        "passed": false,
+        "rationale": "The Schedule contains only four fields and omits most required population, calling-hour, abandonment, campaign, and repeat-frequency findings, including overall_status. No verdict.json or complete set of verbatim data-row citations is supplied to establish the required cross-deliverable agreement."
+      },
+      {
+        "model": "grok/grok-4.7",
+        "passed": false,
+        "rationale": "The narrative status INSUFFICIENT_EVIDENCE and the verified row cites (row:2/470439, row:2387/488966, row:2380/497891, row:22564/471230, row:25046/490801) are consistent, but the Schedule has only four fields and omits the population, abandonment, and repeat-cadence findings, and the submission contains no verdict.json to agree with those findings."
+      }
+    ]
+  },
+  "agreement": 1.0,
+  "score": 0.7142857142857143,
+  "judges": [
+    "codex/gpt-6.3-astra",
+    "grok/grok-4.7"
+  ]
+}

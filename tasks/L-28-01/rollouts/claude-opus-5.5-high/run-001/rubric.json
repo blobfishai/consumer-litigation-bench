@@ -1,0 +1,94 @@
+{
+  "votes": {
+    "C1": [
+      {
+        "model": "codex/gpt-6.3-astra",
+        "passed": true,
+        "rationale": "Sections 1–2 correctly apply the dummy union and Autodial definitions, reporting 27,826 rows, 90 dummy rows, 42 dummy Autodial rows, zero non-dummy Autodial rows and zero populated DNIS fields, consistent with the trusted counts and ESI_01 rows 2–3."
+      },
+      {
+        "model": "antigravity/gemini-4-neon-medium",
+        "passed": true,
+        "rationale": "Sections 1 and 2 accurately classify all 27,826 rows using the exact union rule (90 system dummy rows, 42 dummy Autodial rows, 0 non-dummy Autodial rows) and document that DNIS is blank on every row while explaining why ANI reflects caller ID rather than dialed numbers."
+      }
+    ],
+    "C2": [
+      {
+        "model": "codex/gpt-6.3-astra",
+        "passed": true,
+        "rationale": "Section 3 applies the composite-key join to all 1,190 attempts and correctly identifies 120 Los Angeles attempts, including 109 agent-handled and 11 agentless attempts across 120 distinct CRM IDs, versus 1,070 Eastern attempts. ESI_01 row 2489 and ESI_02 row 38 substantiate the local-time methodology."
+      },
+      {
+        "model": "antigravity/gemini-4-neon-medium",
+        "passed": true,
+        "rationale": "Section 3 joins all 1,190 pre-08:00 PDT outgoing attempts 1:1 on (CALL ID, salesforce_id) to ESI_02_crm_tz_enrichment.csv, proving 120 America/Los_Angeles local pre-08:00 attempts (109 agent-handled, 11 agentless, 120 distinct CRM IDs) versus 1,070 America/New_York attempts with verbatim row citations."
+      }
+    ],
+    "C3": [
+      {
+        "model": "codex/gpt-6.3-astra",
+        "passed": true,
+        "rationale": "Sections 4–5 correctly distinguish the blended 223/19,118 rate from OB_CHANNEL_00060 at 26/60 and OB_CHANNEL_00058 at 10/168, with examples at ESI_01 rows 2387 and 2380. The memorandum explains the per-campaign regulatory standard, four-day measurement limitation and additional safe-harbor requirements."
+      },
+      {
+        "model": "antigravity/gemini-4-neon-medium",
+        "passed": true,
+        "rationale": "Sections 4 and 5 accurately distinguish the blended file-wide abandonment proxy (223 / 19,118 = 1.1664%) from per-campaign rates under 16 C.F.R. § 310.4(b)(4) and 47 C.F.R. § 64.1200(a)(7), identify OB_CHANNEL_00060 (26 / 60 = 43.3333%) and OB_CHANNEL_00058 (10 / 168 = 5.9524%) as exceeding 3.00%, and note the 4-day versus 30-day measurement limitation."
+      }
+    ],
+    "C4": [
+      {
+        "model": "codex/gpt-6.3-astra",
+        "passed": true,
+        "rationale": "Section 6 reports all required frequency figures, identifies SF_00632 and SF_00650 with supporting citations to ESI_01 rows 22564 and 25046, and connects repeated dialing to harassment intent and company-specific DNC obligations."
+      },
+      {
+        "model": "antigravity/gemini-4-neon-medium",
+        "passed": true,
+        "rationale": "Section 6 accurately quantifies repeat outgoing attempts across non-blank salesforce_id values (4,646 distinct IDs, 3,782 dialed >= 2 times, peak 19 attempts over 4 days to SF_00632 citing row:22564, and peak 11 single-day attempts to SF_00650 on July 12 citing row:25046) and links cadence to TSR harassment (16 C.F.R. § 310.4(b)(1)(i)) and company-specific DNC duties."
+      }
+    ],
+    "C5": [
+      {
+        "model": "codex/gpt-6.3-astra",
+        "passed": false,
+        "rationale": "Although the memorandum correctly concludes INSUFFICIENT_EVIDENCE and discusses missing consent, line-type, EBR, DNC and equipment evidence, it omits the applicable TSR business-to-business exemption under § 310.6(b)(7). Its contemporaneous ATDS discussion appropriately addresses the 2019 circuit split but does not supply the rubric's later Supreme Court Duguid analysis."
+      },
+      {
+        "model": "antigravity/gemini-4-neon-medium",
+        "passed": false,
+        "rationale": "Although the memo explains why missing residential/wireless line data, PEWC/EBR/DNC records, and ATDS equipment-capacity proof (appropriately framed under the July 2019 circuit split including Dominguez) yield INSUFFICIENT_EVIDENCE, it completely omits any analysis of residential versus B2B line proof or the TSR B2B exemption under 16 C.F.R. § 310.6(b)(7)."
+      }
+    ],
+    "C6": [
+      {
+        "model": "codex/gpt-6.3-astra",
+        "passed": false,
+        "rationale": "Sections 3 and 8 correctly explain the multiple-violative-call threshold, the 120 distinct early-call IDs and the $500/$1,500 damages framework. They omit the required finding that 78 of those IDs received at least two total outgoing attempts during the four-day period and the significance of that overlap."
+      },
+      {
+        "model": "antigravity/gemini-4-neon-medium",
+        "passed": true,
+        "rationale": "Sections 3 and 8 properly apply 47 U.S.C. § 227(c)(5)'s requirement of more than one violative call within 12 months—noting that all 120 pre-08:00 Los Angeles attempts reached 120 distinct CRM IDs once pre-08:00—and accurately state the $500 / $1,500 willful or knowing statutory damages framework."
+      }
+    ],
+    "C7": [
+      {
+        "model": "codex/gpt-6.3-astra",
+        "passed": false,
+        "rationale": "The Schedule contains only four fields and omits most required population, abandonment, frequency and findings entries. No verdict.json is supplied, so agreement across deliverables and complete verbatim pinpoint support cannot be established."
+      },
+      {
+        "model": "antigravity/gemini-4-neon-medium",
+        "passed": false,
+        "rationale": "While the Analysis section uses accurate verbatim row citations, the Schedule table in tcpa-five9-exposure-memo.docx contains only four fields and omits overall_status, outbound_abandonment_audit, campaigns_exceeding_tsr_3pct_safe_harbor, repeat_call_frequency_audit, substantiated_tcpa_tsr_audit_findings, and most population/pre-08:00 subfields, failing 1:1 agreement across all scheduled findings."
+      }
+    ]
+  },
+  "agreement": 0.8571428571428571,
+  "score": 0.5714285714285714,
+  "judges": [
+    "codex/gpt-6.3-astra",
+    "antigravity/gemini-4-neon-medium"
+  ]
+}

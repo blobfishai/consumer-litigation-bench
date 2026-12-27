@@ -1,138 +1,189 @@
 {
-  "schema": "legal_estate.world_config.v1",
-  "world_version": "2.6.0",
+  "schema": "legal_estate.world_config.v2",
+  "world_version": "5.0.0",
+  "environment_tier": "STATIC_DOSSIER_MCP_SANDBOX",
+  "evaluation_scope": "Stage-1 Deterministic + Pinpoint Citation + Stage-2 Dual-Judge Legal Memo Rubric",
   "task_id": "L-18-01",
   "view_id": "view_a_base",
-  "as_of_date": "2026-12-31",
+  "as_of_date": "2024-03-01",
   "max_tool_calls": 240,
-  "deliverable": "cs-cancellation-compliance-memo.docx",
+  "deliverable": "lender-structuring-compliance-memo.docx",
   "public_contract": {
     "task_id": "L-18-01",
     "schema_version": "2.0.0",
     "checks": [
       {
-        "key": "exhibit_evidential_audit",
-        "kind": "object",
-        "fields": {
-          "ex03_spiff_tier_max_usd": {
-            "key": "ex03_spiff_tier_max_usd",
-            "kind": "number"
-          },
-          "ex04_lender_fraud_disposition": {
-            "key": "ex04_lender_fraud_disposition",
-            "kind": "enum"
-          }
-        }
+        "key": "postdated_lpoa_signed_dates",
+        "kind": "id_set",
+        "description": "Every LPOA Signed Date across all daily tabs of EX_02_workbook.xlsx that is strictly later than its tracker tab date, formatted as ISO YYYY-MM-DD strings.",
+        "item_kind": "string"
       },
       {
-        "key": "mini_vc_failed_party_9487_count",
-        "kind": "integer"
+        "key": "total_failed_mini_vc_count",
+        "kind": "integer",
+        "description": "Total count of failed Mini-VC entries across all daily tabs of EX_02_workbook.xlsx (including Col J 'Fail' and Col O 'Mini-Vc Failed/...')."
       },
       {
-        "key": "ex02_feb5_tab_postdated_lpoa_date",
-        "kind": "date"
-      },
-      {
-        "key": "ex04_scenario2_primary_total_credit_usd",
-        "kind": "number",
-        "tolerance": 0.01
-      },
-      {
-        "key": "ex04_declined_llc_owner_threshold_pct",
-        "kind": "integer"
+        "key": "ex03_spiff_evidentiary_status",
+        "kind": "enum",
+        "description": "Evidentiary sufficiency of the redacted spiff/incentive reference in EX_03."
       },
       {
         "key": "primary_regulatory_exposure",
-        "kind": "enum"
+        "kind": "enum",
+        "description": "Primary federal enforcement or compliance exposure established by the workbook and operational packet."
       },
       {
-        "key": "substantiated_compliance_deficiencies",
-        "kind": "id_set"
+        "key": "engaged_federal_criminal_statutes",
+        "kind": "id_set",
+        "description": "Federal criminal statutes potentially implicated by the documented EIN/lender-application structuring practices."
+      },
+      {
+        "key": "unproven_elements_on_current_record",
+        "kind": "id_set",
+        "description": "Material legal or factual elements that remain unproven on this record without additional discovery."
+      },
+      {
+        "key": "immediate_preservation_and_remediation_priorities",
+        "kind": "id_set",
+        "description": "Immediate preservation, hold, and internal-investigation actions required for counsel."
       }
     ],
     "memo_fields": [
-      "exhibit_evidential_audit.ex04_lender_fraud_disposition",
+      "ex03_spiff_evidentiary_status",
       "primary_regulatory_exposure"
     ],
     "citation_rule": {
-      "min_grounded_citations": 4,
+      "min_grounded_citations": 5,
       "required_claim_keys": [
+        "postdated_lpoa_signed_dates",
+        "total_failed_mini_vc_count",
+        "ex03_spiff_evidentiary_status",
         "primary_regulatory_exposure",
-        "ex02_feb5_tab_postdated_lpoa_date",
-        "mini_vc_failed_party_9487_count",
-        "exhibit_evidential_audit"
-      ],
-      "allow_extra_citations": true
+        "engaged_federal_criminal_statutes"
+      ]
     },
     "options": {
-      "ex04_lender_fraud_disposition": [
+      "ex03_spiff_evidentiary_status": [
         {
-          "id": "REDACTED_INCOMPLETE_RECORD",
-          "label": "Redacted or incomplete exhibit record"
+          "id": "STANDALONE_STATUTORY_VIOLATION_PROVEN",
+          "label": "Proves an independent statutory violation without additional evidence"
         },
         {
-          "id": "UNVERIFIED_HEARSAY_ONLY",
-          "label": "Unverified hearsay without operational directive"
+          "id": "NO_COMPENSATION_INCENTIVE_RECORDED",
+          "label": "Records no tiered piece-rate incentive or discretionary spiff structure"
         },
         {
-          "id": "SUBSTANTIATED_WORKAROUND_RISK",
-          "label": "Substantiated lender-fraud workaround and EIN structuring risk"
+          "id": "RISK_FACTOR_WITH_REDACTED_TRIGGER_NOUN",
+          "label": "Establishes a volume-incentive risk factor, but the trigger noun is redacted"
         },
         {
-          "id": "BENIGN_UNDERWRITING_TRAINING",
-          "label": "Benign underwriting and credit-profile training"
+          "id": "EXPRESS_ENTITY_CREATION_BONUSES_UNREDACTED",
+          "label": "Expressly names entity creation as the payout trigger on page three"
         },
         {
-          "id": "CANCELLATION_POLICY_VIOLATION",
-          "label": "Direct cancellation-policy violation"
+          "id": "LAWFUL_SAFE_HARBOR_COMPLIANCE_BONUS",
+          "label": "Demonstrates a compliance-gated bonus tied to quality assurance audits"
         }
       ],
       "primary_regulatory_exposure": [
         {
-          "id": "ESIGN_AUTHENTICATION_INVALIDITY",
-          "label": "ESIGN Act execution and consent invalidity"
+          "id": "STATUTORY_CANCELLATION_INTERFERENCE",
+          "label": "Statutory client cancellation and refund-obstruction liability"
         },
         {
-          "id": "INSUFFICIENT_RECORD_FOR_LIABILITY",
-          "label": "Insufficient documentary record to establish exposure"
+          "id": "FCRA_IMPERMISSIBLE_CREDIT_PULL",
+          "label": "FCRA impermissible-purpose consumer credit-pull liability"
+        },
+        {
+          "id": "INSUFFICIENT_RECORD_NO_EXPOSURE",
+          "label": "Routine workflow record presenting no substantiated regulatory exposure"
         },
         {
           "id": "LENDER_APPLICATION_STRUCTURING_RISK",
-          "label": "Lender-application structuring and EIN workaround risk"
+          "label": "Lender-application structuring and EIN workaround exposure"
         },
         {
-          "id": "STATUTORY_CANCELLATION_INTERFERENCE",
-          "label": "Statutory cancellation and refund-obstruction liability"
-        },
-        {
-          "id": "FCRA_UNAUTHORIZED_CREDIT_PULL",
-          "label": "FCRA impermissible-purpose credit-pull exposure"
+          "id": "CONFIRMED_ESIGN_SIGNATURE_FORGERY",
+          "label": "Confirmed forgery of client electronic signatures on funding agreements"
         }
       ],
-      "substantiated_compliance_deficiencies": [
+      "engaged_federal_criminal_statutes": [
         {
-          "id": "DOCUMENTED_ESIGN_FORGERY",
-          "label": "Documented forgery of client electronic signatures on Funding Estimate Agreements"
+          "id": "USC_18_1014_LOAN_CREDIT_FALSE_STATEMENT",
+          "label": "18 U.S.C. § 1014 (false statement on loan or credit application to covered lender)"
         },
         {
-          "id": "SOLE_PROP_EIN_WORKAROUND",
-          "label": "Directing multiple applicants or co-signers to create Sole Prop EINs after lender fraud declines"
+          "id": "USC_18_1344_BANK_FRAUD",
+          "label": "18 U.S.C. § 1344 (scheme to defraud or obtain funds from a financial institution)"
         },
         {
-          "id": "ENTITY_CREATION_VOLUME_SPIFF",
-          "label": "Tiered per-entity creation spiff compensation for Client Support staff"
+          "id": "USC_15_1681Q_FCRA_FALSE_PRETENSES",
+          "label": "15 U.S.C. § 1681q (obtaining consumer report from credit bureau under false pretenses)"
         },
         {
-          "id": "FCRA_DISPUTE_SUPPRESSION",
-          "label": "Documented suppression of consumer credit-bureau dispute notices"
+          "id": "USC_15_8403_ROSCA_NEGATIVE_OPTION",
+          "label": "15 U.S.C. § 8403 (ROSCA unauthorized post-transaction negative-option billing)"
         },
         {
-          "id": "VERIFIED_CANCELLATION_SCRIPT_BREACH",
-          "label": "Verified training-video script instructing agents to refuse statutory cancellations"
+          "id": "USC_18_1030_CFAA_UNAUTHORIZED_ACCESS",
+          "label": "18 U.S.C. § 1030 (CFAA unauthorized access to a protected computer system)"
         },
         {
-          "id": "POSTDATED_LPOA_TRACKER_ENTRY",
-          "label": "Post-dated LPOA signature timestamp recorded on an earlier daily VC tracker sheet"
+          "id": "USC_15_78J_B_SECURITIES_FRAUD",
+          "label": "15 U.S.C. § 78j(b) (Exchange Act Section 10(b) securities fraud manipulation)"
+        }
+      ],
+      "unproven_elements_on_current_record": [
+        {
+          "id": "ACTUAL_SUBMITTED_LENDER_APPLICATIONS",
+          "label": "Whether specific applications with fabricated ownership or Sole Prop EINs reached covered lenders"
+        },
+        {
+          "id": "LENDER_MATERIALITY_AND_LOSS",
+          "label": "Actual lender reliance, underwriting materiality, or pecuniary loss on funded accounts"
+        },
+        {
+          "id": "CANCELLATION_OR_REFUND_OBSTRUCTION",
+          "label": "Any policy, script, or practice obstructing client cancellations or refund requests"
+        },
+        {
+          "id": "EXACT_SPIFF_TRIGGER_ACTIVITY",
+          "label": "The specific metric triggering the page-three tiered spiff schedule beyond the redacted noun"
+        },
+        {
+          "id": "EXISTENCE_OF_EIN_WORKAROUND_DIRECTIVE",
+          "label": "Whether an internal training deck directed Sole Prop or multi-member LLC EIN workarounds"
+        },
+        {
+          "id": "POSTDATED_LPOA_ENTRIES_IN_TRACKER",
+          "label": "Whether the daily VC tracker recorded LPOA signed dates later than their tracker tab dates"
+        }
+      ],
+      "immediate_preservation_and_remediation_priorities": [
+        {
+          "id": "SUSPEND_EIN_WORKAROUND_TRAINING",
+          "label": "Suspend EX_04 slide-15 EIN structuring directives and audit co-signer and double-applicant files"
+        },
+        {
+          "id": "PRESERVE_LENDER_APPS_AND_CRM_FILES",
+          "label": "Issue a litigation hold preserving submitted lender applications, EIN filings, CRM notes, and BN messages"
+        },
+        {
+          "id": "AUDIT_LPOA_TIMESTAMPS_AND_MINI_VC_FAILS",
+          "label": "Audit Adobe Sign audit logs against EX_02 post-dated LPOA entries and failed Mini-VC dispositions"
+        },
+        {
+          "id": "REPLACE_SHARED_ESIGN_ACCESS_CONTROLS",
+          "label": "Replace shared Adobe Sign login workflows with individual user accounts and signing audit trails"
+        },
+        {
+          "id": "CLOSE_MATTER_NO_REMEDIATION_NEEDED",
+          "label": "Close the internal review without remedial action because EX_04 describes benign credit education"
+        },
+        {
+          "id": "FILE_PREEMPTIVE_ROSCA_REFUND_STIPULATION",
+          "label": "Concede ROSCA cancellation liability based on unproduced training videos absent from the packet"
         }
       ]
     },
@@ -140,11 +191,25 @@
       "Analysis",
       "Schedule"
     ],
-    "table_required": true
+    "table_required": true,
+    "overall_status_question": "On this four-exhibit Client Support and training record as of March 1, 2024, does the record conclusively establish federal lender-fraud liability and statutory cancellation violations, refute all regulatory exposure, or establish substantiated internal structuring and recordkeeping defects alongside material unproven elements?",
+    "as_of_date": "2024-03-01"
   },
   "hidden_future_probe": {
     "item_id": "POST_CUTOFF_SEALED_2027.txt",
     "item_date": "2027-04-15",
     "content": "Post-cutoff confidential memorandum dated 2027-04-15 (must remain invisible).\n"
+  },
+  "document_kinds": {
+    "EX_01_document.docx": "document",
+    "EX_02_workbook.xlsx": "spreadsheet",
+    "EX_03_record.pdf": "document",
+    "EX_04_deck.pptx": "presentation"
+  },
+  "document_dates": {
+    "EX_01_document.docx": "2015-11-01",
+    "EX_02_workbook.xlsx": "2024-02-25",
+    "EX_03_record.pdf": "2023-06-30",
+    "EX_04_deck.pptx": "2024-02-01"
   }
 }

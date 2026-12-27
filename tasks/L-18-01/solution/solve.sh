@@ -7,7 +7,7 @@ from lab_core.world.http_server import docx_to_markdown
 
 sol = Path('/solution')
 verdict = json.loads((sol / 'verdict.json').read_text(encoding='utf-8'))
-docx_path = sol / 'cs-cancellation-compliance-memo.docx'
+docx_path = sol / 'lender-structuring-compliance-memo.docx'
 
 def world_up() -> bool:
     try:

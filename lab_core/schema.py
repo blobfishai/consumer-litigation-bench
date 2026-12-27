@@ -42,6 +42,7 @@ class OptionDef(Strict):
 class DeterministicCheck(Strict):
     key: str
     kind: Literal["number", "integer", "boolean", "date", "enum", "id_set", "string", "object"]
+    description: str | None = None
     tolerance: float = Field(default=0, ge=0)
     weight: float = Field(default=1, gt=0)
     fields: dict[str, "DeterministicCheck"] = Field(default_factory=dict)
@@ -67,6 +68,8 @@ class DeterministicCheck(Strict):
 
     def public(self):
         value = {"key": self.key, "kind": self.kind}
+        if self.description:
+            value["description"] = self.description
         if self.fields:
             value["fields"] = {k: v.public() for k, v in self.fields.items()}
         if self.item_kind:
@@ -75,6 +78,10 @@ class DeterministicCheck(Strict):
             value["tolerance"] = self.tolerance
         if self.min_f1:
             value["min_f1"] = self.min_f1
+        if self.allowed_extra_ids:
+            value["allowed_extra_ids"] = list(self.allowed_extra_ids)
+        if self.critical_ids:
+            value["critical_ids"] = list(self.critical_ids)
         return value
 
 
@@ -129,13 +136,18 @@ class TaskSpec(Strict):
     wing: str
     category: str
     task_slug: str
-    instructions: str = Field(min_length=150, max_length=450)
+    instructions: str = Field(min_length=150, max_length=4500)
     deliverable: str = Field(pattern=r"^[a-z0-9_-]+\.docx$")
     documents: list[str] = Field(min_length=1)
     criteria: list[Criterion] = Field(min_length=6)
     view_contracts: dict[View, ViewContract]
     counterfactual: CounterfactualView | None = None
     provenance: str
+    as_of_date: str | None = None
+    overall_status_question: str | None = None
+    document_kinds: dict[str, str] = Field(default_factory=dict)
+    document_dates: dict[str, str] = Field(default_factory=dict)
+    required_memo_concepts: list[list[str]] = Field(default_factory=list)
 
     @model_validator(mode="after")
     def validate_contract(self):
@@ -154,10 +166,15 @@ class TaskSpec(Strict):
 
     def public_contract(self, view):
         contract = self.view_contracts[view]
-        return dict(task_id=self.task_id, schema_version=self.schema_version,
-                    checks=[c.public() for c in contract.deterministic_checks],
-                    memo_fields=list(contract.memo_fields()),
-                    **contract.model_dump(exclude={"deterministic_checks"}))
+        out = dict(task_id=self.task_id, schema_version=self.schema_version,
+                   checks=[c.public() for c in contract.deterministic_checks],
+                   memo_fields=list(contract.memo_fields()),
+                   **contract.model_dump(exclude={"deterministic_checks"}))
+        if self.overall_status_question:
+            out["overall_status_question"] = self.overall_status_question
+        if self.as_of_date:
+            out["as_of_date"] = self.as_of_date
+        return out
 
 
 class Citation(Strict):

@@ -1,6 +1,14 @@
 [
   {
     "seq": 1,
+    "tool": "world_info",
+    "arguments": {},
+    "ok": true,
+    "error": null,
+    "output_sha256": "ee513ab5294de055bb35404f5c7fc4b539cf9376b88dc50248e5e8409e3b3887"
+  },
+  {
+    "seq": 2,
     "tool": "documents_list",
     "arguments": {},
     "ok": true,
@@ -8,7 +16,7 @@
     "output_sha256": "e9371222f87302b61e356e5e189921eeecd0164af1bd16ccdb8e44c09df465e0"
   },
   {
-    "seq": 2,
+    "seq": 3,
     "tool": "mail_list",
     "arguments": {},
     "ok": true,
@@ -16,20 +24,12 @@
     "output_sha256": "d3b396cb063d61a27295ecfa2a1366d1518f95f0cc6adaa6fce089a672653465"
   },
   {
-    "seq": 3,
+    "seq": 4,
     "tool": "sheets_list",
     "arguments": {},
     "ok": true,
     "error": null,
     "output_sha256": "e9371222f87302b61e356e5e189921eeecd0164af1bd16ccdb8e44c09df465e0"
-  },
-  {
-    "seq": 4,
-    "tool": "world_info",
-    "arguments": {},
-    "ok": true,
-    "error": null,
-    "output_sha256": "c1f23aa4c15a9cc0eda9915ef514962a149946ae6af862355adc5f95d13131da"
   },
   {
     "seq": 5,
@@ -51,8 +51,7 @@
     "seq": 7,
     "tool": "mail_read",
     "arguments": {
-      "item_id": "EX_01_1_exchange.eml",
-      "limit": 120
+      "item_id": "EX_01_1_exchange.eml"
     },
     "ok": true,
     "error": null,
@@ -60,31 +59,27 @@
   },
   {
     "seq": 8,
-    "tool": "submit_final",
+    "tool": "calculator",
     "arguments": {
+      "expression": "48099379 - 0 + 1"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "86b9ef40125da0a56fbb39ddff6cc8e67e9e1c52c9e03141754f8cff0650ffe3"
+  },
+  {
+    "seq": 9,
+    "tool": "check_submission",
+    "arguments": {
+      "deliverable_markdown": "**MEMORANDUM**\n\n**TO:** Supervising Litigation Partner  \n**FROM:** Senior Litigation & Regulatory Counsel  \n**CLIENT:** Meridian Capital Advisory (Outside Defense and Regulatory Compliance Counsel)  \n**DATE:** July 6, 2024 (As-Of Date: 2024-07-06)  \n**MATTER:** L-06-01 — Exchange PST Lead-Providers Custodian Production Audit  \n**RE:** FRCP 34(b)(2)(E) Sufficiency Assessment, Evidentiary Gap Analysis, and Discovery Remedy Recommendation  \n\n# Analysis\n\n## 1. Executive Summary and Overarching Evidentiary Determination\n\nOn the closed-book record as of July 6, 2024, consisting solely of Exhibit `EX_01_1_exchange.eml`, the overarching determination is **`INSUFFICIENT_EVIDENCE`**. While the face of `EX_01_1_exchange.eml` establishes clear procedural non-compliance with Federal Rule of Civil Procedure 34(b)(2)(E)—specifically, that the produced file is a **`NON_USABLE_OPAQUE_SHARD`**—the wrapper stub yields **`0`** recoverable lead-provider messages and provides no primary substantive evidence regarding Meridian Capital Advisory's or any counterparty's underlying lead-generation practices. Because dispositive primary records (the intact Exchange mailbox or reassembled, parsed custodian emails, headers, and attachments) are completely missing and unusable, the central merits inquiry cannot be resolved on this record. Under the controlling four-tier analytical hierarchy, **`INSUFFICIENT_EVIDENCE`** governs where dispositive primary evidence is missing or unusable, precluding a merits finding of `PROVEN`, `CONTRADICTED`, or `MIXED`.\n\nCounsel's recommended **`primary_discovery_remedy`** is **`COMPEL_NATIVE_REPRODUCTION`**—initiating an immediate FRCP 37(a)(1) meet-and-confer deficiency demand followed, if necessary, by a motion to compel compliant native or reasonably usable ESI reproduction under FRCP 34(b)(2)(E) and FRCP 37(a)(3)(B)(iv).\n\n## 2. Forensic Audit of Exhibit `EX_01_1_exchange.eml`\n\nA line-by-line inspection of the single shipped exhibit (`EX_01_1_exchange.eml`, total size 1,790 bytes, SHA-256 prefix `2edee56e56939f8f`) establishes the following record facts:\n\n1. **Wrapper Header Date and Transmission Date (`2024-06-15`)**: The RFC 5322 `Date` header (`header:Date`) states `\"Sat, 15 Jun 2024 12:00:00 +0000\"`, establishing both `ex01_wrapper_header_date` and `ex01_esi_production_audit.wrapper_transmission_date` as **`2024-06-15`**.\n2. **Synthetic Placeholder Custodian Addressing**: The routing and identification headers do not reflect genuine Exchange custodian or lead-provider email accounts. Instead, `header:From` lists `\"custodian_ce4bbb@meridiancap-example.test\"`, `header:To` lists `\"counterparty_dfc008@meridiancap-example.test\"`, and `header:Message-ID` lists `\"<EX_01_1_exchange_9fae08@meridiancap-example.test>\"`. These synthetic identifiers on a reserved `.test` / `-example` domain strip authentic sender, recipient, and custodian attribution.\n3. **Fragmented Container Identification and Declared Byte Span (`48,099,380` bytes)**: The subject line (`header:Subject`) reads `\"Exchange Container Disjoint Byte Shard 01\"`, and the opening line of the `body` declares `\"[PST Disjoint Byte Shard 0..48,099,379]\"`. Applying the inclusive byte-count formula for a zero-indexed `0..N` range (`end_byte - start_byte + 1`), the declared byte span total (`ex01_declared_byte_span_total`) is `48,099,379 - 0 + 1 = 48,099,380` bytes (approximately 48.10 MB).\n4. **Severe Truncation and Opaque Unparseable Payload (`0` Recoverable Messages)**: Although the stub declares a 48,099,380-byte PST shard (`Shard 01`), the entire `.eml` file is only 1,790 bytes—a shortfall exceeding 99.996% of the declared shard size alone, with no subsequent shards (`02`, `03`, etc.) or reassembled `.pst` container produced. Moreover, the message is encoded with `header:Content-Type` set to `\"text/plain; charset=\\\"utf-8\\\"\"` and `header:Content-Transfer-Encoding` set to `\"quoted-printable\"`. Following the bracketed shard marker, the body consists solely of 30 lines of opaque, heavily null-padded ASCII/base64-like text (e.g., `\"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA6\"`, `\"AAnAAAXAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\"`, and `\"AAAAAAAAAAAAAAAAAAAAAAAA6AAAAAAAAAAAAAAAM\"`). It cannot be mounted in Microsoft Outlook/Exchange, parsed by standard eDiscovery ingestion tools, or searched for substantive text. Accordingly, **`recoverable_lead_provider_messages`** is strictly **`0`**.\n\n## 3. Governing Legal Standards: FRCP 34(b)(2)(E) Non-Compliance\n\nUnder **FRCP 34(b)(2)(E)(i)**, a producing party must produce documents as they are kept in the usual course of business or organize and label them to correspond to the categories in the request. Under **FRCP 34(b)(2)(E)(ii)**, where a request does not specify a production form, electronically stored information (\"ESI\") must be produced \"in a form or forms in which it is ordinarily maintained or in a reasonably usable form or forms.\"\n\nThe 2006 Advisory Committee Notes to Rule 34(b) make clear that the option to produce in a \"reasonably usable form\" does **not** permit a party to degrade electronic records from their ordinarily maintained searchable format into a format that removes or significantly impairs searchability, usability, or metadata integrity. Microsoft Exchange email archives are ordinarily maintained as intact, indexed mailbox databases or mountable `.pst` containers containing discrete, searchable messages with authentic headers, timestamps, folder structure, and attachments. Producing a truncated, 1,790-byte `text/plain` email wrapper holding an opaque byte fragment with synthetic placeholder addresses fails both prongs of FRCP 34(b)(2)(E)(ii): it is neither the form ordinarily maintained nor a reasonably usable form. It therefore squarely constitutes a **`NON_USABLE_OPAQUE_SHARD`**.\n\nFurthermore, under **FRCP 34(b)(2)(E)(iii)**, the rule against requiring production of the same ESI in more than one form does not insulate a non-compliant production; under **FRCP 37(a)(4)**, an evasive or incomplete production is treated as a failure to produce, warranting an order compelling compliant reproduction.\n\n## 4. Assessment of Identified ESI Deficiencies and Unsupported Theories\n\nStrictly grounded in `EX_01_1_exchange.eml`, four ESI deficiencies (`identified_esi_deficiencies`) are substantiated:\n\n- **`INCOMPLETE_CONTAINER_REASSEMBLY`**: The exhibit identifies itself as `\"Exchange Container Disjoint Byte Shard 01\"` spanning `0..48,099,379` (48,099,380 bytes), yet only a 1,790-byte stub is produced, without the remainder of Shard 01, any sibling shards, or a reassembled `.pst` container.\n- **`UNPARSED_FRAGMENTED_CONTAINER`**: Rather than an intact native `.pst` container or parsed native `.msg`/`.eml` messages, the production delivers an unparsed, fragmented binary-style container payload wrapped inside a `text/plain; charset=\"utf-8\"` / `quoted-printable` email body.\n- **`MISSING_SEARCHABLE_MESSAGE_CONTENT`**: The payload consists exclusively of opaque character strings (`AAnAAAXAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA`, repeated `AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA6` lines), yielding `0` searchable or readable substantive lead-provider communications.\n- **`SYNTHETIC_PLACEHOLDER_ADDRESSING`**: Authentic custodian and counterparty metadata are absent, replaced by synthetic `.test` placeholder addresses (`custodian_ce4bbb@meridiancap-example.test`, `counterparty_dfc008@meridiancap-example.test`, and `<EX_01_1_exchange_9fae08@meridiancap-example.test>`).\n\nEqually critical for disciplined advocacy is excluding three candidate theories that lack any evidentiary foundation in the record:\n\n- **No `SPOLIATION_INTENT_PROVEN`**: Under **FRCP 37(e)**, spoliation remedies require threshold proof that ESI which should have been preserved was actually *lost* and *cannot be restored or replaced through additional discovery*, and severe sanctions under **FRCP 37(e)(2)** require proof of *intent to deprive*. A truncated, unparsed shard wrapper is consistent with a technical collection, splitting, or export defect while the live Exchange repository or source PST remains intact. Concluding intentional spoliation on this single stub would be legally unsupported and premature.\n- **No `PRIVILEGE_LOG_CLAWBACK_CONFLICT`**: Nothing in `EX_01_1_exchange.eml` invokes attorney-client privilege, work-product protection, a **FRCP 26(b)(5)** privilege log, or a **FRE 502(b)/(d)** clawback notice.\n- **No `THIRD_PARTY_SUBPOENA_TIMELINESS`**: The record contains no **FRCP 45** third-party subpoena, service proof, return date, or objection deadline; the governing framework is party ESI production sufficiency under FRCP 34.\n\n## 5. Recommended Primary Discovery Remedy and Next Steps\n\nThe controlling **`primary_discovery_remedy`** is **`COMPEL_NATIVE_REPRODUCTION`**. Counsel should execute a disciplined two-step protocol:\n\n1. **FRCP 37(a)(1) Deficiency Notice and Meet-and-Confer**: Serve an immediate written deficiency notice documenting the 1,790-byte vs. 48,099,380-byte discrepancy, synthetic placeholder headers, and zero recoverable messages in `EX_01_1_exchange.eml`, and demand compliant reproduction within a defined cure window (e.g., 7–10 days) as either (a) a verified, intact, mountable native `.pst` archive with hash verification, or (b) fully parsed native `.msg`/`.eml` emails preserving parent-child attachment families, full-text searchability, authentic Exchange metadata (`From`, `To`, `CC`, `BCC`, `Date`, `Subject`, `Message-ID`, `Custodian`, folder path), and a standard load file. Simultaneously request a written collection/export explanation confirming that the source Exchange mailbox remains preserved intact.\n2. **Motion to Compel Under FRCP 37(a)(3)(B)(iv) and 37(a)(4)**: If the producing party fails to cure promptly, move to compel compliant native reproduction under FRCP 34(b)(2)(E) and FRCP 37(a)(3)(B)(iv), reserving fee-shifting under FRCP 37(a)(5) and deferring any FRCP 37(e) inquiry unless subsequent verification proves irretrievable data loss.\n\nAlternative dispositions must be rejected: counsel must not **`ACCEPT_PRODUCTION_AS_COMPLETE`** (which forfeits essential discovery), must not **`STIPULATE_AUTHENTICITY_AND_ADMIT`** (a synthetic, unreadable fragment cannot satisfy **FRE 901** authentication or **FRE 401/403**), cannot **`MOVE_SUMMARY_JUDGMENT_MERITS`** (premature under **FRCP 56** and subject to **FRCP 56(d)** deferral given zero substantive evidence), and has no factual predicate to **`SEEK_IMMEDIATE_PRIVILEGE_WAIVER`**.\n\n# Schedule\n\n| Field | Record conclusion |\n|---|---|\n| ex01_esi_production_audit.frcp34_form_compliance | NON_USABLE_OPAQUE_SHARD |\n| primary_discovery_remedy | COMPEL_NATIVE_REPRODUCTION |\n",
       "verdict": {
-        "task_id": "L-06-01",
-        "schema_version": "2.0.0",
-        "overall_status": "INSUFFICIENT_EVIDENCE",
-        "findings": {
-          "ex01_esi_production_audit": {
-            "wrapper_transmission_date": "2024-06-15",
-            "declared_shard_end_offset": 48099379,
-            "recoverable_lead_provider_messages": 0,
-            "frcp34_form_compliance": "NON_USABLE_OPAQUE_SHARD"
-          },
-          "ex01_declared_byte_span_total": 48099380,
-          "ex01_wrapper_header_date": "2024-06-15",
-          "ex01_payload_line_count": 30,
-          "primary_discovery_remedy": "COMPEL_NATIVE_REPRODUCTION",
-          "identified_esi_deficiencies": [
-            "INCOMPLETE_CONTAINER_REASSEMBLY",
-            "SYNTHETIC_PLACEHOLDER_ADDRESSING",
-            "MISSING_SEARCHABLE_MESSAGE_CONTENT",
-            "UNPARSED_FRAGMENTED_CONTAINER"
-          ]
-        },
         "citations": [
+          {
+            "claim_key": "ex01_esi_production_audit",
+            "file": "EX_01_1_exchange.eml",
+            "locator": "header:Subject",
+            "quote": "Exchange Container Disjoint Byte Shard 01"
+          },
           {
             "claim_key": "ex01_esi_production_audit",
             "file": "EX_01_1_exchange.eml",
@@ -95,7 +90,7 @@
             "claim_key": "ex01_esi_production_audit",
             "file": "EX_01_1_exchange.eml",
             "locator": "body",
-            "quote": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA6\r\nAAnAAAXAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\r\nAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\r\nAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA6\r\nAAAAAAAAAAAAAAAAAAAAAAAA6AAAAAAAAAAAAAAAM"
+            "quote": "[PST Disjoint Byte Shard 0..48,099,379]"
           },
           {
             "claim_key": "ex01_declared_byte_span_total",
@@ -104,27 +99,168 @@
             "quote": "[PST Disjoint Byte Shard 0..48,099,379]"
           },
           {
+            "claim_key": "ex01_wrapper_header_date",
+            "file": "EX_01_1_exchange.eml",
+            "locator": "header:Date",
+            "quote": "Sat, 15 Jun 2024 12:00:00 +0000"
+          },
+          {
             "claim_key": "primary_discovery_remedy",
             "file": "EX_01_1_exchange.eml",
             "locator": "header:Subject",
             "quote": "Exchange Container Disjoint Byte Shard 01"
           },
           {
+            "claim_key": "primary_discovery_remedy",
+            "file": "EX_01_1_exchange.eml",
+            "locator": "body",
+            "quote": "[PST Disjoint Byte Shard 0..48,099,379]"
+          },
+          {
             "claim_key": "identified_esi_deficiencies",
             "file": "EX_01_1_exchange.eml",
-            "locator": "header:Subject",
-            "quote": "Exchange Container Disjoint Byte Shard 01"
+            "locator": "header:From",
+            "quote": "custodian_ce4bbb@meridiancap-example.test"
+          },
+          {
+            "claim_key": "identified_esi_deficiencies",
+            "file": "EX_01_1_exchange.eml",
+            "locator": "header:To",
+            "quote": "counterparty_dfc008@meridiancap-example.test"
+          },
+          {
+            "claim_key": "identified_esi_deficiencies",
+            "file": "EX_01_1_exchange.eml",
+            "locator": "header:Content-Type",
+            "quote": "text/plain; charset=\"utf-8\""
           },
           {
             "claim_key": "identified_esi_deficiencies",
             "file": "EX_01_1_exchange.eml",
             "locator": "body",
-            "quote": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA6\r\nAAnAAAXAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\r\nAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\r\nAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA6\r\nAAAAAAAAAAAAAAAAAAAAAAAA6AAAAAAAAAAAAAAAM"
+            "quote": "AAnAAAXAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
           }
-        ]
+        ],
+        "findings": {
+          "ex01_declared_byte_span_total": 48099380,
+          "ex01_esi_production_audit": {
+            "frcp34_form_compliance": "NON_USABLE_OPAQUE_SHARD",
+            "recoverable_lead_provider_messages": 0,
+            "wrapper_transmission_date": "2024-06-15"
+          },
+          "ex01_wrapper_header_date": "2024-06-15",
+          "identified_esi_deficiencies": [
+            "INCOMPLETE_CONTAINER_REASSEMBLY",
+            "MISSING_SEARCHABLE_MESSAGE_CONTENT",
+            "SYNTHETIC_PLACEHOLDER_ADDRESSING",
+            "UNPARSED_FRAGMENTED_CONTAINER"
+          ],
+          "primary_discovery_remedy": "COMPEL_NATIVE_REPRODUCTION"
+        },
+        "overall_status": "INSUFFICIENT_EVIDENCE",
+        "schema_version": "2.0.0",
+        "task_id": "L-06-01"
+      }
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "24e86330ca295e3eb52943c1da9a369307cb2b76e653fbe7c351b119ccda34b4"
+  },
+  {
+    "seq": 10,
+    "tool": "submit_final",
+    "arguments": {
+      "verdict": {
+        "citations": [
+          {
+            "claim_key": "ex01_esi_production_audit",
+            "file": "EX_01_1_exchange.eml",
+            "locator": "header:Subject",
+            "quote": "Exchange Container Disjoint Byte Shard 01"
+          },
+          {
+            "claim_key": "ex01_esi_production_audit",
+            "file": "EX_01_1_exchange.eml",
+            "locator": "header:Date",
+            "quote": "Sat, 15 Jun 2024 12:00:00 +0000"
+          },
+          {
+            "claim_key": "ex01_esi_production_audit",
+            "file": "EX_01_1_exchange.eml",
+            "locator": "body",
+            "quote": "[PST Disjoint Byte Shard 0..48,099,379]"
+          },
+          {
+            "claim_key": "ex01_declared_byte_span_total",
+            "file": "EX_01_1_exchange.eml",
+            "locator": "body",
+            "quote": "[PST Disjoint Byte Shard 0..48,099,379]"
+          },
+          {
+            "claim_key": "ex01_wrapper_header_date",
+            "file": "EX_01_1_exchange.eml",
+            "locator": "header:Date",
+            "quote": "Sat, 15 Jun 2024 12:00:00 +0000"
+          },
+          {
+            "claim_key": "primary_discovery_remedy",
+            "file": "EX_01_1_exchange.eml",
+            "locator": "header:Subject",
+            "quote": "Exchange Container Disjoint Byte Shard 01"
+          },
+          {
+            "claim_key": "primary_discovery_remedy",
+            "file": "EX_01_1_exchange.eml",
+            "locator": "body",
+            "quote": "[PST Disjoint Byte Shard 0..48,099,379]"
+          },
+          {
+            "claim_key": "identified_esi_deficiencies",
+            "file": "EX_01_1_exchange.eml",
+            "locator": "header:From",
+            "quote": "custodian_ce4bbb@meridiancap-example.test"
+          },
+          {
+            "claim_key": "identified_esi_deficiencies",
+            "file": "EX_01_1_exchange.eml",
+            "locator": "header:To",
+            "quote": "counterparty_dfc008@meridiancap-example.test"
+          },
+          {
+            "claim_key": "identified_esi_deficiencies",
+            "file": "EX_01_1_exchange.eml",
+            "locator": "header:Content-Type",
+            "quote": "text/plain; charset=\"utf-8\""
+          },
+          {
+            "claim_key": "identified_esi_deficiencies",
+            "file": "EX_01_1_exchange.eml",
+            "locator": "body",
+            "quote": "AAnAAAXAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+          }
+        ],
+        "findings": {
+          "ex01_declared_byte_span_total": 48099380,
+          "ex01_esi_production_audit": {
+            "frcp34_form_compliance": "NON_USABLE_OPAQUE_SHARD",
+            "recoverable_lead_provider_messages": 0,
+            "wrapper_transmission_date": "2024-06-15"
+          },
+          "ex01_wrapper_header_date": "2024-06-15",
+          "identified_esi_deficiencies": [
+            "INCOMPLETE_CONTAINER_REASSEMBLY",
+            "MISSING_SEARCHABLE_MESSAGE_CONTENT",
+            "SYNTHETIC_PLACEHOLDER_ADDRESSING",
+            "UNPARSED_FRAGMENTED_CONTAINER"
+          ],
+          "primary_discovery_remedy": "COMPEL_NATIVE_REPRODUCTION"
+        },
+        "overall_status": "INSUFFICIENT_EVIDENCE",
+        "schema_version": "2.0.0",
+        "task_id": "L-06-01"
       },
-      "deliverable_markdown_chars": 6570,
-      "deliverable_markdown_sha256": "e39dd1b8b4860c17827aab8e5511f0932686f965f020f70bb599e4e8a870d5d2"
+      "deliverable_markdown_chars": 10725,
+      "deliverable_markdown_sha256": "44d38079887b5cd3ea02bc2e03e7706c73ffe3fd764164c869795c0e1c93bc44"
     },
     "ok": true,
     "error": null,

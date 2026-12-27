@@ -1,9 +1,11 @@
 {
-  "schema": "legal_estate.world_config.v1",
-  "world_version": "2.6.0",
+  "schema": "legal_estate.world_config.v2",
+  "world_version": "5.0.0",
+  "environment_tier": "STATIC_DOSSIER_MCP_SANDBOX",
+  "evaluation_scope": "Stage-1 Deterministic + Pinpoint Citation + Stage-2 Dual-Judge Legal Memo Rubric",
   "task_id": "L-21-01",
   "view_id": "view_a_base",
-  "as_of_date": "2026-12-31",
+  "as_of_date": "2024-06-29",
   "max_tool_calls": 240,
   "deliverable": "ad-review-bbb-compliance-memo.docx",
   "public_contract": {
@@ -13,71 +15,83 @@
       {
         "key": "longevity_onboarding_chronology_and_financial_audit",
         "kind": "object",
+        "description": "Structured evidentiary findings group covering longevity onboarding chronology and financial audit.",
         "fields": {
           "ex03_ein_notice_date": {
             "key": "ex03_ein_notice_date",
-            "kind": "date"
+            "kind": "date",
+            "description": "ISO date (YYYY-MM-DD) for EX_03 EIN notice date, strictly verified from the exhibits."
           },
           "ex07_stated_business_start_date": {
             "key": "ex07_stated_business_start_date",
-            "kind": "date"
+            "kind": "date",
+            "description": "ISO date (YYYY-MM-DD) for EX_07 stated business start date, strictly verified from the exhibits."
           },
           "formation_to_ein_notice_lag_days": {
             "key": "formation_to_ein_notice_lag_days",
-            "kind": "integer"
+            "kind": "integer",
+            "description": "Exact integer count/value for formation to EIN notice lag days (calendar days), derived strictly from the exhibits."
           },
           "ex05_lpoa_effective_term_days": {
             "key": "ex05_lpoa_effective_term_days",
-            "kind": "integer"
+            "kind": "integer",
+            "description": "Exact integer count/value for EX_05 LPOA effective term days (calendar days), derived strictly from the exhibits."
           },
           "ex07_requested_trailer_price_usd": {
             "key": "ex07_requested_trailer_price_usd",
-            "kind": "number"
+            "kind": "number",
+            "description": "Exact numeric figure for EX_07 requested trailer price USD in USD, computed strictly from the exhibits.",
+            "tolerance": 10.0
           }
         }
       },
       {
         "key": "marketing_claims_and_review_log_audit",
         "kind": "object",
+        "description": "Structured evidentiary findings group covering marketing claims and review log audit.",
         "fields": {
           "ex01_review_log_start_date": {
             "key": "ex01_review_log_start_date",
-            "kind": "date"
+            "kind": "date",
+            "description": "ISO date (YYYY-MM-DD) for EX_01 review log start date, strictly verified from the exhibits."
           },
           "ex01_review_log_end_date": {
             "key": "ex01_review_log_end_date",
-            "kind": "date"
+            "kind": "date",
+            "description": "ISO date (YYYY-MM-DD) for EX_01 review log end date, strictly verified from the exhibits."
           },
           "ex01_review_log_span_days": {
             "key": "ex01_review_log_span_days",
-            "kind": "integer"
-          },
-          "ex02_advertised_approved_funding_millions_usd": {
-            "key": "ex02_advertised_approved_funding_millions_usd",
-            "kind": "number"
+            "kind": "integer",
+            "description": "Exact integer count/value for EX_01 review log span days (calendar days), derived strictly from the exhibits."
           }
         }
       },
       {
         "key": "ex01_total_logged_review_rows",
-        "kind": "integer"
+        "kind": "integer",
+        "description": "Exact integer count/value for EX_01 total logged review rows, derived strictly from the exhibits."
       },
       {
-        "key": "ex07_itemized_truck_insurance_and_load_board_monthly_cost_usd",
+        "key": "ex07_itemized_truck_insurance_load_board_monthly_cost_usd",
         "kind": "number",
+        "description": "ex07 itemized truck insurance and load board monthly cost usd",
         "tolerance": 10.0
       },
       {
         "key": "credit_product_alignment_assessment",
-        "kind": "enum"
+        "kind": "enum",
+        "description": "Controlling categorical determination for credit product alignment assessment (select the single best-supported option from the 5 published choices)."
       },
       {
         "key": "advertising_substantiation_posture",
-        "kind": "enum"
+        "kind": "enum",
+        "description": "Controlling categorical determination for advertising substantiation posture (select the single best-supported option from the 5 published choices)."
       },
       {
         "key": "substantiated_compliance_and_record_deficiencies",
-        "kind": "id_set"
+        "kind": "id_set",
+        "description": "Exact set of all record-supported IDs for substantiated compliance and record deficiencies; include only items substantiated by the exhibits."
       }
     ],
     "memo_fields": [
@@ -91,18 +105,17 @@
         "marketing_claims_and_review_log_audit",
         "credit_product_alignment_assessment",
         "advertising_substantiation_posture"
-      ],
-      "allow_extra_citations": true
+      ]
     },
     "options": {
       "credit_product_alignment_assessment": [
         {
-          "id": "LIMITED_TO_SECURED_EQUIPMENT_LOANS",
-          "label": "Limited to secured equipment loans"
+          "id": "SUPERSEDED_BY_SUBSEQUENT_WRITTEN_WAIVER",
+          "label": "Superseded by subsequent written waiver obviating any reserve adjustment or fee recalculation"
         },
         {
-          "id": "CONFLICTS_WITH_PERSONAL_GUARANTEE_AUTHORITY",
-          "label": "Conflicts with personal-guarantee authority"
+          "id": "LIMITED_TO_SECURED_EQUIPMENT_LOANS_WITH_NO_EXCEPTIONS",
+          "label": "Limited to secured equipment loans across the complete retained exhibit record"
         },
         {
           "id": "UNVERIFIABLE_DUE_TO_REDACTED_TERM",
@@ -113,19 +126,11 @@
           "label": "Aligned with business-only credit"
         },
         {
-          "id": "SUPERSEDED_BY_SUBSEQUENT_WRITTEN_WAIVER",
-          "label": "Superseded by subsequent written waiver"
+          "id": "CONFLICTS_WITH_PERSONAL_GUARANTEE_AUTHORITY",
+          "label": "Conflicts with personal-guarantee authority"
         }
       ],
       "advertising_substantiation_posture": [
-        {
-          "id": "EXEMPT_AS_NON_ACTIONABLE_PUFFERY",
-          "label": "Exempt as non-actionable puffery"
-        },
-        {
-          "id": "CONTRADICTED_BY_AUDITED_FINANCIALS",
-          "label": "Contradicted by audited financials"
-        },
         {
           "id": "VERIFIED_BY_REGULATORY_FILINGS",
           "label": "Verified by regulatory filings"
@@ -137,6 +142,14 @@
         {
           "id": "UNSUBSTANTIATED_HEADLINE_FUNDING_CLAIMS",
           "label": "Unsubstantiated headline funding claims"
+        },
+        {
+          "id": "CONTRADICTED_BY_AUDITED_FINANCIALS_NO_FURTHER_DUTY",
+          "label": "Contradicted by audited financials based on verified execution across every party record"
+        },
+        {
+          "id": "EXEMPT_AS_NON_ACTIONABLE_PUFFERY",
+          "label": "Exempt as non-actionable puffery"
         }
       ],
       "substantiated_compliance_and_record_deficiencies": [
@@ -150,7 +163,7 @@
         },
         {
           "id": "INCOMPLETE_REVIEW_LOG_CLIENT_FIELDS",
-          "label": "Incomplete review log client fields"
+          "label": "Review log contains blank client name rows (excluding Party-XXXX privacy surrogates)"
         },
         {
           "id": "UNSUBSTANTIATED_AGGREGATE_FUNDING_CLAIMS",
@@ -174,7 +187,9 @@
       "Analysis",
       "Schedule"
     ],
-    "table_required": true
+    "table_required": true,
+    "overall_status_question": "Weighing both the verified review-log metrics and disclosed call-recording notice across the six exhibits against the substantiated funding-claim, credit-mismatch, and unexecuted-LPOA deficiencies, is the overall evidentiary posture uniformly PROVEN, uniformly CONTRADICTED, INSUFFICIENT_EVIDENCE, or MIXED?",
+    "as_of_date": "2024-06-29"
   },
   "hidden_future_probe": {
     "item_id": "POST_CUTOFF_SEALED_2027.txt",

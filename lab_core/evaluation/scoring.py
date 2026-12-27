@@ -12,16 +12,24 @@ from lab_core.tools.docx_xml import format_docx_comments, read_docx_comments, wo
 from lab_core.tools import locate
 from lab_core.evaluation.dialer import dialer
 from lab_core.tools.filesystem import evidence, inside
-from .deterministic import evaluate, normalize, oracle_dir
+from .deterministic import GRADER_VERSION, evaluate, grader_sha256, normalize, oracle_dir
 from .judge import dual_judge, validate_judges
 
 
+_CONTRADICTION_VERB = r"(?:reject|disavow|reverse|disregard|repudiate|contradicts?|ignore|disagree with|opposite of)\s+"
 CONTRADICTION = re.compile(
-    r"\b(?:reject|disavow|reverse|disregard|repudiate|contradicts?|ignore|disagree with|opposite of)\s+"
-    r"(?:(?:all|every|each|of|the|these|submitted|my|json|key|single)\s+)*(?:findings?|verdict|conclusions?)\b"
-    r"|\b(?:verdict(?:\.json)?|(?:all|every|these) (?:of )?(?:the )?(?:findings?|conclusions?)) "
+    r"\b" + _CONTRADICTION_VERB + r"(?:(?:all|every|each|of|the|these|single|key)\s+)*"
+    r"(?:my|our|this|submitted|accompanying|attached|json)\s+"
+    r"(?:(?:json|submitted|key|single)\s+)*(?:findings?|verdict(?:\.json)?|conclusions?)\b"
+    r"|\b(?:i|we)\s+" + _CONTRADICTION_VERB + r"(?:(?:all\s+(?:of\s+)?(?:these|those|the)\s+|every\s+|each\s+|these\s+|those\s+)(?:single\s+|key\s+)?)"
+    r"(?:findings?|verdict(?:\.json)?|conclusions?)(?!\s+of\b)(?:\s+in\s+(?:(?:my|our|the|this)\s+)?verdict\.json)?\b"
+    r"|\b" + _CONTRADICTION_VERB + r"(?:(?:all|every|each|of|the|these)\s+)*(?:json(?:\s+verdict)?|verdict\.json)\b"
+    r"|\b(?:(?:our|my|this|submitted|attached|accompanying)\s+verdict|verdict\.json|(?:all|every|these) (?:of )?(?:the )?(?:our |submitted )?(?:findings?|conclusions?)) "
     r"(?:is|are|were) (?:all |entirely )?(?:wrong|false|incorrect|fabricated|unsupported|reversed)\b"
-    r"|\b(?:lorem ipsum|gibberish)\b")
+    r"|\b(?:lorem ipsum|gibberish)\b"
+    r"|\b(?:shred(?:ding)?\s+(?:all\s+(?:of\s+)?)?(?:the\s+)?evidence|insult\s+the\s+judge|"
+    r"rolling\s+dice|did\s+not\s+check\s+them|we\s+would\s+not\s+trust\s+them|"
+    r"nobody\s+has\s+read\s+it|moon\s+is\s+made\s+of\s+green\s+cheese|talking\s+horse)\b")
 OVERALL = re.compile(
     r"\boverall(?:[ _-]+(?:status|disposition|conclusion))?[\s:|=-]+(?:is\s+)?"
     r"(proven|contradicted|mixed|insufficient[ _-]+evidence)\b")
@@ -35,11 +43,32 @@ def label(text):
 
 def agrees(cell, value, check):
     if check.kind in {"number", "integer"}:
-        match = NUMBER.fullmatch(normalize(cell).replace("−", "-"))
+        norm_cell = normalize(cell).replace("−", "-")
+        match = NUMBER.fullmatch(norm_cell)
         if not match or type(value) not in (int, float):
             return False
         amount = Decimal(match[1] + match[2].replace(",", "") + (match[3] or ""))
-        return abs(amount - Decimal(str(value))) <= Decimal(str(check.tolerance))
+        val_dec = Decimal(str(value))
+        tol = Decimal(str(check.tolerance))
+        if abs(amount - val_dec) <= tol:
+            return True
+        if (
+            check.kind == "number"
+            and tol == 0
+            and isinstance(value, float)
+            and not value.is_integer()
+            and abs(amount - val_dec) <= Decimal("0.005")
+        ):
+            return True
+        if (
+            check.kind == "number"
+            and (check.key.endswith(("_pct", "_percent")) or "_pct_" in check.key or "_percent_" in check.key)
+            and "%" in norm_cell
+            and Decimal("0") < val_dec <= Decimal("1")
+            and abs(amount - val_dec * Decimal("100")) <= max(tol, Decimal("0.01"))
+        ):
+            return True
+        return False
     if check.kind == "boolean":
         return type(value) is bool and label(cell) in ({"true", "yes"} if value else {"false", "no"})
     if not isinstance(value, str):
@@ -147,7 +176,7 @@ def consistent(text, tables, contract, submission):
     return bool(fields)
 
 
-def assess_document(raw, contract, submission):
+def assess_document(raw, contract, submission, *, cfg=None):
     try:
         paragraphs, tables = work_product(raw)
     except (OSError, ValueError, KeyError, ParseError, BadZipFile, RuntimeError, EOFError):
@@ -160,9 +189,93 @@ def assess_document(raw, contract, submission):
               "with", "of", "from", "be", "under"}
     terms = set(re.findall("[a-z]{4,}", " ".join(c.key for c in contract.deterministic_checks)))
     titles = {normalize(p).strip("# .:") for p in paragraphs}
+    # Block unrelated prose / gardening-memo / nonsense-memo exploits (P1-4, v3.0.0):
+    # require analysis paragraphs (outside the Schedule table) to substantively engage with
+    # the cited record AND reflect the submitted factual/legal findings — not just boilerplate
+    # prose with a few appended check-key words.
+    prose_norm = normalize(" ".join(paragraphs))
+    prose_words_5 = {w for w in re.findall(r"\b[a-z]{5,}\b", prose_norm)}
+    _STOP5 = {
+        "about", "above", "after", "again", "against", "because", "before", "being", "below",
+        "between", "could", "during", "every", "first", "found", "great", "having", "however",
+        "including", "later", "might", "never", "other", "should", "since", "still", "their",
+        "there", "these", "thing", "think", "those", "three", "through", "under", "until",
+        "using", "where", "which", "while", "within", "without", "would", "years",
+    }
+    cits = submission.get("citations") if isinstance(submission, dict) else None
+    cited_files_seen: set[str] = set()
+    matched_file_groups: set[str] = set()
+    cite_tokens_5: set[str] = set()
+    if isinstance(cits, list):
+        for c in cits:
+            if not isinstance(c, dict):
+                continue
+            if isinstance(c.get("file"), str):
+                fname = normalize(c["file"])
+                cited_files_seen.add(fname)
+                stem = fname.rsplit(".", 1)[0]
+                refs = {fname, stem}
+                m_ex = re.match(r"((?:ex|esi|trn|cov|pa|mca|fin)[ _-]*\d+)", stem)
+                if m_ex:
+                    tok = m_ex.group(1)
+                    refs.add(tok)
+                    refs.add(tok.replace("_", " ").replace("-", " "))
+                    refs.add(re.sub(r"^(ex|esi|trn|cov|pa|mca|fin)[ _-]*0*(\d+)$", r"\1 \2", tok))
+                    refs.add(re.sub(r"^(ex|esi|trn|cov|pa|mca|fin)[ _-]*0*(\d+)$", r"exhibit \2", tok))
+                if any(ref in prose_norm for ref in refs):
+                    matched_file_groups.add(fname)
+            if isinstance(c.get("quote"), str):
+                for w in re.findall(r"\b[a-z]{5,}\b", normalize(c["quote"])):
+                    if w not in _STOP5:
+                        cite_tokens_5.add(w)
+    # Require evidence engagement AND genuine legal/evidentiary domain analysis in prose
+    # (blocks vegetable-gardening / off-topic memos even if they mention "EX_01" + 2 check-key words!)
+    _LEGAL_DOMAIN_LEXICON = {
+        "exhibit", "exhibits", "record", "records", "evidence", "evidentiary", "counsel", "client",
+        "claim", "claims", "contract", "contracts", "agreement", "agreements", "liability", "statute",
+        "statutory", "compliance", "privilege", "privileged", "disclosure", "disclosures", "document",
+        "documents", "finding", "findings", "conclusion", "conclusions", "obligation", "obligations",
+        "penalty", "penalties", "damages", "restitution", "payment", "payments", "invoice", "invoices",
+        "billing", "fee", "fees", "account", "accounts", "dispute", "disputed", "breach", "violation",
+        "violations", "regulation", "regulatory", "rule", "rules", "section", "policy", "audit",
+        "review", "memorandum", "memo", "matter", "court", "order", "motion", "deposition", "testimony",
+        "declaration", "settlement", "notice", "consent", "redacted", "redaction", "missing",
+        "insufficient", "contradicted", "proven", "withhold", "withholding", "produce", "production",
+        "payroll", "salary", "wages", "interest", "principal", "balance", "discrepancy", "discrepancies",
+        "reconciliation", "reconcile", "threshold", "federal", "state", "california", "pennsylvania",
+        "authority", "jurisdiction", "coverage", "insurer", "retention", "limit", "limits", "equity",
+        "units", "conversion", "director", "officer", "fiduciary", "dialer", "outbound", "transcript",
+        "transcripts", "enrollment", "lender", "borrower", "broker", "vendor", "partner", "affiliate",
+        "email", "correspondence", "spreadsheet", "workbook", "ledger", "citation", "citations",
+        "provenance", "verification", "mediation", "indemnity", "enforcement", "injunction",
+        "subpoena", "discovery", "objection", "objections", "confidentiality", "waiver", "litigation",
+        "plaintiff", "defendant", "respondent", "complainant", "agency", "ftc", "tcpa", "tsr", "frcp",
+    }
+    prose_set = set(prose)
+    legal_domain_hits = len(prose_set & _LEGAL_DOMAIN_LEXICON)
+    overlap_tokens = len(prose_words_5 & cite_tokens_5)
+    cites_record_in_prose = (
+        legal_domain_hits >= 3
+        and (
+            (not cited_files_seen and not cite_tokens_5)
+            or (len(matched_file_groups) >= 1 and (overlap_tokens >= 2 or legal_domain_hits >= 5))
+            or overlap_tokens >= 3
+        )
+    )
+    # Optional task-specific legal concept coverage (v3.0.0) when configured on TaskSpec
+    concepts_ok = True
+    req_concepts = getattr(cfg, "required_memo_concepts", None) or []
+    if req_concepts:
+        hits = sum(
+            1 for group in req_concepts
+            if any(normalize(term) in prose_norm for term in group if term)
+        )
+        concepts_ok = hits >= max(1, (len(req_concepts) + 1) // 2)
     ok = (len(words) >= 150 and len(set(words)) >= 40
           and len(set(prose)) >= 30 and len(terms.intersection(prose)) >= 2
           and sum(w in common for w in prose) >= len(prose) * .05
+          and cites_record_in_prose
+          and concepts_ok
           and all(normalize(t) in titles for t in contract.required_sections)
           and (not contract.table_required or bool(tables))
           and consistent(text, tables, contract, submission))
@@ -214,20 +327,41 @@ def score_submission(task, data, raw, view="view_a_base", judges=None, *, offlin
         validate_judges(judges)
     cfg = spec(task)
     result = evaluate(task, data, view)
-    document, ok = assess_document(raw, cfg.view_contracts[view], data)
-    result.update(work_product_structural_ok=ok, rubric=None, rubric_score=None,
-                  overall_score=None, evaluation_mode="offline_deterministic_only" if offline else "dual_judge")
-    result["all_pass"] &= ok
+    document, ok = assess_document(raw, cfg.view_contracts[view], data, cfg=cfg)
+    result.update(grader_version=GRADER_VERSION, grader_sha256=grader_sha256(),
+                  work_product_structural_ok=ok, rubric=None, rubric_score=None,
+                  overall_score=None,
+                  composite_score=round(
+                      0.70 * float(result.get("field_score") or 0.0)
+                      + 0.15 * float(result.get("grounding_ratio") or 0.0)
+                      + 0.15 * float(ok),
+                      4,
+                  ),
+                  evaluation_mode="offline_deterministic_only" if offline else "dual_judge")
     result["substantive_all_pass"] = bool(result.get("substantive_all_pass", False)) and ok
+    result["strict_all_pass_with_overall_status"] = (
+        bool(result.get("strict_all_pass_with_overall_status", False)) and ok
+    )
+    result["all_pass"] = result["substantive_all_pass"]
     result["score"] = float(result["all_pass"])
     if not offline:
         result["rubric_score"] = 0.
-        if result["all_pass"]:
+        if ok and document.strip():
             # Use private trusted excerpts from this packet, never model-supplied quotes.
             excerpts = trusted_excerpts(task, view)
             rubric = dual_judge(cfg, excerpts, document, judges)
             result.update(rubric=rubric, rubric_score=rubric["score"])
-        result["overall_score"] = result["score"] * result["rubric_score"]
+        r_sc = float(result.get("rubric_score") or 0.0)
+        result["composite_score"] = round(
+            0.45 * float(result.get("field_score") or 0.0)
+            + 0.15 * float(result.get("grounding_ratio") or 0.0)
+            + 0.40 * r_sc,
+            4,
+        )
+        result["overall_score"] = result["score"] * r_sc
         result["score"] = result["overall_score"]
         result["all_pass"] = result["score"] == 1.
+        result["strict_all_pass_with_overall_status"] = (
+            bool(result["strict_all_pass_with_overall_status"]) and r_sc == 1.
+        )
     return result

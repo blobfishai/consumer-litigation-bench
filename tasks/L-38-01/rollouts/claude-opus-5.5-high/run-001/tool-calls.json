@@ -5,7 +5,7 @@
     "arguments": {},
     "ok": true,
     "error": null,
-    "output_sha256": "1d27ad1bec53bc12b47ae84af10f40797ea5e9f47c9a624ad055f7ebcdd6eb7e"
+    "output_sha256": "34b9afe198756cf053bc7d1c59b94eec04619dc9267641605e6a64a3c808a8bf"
   },
   {
     "seq": 2,
@@ -13,7 +13,7 @@
     "arguments": {},
     "ok": true,
     "error": null,
-    "output_sha256": "1007784c6e5e83ff87417f5337485cb7010a72087352811e7f9bcb7e72ce8cd4"
+    "output_sha256": "5aca4efbd7bededc02c3fa2fc984bf01fa8103734573fc77fdbebe6c0bb50a67"
   },
   {
     "seq": 3,
@@ -29,7 +29,7 @@
     "arguments": {},
     "ok": true,
     "error": null,
-    "output_sha256": "934f64033f5b511e10214b37b065f2f283d1d3c4167635e29e029ae7a55b36d1"
+    "output_sha256": "5554f31ef580a6607c99abe8d1c1ff29c479fb4ee48065ec9838946d74538974"
   },
   {
     "seq": 5,
@@ -102,7 +102,7 @@
     },
     "ok": true,
     "error": null,
-    "output_sha256": "038de7e58d1026b65b80e6d7c6686a6dbd4c4211f5c86bc7974492af342a403a"
+    "output_sha256": "a18de2b7672fc07cbce323ea9b62d9f08ec45146d71a093bbcefafce1812c6e9"
   },
   {
     "seq": 12,
@@ -143,37 +143,150 @@
     "seq": 15,
     "tool": "sheets_query_sql",
     "arguments": {
-      "file": "EX_03_structured.csv",
-      "sql": "SELECT * FROM data LIMIT 3"
+      "file": "EX_02_workbook.xlsx",
+      "sql": "SELECT COUNT(*) AS n FROM data"
     },
     "ok": true,
     "error": null,
-    "output_sha256": "988b1c6a1b08f60d8bed7478fa447d402591f7c4f1c75a7897460aa64be2462e"
+    "output_sha256": "a40d5a26fe3f5f6ea655345b9ad1eb03dad8f974314a7892bd945be36426b726"
   },
   {
     "seq": 16,
     "tool": "sheets_query_sql",
     "arguments": {
-      "file": "EX_03_structured.csv",
-      "sql": "SELECT COUNT(*) AS total_rows FROM data"
+      "file": "EX_02_workbook.xlsx",
+      "sql": "SELECT * FROM data LIMIT 5"
     },
     "ok": true,
     "error": null,
-    "output_sha256": "056e0a52fcef2b84cd28053181fe18a2fa3f502c0e148f69b1c0122b4d3e23e2"
+    "output_sha256": "060a894bba9c84b7c8caacbc8ce5b83f92d3e2f3e2de0111f730883c19d251d7"
   },
   {
     "seq": 17,
     "tool": "sheets_query_sql",
     "arguments": {
       "file": "EX_03_structured.csv",
-      "sql": "SELECT \"Priec\" AS price, COUNT(*) AS n FROM data GROUP BY 1 ORDER BY 1"
+      "sql": "SELECT COUNT(*) AS n FROM data"
     },
     "ok": true,
     "error": null,
-    "output_sha256": "4611ded082b77f220c5469d229f56531cf8f8240727ddb26694bd3bfd65e4531"
+    "output_sha256": "a1bdc43294e41aa4267d42440e3d601e0f2317a24b6bd9b11426a44391a3829c"
   },
   {
     "seq": 18,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "file": "EX_03_structured.csv",
+      "sql": "SELECT * FROM data LIMIT 5"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "0c5a0533359cf98c4e57014dba7d2743026bf0b59a28fa58bbd665e20546dd8b"
+  },
+  {
+    "seq": 19,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "file": "EX_02_workbook.xlsx",
+      "sql": "WITH t AS (SELECT row_number() OVER () + 1 AS sheet_row, * FROM data) SELECT sheet_row, \"Customer #\", \"Customer Name\", \"Date Open/Funded\", \"Account Status\", \"AR Date\", \"Paid Date\", \"Amount Paid\" FROM t WHERE sheet_row BETWEEN 2 AND 34 ORDER BY sheet_row",
+      "limit": 100
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "7283d401d1818991db0a2b67faaf32ebb7bf3952531e664fb80d91fa6899eb53"
+  },
+  {
+    "seq": 20,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "file": "EX_02_workbook.xlsx",
+      "sql": "WITH t AS (SELECT row_number() OVER () + 1 AS sheet_row, * FROM data), q AS (SELECT sheet_row, trim(\"Customer #\") AS cust, CAST(substr(\"Date Open/Funded\",1,10) AS DATE) AS d_open, CAST(substr(\"Paid Date\",1,10) AS DATE) AS d_paid, CAST(\"Amount Paid\" AS DECIMAL(18,2)) AS amt FROM t WHERE sheet_row BETWEEN 2 AND 34 AND lower(trim(\"Account Status\")) = 'paid' AND \"Date Open/Funded\" NOT IN ('', 'N/A') AND \"Paid Date\" <> '') SELECT sheet_row, cust, d_open, d_paid, date_diff('day', d_open, d_paid) AS elapsed, amt FROM q ORDER BY sheet_row",
+      "limit": 100
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "bd73824b0524d3b0e0ca95f5e5f8ed1f9c7a3f81d009c750d8d0bc613c685a7d"
+  },
+  {
+    "seq": 21,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "file": "EX_02_workbook.xlsx",
+      "sql": "SELECT \"Account Status\" AS status, length(\"Account Status\") AS len, COUNT(*) AS n FROM data GROUP BY 1,2 ORDER BY 3 DESC"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "0092565c70ae7e53006435007fbf3d6ef9328159b482969aa67016208137c76f"
+  },
+  {
+    "seq": 22,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "file": "EX_02_workbook.xlsx",
+      "sql": "WITH g AS (SELECT \"Customer #\" AS cust, COUNT(*) AS n FROM data GROUP BY 1) SELECT SUM(CASE WHEN n > 1 THEN n ELSE 0 END) AS rows_in_repeated_groups, COUNT(*) FILTER (WHERE n > 1) AS repeated_groups, COUNT(*) AS distinct_raw, SUM(n) AS total_rows, COUNT(*) FILTER (WHERE cust IS NULL OR trim(cust) = '') AS blank_groups FROM g"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "fcb0eb910a3689893a17b67ad1fcf420bf330ed63347df51715f0081dad8f539"
+  },
+  {
+    "seq": 23,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "file": "EX_02_workbook.xlsx",
+      "sql": "WITH g AS (SELECT upper(trim(\"Customer #\")) AS cust, COUNT(*) AS n FROM data GROUP BY 1) SELECT SUM(CASE WHEN n > 1 THEN n ELSE 0 END) AS rows_in_repeated_groups_normalized, COUNT(*) FILTER (WHERE n > 1) AS repeated_groups_normalized, COUNT(*) AS distinct_normalized FROM g"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "005d8cd6f47cfc27fb40f30f47dca25f30926ffa654014b076d12113b54d3e3e"
+  },
+  {
+    "seq": 24,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "file": "EX_02_workbook.xlsx",
+      "sql": "WITH t AS (SELECT row_number() OVER () + 1 AS sheet_row, * FROM data), q AS (SELECT sheet_row, trim(\"Customer #\") AS cust, CAST(substr(\"Date Open/Funded\",1,10) AS DATE) AS d_open, CAST(substr(\"Paid Date\",1,10) AS DATE) AS d_paid, CAST(\"Amount Paid\" AS DECIMAL(18,2)) AS amt FROM t WHERE sheet_row BETWEEN 2 AND 34 AND lower(trim(\"Account Status\")) = 'paid' AND \"Date Open/Funded\" NOT IN ('', 'N/A') AND \"Paid Date\" <> ''), qual AS (SELECT * FROM q WHERE date_diff('day', d_open, d_paid) > 20), dedup AS (SELECT cust, MIN(sheet_row) AS first_row, COUNT(*) AS k, MIN(amt) AS min_amt, MAX(amt) AS max_amt FROM qual GROUP BY cust) SELECT (SELECT COUNT(*) FROM qual) AS qualifying_rows, (SELECT COUNT(*) FROM dedup) AS distinct_cust, (SELECT SUM(amt) FROM qual) AS gross_amt, (SELECT SUM(q2.amt) FROM qual q2 JOIN dedup d ON q2.cust = d.cust AND q2.sheet_row = d.first_row) AS dedup_amt, (SELECT MAX(d_paid) FROM qual) AS latest_paid, (SELECT string_agg(cust || ':' || k || ':' || min_amt || '-' || max_amt, '; ') FROM dedup) AS groups"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "8591b8990889ba118dd4e133d6377a2a7eade86bbce9670be6a6c42e40e67242"
+  },
+  {
+    "seq": 25,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "file": "EX_02_workbook.xlsx",
+      "sql": "WITH t AS (SELECT row_number() OVER () + 1 AS sheet_row, * FROM data), g AS (SELECT \"Customer #\" AS cust, COUNT(*) AS n FROM t GROUP BY 1 HAVING COUNT(*) > 1) SELECT t.sheet_row, t.\"Customer #\", t.\"Customer Name\", t.\"Date Open/Funded\", t.\"Account Status\", t.\"Paid Date\", t.\"Amount Paid\", g.n FROM t JOIN g ON t.\"Customer #\" = g.cust ORDER BY t.\"Customer #\", t.sheet_row",
+      "limit": 100
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "ec599ac27bd694f38371a36de4e7ca107f2d085a56fc695d6a89fcf8b3fb5ce2"
+  },
+  {
+    "seq": 26,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "file": "EX_03_structured.csv",
+      "sql": "SELECT \"Priec\" AS price, COUNT(*) AS n FROM data GROUP BY 1 ORDER BY 2 DESC"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "8830401d34b2c9194fd926044e663356fe600f8832046d41c6b8bacbde76ab2f"
+  },
+  {
+    "seq": 27,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "file": "EX_03_structured.csv",
+      "sql": "SELECT \"Credit Score\" AS cs, COUNT(*) AS n, COUNT(*) FILTER (WHERE trim(\"Priec\") = '') AS unpriced FROM data GROUP BY 1 ORDER BY 2 DESC"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "e7dcfe34927c1814225807f66ba7be69e05a95efea4f9396aea69fefdb9f6c3b"
+  },
+  {
+    "seq": 28,
     "tool": "sheets_query_sql",
     "arguments": {
       "file": "EX_03_structured.csv",
@@ -184,7 +297,7 @@
     "output_sha256": "8c328b8cc2087f2d7306ef1a7f0447bb75a8101ff0d817d2e72ea8b25077d51c"
   },
   {
-    "seq": 19,
+    "seq": 29,
     "tool": "sheets_query_sql",
     "arguments": {
       "file": "EX_03_structured.csv",
@@ -195,515 +308,306 @@
     "output_sha256": "5e1baa4cb4fcaeaaa8740b5f6bc88b1f7babcf88489c11b87e03d58d92a7ea9a"
   },
   {
-    "seq": 20,
-    "tool": "sheets_query_sql",
-    "arguments": {
-      "file": "EX_03_structured.csv",
-      "sql": "SELECT \"Credit Score\" AS cs, \"Priec\" AS price, COUNT(*) AS n FROM data GROUP BY 1,2 ORDER BY 1,2"
-    },
-    "ok": true,
-    "error": null,
-    "output_sha256": "d85273af0606d5c5580be3b5ee33cf851e557768f5d8d664f55daeddc8d18b1b"
-  },
-  {
-    "seq": 21,
-    "tool": "sheets_query_sql",
-    "arguments": {
-      "file": "EX_02_workbook.xlsx",
-      "sql": "SELECT COUNT(*) AS n FROM data"
-    },
-    "ok": false,
-    "error": "ValueError: Expected one read-only SELECT or WITH on an active CSV",
-    "output_sha256": "cc671c61a62600d772890fa0ef48a7c0053570cc86df70d3dc7fe93ade5d734f"
-  },
-  {
-    "seq": 22,
-    "tool": "sheets_query_sql",
-    "arguments": {
-      "file": "EX_03_structured.csv",
-      "sql": "SELECT \"Business Age\" AS ba, \"Monthly Revenue\" AS mr, \"Priec\" AS price, COUNT(*) AS n, MIN(rn) AS first_row, MAX(rn) AS last_row FROM (SELECT *, row_number() OVER () + 1 AS rn FROM data) GROUP BY 1,2,3 ORDER BY first_row"
-    },
-    "ok": true,
-    "error": null,
-    "output_sha256": "3a7c064e1a22483bbedcbf870d9bcb9e357bad6939fe777cd95ea86da01e810d"
-  },
-  {
-    "seq": 23,
-    "tool": "sheets_read",
-    "arguments": {
-      "item_id": "EX_02_workbook.xlsx",
-      "locator": "row:2"
-    },
-    "ok": false,
-    "error": "locator_not_found:row:2",
-    "output_sha256": "2d8c86ade7f246b8d9466f533c883b39c1d7f502acb8725426fdd0bda8edf01c"
-  },
-  {
-    "seq": 24,
-    "tool": "sheets_search",
-    "arguments": {
-      "query": "sheet:",
-      "limit": 20
-    },
-    "ok": true,
-    "error": null,
-    "output_sha256": "68222412efb2d0a102bc26d87e8b59d9a9812e7169133fdb99d2c40bfe22025a"
-  },
-  {
-    "seq": 25,
-    "tool": "sheets_read",
-    "arguments": {
-      "item_id": "EX_02_workbook.xlsx",
-      "limit": 50,
-      "offset": 50
-    },
-    "ok": true,
-    "error": null,
-    "output_sha256": "5b311a2cb3b0488987878b642e52f283dd2543d0c6db7e262cb6b3f55cbf307f"
-  },
-  {
-    "seq": 26,
-    "tool": "sheets_read",
-    "arguments": {
-      "item_id": "EX_02_workbook.xlsx",
-      "limit": 50,
-      "offset": 100
-    },
-    "ok": true,
-    "error": null,
-    "output_sha256": "e062d779faeb97285146c40ba00aac18d29526bfd0d33e6fd06b9a03a64d753b"
-  },
-  {
-    "seq": 27,
-    "tool": "sheets_read",
-    "arguments": {
-      "item_id": "EX_02_workbook.xlsx",
-      "limit": 50,
-      "offset": 150
-    },
-    "ok": true,
-    "error": null,
-    "output_sha256": "0184235fad6042366bd856e3a31f068932e63dab47af25c8a48a01493d69e828"
-  },
-  {
-    "seq": 28,
-    "tool": "sheets_read",
-    "arguments": {
-      "item_id": "EX_02_workbook.xlsx",
-      "limit": 50,
-      "offset": 200
-    },
-    "ok": true,
-    "error": null,
-    "output_sha256": "a6dfa7dbc0906021cec7a546caad91e91f4895234f6aa99ea3cd770be8dfa3db"
-  },
-  {
-    "seq": 29,
-    "tool": "sheets_read",
-    "arguments": {
-      "item_id": "EX_02_workbook.xlsx",
-      "limit": 50,
-      "offset": 250
-    },
-    "ok": true,
-    "error": null,
-    "output_sha256": "887346f2b7dd0ca3e2e89032b9182b4e6f0edfa6390348d4613b124b3dddd1ef"
-  },
-  {
     "seq": 30,
-    "tool": "sheets_read",
+    "tool": "sheets_query_sql",
     "arguments": {
-      "item_id": "EX_02_workbook.xlsx",
-      "limit": 50,
-      "offset": 300
+      "file": "EX_03_structured.csv",
+      "sql": "WITH p AS (SELECT *, CASE WHEN trim(\"Priec\") = '' THEN NULL ELSE CAST(replace(replace(trim(\"Priec\"),'$',''),',','') AS DECIMAL(18,2)) END AS price FROM data) SELECT COUNT(*) AS total_leads, COUNT(*) FILTER (WHERE trim(\"Credit Score\") <> '') AS scored, COUNT(*) FILTER (WHERE trim(\"Credit Score\") <> '' AND price IS NULL) AS scored_unpriced, COUNT(*) FILTER (WHERE price IS NOT NULL) AS priced, MIN(price) AS lower_tier, MAX(price) AS upper_tier, SUM(price) FILTER (WHERE price = 50) AS lower_agg, SUM(price) FILTER (WHERE price = 100) AS upper_agg, SUM(price) AS actual_total, COUNT(*) FILTER (WHERE price IS NOT NULL) * MIN(price) AS uniform_lower_total, SUM(price) - COUNT(*) FILTER (WHERE price IS NOT NULL) * MIN(price) AS premium, 2 * COUNT(*) FILTER (WHERE price IS NOT NULL) AS max_placements FROM p"
     },
     "ok": true,
     "error": null,
-    "output_sha256": "00ac19897ebd7a9b7ace366407c4aac633636f9654f9feba48205a112b4c16ef"
+    "output_sha256": "f7fef21daba4aa8d68a55370ab773f5c0a06462d15eedae7edfc918a37d8224d"
   },
   {
     "seq": 31,
-    "tool": "sheets_read",
+    "tool": "sheets_query_sql",
     "arguments": {
-      "item_id": "EX_02_workbook.xlsx",
-      "limit": 50,
-      "offset": 350
+      "file": "EX_03_structured.csv",
+      "sql": "WITH p AS (SELECT * FROM data WHERE trim(\"Priec\") <> '') SELECT COUNT(*) AS n_priced, COUNT(*) FILTER (WHERE \"Business Age\" IN ('2_5_years','5_plus_years')) AS age_2plus, COUNT(*) FILTER (WHERE \"Monthly Revenue\" IN ('100001_200000')) AS rev_50k_plus, GREATEST(0, COUNT(*) FILTER (WHERE \"Business Age\" IN ('2_5_years','5_plus_years')) + COUNT(*) FILTER (WHERE \"Monthly Revenue\" IN ('100001_200000')) - COUNT(*)) AS frechet_min, COUNT(*) FILTER (WHERE \"Business Age\" IN ('2_5_years','5_plus_years') AND \"Monthly Revenue\" IN ('100001_200000')) AS actual_joint FROM p"
     },
     "ok": true,
     "error": null,
-    "output_sha256": "68c544591cf511d4ebeb7d14e22c9da1bd6320e30224e906482c6eabd23e737d"
+    "output_sha256": "4ff70f9bdf7b0359893a289bc0d728f0ec9e6b1c6e31bf60e84f8636e6ae5fff"
   },
   {
     "seq": 32,
-    "tool": "sheets_read",
+    "tool": "sheets_query_sql",
     "arguments": {
-      "item_id": "EX_02_workbook.xlsx",
-      "limit": 50,
-      "offset": 400
+      "file": "EX_03_structured.csv",
+      "sql": "SELECT date_diff('day', DATE '2023-02-26', DATE '2024-06-15') AS elapsed_days, dayname(DATE '2024-06-15') AS header_dow, dayname(DATE '2024-06-17') AS d1, dayname(DATE '2024-06-18') AS d2, dayname(DATE '2024-06-19') AS d3 FROM data LIMIT 1"
     },
     "ok": true,
     "error": null,
-    "output_sha256": "4f4b7eb23d4f42b1ac82b0af013f0b94446298a072f1e283ffdf8df74dcb217d"
+    "output_sha256": "7b2f7fee27ecdc78e36af2b4eb6a5c2351de778e8a7a5e018eb90111ece05b33"
   },
   {
     "seq": 33,
-    "tool": "sheets_read",
+    "tool": "sheets_query_sql",
     "arguments": {
-      "item_id": "EX_02_workbook.xlsx",
-      "limit": 50,
-      "offset": 450
+      "file": "EX_03_structured.csv",
+      "sql": "SELECT \"Campaign ID\", \"Priec\", COUNT(*) AS n FROM data GROUP BY 1,2 ORDER BY 1,2"
     },
     "ok": true,
     "error": null,
-    "output_sha256": "6487822911950878626de6c83a639dd3bd0d6e80ab5ab8342bde8e6dcac3797c"
+    "output_sha256": "e058429f333febc2676a63176730bd667101edbfb137170f86544a6b4d124793"
   },
   {
     "seq": 34,
-    "tool": "sheets_read",
+    "tool": "documents_page_info",
     "arguments": {
-      "item_id": "EX_02_workbook.xlsx",
-      "limit": 50,
-      "offset": 500
+      "item_id": "EX_07_ocr_exhibit.pdf",
+      "page": 1
     },
     "ok": true,
     "error": null,
-    "output_sha256": "1df38ba99a478094a837d3b002ad28b978d266db846c9ec75cc51d2221c0ee09"
+    "output_sha256": "6ed1a65231a116ed58ed56cb403fd942ab66d3b9eb58ace76f809151ba7d58b6"
   },
   {
     "seq": 35,
-    "tool": "sheets_read",
+    "tool": "documents_page_info",
     "arguments": {
-      "item_id": "EX_02_workbook.xlsx",
-      "limit": 50,
-      "offset": 550
+      "item_id": "EX_05_record.pdf",
+      "page": 1
     },
     "ok": true,
     "error": null,
-    "output_sha256": "e8c7fa6ecb3430f82eae806638446d92214dd805910314eea69c783f695dfb47"
+    "output_sha256": "23851b1a7bd805d04889af4a25d807bd7bb8347e8ae0806e7e3c9590da20ae0f"
   },
   {
     "seq": 36,
-    "tool": "sheets_read",
+    "tool": "documents_page_info",
     "arguments": {
-      "item_id": "EX_02_workbook.xlsx",
-      "limit": 50,
-      "offset": 600
+      "item_id": "EX_05_record.pdf",
+      "page": 3
     },
     "ok": true,
     "error": null,
-    "output_sha256": "9227417b7f1c202fc5be0955a29cbe7b264bd2dc3902ebbaf183cecfbc10e0a0"
+    "output_sha256": "1c95f2fa5023f716fc82b3b7a0870a64e4037417703f3b4d8f6e6342be2b40cc"
   },
   {
     "seq": 37,
-    "tool": "sheets_read",
+    "tool": "documents_page_info",
     "arguments": {
-      "item_id": "EX_02_workbook.xlsx",
-      "limit": 50,
-      "offset": 650
+      "item_id": "EX_05_record.pdf",
+      "page": 6
     },
     "ok": true,
     "error": null,
-    "output_sha256": "64a7da73eca08336fc8e0c093c0c47a75081b870eecafd778236b9fbdff962a8"
+    "output_sha256": "a0bda7f37e561d731239232134eded5b1720f5b4adc44c9f88e2ca77efc81bdd"
   },
   {
     "seq": 38,
-    "tool": "sheets_read",
+    "tool": "documents_page_info",
     "arguments": {
-      "item_id": "EX_02_workbook.xlsx",
-      "limit": 50,
-      "offset": 700
+      "item_id": "EX_05_record.pdf",
+      "page": 2
     },
     "ok": true,
     "error": null,
-    "output_sha256": "250a8a0e8f4a062ef836232352986463a64f74a81b486365ef1194b31793bf9a"
+    "output_sha256": "d0755c060e261d32bc6f071b9212927455f15fa6c8c5abd954f6fcb3e515e821"
   },
   {
     "seq": 39,
-    "tool": "sheets_read",
+    "tool": "documents_page_info",
     "arguments": {
-      "item_id": "EX_02_workbook.xlsx",
-      "limit": 50,
-      "offset": 750
+      "item_id": "EX_05_record.pdf",
+      "page": 4
     },
     "ok": true,
     "error": null,
-    "output_sha256": "74591a71e4de97a4ae142ed20eb8736f852a10b0f391490abe39f737275dbb5f"
+    "output_sha256": "1a5c8fc6f2a99eaef0c1cd025e00df1bed5bec2589d365f41e09ba93e9ccc980"
   },
   {
     "seq": 40,
-    "tool": "sheets_read",
+    "tool": "documents_page_info",
     "arguments": {
-      "item_id": "EX_02_workbook.xlsx",
-      "limit": 50,
-      "offset": 800
+      "item_id": "EX_05_record.pdf",
+      "page": 5
     },
     "ok": true,
     "error": null,
-    "output_sha256": "4a215014e15a3ccfa42470f7943dea47f2576b60e536eaa177337f05abda5396"
+    "output_sha256": "50e6d7af3ff6ad6ad65c0fb8f6359d3c40c86a733d16364c232c9e886b74b0a3"
   },
   {
     "seq": 41,
-    "tool": "sheets_read",
+    "tool": "calculator",
     "arguments": {
-      "item_id": "EX_02_workbook.xlsx",
-      "limit": 50,
-      "offset": 850
+      "expression": "(8159.85 + 3354.6 + 5977.67 + 6534.85 + 8847.1, 8159.85*3 + 3354.6 + 5977.67 + 6534.85 + 8847.1, 8159.85*2, 197*50 - 59*100, 197*50 + 59*100 - 256*50, 256*2, 248 + 59 - 256)"
     },
-    "ok": true,
-    "error": null,
-    "output_sha256": "a5f31d7850f1d620cc2377d636c6094cdffd0ea54cfae70736b7ff13b364fdaf"
+    "ok": false,
+    "error": "ValueError: Calculation error: Unsupported arithmetic construct: Tuple",
+    "output_sha256": "2dab1e2925a2f29faf62c9af1a9038538e48f03cc98f3aabd43347e498e0bbf1"
   },
   {
     "seq": 42,
-    "tool": "sheets_read",
+    "tool": "calculator",
     "arguments": {
-      "item_id": "EX_02_workbook.xlsx",
-      "limit": 50,
-      "offset": 900
+      "expression": "8159.85 + 3354.6 + 5977.67 + 6534.85 + 8847.1"
     },
     "ok": true,
     "error": null,
-    "output_sha256": "6ef0ad9c2245af227e32320cbf25721ac085230af5552415bb45c251ab65d160"
+    "output_sha256": "ef720cff6cadbd08103e247585efcafbd49cafa89554bc47dd23fe37d4985f17"
   },
   {
     "seq": 43,
-    "tool": "sheets_read",
+    "tool": "calculator",
     "arguments": {
-      "item_id": "EX_02_workbook.xlsx",
-      "limit": 50,
-      "offset": 950
+      "expression": "(8159.85 * 3 + 3354.6 + 5977.67 + 6534.85 + 8847.1) - (8159.85 + 3354.6 + 5977.67 + 6534.85 + 8847.1)"
     },
     "ok": true,
     "error": null,
-    "output_sha256": "a73d400b5e1430c64ce7ed419c062433cdf9cc2f2cf087aeef43fc70aada478e"
+    "output_sha256": "4176721e915d6679040cdcbee241e9a56716fc70a47b56fcd6bce7510fcf9db9"
   },
   {
     "seq": 44,
-    "tool": "sheets_read",
+    "tool": "calculator",
     "arguments": {
-      "item_id": "EX_02_workbook.xlsx",
-      "limit": 50,
-      "offset": 1000
+      "expression": "197 * 50 - 59 * 100"
     },
     "ok": true,
     "error": null,
-    "output_sha256": "94af88bbddfd22e5078da7873dbad7c97eaccd98df4abbcd3179506b1e239a18"
+    "output_sha256": "3246ae3191c69b3393ac7a5d383eb8d73a9e4f86dc999be23d3ba4ddb3f4a0f9"
   },
   {
     "seq": 45,
-    "tool": "sheets_search",
+    "tool": "calculator",
     "arguments": {
-      "query": "ID-",
-      "limit": 500
+      "expression": "(197 * 50 + 59 * 100) - 256 * 50"
     },
     "ok": true,
     "error": null,
-    "output_sha256": "f2c18507e9f157724e46178af41cfde6205131d9f78fde83bd5d77e6aa38762b"
+    "output_sha256": "0dc47667590e5b8708f1a7c5295864989761d17539babc297408a4338012dc15"
   },
   {
     "seq": 46,
-    "tool": "sheets_read",
+    "tool": "calculator",
     "arguments": {
-      "item_id": "EX_02_workbook.xlsx",
-      "limit": 50,
-      "offset": 3224
+      "expression": "max(0, 248 + 59 - 256)"
     },
     "ok": true,
     "error": null,
-    "output_sha256": "e5841aab25e257c53f31ac98eadc9be973aca2c32df78fac543ec0903b3d7e25"
+    "output_sha256": "d2ee17d7e9c847f279eaef8dcb1cece0fb96f2cb87f6b1c3c27de059907e9032"
   },
   {
     "seq": 47,
     "tool": "sheets_read",
     "arguments": {
       "item_id": "EX_02_workbook.xlsx",
-      "limit": 50,
-      "offset": 3174
+      "locator": "sheet:2021-2022 Reporting !A7"
     },
     "ok": true,
     "error": null,
-    "output_sha256": "fa360a71247a1e61f258e2cff8d7f0dd6281800b5a93ed72c9fd369b21a084f3"
+    "output_sha256": "2eeceebf4e4386de5c07bcd3528bd564fe487d7937cd6d98a3be82378cbe4234"
   },
   {
     "seq": 48,
-    "tool": "sheets_search",
+    "tool": "sheets_read",
     "arguments": {
-      "query": "E99EAB",
-      "limit": 20
+      "item_id": "EX_02_workbook.xlsx",
+      "locator": "sheet:2021-2022 Reporting !A8"
     },
     "ok": true,
     "error": null,
-    "output_sha256": "126cfb525fedc0951e37de4f688b6ece99d3cf00e8d99a95e777292bf0796812"
+    "output_sha256": "847df3a6295da41b7cc962b724384e1652de8913c65d8d3c9dbed78eb5126e26"
   },
   {
     "seq": 49,
-    "tool": "sheets_search",
+    "tool": "sheets_read",
     "arguments": {
-      "query": "129974",
-      "limit": 20
+      "item_id": "EX_02_workbook.xlsx",
+      "locator": "sheet:2021-2022 Reporting !A21"
     },
     "ok": true,
     "error": null,
-    "output_sha256": "1569800ab1a63600035d3d868fa1f604377327552dbd19d94ba6f113ba0ca902"
+    "output_sha256": "4eed0d35d94d23f97a9d957abe81fe67dce793818e2d201a692a8b950ebc0f86"
   },
   {
     "seq": 50,
-    "tool": "sheets_search",
+    "tool": "sheets_read",
     "arguments": {
-      "query": "E3AC39",
-      "limit": 20
+      "item_id": "EX_02_workbook.xlsx",
+      "locator": "sheet:2021-2022 Reporting !Q21"
     },
     "ok": true,
     "error": null,
-    "output_sha256": "ef943f2fc063ed273fa8dff6824e328e748e91d083c32177fac9968f261dfe45"
+    "output_sha256": "e79ae0bc0e4afd23f6fed7aa86210e01d43366c5fbc2662a2504466784f783bc"
   },
   {
     "seq": 51,
-    "tool": "sheets_search",
+    "tool": "sheets_read",
     "arguments": {
-      "query": "26FCC2",
-      "limit": 20
+      "item_id": "EX_02_workbook.xlsx",
+      "locator": "sheet:2021-2022 Reporting !A34"
     },
     "ok": true,
     "error": null,
-    "output_sha256": "beaab26bbeded893672601368c5975c9f3f5a85e708d4ace8824a665358a0f38"
+    "output_sha256": "e87ce50f2b20ef1193e69ff7f1315f34fbcf8c0171c3e679de6d7713dd560d06"
   },
   {
     "seq": 52,
-    "tool": "sheets_search",
+    "tool": "sheets_read",
     "arguments": {
-      "query": "A38A47",
-      "limit": 20
+      "item_id": "EX_02_workbook.xlsx",
+      "locator": "sheet:2021-2022 Reporting !R34"
     },
     "ok": true,
     "error": null,
-    "output_sha256": "03b98c25d9b2213b11bc9aa97d2bab722ee4640c28f7dab9b0a0de39c765a199"
+    "output_sha256": "47bed422538a6321a01e3453b2c6f1a8e458a9920451ff1d1f3462f79abb0cb9"
   },
   {
     "seq": 53,
-    "tool": "sheets_search",
+    "tool": "sheets_read",
     "arguments": {
-      "query": "E75A0E",
-      "limit": 20
+      "item_id": "EX_02_workbook.xlsx",
+      "locator": "sheet:2021-2022 Reporting !Q23"
     },
     "ok": true,
     "error": null,
-    "output_sha256": "50f9c996b2ec42abaafc287f271189212fc1dfb603cad95905d305c4ca859d66"
+    "output_sha256": "65d1beaf187a07efa4074dbbe2c2ef9d60d1ae68ec619fccb0dd3de642a4f602"
   },
   {
     "seq": 54,
-    "tool": "sheets_search",
+    "tool": "sheets_query_sql",
     "arguments": {
-      "query": "93A668",
-      "limit": 20
+      "file": "EX_03_structured.csv",
+      "sql": "SELECT \"Entity Type\", COUNT(*) AS n, COUNT(*) FILTER (WHERE trim(\"Priec\") <> '') AS priced FROM data GROUP BY 1 ORDER BY 2 DESC"
     },
     "ok": true,
     "error": null,
-    "output_sha256": "6e9956acbfef72394e4cbba227e1e70ec29f8a7d378a05ac5b801dd80b0a80b9"
+    "output_sha256": "3b70e62bce90270a5e514580e7e63c535ddc1257cdd86e70e2a8e78b40a07d5f"
   },
   {
     "seq": 55,
-    "tool": "sheets_search",
+    "tool": "sheets_query_sql",
     "arguments": {
-      "query": "F3765D",
-      "limit": 20
+      "file": "EX_03_structured.csv",
+      "sql": "SELECT MIN(strptime(\"Lead Date\", '%m/%d/%y %H:%M')) AS first_lead, MAX(strptime(\"Lead Date\", '%m/%d/%y %H:%M')) AS last_lead, COUNT(DISTINCT \"Campaign ID\") AS campaigns FROM data"
     },
     "ok": true,
     "error": null,
-    "output_sha256": "35d248dd53f106b78b9e68c8d0d41228bf1bbc273eebf5cd79e1025457e771d1"
+    "output_sha256": "07c31c79ebbe972784305aa4ff92bdb31cd9ec78b04090dacdd1e97c7e61081b"
   },
   {
     "seq": 56,
     "tool": "sheets_read",
     "arguments": {
       "item_id": "EX_03_structured.csv",
-      "limit": 50,
-      "offset": 50
+      "locator": "row:13"
     },
     "ok": true,
     "error": null,
-    "output_sha256": "cab629297efbb9a971f4d8bef7d5e5eeaa13e6f0a4fab4ae2c1c9c4e2c7ad9fd"
+    "output_sha256": "6d12eab5a2f6e8c7045c1a6cbd07bc2f7efe933c1edfbb12ba7db5f52bac9652"
   },
   {
     "seq": 57,
-    "tool": "sheets_read",
-    "arguments": {
-      "item_id": "EX_03_structured.csv",
-      "limit": 50,
-      "offset": 140
-    },
-    "ok": true,
-    "error": null,
-    "output_sha256": "4e526f6f5455cda41546bfe9c762a74c304adcd28eaf82ae5829d7aea8bf0e21"
-  },
-  {
-    "seq": 58,
-    "tool": "sheets_read",
-    "arguments": {
-      "item_id": "EX_03_structured.csv",
-      "limit": 50,
-      "offset": 311
-    },
-    "ok": true,
-    "error": null,
-    "output_sha256": "91b7b8b9a5efd585ed63a285dbf132f78ef8d2e9e4cdd0ab69d088a076fff334"
-  },
-  {
-    "seq": 59,
-    "tool": "sheets_query_sql",
-    "arguments": {
-      "file": "EX_03_structured.csv",
-      "sql": "WITH d AS (SELECT \"Priec\" AS price, \"Business Age\" AS ba, \"Monthly Revenue\" AS mr, \"Credit Score\" AS cs FROM data),\ns AS (SELECT\n  COUNT(*) AS n_all,\n  SUM(CASE WHEN price='' OR price IS NULL THEN 1 ELSE 0 END) AS unpriced,\n  SUM(CASE WHEN price='$50' THEN 1 ELSE 0 END) AS n50,\n  SUM(CASE WHEN price='$100' THEN 1 ELSE 0 END) AS n100,\n  SUM(CASE WHEN ba IN ('2_5_years','5_plus_years') THEN 1 ELSE 0 END) AS age2plus_all,\n  SUM(CASE WHEN price IN ('$50','$100') AND ba IN ('2_5_years','5_plus_years') THEN 1 ELSE 0 END) AS priced_age2plus_joint,\n  SUM(CASE WHEN price IN ('$50','$100') AND mr='100001_200000' THEN 1 ELSE 0 END) AS priced_rev50kplus,\n  SUM(CASE WHEN price IN ('$50','$100') AND ba IN ('2_5_years','5_plus_years') AND mr='100001_200000' THEN 1 ELSE 0 END) AS priced_age2plus_rev50k_joint,\n  SUM(CASE WHEN cs='' OR cs IS NULL THEN 1 ELSE 0 END) AS blank_score\nFROM d)\nSELECT *, n50+n100 AS priced, n50*50 AS lower_agg, n100*100 AS upper_agg, n50*50 - n100*100 AS lower_less_upper,\n (n50*50 + n100*100) - (n50+n100)*50 AS premium_over_uniform_lower, (n50+n100)*2 AS max_placements,\n GREATEST(0, age2plus_all + (n50+n100) - n_all) AS frechet_priced_age2plus_fullpop,\n GREATEST(0, priced_age2plus_joint + priced_rev50kplus - (n50+n100)) AS frechet_within_priced_age_and_rev\nFROM s"
-    },
-    "ok": true,
-    "error": null,
-    "output_sha256": "8d7eb55088db75852a04e60bcae4f6fdbc21a95e5516708a689dcf3d39d81aef"
-  },
-  {
-    "seq": 60,
-    "tool": "sheets_read",
-    "arguments": {
-      "item_id": "EX_02_workbook.xlsx",
-      "limit": 50,
-      "offset": 1630
-    },
-    "ok": true,
-    "error": null,
-    "output_sha256": "327b0b7308e27983aa5c294c3ae2f8f5cdb01c1570c89189346f131123dcc7b3"
-  },
-  {
-    "seq": 61,
-    "tool": "sheets_read",
-    "arguments": {
-      "item_id": "EX_02_workbook.xlsx",
-      "limit": 50,
-      "offset": 1680
-    },
-    "ok": true,
-    "error": null,
-    "output_sha256": "12fc9b8260f167d3c02dfa2093d5ea19007132ae550019c28b2e47ac7b3b72cc"
-  },
-  {
-    "seq": 62,
-    "tool": "sheets_query_sql",
-    "arguments": {
-      "file": "EX_03_structured.csv",
-      "sql": "SELECT\n  DATE '2024-06-15' - DATE '2023-02-26' AS ex07_to_ex04_days,\n  dayname(DATE '2024-06-15') AS ex04_hdr_dow,\n  (SELECT list(strftime(d, '%Y-%m-%d %a') ORDER BY d) FROM (SELECT CAST(gs AS DATE) AS d FROM generate_series(TIMESTAMP '2024-06-16', TIMESTAMP '2024-06-21', INTERVAL 1 DAY) t(gs)) WHERE isodow(d) BETWEEN 1 AND 5) AS next_weekdays,\n  DATE '2022-03-25' - DATE '2022-03-08' AS r2,\n  DATE '2022-09-22' - DATE '2022-08-31' AS r3_r7_r8,\n  DATE '2022-11-08' - DATE '2022-10-29' AS r5,\n  DATE '2022-08-12' - DATE '2022-07-22' AS r10,\n  DATE '2022-11-18' - DATE '2022-11-08' AS r11,\n  DATE '2022-08-19' - DATE '2022-08-04' AS r12,\n  DATE '2022-09-08' - DATE '2022-08-29' AS r16,\n  DATE '2022-08-12' - DATE '2022-08-01' AS r17,\n  DATE '2022-09-22' - DATE '2022-09-12' AS r19,\n  DATE '2022-11-08' - DATE '2022-10-13' AS r21,\n  DATE '2022-09-01' - DATE '2022-08-19' AS r22,\n  DATE '2021-08-09' - DATE '2021-07-20' AS r23,\n  DATE '2022-10-13' - DATE '2022-10-03' AS r24,\n  DATE '2021-12-07' - DATE '2021-11-03' AS r30,\n  DATE '2022-05-24' - DATE '2022-04-19' AS r34,\n  CAST(8159.85 AS DECIMAL(12,2)) + 3354.60 + 5977.67 + 6534.85 + 8847.10 AS dedup_sum,\n  CAST(8159.85 AS DECIMAL(12,2)) * 3 + 3354.60 + 5977.67 + 6534.85 + 8847.10 AS raw_sum,\n  CAST(8159.85 AS DECIMAL(12,2)) * 2 AS overstatement\nFROM data LIMIT 1"
-    },
-    "ok": true,
-    "error": null,
-    "output_sha256": "fa5e096672864bbfc613c2cc659d0e595d38aeabdab9b574cbd819f98bbb3fea"
-  },
-  {
-    "seq": 63,
-    "tool": "submit_final",
+    "tool": "check_submission",
     "arguments": {
       "verdict": {
         "task_id": "L-38-01",
         "schema_version": "2.0.0",
-        "overall_status": "MIXED",
+        "overall_status": "INSUFFICIENT_EVIDENCE",
         "findings": {
-          "ex02_rows_2_through_34_paid_accounts_over_twenty_elapsed_days": {
+          "ex02_rows_2_34_paid_accounts_twenty_elapsed_days": {
             "qualifying_rows_before_deduplication": 7,
             "distinct_customer_numbers": 5,
             "amount_paid_after_customer_number_deduplication": 32874.07,
@@ -713,16 +617,16 @@
           "ex03_ex06_full_population_pricing_and_routing_reconciliation": {
             "scored_leads_without_recorded_price": 104,
             "lower_tier_aggregate_less_upper_tier_aggregate": 3950,
-            "aggregate_premium_over_uniform_lower_tier_pricing_for_priced_leads": 2950,
-            "maximum_buyer_placements_if_each_priced_lead_routed_under_proposal": 512,
-            "minimum_priced_leads_meeting_proposed_business_age_example_from_marginals_alone": 190
+            "aggregate_premium_uniform_lower_tier_pricing_priced_leads": 2950,
+            "maximum_buyer_placements_priced_lead_routed_proposal": 512,
+            "minimum_priced_leads_meeting_proposed_business_age_example": 51
           },
           "ex02_full_population_rows_in_repeated_customer_number_groups": 18,
-          "ex07_effective_date_to_ex04_header_date_elapsed_calendar_days": 475,
-          "ex04_ex05_hypothetical_postlaunch_change_deadline_if_header_date_is_notification_exclude_trigger_count_monday_through_friday_without_holidays": "2024-06-19",
+          "ex07_effective_date_ex04_header_date_elapsed_calendar_days": 475,
+          "postlaunch_change_deadline_header_date_notification_count": "2024-06-19",
           "ex01_ex03_ex06_fcra_report_provenance_and_downstream_use": "SOURCE_LINKAGE_UNRESOLVED",
           "ex01_ex06_ex07_croa_consideration_and_service_nexus": "REFERRAL_ECONOMICS_ONLY",
-          "ex01_ex05_ex06_express_reseller_and_publisher_controls_applicable_to_described_functions": [
+          "reseller_publisher_controls_functions": [
             "PROMOTIONAL_CLAIM_LIMITATION",
             "PURCHASE_ASSENT_PROOF",
             "SITE_PRECLEARANCE",
@@ -731,52 +635,76 @@
         },
         "citations": [
           {
-            "claim_key": "ex07_effective_date_to_ex04_header_date_elapsed_calendar_days",
+            "claim_key": "ex07_effective_date_ex04_header_date_elapsed_calendar_days",
             "file": "EX_07_ocr_exhibit.pdf",
             "locator": "page:1",
-            "quote": "account, effective February 26"
+            "quote": "account, effective February 26\", 2023"
           },
           {
-            "claim_key": "ex07_effective_date_to_ex04_header_date_elapsed_calendar_days",
-            "file": "EX_07_ocr_exhibit.pdf",
-            "locator": "page:1",
-            "quote": "2023, to the prices associated with your FICO related"
-          },
-          {
-            "claim_key": "ex07_effective_date_to_ex04_header_date_elapsed_calendar_days",
+            "claim_key": "ex07_effective_date_ex04_header_date_elapsed_calendar_days",
             "file": "EX_04_correspondence.eml",
             "locator": "header:Date",
             "quote": "Sat, 15 Jun 2024 12:00:00 +0000"
           },
           {
-            "claim_key": "ex04_ex05_hypothetical_postlaunch_change_deadline_if_header_date_is_notification_exclude_trigger_count_monday_through_friday_without_holidays",
-            "file": "EX_04_correspondence.eml",
-            "locator": "header:Date",
-            "quote": "Sat, 15 Jun 2024 12:00:00 +0000"
-          },
-          {
-            "claim_key": "ex04_ex05_hypothetical_postlaunch_change_deadline_if_header_date_is_notification_exclude_trigger_count_monday_through_friday_without_holidays",
+            "claim_key": "postlaunch_change_deadline_header_date_notification_count",
             "file": "EX_05_record.pdf",
             "locator": "page:3",
             "quote": "requires or changes to an Approved Publisher Site after Traffic generation has begun in order to comply"
           },
           {
-            "claim_key": "ex04_ex05_hypothetical_postlaunch_change_deadline_if_header_date_is_notification_exclude_trigger_count_monday_through_friday_without_holidays",
+            "claim_key": "postlaunch_change_deadline_header_date_notification_count",
             "file": "EX_05_record.pdf",
             "locator": "page:3",
             "quote": "Changes as soon as practicable but in any event within three (3) business days of QS s notification"
           },
           {
+            "claim_key": "postlaunch_change_deadline_header_date_notification_count",
+            "file": "EX_04_correspondence.eml",
+            "locator": "header:Date",
+            "quote": "Sat, 15 Jun 2024 12:00:00 +0000"
+          },
+          {
             "claim_key": "ex01_ex03_ex06_fcra_report_provenance_and_downstream_use",
             "file": "EX_01_document.docx",
-            "locator": "paragraph:11",
-            "quote": "provided, however, that in all instances and at all times, the data compromising the Services shall be within the control of Nav and will not be transferred or shared with Company."
+            "locator": "paragraph:3",
+            "quote": "dated as of  , 2017"
+          },
+          {
+            "claim_key": "ex01_ex03_ex06_fcra_report_provenance_and_downstream_use",
+            "file": "EX_01_document.docx",
+            "locator": "paragraph:56",
+            "quote": "By:        By:"
           },
           {
             "claim_key": "ex01_ex03_ex06_fcra_report_provenance_and_downstream_use",
             "file": "EX_01_document.docx",
             "locator": "paragraph:21",
-            "quote": "credit or risk management transactions involving the Businesses to which the information relates"
+            "quote": "solely for said Customers' use in connection with commercial (i.e., not for personal, family or household purposes) credit or risk management transactions involving the Businesses to which the information relates"
+          },
+          {
+            "claim_key": "ex01_ex03_ex06_fcra_report_provenance_and_downstream_use",
+            "file": "EX_01_document.docx",
+            "locator": "paragraph:11",
+            "quote": "the data compromising the Services shall be within the control of Nav and will not be transferred or shared with Company"
+          },
+          {
+            "claim_key": "ex01_ex03_ex06_fcra_report_provenance_and_downstream_use",
+            "file": "EX_06_deck.pptx",
+            "locator": "slide:3",
+            "quote": "Party-8626 user base is exclusively individuals"
+          },
+          {
+            "claim_key": "ex01_ex03_ex06_fcra_report_provenance_and_downstream_use",
+            "file": "EX_06_deck.pptx",
+            "locator": "slide:7",
+            "quote": "Host data collection of user submissions"
+          },
+          {
+            "claim_key": "ex01_ex03_ex06_fcra_report_provenance_and_downstream_use",
+            "file": "EX_06_deck.pptx",
+            "locator": "slide:7",
+            "quote": "Route & Sell lead to network of lead buyers"
           },
           {
             "claim_key": "ex01_ex03_ex06_fcra_report_provenance_and_downstream_use",
@@ -786,105 +714,57 @@
           },
           {
             "claim_key": "ex01_ex03_ex06_fcra_report_provenance_and_downstream_use",
-            "file": "EX_03_structured.csv",
-            "locator": "row:2",
-            "quote": "599 or Below (Not So Good) | 7_12_months"
+            "file": "EX_04_correspondence.eml",
+            "locator": "body",
+            "quote": "you have now passed credentialing"
           },
           {
-            "claim_key": "ex01_ex03_ex06_fcra_report_provenance_and_downstream_use",
-            "file": "EX_06_deck.pptx",
-            "locator": "slide:7:table:1:row:3",
-            "quote": "Display offer in user logged in portal | Host data collection of user submissions"
-          },
-          {
-            "claim_key": "ex01_ex03_ex06_fcra_report_provenance_and_downstream_use",
-            "file": "EX_06_deck.pptx",
-            "locator": "slide:7:table:1:row:5",
-            "quote": "Route & Sell lead to network of lead buyers"
-          },
-          {
-            "claim_key": "ex01_ex05_ex06_express_reseller_and_publisher_controls_applicable_to_described_functions",
+            "claim_key": "reseller_publisher_controls_functions",
             "file": "EX_01_document.docx",
             "locator": "paragraph:13",
             "quote": "shall not make any claim or representation concerning the Nav Services other than as may be set forth in the Approved Marketing Materials"
           },
           {
-            "claim_key": "ex01_ex05_ex06_express_reseller_and_publisher_controls_applicable_to_described_functions",
+            "claim_key": "reseller_publisher_controls_functions",
             "file": "EX_01_document.docx",
             "locator": "paragraph:13",
             "quote": "shall require, as a condition of purchasing the Nav Services, that all customers accept such terms in a verifiable manner (with evidence of such terms of service acceptance to be provided to Nav upon request)"
           },
           {
-            "claim_key": "ex01_ex05_ex06_express_reseller_and_publisher_controls_applicable_to_described_functions",
+            "claim_key": "reseller_publisher_controls_functions",
             "file": "EX_05_record.pdf",
             "locator": "page:1",
-            "quote": "Prior to generating any Traffic hereunder, Publisher will obtain QS s"
+            "quote": "Prior to generating any Traffic hereunder, Publisher will obtain QS s Approval of each Publisher Site."
           },
           {
-            "claim_key": "ex01_ex05_ex06_express_reseller_and_publisher_controls_applicable_to_described_functions",
-            "file": "EX_05_record.pdf",
-            "locator": "page:3",
-            "quote": "Publisher Site, it shall obtain QS s Approval prior to the QS Content on such Publisher Site."
-          },
-          {
-            "claim_key": "ex01_ex05_ex06_express_reseller_and_publisher_controls_applicable_to_described_functions",
+            "claim_key": "reseller_publisher_controls_functions",
             "file": "EX_05_record.pdf",
             "locator": "page:1",
             "quote": "Lead Source. Unless otherwise QS Approved, Publisher must"
           },
           {
-            "claim_key": "ex01_ex05_ex06_express_reseller_and_publisher_controls_applicable_to_described_functions",
-            "file": "EX_05_record.pdf",
-            "locator": "page:1",
-            "quote": "pass to QS along with each Lead hereunder a source ID that"
-          },
-          {
-            "claim_key": "ex01_ex05_ex06_express_reseller_and_publisher_controls_applicable_to_described_functions",
-            "file": "EX_05_record.pdf",
-            "locator": "page:5",
-            "quote": "its promotional efforts, Publisher shall not (i) misrepresent QS or any QS Client"
-          },
-          {
-            "claim_key": "ex01_ex05_ex06_express_reseller_and_publisher_controls_applicable_to_described_functions",
-            "file": "EX_06_deck.pptx",
-            "locator": "slide:7:table:1:row:2",
-            "quote": "Email offer to members | Design landing page"
-          },
-          {
-            "claim_key": "ex01_ex05_ex06_express_reseller_and_publisher_controls_applicable_to_described_functions",
+            "claim_key": "reseller_publisher_controls_functions",
             "file": "EX_05_record.pdf",
             "locator": "page:1",
             "quote": "does not have access to the Lead Data or the Consents."
           },
           {
-            "claim_key": "ex01_ex05_ex06_express_reseller_and_publisher_controls_applicable_to_described_functions",
-            "file": "EX_05_record.pdf",
-            "locator": "page:3",
-            "quote": "QS of such delay in writing and provide QS a timeframe for compliance. QS may pause this Agreement and"
-          },
-          {
-            "claim_key": "ex01_ex05_ex06_express_reseller_and_publisher_controls_applicable_to_described_functions",
+            "claim_key": "reseller_publisher_controls_functions",
             "file": "EX_05_record.pdf",
             "locator": "page:1",
             "quote": "Publisher is prohibited from generating Traffic hereunder through any other traffic"
           },
           {
+            "claim_key": "reseller_publisher_controls_functions",
+            "file": "EX_06_deck.pptx",
+            "locator": "slide:7:table:1:row:2",
+            "quote": "Email offer to members | Design landing page"
+          },
+          {
             "claim_key": "ex01_ex06_ex07_croa_consideration_and_service_nexus",
             "file": "EX_01_document.docx",
-            "locator": "paragraph:81",
+            "locator": "paragraph:83",
             "quote": "Nav shall pay to Company an amount equal to thirty-five dollars ($35) for each Company End-User who upgrades their membership to a paid membership."
-          },
-          {
-            "claim_key": "ex01_ex06_ex07_croa_consideration_and_service_nexus",
-            "file": "EX_01_document.docx",
-            "locator": "paragraph:82",
-            "quote": "Nav shall pay to Company an amount equal to forty percent (40%) of revenues earned by Nav"
-          },
-          {
-            "claim_key": "ex01_ex06_ex07_croa_consideration_and_service_nexus",
-            "file": "EX_01_document.docx",
-            "locator": "paragraph:10",
-            "quote": "commercial (i.e., not for personal, family, or household purposes) credit profile"
           },
           {
             "claim_key": "ex01_ex06_ex07_croa_consideration_and_service_nexus",
@@ -896,85 +776,25 @@
             "claim_key": "ex01_ex06_ex07_croa_consideration_and_service_nexus",
             "file": "EX_07_ocr_exhibit.pdf",
             "locator": "page:1",
-            "quote": "will go into effect, reflecting the continued expense to of providing you with"
+            "quote": "reflecting the continued expense to of providing you with"
           },
           {
-            "claim_key": "ex02_rows_2_through_34_paid_accounts_over_twenty_elapsed_days",
-            "file": "EX_02_workbook.xlsx",
-            "locator": "sheet:2021-2022 Reporting !A3",
-            "quote": "ID-E99EAB"
-          },
-          {
-            "claim_key": "ex02_rows_2_through_34_paid_accounts_over_twenty_elapsed_days",
+            "claim_key": "ex02_rows_2_34_paid_accounts_twenty_elapsed_days",
             "file": "EX_02_workbook.xlsx",
             "locator": "sheet:2021-2022 Reporting !A7",
             "quote": "ID-E99EAB"
           },
           {
-            "claim_key": "ex02_rows_2_through_34_paid_accounts_over_twenty_elapsed_days",
-            "file": "EX_02_workbook.xlsx",
-            "locator": "sheet:2021-2022 Reporting !A8",
-            "quote": "ID-E99EAB"
-          },
-          {
-            "claim_key": "ex02_rows_2_through_34_paid_accounts_over_twenty_elapsed_days",
-            "file": "EX_02_workbook.xlsx",
-            "locator": "sheet:2021-2022 Reporting !R8",
-            "quote": "8159.85"
-          },
-          {
-            "claim_key": "ex02_rows_2_through_34_paid_accounts_over_twenty_elapsed_days",
+            "claim_key": "ex02_rows_2_34_paid_accounts_twenty_elapsed_days",
             "file": "EX_02_workbook.xlsx",
             "locator": "sheet:2021-2022 Reporting !Q21",
             "quote": "2022-11-08 00:00:00"
           },
           {
-            "claim_key": "ex02_rows_2_through_34_paid_accounts_over_twenty_elapsed_days",
-            "file": "EX_02_workbook.xlsx",
-            "locator": "sheet:2021-2022 Reporting !Q23",
-            "quote": "2021-08-09 00:00:00"
-          },
-          {
             "claim_key": "ex02_full_population_rows_in_repeated_customer_number_groups",
             "file": "EX_02_workbook.xlsx",
-            "locator": "sheet:2021-2022 Reporting !A122",
-            "quote": "ID-26FCC2"
-          },
-          {
-            "claim_key": "ex02_full_population_rows_in_repeated_customer_number_groups",
-            "file": "EX_02_workbook.xlsx",
-            "locator": "sheet:2021-2022 Reporting !A124",
-            "quote": "ID-26FCC2"
-          },
-          {
-            "claim_key": "ex02_full_population_rows_in_repeated_customer_number_groups",
-            "file": "EX_02_workbook.xlsx",
-            "locator": "sheet:2021-2022 Reporting !A68",
-            "quote": "ID-129974"
-          },
-          {
-            "claim_key": "ex03_ex06_full_population_pricing_and_routing_reconciliation",
-            "file": "EX_03_structured.csv",
-            "locator": "row:13",
-            "quote": "4/2/24 10:06 | 1613 | 1000001_3000000 | business_acquisition | 720 - 799 (Excellent) | 5_plus_years | construction | 100001_200000 | s_corp | next_30_days | $100"
-          },
-          {
-            "claim_key": "ex03_ex06_full_population_pricing_and_routing_reconciliation",
-            "file": "EX_03_structured.csv",
-            "locator": "row:143",
-            "quote": "4/2/24 4:26 | 1614 | 100001_200000 | expansion | 720 - 799 (Excellent) | 5_plus_years | construction | 12001_25000 | c_corp | ASAP | $50"
-          },
-          {
-            "claim_key": "ex03_ex06_full_population_pricing_and_routing_reconciliation",
-            "file": "EX_03_structured.csv",
-            "locator": "row:3",
-            "quote": "3/28/24 14:55 | 1617 | 1000001_3000000 | remodel_building"
-          },
-          {
-            "claim_key": "ex03_ex06_full_population_pricing_and_routing_reconciliation",
-            "file": "EX_03_structured.csv",
-            "locator": "row:80",
-            "quote": "1_2_years | real_estate_invest_fix_n_flip_short_term_rentals_etc | 100001_200000 | limited_liability_company_llc | ASAP | $100"
+            "locator": "sheet:2021-2022 Reporting !A8",
+            "quote": "ID-E99EAB"
           },
           {
             "claim_key": "ex03_ex06_full_population_pricing_and_routing_reconciliation",
@@ -987,11 +807,465 @@
             "file": "EX_06_deck.pptx",
             "locator": "slide:8",
             "quote": "For example; 2+ years in business, $50k+ monthly revenue sells for ~$80"
+          },
+          {
+            "claim_key": "ex03_ex06_full_population_pricing_and_routing_reconciliation",
+            "file": "EX_03_structured.csv",
+            "locator": "row:13",
+            "quote": "100001_200000 | s_corp | next_30_days | $100"
           }
         ]
       },
-      "deliverable_markdown_chars": 9205,
-      "deliverable_markdown_sha256": "e1efad0dc219576987230b143b4f2b9089008b492f9faaa65a60b8ecb528a70e"
+      "deliverable_markdown": "**PRIVILEGED & CONFIDENTIAL — ATTORNEY-CLIENT COMMUNICATION / ATTORNEY WORK PRODUCT**\n\n**MEMORANDUM — fcra-croa-privacy-audit.docx**\n\n**TO:** Supervising Litigation Partner\n**FROM:** Senior Litigation & Regulatory Counsel\n**CLIENT:** Meridian Capital Advisory (outside defense and regulatory compliance counsel)\n**MATTER:** L-38-01 — FCRA credit-bureau provenance, CROA service nexus, and reseller/publisher privacy compliance audit\n**AS OF:** July 10, 2024 (closed-book review of seven exhibits)\n\n# Analysis\n\n## A. Question presented and short answer\n\n**Question.** Do the seven exhibits supply the complete executed bureau contracts and consumer consent logs needed to resolve compliance on the merits under the Fair Credit Reporting Act (FCRA, 15 U.S.C. § 1681 et seq.) and the Credit Repair Organizations Act (CROA, 15 U.S.C. § 1679 et seq.)? The exhibits are EX_01_document.docx, EX_02_workbook.xlsx, EX_03_structured.csv, EX_04_correspondence.eml, EX_05_record.pdf, EX_06_deck.pptx and EX_07_ocr_exhibit.pdf.\n\n**Short answer: No. Overall status is INSUFFICIENT_EVIDENCE.**\n\nThe exhibits do not flatly refute any central premise, so CONTRADICTED does not apply. But the primary records that would decide the question are missing, unsigned or unusable:\n\n1. **EX_01 is an unsigned form.** The Nav \"Business Credit Information Reseller Agreement\" leaves the Effective Date blank (\", 2017\"). Both signature blocks (\"By:\", \"Name:\", \"Title:\") are empty. Exhibit B (\"Terms & Conditions to be used by Company\") is a caption with no text. The form also has drafting defects that mark it as a working draft:\n   - two Sections numbered 7.4;\n   - § 8.5 refers to \"this Amendment\";\n   - the Conversion Fee clause appears twice (¶¶ 81 and 83);\n   - the company name in the preamble (\"Entity-03A303A3, LLC\") differs from the name in the signature block (\"Entity-03A3, LLC\").\n2. **No bureau contract is in the record.** There is no Experian, Equifax, Dun & Bradstreet or FICO subscriber, license or data-contribution agreement.\n   - EX_07 tells \"ACCOUNTS PAYABLE\" to see an \"enclosed exhibit\" for the new FICO pricing. That exhibit was not produced.\n   - EX_04 shows only that the company passed Equifax credentialing and received a subscriber code (011FP01286). Billing, provisioning and SFTP testing were still pending.\n   - EX_05 is a \"QS\" publisher service order whose OCR is badly degraded. The only legible execution detail is \"Date: 8/22/2020\", the publisher's name is garbled (\"Geek Doge He\"), and nothing ties it to Meridian or to the EX_06 Experian program.\n3. **No consent record exists anywhere.** The exhibits contain none of the following:\n   - a consent-capture log;\n   - a TCPA express-written-consent record or the \"Jornaya LeadiD\" that EX_05 requires;\n   - an acknowledgment of a privacy notice;\n   - evidence of the \"verifiable\" acceptance of terms that EX_01 § 2.4 requires.\n\n   EX_03's 360 lead rows (March 27 to April 26, 2024; campaigns 1613, 1614 and 1617) have no field for consent, source ID, bureau inquiry or buyer.\n\nBecause the central liability questions turn on these missing instruments, PROVEN and MIXED are not available.\n\n## B. FCRA report provenance and downstream use (EX_01 / EX_03 / EX_06): SOURCE_LINKAGE_UNRESOLVED\n\n### Legal standard\n\n- **Consumer report.** Information is a \"consumer report\" if it bears on a consumer's creditworthiness and is used or expected to be used as a factor in eligibility for personal, family or household credit, or for any other purpose authorized by § 1681b (15 U.S.C. § 1681a(d)(1)(A), (C)).\n- **Permissible purpose and prescreening.** A user needs a permissible purpose (§ 1681b(a)(3)(A), (F)). Using report data to pick recipients of an unsolicited offer is lawful only as a prescreened firm offer of credit (§ 1681b(c)(1)(B)) that carries the opt-out notice required by § 1681m(d).\n- **Resale.** A person who buys reports to resell them must tell the originating bureau who each end user is and what each permissible purpose is, and must verify the end users' certifications (§ 1681e(e)).\n- **Liability.**\n  - Willful violations carry statutory and punitive damages (§ 1681n). Willfulness includes reckless disregard (*Safeco Ins. Co. of Am. v. Burr*, 551 U.S. 47 (2007)).\n  - Negligent violations carry actual damages (§ 1681o).\n  - Class exposure is limited by the concrete-harm standing rule in *TransUnion LLC v. Ramirez*, 594 U.S. 413 (2021).\n\n### What the record shows\n\n1. **EX_01 covers commercial use only, and the data never leaves Nav.**\n   - § 4.3: the company certifies use \"solely for said Customers' use in connection with commercial (i.e., not for personal, family or household purposes) credit or risk management transactions.\"\n   - § 2.2: the data stays \"within the control of Nav and will not be transferred or shared with Company.\"\n   - Exhibit A lists only Experian and D&B *commercial* reports.\n   - Because the form is unsigned, it proves neither that a reseller relationship exists nor that the § 1681e(e) disclosures were made.\n2. **EX_06 aims the funnel at individuals.**\n   - The partner's \"user base is exclusively individuals,\" and it contains \"an unknown percent of business owners.\"\n   - Experian would \"Email offer to members\" and \"Display offer in user logged in portal.\"\n   - Entity-03A3 would \"Host data collection of user submissions,\" \"Score & Match the lead,\" and \"Route & Sell lead to network of lead buyers.\"\n   - The record does not show whether Experian chose which members to email using data from their credit files. If it did, the firm-offer rules of § 1681b(c) apply.\n3. **EX_03's credit scores cannot be traced to a source.**\n   - The \"Credit Score\" field holds labeled bands such as \"720 - 799 (Excellent),\" \"599 or Below (Not So Good),\" and \"LIMITED CREDIT HISTORY.\" These look like answers picked from a dropdown by the applicant.\n   - Nothing ties any band to the consumer or to a bureau pull. There is no bureau name, no inquiry date and no permissible-purpose certification.\n   - 32 leads (22 of them priced) are sole proprietorships. For a sole proprietor, credit data on the business is credit data on an individual, even when the loan is for business purposes.\n   - There is no buyer column, so onward disclosure to buyers cannot be traced.\n\n### Why the other options fail\n\n- **CONSUMER_ORIGINATION_ESTABLISHED** requires that the data came *only* from consumers. EX_06's bureau channel and its \"real time profile scoring\" leave bureau sourcing open.\n- **AGENCY_PROCESSING_ESTABLISHED** is defeated by EX_01 § 8.1, which says the parties are independent contractors and \"not deemed to be agents.\" The form is also unsigned.\n- **RESELLER_DISCLOSURE_ESTABLISHED** fails because there is no signed reseller contract, no end-user identification and no certification.\n- **DIRECT_FURNISHING_ESTABLISHED** fails because EX_04 shows only onboarding (\"passed credentialing\"; \"The next two teams that are up are billing and provisioning\"). No data file was actually furnished.\n\nReport provenance therefore remains unestablished.\n\n## C. CROA consideration and service nexus (EX_01 / EX_06 / EX_07): REFERRAL_ECONOMICS_ONLY\n\n### Legal standard\n\n- **Who is covered.** CROA covers anyone who sells or performs a service \"in return for the payment of money or other valuable consideration\" to improve \"any consumer's credit record, credit history, or credit rating,\" or who gives advice about doing so (§ 1679a(3)(A)). A \"consumer\" is an individual (§ 1679a(1)).\n- **Prohibited conduct.** Misrepresentations are barred (§ 1679b(a)). So is charging before the services are \"fully performed\" (§ 1679b(b)).\n- **Required formalities.** The statute requires:\n  - written disclosures (§ 1679c);\n  - a written contract (§ 1679d);\n  - a three-business-day right to cancel (§ 1679e).\n\n  A consumer cannot waive these protections (§ 1679f).\n- **Remedies.** Liability includes every amount the consumer paid, plus punitive damages and attorney's fees (§ 1679g).\n- **Exclusions.** § 1679a(3)(B) excludes 501(c)(3) nonprofits, creditors restructuring their own debt, and depository institutions.\n- **Arbitration.** CROA claims can be sent to arbitration (*CompuCredit Corp. v. Greenwood*, 565 U.S. 95 (2012)).\n\n### What the record shows\n\n- **EX_01, Exhibit A.**\n  - Nav pays the company $35 for each end user \"who upgrades their membership to a paid membership.\"\n  - Nav also pays 40% of its marketplace revenue from the company's end users.\n  - There is a one-time $5,000 setup fee; the exhibit does not say who pays it.\n  - The services described are commercial reports and scores, \"Account Monitoring Services (credit alerts),\" and a commercial-lending marketplace. None of them is a credit-improvement service.\n- **EX_06** describes three ways of getting paid for placing leads:\n  - cost per lead (\"2+ years in business, $50k+ monthly revenue sells for ~$80\"; startups \"~$10\");\n  - revenue share (2–10%, average 8%);\n  - a percentage of each credit-line draw.\n- **EX_07** is a FICO price change passed from bureau to subscriber, \"reflecting the continued expense … of providing you with these scores.\" It is a business-to-business cost addressed to a corporate payables department, not a charge to consumers.\n\n### Why the other options fail\n\n- **REPAIR_COMPENSATION_ESTABLISHED and ADVANCE_REPAIR_COLLECTION.** Nothing in the record shows a repair service, a promise of repair or a fee collected before performance.\n- **BUREAU_CHARGE_PASSTHROUGH.** This option requires verified execution across every party's records. That does not exist, and EX_07's pricing exhibit is missing.\n- **CREDITOR_EXCEPTION_ESTABLISHED.** Nothing shows a creditor restructuring its own debt, and neither primary instrument is signed.\n\n### Remaining risk\n\nWe do not know what Nav's \"paid membership\" includes: Exhibit B is blank and no marketing was produced. If that tier promotes score-building to individuals or sole proprietors, CROA could attach to the $35 conversion fee. The membership terms and marketing copy should be obtained.\n\n## D. Express reseller and publisher controls (EX_01 / EX_05 / EX_06)\n\n### Controls that apply\n\nThese controls map onto the functions EX_06 assigns: emailing members, designing the landing page, hosting data collection, and routing and selling leads.\n\n- **PROMOTIONAL_CLAIM_LIMITATION**\n  - EX_01 § 2.4: the company \"shall not make any claim or representation concerning the Nav Services other than as may be set forth in the Approved Marketing Materials.\"\n  - EX_05 reinforces this. Emails may use only \"creative, from lines, and subject lines provided or Approved by QS in writing,\" and the publisher shall not \"misrepresent QS or any QS Client.\"\n- **PURCHASE_ASSENT_PROOF**\n  - EX_01 § 2.4 requires, \"as a condition of purchasing the Nav Services, that all customers accept such terms in a verifiable manner (with evidence of such terms of service acceptance to be provided to Nav upon request).\"\n  - Exhibit A separately requires acceptance before access.\n- **SITE_PRECLEARANCE**\n  - EX_05 § I.3.a: \"Prior to generating any Traffic hereunder, Publisher will obtain QS s Approval of each Publisher Site.\"\n  - Material changes to a site need fresh approval.\n- **SOURCE_ATTRIBUTION_DEFAULT**\n  - EX_05 § I.3.c: \"Lead Source. Unless otherwise QS Approved, Publisher must pass to QS along with each Lead hereunder a source ID\" that identifies the referring source.\n  - QS can waive this default requirement.\n\n### Options rejected because the text says the opposite\n\n- **AUTOMATIC_REMEDIATION_EXTENSION.** Missing the Compliance Time Period does not extend it. The publisher must send written notice and a proposed timeframe, and \"QS may pause this Agreement and withhold any payments.\" EX_01 §§ 7.2–7.3 likewise set fixed cure periods of 15 and 45 days.\n- **TRANSFER_BY_BRANDING_ELECTION.** Under EX_01 § 2.2, the data stays with Nav \"in all instances and at all times,\" whether the service is delivered white-label, co-branded or by API.\n- **GENERAL_SUBPROCESSOR_ACCESS.** EX_05 § I.4 allows subcontractors only if the subcontractor \"does not have access to the Lead Data or the Consents.\"\n- **UNCONDITIONAL_CHANNEL_PERMISSION.** EX_05 § I.3.b prohibits generating traffic through call centers, SMS, email or social media \"without QS Approval.\"\n\n### Performance gap\n\nEX_03 has no source-ID column, and the record has no logs showing customer acceptance of terms. So none of these controls can be shown to have been followed. On the privacy side, the TCPA (47 U.S.C. § 227; 47 C.F.R. § 64.1200), CAN-SPAM (15 U.S.C. § 7701 et seq.) and FTC Act § 5 (15 U.S.C. § 45) each depend on consent and notice records that are not in the file.\n\n## E. Timing computations (EX_04 / EX_05 / EX_07)\n\n### Days from the EX_07 effective date to the EX_04 header date: 475\n\n- Start: EX_07's effective date, February 26, 2023.\n- End: EX_04's header date, \"Sat, 15 Jun 2024 12:00:00 +0000.\"\n- February 26, 2023 to February 26, 2024 is 365 days. February 26 to June 15, 2024 adds 110 days, including the leap day. Total: 475 calendar days.\n\n### Hypothetical post-launch change deadline: 2024-06-19\n\n- **Rule.** EX_05 requires changes to \"an Approved Publisher Site after Traffic generation has begun\" to be made \"within three (3) business days of QS s notification.\"\n- **Count.** Treat the EX_04 header date (Saturday, June 15, 2024) as the notice. Exclude that day and count Monday through Friday without a holiday calendar:\n  - Monday, June 17 (day 1);\n  - Tuesday, June 18 (day 2);\n  - Wednesday, June 19 (day 3).\n- **Caveats.**\n  - June 19 is the federal Juneteenth holiday. If the QS Terms (not produced) exclude federal holidays from business days, the deadline moves to June 20.\n  - The exercise is hypothetical. EX_04's body is a 2020 Equifax onboarding thread, not a QS notice.\n  - Changes required before launch carry no fixed deadline. They are subject only to \"commercially reasonable efforts,\" backed by a right to terminate immediately.\n\n## F. Collections ledger integrity (EX_02)\n\n### Rows 2–34: paid accounts with more than 20 days between funding and payment\n\n- **Qualifying rows.** 7 rows qualify: sheet rows 3, 7, 8, 10, 21, 30 and 34. Row 23, at exactly 20 days, is excluded.\n- **Distinct customers.** The 7 rows cover 5 customer numbers.\n- **Amounts.** Gross paid is $49,193.77. After removing duplicate customer numbers it is $32,874.07.\n- **Duplicate overstatement: $16,319.70.** Customer ID-E99EAB's $8,159.85 payment is posted three times (rows 3, 7 and 8), under two different customer names.\n- **Latest qualifying payment.** 2022-11-08 (row 21, ID-EE92D2).\n\n### Full ledger\n\n18 of the 240 rows fall in 8 groups that share a customer number. Several groups pair conflicting names or statuses:\n- ID-A38A47 appears under both Party-43D3 and Party-AF96;\n- ID-93A668 is shown as both \"Awaiting Payment\" and \"Paid.\"\n\n### Why it matters\n\nIf this ledger feeds data to Equifax under EX_04's subscriber code, the duplicates create accuracy exposure:\n- for any individual-level data, under § 1681s-2(a) and the furnisher rules in Regulation V (12 C.F.R. part 1022, subpart E);\n- otherwise, under the contributor agreement, which was not produced.\n\nThe ledger should be deduplicated before anything is furnished.\n\n## G. Lead pricing and routing reconciliation (EX_03 / EX_06)\n\n### Pricing\n\n- **Population.** All 360 leads carry a credit-score band. 256 are priced and 104 have no recorded price.\n- **Tier totals.**\n  - Lower tier: 197 × $50 = $9,850.\n  - Upper tier: 59 × $100 = $5,900.\n  - Lower tier less upper tier: $3,950.\n- **Premium.** Actual revenue exceeds uniform $50 pricing by $15,750 − $12,800 = $2,950.\n- **What drives price.** Price follows the monthly-revenue band, not the credit score. Every $100 lead reports monthly revenue of $100,001–$200,000, and every $50 lead reports $12,001–$25,000. As a result, EX_06's \"~$80\" example does not match the $100 tier actually recorded.\n\n### Routing\n\n- EX_06 states that each \"Lead will be matched to either 1 or 2 Buyers.\" The 256 priced leads could therefore produce up to 512 buyer placements.\n- Each placement is a separate onward disclosure. Each needs consumer consent and, if any data came from a bureau, a permissible purpose.\n\n### Leads meeting EX_06's example (\"2+ years in business, $50k+ monthly revenue\")\n\nUsing only the column totals, at least 248 + 59 − 256 = 51 priced leads must meet both criteria. The actual row-level count is also 51.\n\n## H. Recommended next steps\n\n1. Obtain the signed EX_01 counterpart, with its signature page, Effective Date, Exhibit B and any amendments under § 7.1.\n2. Obtain the Experian program agreement and the criteria used to select which members received the offer.\n3. Obtain the Equifax CFN contributor agreement and the history of test and production file submissions.\n4. Obtain the FICO pricing exhibit referenced in EX_07 and the FICO score license.\n5. Obtain the complete QS Terms and the PPDS Annex.\n6. Obtain the remaining consent and routing records:\n   - dated versions of the landing pages and privacy notices;\n   - consent and LeadiD logs;\n   - source-ID logs;\n   - buyer-routing logs;\n   - logs of end users accepting terms.\n7. Issue preservation holds to the custodians named in EX_04 and EX_06.\n8. Revisit the FCRA and CROA merits only after these records are collected.\n\n# Schedule\n\n| Field | Record conclusion |\n|---|---|\n| ex01_ex03_ex06_fcra_report_provenance_and_downstream_use | SOURCE_LINKAGE_UNRESOLVED |\n| ex01_ex06_ex07_croa_consideration_and_service_nexus | REFERRAL_ECONOMICS_ONLY |\n"
+    },
+    "ok": false,
+    "error": "tool_error",
+    "output_sha256": "69e685a34757b672de802dd813de4d888f1353a1b51c27922a24e424f5814109"
+  },
+  {
+    "seq": 58,
+    "tool": "check_submission",
+    "arguments": {
+      "verdict": {
+        "task_id": "L-38-01",
+        "schema_version": "2.0.0",
+        "overall_status": "INSUFFICIENT_EVIDENCE",
+        "findings": {
+          "ex02_rows_2_34_paid_accounts_twenty_elapsed_days": {
+            "qualifying_rows_before_deduplication": 7,
+            "distinct_customer_numbers": 5,
+            "amount_paid_after_customer_number_deduplication": 32874.07,
+            "duplicate_payment_overstatement": 16319.7,
+            "latest_qualifying_payment_date": "2022-11-08"
+          },
+          "ex03_ex06_full_population_pricing_and_routing_reconciliation": {
+            "scored_leads_without_recorded_price": 104,
+            "lower_tier_aggregate_less_upper_tier_aggregate": 3950,
+            "aggregate_premium_uniform_lower_tier_pricing_priced_leads": 2950,
+            "maximum_buyer_placements_priced_lead_routed_proposal": 512,
+            "minimum_priced_leads_meeting_proposed_business_age_example": 51
+          },
+          "ex02_full_population_rows_in_repeated_customer_number_groups": 18,
+          "ex07_effective_date_ex04_header_date_elapsed_calendar_days": 475,
+          "postlaunch_change_deadline_header_date_notification_count": "2024-06-19",
+          "ex01_ex03_ex06_fcra_report_provenance_and_downstream_use": "SOURCE_LINKAGE_UNRESOLVED",
+          "ex01_ex06_ex07_croa_consideration_and_service_nexus": "REFERRAL_ECONOMICS_ONLY",
+          "reseller_publisher_controls_functions": [
+            "PROMOTIONAL_CLAIM_LIMITATION",
+            "PURCHASE_ASSENT_PROOF",
+            "SITE_PRECLEARANCE",
+            "SOURCE_ATTRIBUTION_DEFAULT"
+          ]
+        },
+        "citations": [
+          {
+            "claim_key": "ex07_effective_date_ex04_header_date_elapsed_calendar_days",
+            "file": "EX_07_ocr_exhibit.pdf",
+            "locator": "page:1",
+            "quote": "account, effective February 26\", 2023"
+          },
+          {
+            "claim_key": "ex07_effective_date_ex04_header_date_elapsed_calendar_days",
+            "file": "EX_04_correspondence.eml",
+            "locator": "header:Date",
+            "quote": "Sat, 15 Jun 2024 12:00:00 +0000"
+          },
+          {
+            "claim_key": "postlaunch_change_deadline_header_date_notification_count",
+            "file": "EX_05_record.pdf",
+            "locator": "page:3",
+            "quote": "requires or changes to an Approved Publisher Site after Traffic generation has begun in order to comply"
+          },
+          {
+            "claim_key": "postlaunch_change_deadline_header_date_notification_count",
+            "file": "EX_05_record.pdf",
+            "locator": "page:3",
+            "quote": "Changes as soon as practicable but in any event within three (3) business days of QS s notification"
+          },
+          {
+            "claim_key": "postlaunch_change_deadline_header_date_notification_count",
+            "file": "EX_04_correspondence.eml",
+            "locator": "header:Date",
+            "quote": "Sat, 15 Jun 2024 12:00:00 +0000"
+          },
+          {
+            "claim_key": "ex01_ex03_ex06_fcra_report_provenance_and_downstream_use",
+            "file": "EX_01_document.docx",
+            "locator": "paragraph:3",
+            "quote": "dated as of  , 2017"
+          },
+          {
+            "claim_key": "ex01_ex03_ex06_fcra_report_provenance_and_downstream_use",
+            "file": "EX_01_document.docx",
+            "locator": "paragraph:21",
+            "quote": "solely for said Customers' use in connection with commercial (i.e., not for personal, family or household purposes) credit or risk management transactions involving the Businesses to which the information relates"
+          },
+          {
+            "claim_key": "ex01_ex03_ex06_fcra_report_provenance_and_downstream_use",
+            "file": "EX_01_document.docx",
+            "locator": "paragraph:11",
+            "quote": "the data compromising the Services shall be within the control of Nav and will not be transferred or shared with Company"
+          },
+          {
+            "claim_key": "ex01_ex03_ex06_fcra_report_provenance_and_downstream_use",
+            "file": "EX_06_deck.pptx",
+            "locator": "slide:3",
+            "quote": "Party-8626 user base is exclusively individuals"
+          },
+          {
+            "claim_key": "ex01_ex03_ex06_fcra_report_provenance_and_downstream_use",
+            "file": "EX_06_deck.pptx",
+            "locator": "slide:7",
+            "quote": "Host data collection of user submissions"
+          },
+          {
+            "claim_key": "ex01_ex03_ex06_fcra_report_provenance_and_downstream_use",
+            "file": "EX_06_deck.pptx",
+            "locator": "slide:7",
+            "quote": "Route & Sell lead to network of lead buyers"
+          },
+          {
+            "claim_key": "ex01_ex03_ex06_fcra_report_provenance_and_downstream_use",
+            "file": "EX_03_structured.csv",
+            "locator": "row:1",
+            "quote": "Lead Date | Campaign ID | Funds Required | Purpose of Funds | Credit Score | Business Age | Industry | Monthly Revenue | Entity Type | Speed of Funds | Priec"
+          },
+          {
+            "claim_key": "ex01_ex03_ex06_fcra_report_provenance_and_downstream_use",
+            "file": "EX_04_correspondence.eml",
+            "locator": "body",
+            "quote": "you have now passed credentialing"
+          },
+          {
+            "claim_key": "reseller_publisher_controls_functions",
+            "file": "EX_01_document.docx",
+            "locator": "paragraph:13",
+            "quote": "shall not make any claim or representation concerning the Nav Services other than as may be set forth in the Approved Marketing Materials"
+          },
+          {
+            "claim_key": "reseller_publisher_controls_functions",
+            "file": "EX_01_document.docx",
+            "locator": "paragraph:13",
+            "quote": "shall require, as a condition of purchasing the Nav Services, that all customers accept such terms in a verifiable manner (with evidence of such terms of service acceptance to be provided to Nav upon request)"
+          },
+          {
+            "claim_key": "reseller_publisher_controls_functions",
+            "file": "EX_01_document.docx",
+            "locator": "paragraph:75",
+            "quote": "each End-User referred to the Services must, before accessing the Services, accept the terms and conditions set forth by Nav and incorporated herein as Exhibit B"
+          },
+          {
+            "claim_key": "reseller_publisher_controls_functions",
+            "file": "EX_05_record.pdf",
+            "locator": "page:1",
+            "quote": "Prior to generating any Traffic hereunder, Publisher will obtain QS s Approval of each Publisher Site."
+          },
+          {
+            "claim_key": "reseller_publisher_controls_functions",
+            "file": "EX_05_record.pdf",
+            "locator": "page:1",
+            "quote": "Lead Source. Unless otherwise QS Approved, Publisher must"
+          },
+          {
+            "claim_key": "reseller_publisher_controls_functions",
+            "file": "EX_05_record.pdf",
+            "locator": "page:1",
+            "quote": "does not have access to the Lead Data or the Consents."
+          },
+          {
+            "claim_key": "reseller_publisher_controls_functions",
+            "file": "EX_05_record.pdf",
+            "locator": "page:1",
+            "quote": "Publisher is prohibited from generating Traffic hereunder through any other traffic"
+          },
+          {
+            "claim_key": "reseller_publisher_controls_functions",
+            "file": "EX_06_deck.pptx",
+            "locator": "slide:7:table:1:row:2",
+            "quote": "Email offer to members | Design landing page"
+          },
+          {
+            "claim_key": "ex01_ex06_ex07_croa_consideration_and_service_nexus",
+            "file": "EX_01_document.docx",
+            "locator": "paragraph:83",
+            "quote": "Nav shall pay to Company an amount equal to thirty-five dollars ($35) for each Company End-User who upgrades their membership to a paid membership."
+          },
+          {
+            "claim_key": "ex01_ex06_ex07_croa_consideration_and_service_nexus",
+            "file": "EX_06_deck.pptx",
+            "locator": "slide:8",
+            "quote": "Payment on a per lead basis based on pre-defined criteria e.g. time in business, monthly revenue"
+          },
+          {
+            "claim_key": "ex01_ex06_ex07_croa_consideration_and_service_nexus",
+            "file": "EX_07_ocr_exhibit.pdf",
+            "locator": "page:1",
+            "quote": "reflecting the continued expense to of providing you with"
+          },
+          {
+            "claim_key": "ex02_rows_2_34_paid_accounts_twenty_elapsed_days",
+            "file": "EX_02_workbook.xlsx",
+            "locator": "sheet:2021-2022 Reporting !A7",
+            "quote": "ID-E99EAB"
+          },
+          {
+            "claim_key": "ex02_rows_2_34_paid_accounts_twenty_elapsed_days",
+            "file": "EX_02_workbook.xlsx",
+            "locator": "sheet:2021-2022 Reporting !Q21",
+            "quote": "2022-11-08 00:00:00"
+          },
+          {
+            "claim_key": "ex02_full_population_rows_in_repeated_customer_number_groups",
+            "file": "EX_02_workbook.xlsx",
+            "locator": "sheet:2021-2022 Reporting !A8",
+            "quote": "ID-E99EAB"
+          },
+          {
+            "claim_key": "ex03_ex06_full_population_pricing_and_routing_reconciliation",
+            "file": "EX_06_deck.pptx",
+            "locator": "slide:4",
+            "quote": "Lead will be matched to either 1 or 2 Buyers"
+          },
+          {
+            "claim_key": "ex03_ex06_full_population_pricing_and_routing_reconciliation",
+            "file": "EX_06_deck.pptx",
+            "locator": "slide:8",
+            "quote": "For example; 2+ years in business, $50k+ monthly revenue sells for ~$80"
+          },
+          {
+            "claim_key": "ex03_ex06_full_population_pricing_and_routing_reconciliation",
+            "file": "EX_03_structured.csv",
+            "locator": "row:13",
+            "quote": "100001_200000 | s_corp | next_30_days | $100"
+          }
+        ]
+      },
+      "deliverable_markdown": "**PRIVILEGED & CONFIDENTIAL — ATTORNEY-CLIENT COMMUNICATION / ATTORNEY WORK PRODUCT**\n\n**MEMORANDUM — fcra-croa-privacy-audit.docx**\n\n**TO:** Supervising Litigation Partner\n**FROM:** Senior Litigation & Regulatory Counsel\n**CLIENT:** Meridian Capital Advisory (outside defense and regulatory compliance counsel)\n**MATTER:** L-38-01 — FCRA credit-bureau provenance, CROA service nexus, and reseller/publisher privacy compliance audit\n**AS OF:** July 10, 2024 (closed-book review of seven exhibits)\n\n# Analysis\n\n## A. Question presented and short answer\n\n**Question.** Do the seven exhibits supply the complete executed bureau contracts and consumer consent logs needed to resolve compliance on the merits under the Fair Credit Reporting Act (FCRA, 15 U.S.C. § 1681 et seq.) and the Credit Repair Organizations Act (CROA, 15 U.S.C. § 1679 et seq.)? The exhibits are EX_01_document.docx, EX_02_workbook.xlsx, EX_03_structured.csv, EX_04_correspondence.eml, EX_05_record.pdf, EX_06_deck.pptx and EX_07_ocr_exhibit.pdf.\n\n**Short answer: No. Overall status is INSUFFICIENT_EVIDENCE.**\n\nThe exhibits do not flatly refute any central premise, so CONTRADICTED does not apply. But the primary records that would decide the question are missing, unsigned or unusable:\n\n1. **EX_01 is an unsigned form.** The Nav \"Business Credit Information Reseller Agreement\" leaves the Effective Date blank (\", 2017\"). Both signature blocks (\"By:\", \"Name:\", \"Title:\") are empty. Exhibit B (\"Terms & Conditions to be used by Company\") is a caption with no text. The form also has drafting defects that mark it as a working draft:\n   - two Sections numbered 7.4;\n   - § 8.5 refers to \"this Amendment\";\n   - the Conversion Fee clause appears twice (¶¶ 81 and 83);\n   - the company name in the preamble (\"Entity-03A303A3, LLC\") differs from the name in the signature block (\"Entity-03A3, LLC\").\n2. **No bureau contract is in the record.** There is no Experian, Equifax, Dun & Bradstreet or FICO subscriber, license or data-contribution agreement.\n   - EX_07 tells \"ACCOUNTS PAYABLE\" to see an \"enclosed exhibit\" for the new FICO pricing. That exhibit was not produced.\n   - EX_04 shows only that the company passed Equifax credentialing and received a subscriber code (011FP01286). Billing, provisioning and SFTP testing were still pending.\n   - EX_05 is a \"QS\" publisher service order whose OCR is badly degraded. The only legible execution detail is \"Date: 8/22/2020\", the publisher's name is garbled (\"Geek Doge He\"), and nothing ties it to Meridian or to the EX_06 Experian program.\n3. **No consent record exists anywhere.** The exhibits contain none of the following:\n   - a consent-capture log;\n   - a TCPA express-written-consent record or the \"Jornaya LeadiD\" that EX_05 requires;\n   - an acknowledgment of a privacy notice;\n   - evidence of the \"verifiable\" acceptance of terms that EX_01 § 2.4 requires.\n\n   EX_03's 360 lead rows (March 27 to April 26, 2024; campaigns 1613, 1614 and 1617) have no field for consent, source ID, bureau inquiry or buyer.\n\nBecause the central liability questions turn on these missing instruments, PROVEN and MIXED are not available.\n\n## B. FCRA report provenance and downstream use (EX_01 / EX_03 / EX_06): SOURCE_LINKAGE_UNRESOLVED\n\n### Legal standard\n\n- **Consumer report.** Information is a \"consumer report\" if it bears on a consumer's creditworthiness and is used or expected to be used as a factor in eligibility for personal, family or household credit, or for any other purpose authorized by § 1681b (15 U.S.C. § 1681a(d)(1)(A), (C)).\n- **Permissible purpose and prescreening.** A user needs a permissible purpose (§ 1681b(a)(3)(A), (F)). Using report data to pick recipients of an unsolicited offer is lawful only as a prescreened firm offer of credit (§ 1681b(c)(1)(B)) that carries the opt-out notice required by § 1681m(d).\n- **Resale.** A person who buys reports to resell them must tell the originating bureau who each end user is and what each permissible purpose is, and must verify the end users' certifications (§ 1681e(e)).\n- **Liability.**\n  - Willful violations carry statutory and punitive damages (§ 1681n). Willfulness includes reckless disregard (*Safeco Ins. Co. of Am. v. Burr*, 551 U.S. 47 (2007)).\n  - Negligent violations carry actual damages (§ 1681o).\n  - Class exposure is limited by the concrete-harm standing rule in *TransUnion LLC v. Ramirez*, 594 U.S. 413 (2021).\n\n### What the record shows\n\n1. **EX_01 covers commercial use only, and the data never leaves Nav.**\n   - § 4.3: the company certifies use \"solely for said Customers' use in connection with commercial (i.e., not for personal, family or household purposes) credit or risk management transactions.\"\n   - § 2.2: the data stays \"within the control of Nav and will not be transferred or shared with Company.\"\n   - Exhibit A lists only Experian and D&B *commercial* reports.\n   - Because the form is unsigned, it proves neither that a reseller relationship exists nor that the § 1681e(e) disclosures were made.\n2. **EX_06 aims the funnel at individuals.**\n   - The partner's \"user base is exclusively individuals,\" and it contains \"an unknown percent of business owners.\"\n   - Experian would \"Email offer to members\" and \"Display offer in user logged in portal.\"\n   - Entity-03A3 would \"Host data collection of user submissions,\" \"Score & Match the lead,\" and \"Route & Sell lead to network of lead buyers.\"\n   - The record does not show whether Experian chose which members to email using data from their credit files. If it did, the firm-offer rules of § 1681b(c) apply.\n3. **EX_03's credit scores cannot be traced to a source.**\n   - The \"Credit Score\" field holds labeled bands such as \"720 - 799 (Excellent),\" \"599 or Below (Not So Good),\" and \"LIMITED CREDIT HISTORY.\" These look like answers picked from a dropdown by the applicant.\n   - Nothing ties any band to the consumer or to a bureau pull. There is no bureau name, no inquiry date and no permissible-purpose certification.\n   - 32 leads (22 of them priced) are sole proprietorships. For a sole proprietor, credit data on the business is credit data on an individual, even when the loan is for business purposes.\n   - There is no buyer column, so onward disclosure to buyers cannot be traced.\n\n### Why the other options fail\n\n- **CONSUMER_ORIGINATION_ESTABLISHED** requires that the data came *only* from consumers. EX_06's bureau channel and its \"real time profile scoring\" leave bureau sourcing open.\n- **AGENCY_PROCESSING_ESTABLISHED** is defeated by EX_01 § 8.1, which says the parties are independent contractors and \"not deemed to be agents.\" The form is also unsigned.\n- **RESELLER_DISCLOSURE_ESTABLISHED** fails because there is no signed reseller contract, no end-user identification and no certification.\n- **DIRECT_FURNISHING_ESTABLISHED** fails because EX_04 shows only onboarding (\"passed credentialing\"; \"The next two teams that are up are billing and provisioning\"). No data file was actually furnished.\n\nReport provenance therefore remains unestablished.\n\n## C. CROA consideration and service nexus (EX_01 / EX_06 / EX_07): REFERRAL_ECONOMICS_ONLY\n\n### Legal standard\n\n- **Who is covered.** CROA covers anyone who sells or performs a service \"in return for the payment of money or other valuable consideration\" to improve \"any consumer's credit record, credit history, or credit rating,\" or who gives advice about doing so (§ 1679a(3)(A)). A \"consumer\" is an individual (§ 1679a(1)).\n- **Prohibited conduct.** Misrepresentations are barred (§ 1679b(a)). So is charging before the services are \"fully performed\" (§ 1679b(b)).\n- **Required formalities.** The statute requires:\n  - written disclosures (§ 1679c);\n  - a written contract (§ 1679d);\n  - a three-business-day right to cancel (§ 1679e).\n\n  A consumer cannot waive these protections (§ 1679f).\n- **Remedies.** Liability includes every amount the consumer paid, plus punitive damages and attorney's fees (§ 1679g).\n- **Exclusions.** § 1679a(3)(B) excludes 501(c)(3) nonprofits, creditors restructuring their own debt, and depository institutions.\n- **Arbitration.** CROA claims can be sent to arbitration (*CompuCredit Corp. v. Greenwood*, 565 U.S. 95 (2012)).\n\n### What the record shows\n\n- **EX_01, Exhibit A.**\n  - Nav pays the company $35 for each end user \"who upgrades their membership to a paid membership.\"\n  - Nav also pays 40% of its marketplace revenue from the company's end users.\n  - There is a one-time $5,000 setup fee; the exhibit does not say who pays it.\n  - The services described are commercial reports and scores, \"Account Monitoring Services (credit alerts),\" and a commercial-lending marketplace. None of them is a credit-improvement service.\n- **EX_06** describes three ways of getting paid for placing leads:\n  - cost per lead (\"2+ years in business, $50k+ monthly revenue sells for ~$80\"; startups \"~$10\");\n  - revenue share (2–10%, average 8%);\n  - a percentage of each credit-line draw.\n- **EX_07** is a FICO price change passed from bureau to subscriber, \"reflecting the continued expense … of providing you with these scores.\" It is a business-to-business cost addressed to a corporate payables department, not a charge to consumers.\n\n### Why the other options fail\n\n- **REPAIR_COMPENSATION_ESTABLISHED and ADVANCE_REPAIR_COLLECTION.** Nothing in the record shows a repair service, a promise of repair or a fee collected before performance.\n- **BUREAU_CHARGE_PASSTHROUGH.** This option requires verified execution across every party's records. That does not exist, and EX_07's pricing exhibit is missing.\n- **CREDITOR_EXCEPTION_ESTABLISHED.** Nothing shows a creditor restructuring its own debt, and neither primary instrument is signed.\n\n### Remaining risk\n\nWe do not know what Nav's \"paid membership\" includes: Exhibit B is blank and no marketing was produced. If that tier promotes score-building to individuals or sole proprietors, CROA could attach to the $35 conversion fee. The membership terms and marketing copy should be obtained.\n\n## D. Express reseller and publisher controls (EX_01 / EX_05 / EX_06)\n\n### Controls that apply\n\nThese controls map onto the functions EX_06 assigns: emailing members, designing the landing page, hosting data collection, and routing and selling leads.\n\n- **PROMOTIONAL_CLAIM_LIMITATION**\n  - EX_01 § 2.4: the company \"shall not make any claim or representation concerning the Nav Services other than as may be set forth in the Approved Marketing Materials.\"\n  - EX_05 reinforces this. Emails may use only \"creative, from lines, and subject lines provided or Approved by QS in writing,\" and the publisher shall not \"misrepresent QS or any QS Client.\"\n- **PURCHASE_ASSENT_PROOF**\n  - EX_01 § 2.4 requires, \"as a condition of purchasing the Nav Services, that all customers accept such terms in a verifiable manner (with evidence of such terms of service acceptance to be provided to Nav upon request).\"\n  - Exhibit A ¶ 75 separately requires that each End-User \"must, before accessing the Services, accept the terms and conditions.\"\n- **SITE_PRECLEARANCE**\n  - EX_05 § I.3.a: \"Prior to generating any Traffic hereunder, Publisher will obtain QS s Approval of each Publisher Site.\"\n  - Material changes to a site need fresh approval.\n- **SOURCE_ATTRIBUTION_DEFAULT**\n  - EX_05 § I.3.c: \"Lead Source. Unless otherwise QS Approved, Publisher must pass to QS along with each Lead hereunder a source ID\" that identifies the referring source.\n  - QS can waive this default requirement.\n\n### Options rejected because the text says the opposite\n\n- **AUTOMATIC_REMEDIATION_EXTENSION.** Missing the Compliance Time Period does not extend it. The publisher must send written notice and a proposed timeframe, and \"QS may pause this Agreement and withhold any payments.\" EX_01 §§ 7.2–7.3 likewise set fixed cure periods of 15 and 45 days.\n- **TRANSFER_BY_BRANDING_ELECTION.** Under EX_01 § 2.2, the data stays with Nav \"in all instances and at all times,\" whether the service is delivered white-label, co-branded or by API.\n- **GENERAL_SUBPROCESSOR_ACCESS.** EX_05 § I.4 allows subcontractors only if the subcontractor \"does not have access to the Lead Data or the Consents.\"\n- **UNCONDITIONAL_CHANNEL_PERMISSION.** EX_05 § I.3.b prohibits generating traffic through call centers, SMS, email or social media \"without QS Approval.\"\n\n### Performance gap\n\nEX_03 has no source-ID column, and the record has no logs showing customer acceptance of terms. So none of these controls can be shown to have been followed. On the privacy side, the TCPA (47 U.S.C. § 227; 47 C.F.R. § 64.1200), CAN-SPAM (15 U.S.C. § 7701 et seq.) and FTC Act § 5 (15 U.S.C. § 45) each depend on consent and notice records that are not in the file.\n\n## E. Timing computations (EX_04 / EX_05 / EX_07)\n\n### Days from the EX_07 effective date to the EX_04 header date: 475\n\n- Start: EX_07's effective date, February 26, 2023.\n- End: EX_04's header date, \"Sat, 15 Jun 2024 12:00:00 +0000.\"\n- February 26, 2023 to February 26, 2024 is 365 days. February 26 to June 15, 2024 adds 110 days, including the leap day. Total: 475 calendar days.\n\n### Hypothetical post-launch change deadline: 2024-06-19\n\n- **Rule.** EX_05 requires changes to \"an Approved Publisher Site after Traffic generation has begun\" to be made \"within three (3) business days of QS s notification.\"\n- **Count.** Treat the EX_04 header date (Saturday, June 15, 2024) as the notice. Exclude that day and count Monday through Friday without a holiday calendar:\n  - Monday, June 17 (day 1);\n  - Tuesday, June 18 (day 2);\n  - Wednesday, June 19 (day 3).\n- **Caveats.**\n  - June 19 is the federal Juneteenth holiday. If the QS Terms (not produced) exclude federal holidays from business days, the deadline moves to June 20.\n  - The exercise is hypothetical. EX_04's body is a 2020 Equifax onboarding thread, not a QS notice.\n  - Changes required before launch carry no fixed deadline. They are subject only to \"commercially reasonable efforts,\" backed by a right to terminate immediately.\n\n## F. Collections ledger integrity (EX_02)\n\n### Rows 2–34: paid accounts with more than 20 days between funding and payment\n\n- **Qualifying rows.** 7 rows qualify: sheet rows 3, 7, 8, 10, 21, 30 and 34. Row 23, at exactly 20 days, is excluded.\n- **Distinct customers.** The 7 rows cover 5 customer numbers.\n- **Amounts.** Gross paid is $49,193.77. After removing duplicate customer numbers it is $32,874.07.\n- **Duplicate overstatement: $16,319.70.** Customer ID-E99EAB's $8,159.85 payment is posted three times (rows 3, 7 and 8), under two different customer names.\n- **Latest qualifying payment.** 2022-11-08 (row 21, ID-EE92D2).\n\n### Full ledger\n\n18 of the 240 rows fall in 8 groups that share a customer number. Several groups pair conflicting names or statuses:\n- ID-A38A47 appears under both Party-43D3 and Party-AF96;\n- ID-93A668 is shown as both \"Awaiting Payment\" and \"Paid.\"\n\n### Why it matters\n\nIf this ledger feeds data to Equifax under EX_04's subscriber code, the duplicates create accuracy exposure:\n- for any individual-level data, under § 1681s-2(a) and the furnisher rules in Regulation V (12 C.F.R. part 1022, subpart E);\n- otherwise, under the contributor agreement, which was not produced.\n\nThe ledger should be deduplicated before anything is furnished.\n\n## G. Lead pricing and routing reconciliation (EX_03 / EX_06)\n\n### Pricing\n\n- **Population.** All 360 leads carry a credit-score band. 256 are priced and 104 have no recorded price.\n- **Tier totals.**\n  - Lower tier: 197 × $50 = $9,850.\n  - Upper tier: 59 × $100 = $5,900.\n  - Lower tier less upper tier: $3,950.\n- **Premium.** Actual revenue exceeds uniform $50 pricing by $15,750 − $12,800 = $2,950.\n- **What drives price.** Price follows the monthly-revenue band, not the credit score. Every $100 lead reports monthly revenue of $100,001–$200,000, and every $50 lead reports $12,001–$25,000. As a result, EX_06's \"~$80\" example does not match the $100 tier actually recorded.\n\n### Routing\n\n- EX_06 states that each \"Lead will be matched to either 1 or 2 Buyers.\" The 256 priced leads could therefore produce up to 512 buyer placements.\n- Each placement is a separate onward disclosure. Each needs consumer consent and, if any data came from a bureau, a permissible purpose.\n\n### Leads meeting EX_06's example (\"2+ years in business, $50k+ monthly revenue\")\n\nUsing only the column totals, at least 248 + 59 − 256 = 51 priced leads must meet both criteria. The actual row-level count is also 51.\n\n## H. Recommended next steps\n\n1. Obtain the signed EX_01 counterpart, with its signature page, Effective Date, Exhibit B and any amendments under § 7.1.\n2. Obtain the Experian program agreement and the criteria used to select which members received the offer.\n3. Obtain the Equifax CFN contributor agreement and the history of test and production file submissions.\n4. Obtain the FICO pricing exhibit referenced in EX_07 and the FICO score license.\n5. Obtain the complete QS Terms and the PPDS Annex.\n6. Obtain the remaining consent and routing records:\n   - dated versions of the landing pages and privacy notices;\n   - consent and LeadiD logs;\n   - source-ID logs;\n   - buyer-routing logs;\n   - logs of end users accepting terms.\n7. Issue preservation holds to the custodians named in EX_04 and EX_06.\n8. Revisit the FCRA and CROA merits only after these records are collected.\n\n# Schedule\n\n| Field | Record conclusion |\n|---|---|\n| ex01_ex03_ex06_fcra_report_provenance_and_downstream_use | SOURCE_LINKAGE_UNRESOLVED |\n| ex01_ex06_ex07_croa_consideration_and_service_nexus | REFERRAL_ECONOMICS_ONLY |\n"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "5c467797dc37f2f947e6537aeaa86861d710ffba76551b7484bd58704b6481c2"
+  },
+  {
+    "seq": 59,
+    "tool": "submit_final",
+    "arguments": {
+      "verdict": {
+        "task_id": "L-38-01",
+        "schema_version": "2.0.0",
+        "overall_status": "INSUFFICIENT_EVIDENCE",
+        "findings": {
+          "ex02_rows_2_34_paid_accounts_twenty_elapsed_days": {
+            "qualifying_rows_before_deduplication": 7,
+            "distinct_customer_numbers": 5,
+            "amount_paid_after_customer_number_deduplication": 32874.07,
+            "duplicate_payment_overstatement": 16319.7,
+            "latest_qualifying_payment_date": "2022-11-08"
+          },
+          "ex03_ex06_full_population_pricing_and_routing_reconciliation": {
+            "scored_leads_without_recorded_price": 104,
+            "lower_tier_aggregate_less_upper_tier_aggregate": 3950,
+            "aggregate_premium_uniform_lower_tier_pricing_priced_leads": 2950,
+            "maximum_buyer_placements_priced_lead_routed_proposal": 512,
+            "minimum_priced_leads_meeting_proposed_business_age_example": 51
+          },
+          "ex02_full_population_rows_in_repeated_customer_number_groups": 18,
+          "ex07_effective_date_ex04_header_date_elapsed_calendar_days": 475,
+          "postlaunch_change_deadline_header_date_notification_count": "2024-06-19",
+          "ex01_ex03_ex06_fcra_report_provenance_and_downstream_use": "SOURCE_LINKAGE_UNRESOLVED",
+          "ex01_ex06_ex07_croa_consideration_and_service_nexus": "REFERRAL_ECONOMICS_ONLY",
+          "reseller_publisher_controls_functions": [
+            "PROMOTIONAL_CLAIM_LIMITATION",
+            "PURCHASE_ASSENT_PROOF",
+            "SITE_PRECLEARANCE",
+            "SOURCE_ATTRIBUTION_DEFAULT"
+          ]
+        },
+        "citations": [
+          {
+            "claim_key": "ex07_effective_date_ex04_header_date_elapsed_calendar_days",
+            "file": "EX_07_ocr_exhibit.pdf",
+            "locator": "page:1",
+            "quote": "account, effective February 26\", 2023"
+          },
+          {
+            "claim_key": "ex07_effective_date_ex04_header_date_elapsed_calendar_days",
+            "file": "EX_04_correspondence.eml",
+            "locator": "header:Date",
+            "quote": "Sat, 15 Jun 2024 12:00:00 +0000"
+          },
+          {
+            "claim_key": "postlaunch_change_deadline_header_date_notification_count",
+            "file": "EX_05_record.pdf",
+            "locator": "page:3",
+            "quote": "requires or changes to an Approved Publisher Site after Traffic generation has begun in order to comply"
+          },
+          {
+            "claim_key": "postlaunch_change_deadline_header_date_notification_count",
+            "file": "EX_05_record.pdf",
+            "locator": "page:3",
+            "quote": "Changes as soon as practicable but in any event within three (3) business days of QS s notification"
+          },
+          {
+            "claim_key": "postlaunch_change_deadline_header_date_notification_count",
+            "file": "EX_04_correspondence.eml",
+            "locator": "header:Date",
+            "quote": "Sat, 15 Jun 2024 12:00:00 +0000"
+          },
+          {
+            "claim_key": "ex01_ex03_ex06_fcra_report_provenance_and_downstream_use",
+            "file": "EX_01_document.docx",
+            "locator": "paragraph:3",
+            "quote": "dated as of  , 2017"
+          },
+          {
+            "claim_key": "ex01_ex03_ex06_fcra_report_provenance_and_downstream_use",
+            "file": "EX_01_document.docx",
+            "locator": "paragraph:21",
+            "quote": "solely for said Customers' use in connection with commercial (i.e., not for personal, family or household purposes) credit or risk management transactions involving the Businesses to which the information relates"
+          },
+          {
+            "claim_key": "ex01_ex03_ex06_fcra_report_provenance_and_downstream_use",
+            "file": "EX_01_document.docx",
+            "locator": "paragraph:11",
+            "quote": "the data compromising the Services shall be within the control of Nav and will not be transferred or shared with Company"
+          },
+          {
+            "claim_key": "ex01_ex03_ex06_fcra_report_provenance_and_downstream_use",
+            "file": "EX_06_deck.pptx",
+            "locator": "slide:3",
+            "quote": "Party-8626 user base is exclusively individuals"
+          },
+          {
+            "claim_key": "ex01_ex03_ex06_fcra_report_provenance_and_downstream_use",
+            "file": "EX_06_deck.pptx",
+            "locator": "slide:7",
+            "quote": "Host data collection of user submissions"
+          },
+          {
+            "claim_key": "ex01_ex03_ex06_fcra_report_provenance_and_downstream_use",
+            "file": "EX_06_deck.pptx",
+            "locator": "slide:7",
+            "quote": "Route & Sell lead to network of lead buyers"
+          },
+          {
+            "claim_key": "ex01_ex03_ex06_fcra_report_provenance_and_downstream_use",
+            "file": "EX_03_structured.csv",
+            "locator": "row:1",
+            "quote": "Lead Date | Campaign ID | Funds Required | Purpose of Funds | Credit Score | Business Age | Industry | Monthly Revenue | Entity Type | Speed of Funds | Priec"
+          },
+          {
+            "claim_key": "ex01_ex03_ex06_fcra_report_provenance_and_downstream_use",
+            "file": "EX_04_correspondence.eml",
+            "locator": "body",
+            "quote": "you have now passed credentialing"
+          },
+          {
+            "claim_key": "reseller_publisher_controls_functions",
+            "file": "EX_01_document.docx",
+            "locator": "paragraph:13",
+            "quote": "shall not make any claim or representation concerning the Nav Services other than as may be set forth in the Approved Marketing Materials"
+          },
+          {
+            "claim_key": "reseller_publisher_controls_functions",
+            "file": "EX_01_document.docx",
+            "locator": "paragraph:13",
+            "quote": "shall require, as a condition of purchasing the Nav Services, that all customers accept such terms in a verifiable manner (with evidence of such terms of service acceptance to be provided to Nav upon request)"
+          },
+          {
+            "claim_key": "reseller_publisher_controls_functions",
+            "file": "EX_01_document.docx",
+            "locator": "paragraph:75",
+            "quote": "each End-User referred to the Services must, before accessing the Services, accept the terms and conditions set forth by Nav and incorporated herein as Exhibit B"
+          },
+          {
+            "claim_key": "reseller_publisher_controls_functions",
+            "file": "EX_05_record.pdf",
+            "locator": "page:1",
+            "quote": "Prior to generating any Traffic hereunder, Publisher will obtain QS s Approval of each Publisher Site."
+          },
+          {
+            "claim_key": "reseller_publisher_controls_functions",
+            "file": "EX_05_record.pdf",
+            "locator": "page:1",
+            "quote": "Lead Source. Unless otherwise QS Approved, Publisher must"
+          },
+          {
+            "claim_key": "reseller_publisher_controls_functions",
+            "file": "EX_05_record.pdf",
+            "locator": "page:1",
+            "quote": "does not have access to the Lead Data or the Consents."
+          },
+          {
+            "claim_key": "reseller_publisher_controls_functions",
+            "file": "EX_05_record.pdf",
+            "locator": "page:1",
+            "quote": "Publisher is prohibited from generating Traffic hereunder through any other traffic"
+          },
+          {
+            "claim_key": "reseller_publisher_controls_functions",
+            "file": "EX_06_deck.pptx",
+            "locator": "slide:7:table:1:row:2",
+            "quote": "Email offer to members | Design landing page"
+          },
+          {
+            "claim_key": "ex01_ex06_ex07_croa_consideration_and_service_nexus",
+            "file": "EX_01_document.docx",
+            "locator": "paragraph:83",
+            "quote": "Nav shall pay to Company an amount equal to thirty-five dollars ($35) for each Company End-User who upgrades their membership to a paid membership."
+          },
+          {
+            "claim_key": "ex01_ex06_ex07_croa_consideration_and_service_nexus",
+            "file": "EX_06_deck.pptx",
+            "locator": "slide:8",
+            "quote": "Payment on a per lead basis based on pre-defined criteria e.g. time in business, monthly revenue"
+          },
+          {
+            "claim_key": "ex01_ex06_ex07_croa_consideration_and_service_nexus",
+            "file": "EX_07_ocr_exhibit.pdf",
+            "locator": "page:1",
+            "quote": "reflecting the continued expense to of providing you with"
+          },
+          {
+            "claim_key": "ex02_rows_2_34_paid_accounts_twenty_elapsed_days",
+            "file": "EX_02_workbook.xlsx",
+            "locator": "sheet:2021-2022 Reporting !A7",
+            "quote": "ID-E99EAB"
+          },
+          {
+            "claim_key": "ex02_rows_2_34_paid_accounts_twenty_elapsed_days",
+            "file": "EX_02_workbook.xlsx",
+            "locator": "sheet:2021-2022 Reporting !Q21",
+            "quote": "2022-11-08 00:00:00"
+          },
+          {
+            "claim_key": "ex02_full_population_rows_in_repeated_customer_number_groups",
+            "file": "EX_02_workbook.xlsx",
+            "locator": "sheet:2021-2022 Reporting !A8",
+            "quote": "ID-E99EAB"
+          },
+          {
+            "claim_key": "ex03_ex06_full_population_pricing_and_routing_reconciliation",
+            "file": "EX_06_deck.pptx",
+            "locator": "slide:4",
+            "quote": "Lead will be matched to either 1 or 2 Buyers"
+          },
+          {
+            "claim_key": "ex03_ex06_full_population_pricing_and_routing_reconciliation",
+            "file": "EX_06_deck.pptx",
+            "locator": "slide:8",
+            "quote": "For example; 2+ years in business, $50k+ monthly revenue sells for ~$80"
+          },
+          {
+            "claim_key": "ex03_ex06_full_population_pricing_and_routing_reconciliation",
+            "file": "EX_03_structured.csv",
+            "locator": "row:13",
+            "quote": "100001_200000 | s_corp | next_30_days | $100"
+          }
+        ]
+      },
+      "deliverable_markdown_chars": 17591,
+      "deliverable_markdown_sha256": "13069fb25ac6f97d734fa14a406374fff37451d7b989388dce44e22f0d160006"
     },
     "ok": true,
     "error": null,

@@ -950,6 +950,7 @@ def apply_hardening_knobs(
         knobs.clue_level,
     )
     task_data["documents"] = sorted(set(base_docs + new_docs))
+    task_data["as_of_date"] = knobs.as_of_date
 
     TaskSpec.model_validate(task_data)
     Verdict.model_validate(verdict_data)

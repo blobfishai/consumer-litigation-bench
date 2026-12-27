@@ -1,9 +1,11 @@
 {
-  "schema": "legal_estate.world_config.v1",
-  "world_version": "2.6.0",
+  "schema": "legal_estate.world_config.v2",
+  "world_version": "5.0.0",
+  "environment_tier": "STATIC_DOSSIER_MCP_SANDBOX",
+  "evaluation_scope": "Stage-1 Deterministic + Pinpoint Citation + Stage-2 Dual-Judge Legal Memo Rubric",
   "task_id": "L-47-01",
   "view_id": "view_a_base",
-  "as_of_date": "2026-12-31",
+  "as_of_date": "2024-07-22",
   "max_tool_calls": 240,
   "deliverable": "flsa-exec-comp-audit-memo.docx",
   "public_contract": {
@@ -13,76 +15,98 @@
       {
         "key": "ex11_component_shift_matrix",
         "kind": "object",
+        "description": "Structured evidentiary findings group covering EX_11 component shift matrix.",
         "fields": {
           "legacy_monthly_base": {
             "key": "legacy_monthly_base",
-            "kind": "number"
+            "kind": "number",
+            "description": "Exact numeric figure for legacy monthly base, computed strictly from the exhibits.",
+            "tolerance": 0.01
           },
           "legacy_guaranteed_addons": {
             "key": "legacy_guaranteed_addons",
-            "kind": "number"
+            "kind": "number",
+            "description": "Exact numeric figure for legacy guaranteed addons, computed strictly from the exhibits.",
+            "tolerance": 0.01
           },
           "reallocated_monthly_base": {
             "key": "reallocated_monthly_base",
-            "kind": "number"
+            "kind": "number",
+            "description": "Exact numeric figure for reallocated monthly base, computed strictly from the exhibits.",
+            "tolerance": 0.01
           },
           "legacy_annualized_amount": {
             "key": "legacy_annualized_amount",
-            "kind": "number"
+            "kind": "number",
+            "description": "Exact numeric figure for legacy annualized amount, computed strictly from the exhibits.",
+            "tolerance": 0.01
           },
           "reallocation_status": {
             "key": "reallocation_status",
-            "kind": "enum"
+            "kind": "enum",
+            "description": "Controlling categorical determination for reallocation status (select the single best-supported option from the 5 published choices)."
           }
         }
       },
       {
         "key": "exemption_term_matrix",
         "kind": "object",
+        "description": "Structured evidentiary findings group covering exemption term matrix.",
         "fields": {
           "shared_annual_salary": {
             "key": "shared_annual_salary",
-            "kind": "number"
+            "kind": "number",
+            "description": "Exact numeric figure for shared annual salary, computed strictly from the exhibits.",
+            "tolerance": 0.01
           },
           "higher_role_face_date": {
             "key": "higher_role_face_date",
-            "kind": "date"
+            "kind": "date",
+            "description": "ISO date (YYYY-MM-DD) for higher role face date, strictly verified from the exhibits."
           },
           "measurement_start_date": {
             "key": "measurement_start_date",
-            "kind": "date"
+            "kind": "date",
+            "description": "ISO date (YYYY-MM-DD) for measurement start date, strictly verified from the exhibits."
           },
           "face_to_measurement_days": {
             "key": "face_to_measurement_days",
-            "kind": "integer"
+            "kind": "integer",
+            "description": "Exact integer count/value for face to measurement days (calendar days), derived strictly from the exhibits."
           },
           "break_clause_alignment": {
             "key": "break_clause_alignment",
-            "kind": "enum"
+            "kind": "enum",
+            "description": "Controlling categorical determination for break clause alignment (select the single best-supported option from the 5 published choices)."
           }
         }
       },
       {
         "key": "ex11_plan_year_cash_gap",
         "kind": "number",
+        "description": "Exact numeric figure for EX_11 plan year cash gap, computed strictly from the exhibits.",
         "tolerance": 0.01
       },
       {
         "key": "ex02_invoice_date_span_days",
-        "kind": "integer"
+        "kind": "integer",
+        "description": "Exact integer count/value for EX_02 invoice date span days (calendar days), derived strictly from the exhibits."
       },
       {
         "key": "ex10_initial_clearing_payments",
         "kind": "number",
+        "description": "Exact numeric figure for EX_10 initial clearing payments, computed strictly from the exhibits.",
         "tolerance": 0.01
       },
       {
         "key": "duties_salary_posture",
-        "kind": "enum"
+        "kind": "enum",
+        "description": "Controlling categorical determination for duties salary posture (select the single best-supported option from the 5 published choices)."
       },
       {
         "key": "corroborated_pay_propositions",
-        "kind": "id_set"
+        "kind": "id_set",
+        "description": "Exact set of all record-supported IDs for corroborated pay propositions; include only items substantiated by the exhibits."
       }
     ],
     "memo_fields": [
@@ -97,74 +121,73 @@
         "exemption_term_matrix",
         "ex11_plan_year_cash_gap",
         "ex10_initial_clearing_payments"
-      ],
-      "allow_extra_citations": true
+      ]
     },
     "options": {
       "reallocation_status": [
+        {
+          "id": "ADDONS_PAID_ABOVE_BASE",
+          "label": "Addons paid above base"
+        },
         {
           "id": "BASE_CUT_WITH_ADDONS_KEPT",
           "label": "Base cut with addons kept"
         },
         {
-          "id": "ANNUAL_TOTAL_REDUCED",
-          "label": "Annual total reduced"
-        },
-        {
-          "id": "ADDONS_PAID_ABOVE_BASE",
-          "label": "Addons paid above base"
+          "id": "DRAW_CONVERTED_TO_HOURLY",
+          "label": "Draw converted to hourly"
         },
         {
           "id": "ADDONS_FOLDED_INTO_BASE",
           "label": "Addons folded into base"
         },
         {
-          "id": "DRAW_CONVERTED_TO_HOURLY",
-          "label": "Draw converted to hourly"
+          "id": "ANNUAL_TOTAL_REDUCED",
+          "label": "Annual total reduced"
         }
       ],
       "break_clause_alignment": [
         {
-          "id": "AMENDMENTS_WAIVE_OFFER_GRANTS",
-          "label": "Amendments waive offer grants"
+          "id": "OFFER_WAIVES_AMENDMENTS_GRANT",
+          "label": "Offer waives amendments grant"
         },
         {
-          "id": "NO_WRITING_ADDRESSES_BREAKS",
+          "id": "NO_WRITING_ADDRESSES_BREAKS_OPERATIVE_AS_STATED",
           "label": "No writing addresses breaks"
         },
         {
-          "id": "OFFER_WAIVES_AMENDMENTS_GRANT",
-          "label": "Offer waives amendments grant"
+          "id": "EVERY_WRITING_GRANTS_BREAKS",
+          "label": "Every writing grants breaks"
         },
         {
           "id": "EVERY_WRITING_WAIVES_BREAKS",
           "label": "Every writing waives breaks"
         },
         {
-          "id": "EVERY_WRITING_GRANTS_BREAKS",
-          "label": "Every writing grants breaks"
+          "id": "AMENDMENTS_WAIVE_OFFER_GRANTS",
+          "label": "Amendments waive offer grants resolving all compliance and governance issues outright"
         }
       ],
       "duties_salary_posture": [
         {
-          "id": "DUTIES_PROVE_EXECUTIVE_EXEMPT",
-          "label": "Duties prove executive exempt"
-        },
-        {
-          "id": "LEVEL_MISSES_SALARY_FLOOR",
-          "label": "Level misses salary floor"
+          "id": "HOURLY_PLAN_DESTROYS_SALARY_BASIS",
+          "label": "Hourly plan destroys salary basis"
         },
         {
           "id": "RELEASE_MOOTS_EXEMPTION_ISSUE",
           "label": "Release moots exemption issue"
         },
         {
-          "id": "HOURLY_PLAN_DESTROYS_SALARY_BASIS",
-          "label": "Hourly plan destroys salary basis"
+          "id": "DUTIES_PROVE_EXECUTIVE_EXEMPT",
+          "label": "Duties prove executive exempt"
         },
         {
           "id": "LEVEL_MET_DUTIES_UNRESOLVED",
           "label": "Level met duties unresolved"
+        },
+        {
+          "id": "LEVEL_MISSES_SALARY_FLOOR",
+          "label": "Level misses salary floor"
         }
       ],
       "corroborated_pay_propositions": [
@@ -206,7 +229,9 @@
       "Analysis",
       "Schedule"
     ],
-    "table_required": true
+    "table_required": true,
+    "overall_status_question": "Do the eight compensation, offer-letter, and clearing exhibits supply actual job-duties evidence sufficient to resolve FLSA/California exempt classification on the merits?",
+    "as_of_date": "2024-07-22"
   },
   "hidden_future_probe": {
     "item_id": "POST_CUTOFF_SEALED_2027.txt",

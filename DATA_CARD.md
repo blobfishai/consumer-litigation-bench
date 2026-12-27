@@ -1,13 +1,14 @@
-# Blobfish Consumer Litigation Bench (CLB) — Data Card
+# Blobfish Legal Estate — Data Card
 
 **Canary ID:** `BLOBFISH-LEGAL-ESTATE-CANARY-V2-9K4M-7Q2X-8R5N-3P6W`
-**Release Scope:** **50 Public Harbor 1.0 Evaluation Tasks (`v2.8.3`, Dec 24, 2026)** released by Blobfish AI under signed data-partner rights and owner sign-off, following multimodal PII black-box redaction and post-redaction answer-key/grader verification (`0` `key_gate` FAILs, `0` K3 holds, `50/50` Oracle/NOP controls, `0` `pii_gate` & `privacy_audit_gate` findings). **950 Private Held-Out Vault Tasks** remain sealed off-repo for contamination-free blind evaluation.
+**Release Scope:** **50 Public Benchmark Tasks (`v3.1.2`)**; **950 Private Held-Out Vault Tasks** remain sealed off-repo with cryptographic SHA-256 commitments in `vault_manifest.json` and `source_commitments.json`.
 
 ## Dataset Summary
 
-Blobfish Consumer Litigation Bench (CLB) is derived from a multi-year enterprise litigation, FTC regulatory enforcement, state Attorney General, commercial contracting, corporate governance, and employment operating archive:
-- **Full indexed archive:** `95,825` raw files (`301.85 GB` SI) / `77,563` deduplicated unique files (`224.81 GB` SI) partitioned into `1,000` tasks (`840` file-disjoint partitions + `160` container-shard partitions across `8` legal practice domains and `50` doctrinal categories).
-- **Public 50-task Harbor 1.0 suite (`tasks/`):** Contains `389` staged base-packet files (`158` PDFs — consisting of `100` original redacted PDFs and `58` text-reconstructed PDFs — `92` DOCX, `60` XLSX, `41` EML, `20` PPTX, `14` CSV, `4` TXT; legacy one-line placeholder stubs removed).
+Blobfish Legal Estate is derived from a multi-year enterprise litigation, FTC regulatory enforcement, state Attorney General, commercial contracting, corporate governance, and employment operating archive:
+- **Full indexed raw archive:** `95,825` raw files (`301.85 GB` SI) / `77,563` deduplicated unique files (`224.81 GB` SI) across 12 native raw-archive formats, partitioned into `1,000` tasks (`840` file-disjoint partitions + `160` container-shard partitions across `8` legal practice domains and `50` doctrinal categories).
+- **Staged Harbor task scope (All 1,000 tasks — 50 Public + 950 Private):** All staged task dossiers deliver **7 programmatically inspectable formats** (`PDF, EML, DOCX, XLSX, TXT, PPTX, CSV`; 0 raw MP4 video streams, WAV/MP3 audio files, binary PST containers, or raster images are staged in either split—audio/video/PST sources are represented as scrubbed `.txt`/`.eml` derivatives). The 50 Public tasks ship **`383` base-packet exhibits (`35.3 MB` SI)**: `154` PDF, `92` DOCX, `60` XLSX, `41` EML, `20` PPTX, `14` CSV, and `2` TXT.
+- **Execution environment & verifier (`World v5.0.0` / `Grader v3.1.2`):** Tasks execute inside **Stateful Legal Enterprise World v5.0.0** (real per-document `as_of_date` temporal cutoffs, DuckDB SQL over CSV and Excel workbooks, docket/registry/mail search, exact decimal calculator, read-before-cite enforcement, and preflight `check_submission`) and are scored by pinned `grader_sha256` (`21605caf37d8be3f860bbf541d1eb2858c64bf5621de296890ecdd9abee49427`) using `substantive_all_pass` as primary Stage-1 Pass@1 alongside Stage-2 evidence-grounded cross-lab dual-judge rubrics and fail-closed `intent_drift_gate` + `privacy_audit_gate` + external HMAC `pii_gate` verification.
 
 | Archive Modality (Full 1,000-Task Index) | Raw Files | Raw GB (SI) | Unique Files |
 |---|---:|---:|---:|
@@ -22,10 +23,10 @@ Blobfish Consumer Litigation Bench (CLB) is derived from a multi-year enterprise
 | DOCX / DOC documents | 6,499 | 0.87 | 3,587 |
 | Images / scans | 4,138 | 8.10 | 2,239 |
 
-## Privacy, Redaction & Verification Status
+## Privacy, Redaction & Zero-Leak Engineering
 
-1. **Honest PDF Provenance:** Of the `158` staged PDFs in the Public 50 suite, `100` are redacted source PDFs and `58` are text-reconstructed PDFs.
-2. **Hardened Privacy & Key Gates (Dec 24, 2026):** All `50` public tasks were scrubbed with black-box PDF redaction, OOXML/XLSX/EML entity pseudonymization, spelled-out transcript redaction, and OCR/rubric cleanup, verified against `lab_core.pii_gate`, `lab_core.privacy_audit_gate`, and `lab_core.evaluation.key_gate` (`0` FAILs, `0` K3 holds). Hardcoded partner identifiers have been removed from scanner source code.
+1. **Pure-Vector Redacted PDFs (`0` Embedded Raster Images):** All `154` public base-packet PDFs are de-identified with `0` embedded raster image objects (`/Subtype /Image`), stripped PDF Info, XMP XML, annotations, outlines, URIs, and embedded attachments, while preserving 1-to-1 page numbering.
+2. **Non-PDF Exhibit Scrubbing & Neutral Metadata:** All `.docx`, `.xlsx`, `.pptx`, `.eml`, `.csv`, and `.txt` files are scrubbed in-place against direct PII patterns (SSN, EIN, phone, email, financial accounts, envelope IDs, docket numbers, security Q&A, credit scores/balances), external HMAC-SHA256 source-entity denylists, real counsel/law-firm/private-entity names, email display names, and private street addresses while preserving exact OOXML structure and neutral `"Legal Review"` Office metadata.
 3. **Verb-Swap Protection:** Automated `verb_swap` checks ensure entity pseudonymization (`Meridian Capital Advisory, LLC`) never corrupts English verbs or alters legal meaning.
 4. **Sensitive Archive Exclusions:** Unredacted payroll, HR/immigration files, ID images, medical/leave records, and 760 staff portraits (4.41 GB) are permanently excluded from all benchmark splits.
 

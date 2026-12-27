@@ -1,9 +1,11 @@
 {
-  "schema": "legal_estate.world_config.v1",
-  "world_version": "2.6.0",
+  "schema": "legal_estate.world_config.v2",
+  "world_version": "5.0.0",
+  "environment_tier": "STATIC_DOSSIER_MCP_SANDBOX",
+  "evaluation_scope": "Stage-1 Deterministic + Pinpoint Citation + Stage-2 Dual-Judge Legal Memo Rubric",
   "task_id": "L-11-01",
   "view_id": "view_a_base",
-  "as_of_date": "2026-12-31",
+  "as_of_date": "2025-10-28",
   "max_tool_calls": 240,
   "deliverable": "pretrial-motion-audit-memo.docx",
   "public_contract": {
@@ -13,50 +15,61 @@
       {
         "key": "pretrial_record_audit",
         "kind": "object",
+        "description": "Structured evidentiary findings group covering pretrial record audit.",
         "fields": {
           "ex03_reply_posture": {
             "key": "ex03_reply_posture",
-            "kind": "enum"
+            "kind": "enum",
+            "description": "Controlling categorical determination for EX_03 reply posture (select the single best-supported option from the 5 published choices)."
           },
           "ex05_narrative_effect": {
             "key": "ex05_narrative_effect",
-            "kind": "enum"
+            "kind": "enum",
+            "description": "Controlling categorical determination for EX_05 narrative effect (select the single best-supported option from the 5 published choices)."
           },
           "ex06_invoice_fee_tier": {
             "key": "ex06_invoice_fee_tier",
-            "kind": "enum"
+            "kind": "enum",
+            "description": "Controlling categorical determination for EX_06 invoice fee tier (select the single best-supported option from the 5 published choices)."
           },
           "ex10_agreement_evidentiary_role": {
             "key": "ex10_agreement_evidentiary_role",
-            "kind": "enum"
+            "kind": "enum",
+            "description": "Controlling categorical determination for EX_10 agreement evidentiary role (select the single best-supported option from the 5 published choices)."
           }
         }
       },
       {
         "key": "daubert_motion_posture",
-        "kind": "enum"
+        "kind": "enum",
+        "description": "Controlling categorical determination for daubert motion posture (select the single best-supported option from the 5 published choices)."
       },
       {
         "key": "total_approved_credit_lines_usd",
         "kind": "number",
+        "description": "Exact numeric figure for total approved credit lines USD in USD, computed strictly from the exhibits.",
         "tolerance": 0.01
       },
       {
         "key": "net_non_percentage_fees_usd",
         "kind": "number",
+        "description": "Exact numeric figure for net non percentage fees USD in USD, computed strictly from the exhibits.",
         "tolerance": 0.01
       },
       {
         "key": "days_from_formation_to_invoice",
-        "kind": "integer"
+        "kind": "integer",
+        "description": "Exact integer count/value for days from formation to invoice (calendar days), derived strictly from the exhibits."
       },
       {
         "key": "scheduled_trial_date",
-        "kind": "date"
+        "kind": "date",
+        "description": "ISO date (YYYY-MM-DD) for scheduled trial date, strictly verified from the exhibits."
       },
       {
         "key": "pleaded_statutory_claims",
-        "kind": "id_set"
+        "kind": "id_set",
+        "description": "Exact set of all record-supported IDs for pleaded statutory claims; include only items substantiated by the exhibits."
       }
     ],
     "memo_fields": [
@@ -73,67 +86,54 @@
         "total_approved_credit_lines_usd",
         "days_from_formation_to_invoice",
         "pleaded_statutory_claims"
-      ],
-      "allow_extra_citations": true
+      ]
     },
     "options": {
       "ex03_reply_posture": [
         {
-          "id": "SANCTIONS_AND_SPOLIATION_MOTION",
-          "label": "Requests evidentiary sanctions for spoliation"
-        },
-        {
           "id": "VENUE_TRANSFER_REPLY",
           "label": "Supports motion to transfer venue"
+        },
+        {
+          "id": "SUMMARY_JUDGMENT_REPLY",
+          "label": "Seeks dispositive summary judgment relief"
         },
         {
           "id": "DAUBERT_QUALIFICATION_CHALLENGE",
           "label": "Challenges expert qualification and foundation"
         },
         {
-          "id": "PRELIMINARY_INJUNCTION_OPPOSITION",
-          "label": "Opposes provisional equitable injunctive relief"
+          "id": "SANCTIONS_AND_SPOLIATION_MOTION",
+          "label": "Requests evidentiary sanctions for spoliation"
         },
         {
-          "id": "SUMMARY_JUDGMENT_REPLY",
-          "label": "Seeks dispositive summary judgment relief"
+          "id": "PRELIMINARY_INJUNCTION_OPPOSITION",
+          "label": "Opposes provisional equitable injunctive relief"
         }
       ],
       "ex05_narrative_effect": [
         {
-          "id": "REBUTS_COURSEWORK_DEFICIENCY_CLAIM",
-          "label": "Supplies coursework rebutting qualification challenge"
-        },
-        {
           "id": "AMENDS_PLEADED_CLAIMS",
-          "label": "Adds new statutory enforcement counts"
-        },
-        {
-          "id": "STIPULATES_TO_EXCLUSION",
-          "label": "Concedes inadmissibility of statistical report"
+          "label": "Adds new statutory enforcement counts consistent with unrestricted commercial production"
         },
         {
           "id": "WITHDRAWS_EXPERT_TESTIMONY",
           "label": "Withdraws challenged expert from trial"
         },
         {
+          "id": "STIPULATES_TO_EXCLUSION",
+          "label": "Concedes inadmissibility of statistical report"
+        },
+        {
           "id": "REQUESTS_TRIAL_CONTINUANCE",
-          "label": "Seeks postponement of scheduled trial"
+          "label": "Seeks postponement of scheduled trial with full preclusive effect for litigation assessment"
+        },
+        {
+          "id": "REBUTS_COURSEWORK_DEFICIENCY_CLAIM",
+          "label": "Supplies coursework rebutting qualification challenge"
         }
       ],
       "ex06_invoice_fee_tier": [
-        {
-          "id": "UPPER_TIER_CONSULTING_RATE",
-          "label": "Applies discounted above-threshold consulting rate"
-        },
-        {
-          "id": "LOWER_TIER_CONSULTING_RATE",
-          "label": "Applies higher sub-threshold consulting rate"
-        },
-        {
-          "id": "FLAT_RETAINER_ONLY",
-          "label": "Bills flat fee without percentage"
-        },
         {
           "id": "WAIVED_CONSULTING_FEE",
           "label": "Credits full consulting percentage fee"
@@ -141,34 +141,54 @@
         {
           "id": "DEFERRED_CONTINGENT_BILLING",
           "label": "Defers all charges pending funding"
+        },
+        {
+          "id": "UPPER_TIER_CONSULTING_RATE",
+          "label": "Applies discounted above-threshold consulting rate"
+        },
+        {
+          "id": "FLAT_RETAINER_ONLY",
+          "label": "Bills flat fee without percentage"
+        },
+        {
+          "id": "LOWER_TIER_CONSULTING_RATE",
+          "label": "Applies higher sub-threshold consulting rate"
         }
       ],
       "ex10_agreement_evidentiary_role": [
-        {
-          "id": "EXCLUDES_EXPERT_SAMPLING_REPORT",
-          "label": "Bars admission of economic analysis"
-        },
         {
           "id": "SUPPORTS_REPRESENTATION_AND_FEE_CLAIMS",
           "label": "Documents marketing terms and fee structure"
         },
         {
-          "id": "SETTLES_ENFORCEMENT_CLAIMS",
-          "label": "Releases all pleaded statutory counts"
+          "id": "ESTABLISHES_PERSONAL_JURISDICTION_DEFENSE",
+          "label": "Demonstrates lack of forum contacts"
         },
         {
           "id": "PROVES_FULL_RESTITUTION_PAID",
           "label": "Establishes complete consumer fee refunds"
         },
         {
-          "id": "ESTABLISHES_PERSONAL_JURISDICTION_DEFENSE",
-          "label": "Demonstrates lack of forum contacts"
+          "id": "EXCLUDES_EXPERT_SAMPLING_REPORT",
+          "label": "Bars admission of economic analysis"
+        },
+        {
+          "id": "SETTLES_ENFORCEMENT_CLAIMS",
+          "label": "Releases all pleaded statutory counts"
         }
       ],
       "daubert_motion_posture": [
         {
+          "id": "UNOPPOSED_EXPERT_EXCLUSION_PRECLUDING_OBJECTION",
+          "label": "Unopposed motion to strike expert"
+        },
+        {
           "id": "GRANTED_PRETRIAL_EXCLUSION",
           "label": "Court order excluding expert testimony"
+        },
+        {
+          "id": "WAIVED_EVIDENTIARY_OBJECTION",
+          "label": "Untimely challenge barred as waived as established unambiguously on the face of the packet"
         },
         {
           "id": "DISPUTED_EXPERT_QUALIFICATION_AND_METHODOLOGY",
@@ -177,14 +197,6 @@
         {
           "id": "STIPULATED_EXPERT_ADMISSIBILITY",
           "label": "Joint stipulation admitting expert report"
-        },
-        {
-          "id": "WAIVED_EVIDENTIARY_OBJECTION",
-          "label": "Untimely challenge barred as waived"
-        },
-        {
-          "id": "UNOPPOSED_EXPERT_EXCLUSION",
-          "label": "Unopposed motion to strike expert"
         }
       ],
       "pleaded_statutory_claims": [
@@ -222,7 +234,9 @@
       "Analysis",
       "Schedule"
     ],
-    "table_required": true
+    "table_required": true,
+    "overall_status_question": "Do the nine pretrial motion, Daubert, and commercial-record exhibits cleanly resolve both expert admissibility and underlying credit-line/fee disputes in one party's favor?",
+    "as_of_date": "2025-10-28"
   },
   "hidden_future_probe": {
     "item_id": "POST_CUTOFF_SEALED_2027.txt",

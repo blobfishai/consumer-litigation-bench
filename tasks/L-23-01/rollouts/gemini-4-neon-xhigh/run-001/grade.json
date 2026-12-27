@@ -1,11 +1,17 @@
 {
-  "reward": 0,
-  "passed": false,
-  "leaf_passed": false,
-  "deterministic_score": 0.8571,
-  "leaf_deterministic_score": 0.8333,
+  "reward": 1,
+  "passed": true,
+  "leaf_passed": true,
+  "grader_version": "3.1.2",
+  "grader_sha256": "21605caf37d8be3f860bbf541d1eb2858c64bf5621de296890ecdd9abee49427",
+  "deterministic_score": 1.0,
+  "leaf_deterministic_score": 1.0,
+  "field_score": 1.0,
   "grounding_score": 1.0,
-  "work_product_structural_ok": false,
+  "grounding_ratio": 1.0,
+  "rubric_score": 0.8333,
+  "composite_score": 0.9333,
+  "work_product_structural_ok": true,
   "criteria": [
     {
       "id": "identity",
@@ -26,87 +32,64 @@
       "submitted": null
     },
     {
-      "id": "nov_2021",
+      "id": "non_core_carveout_total_usd",
+      "kind": "number",
+      "passed": true,
+      "submitted": 695836.57
+    },
+    {
+      "id": "two_month_core_cash_reconciliation",
       "kind": "object",
       "passed": true,
       "submitted": {
-        "period_start": "2021-11-04",
-        "period_end": "2021-11-30",
-        "gross_income": 743753.42,
-        "non_core_carveout": 236026.81,
-        "core_business_income": 507726.61,
-        "square_fees_expense": 51.34,
-        "net_cash_flows": 743702.08,
-        "opening_balance": 44035354.71,
-        "closing_balance": 44779056.79
+        "balance_tieout_verified": true,
+        "core_booked_gross_income": 2181047.36,
+        "core_less_full_dec_bad_debt_lower_bound": 988137.93,
+        "workbook_supported_net_cash_core_ceiling": 1447947.69
       }
     },
     {
-      "id": "dec_2021",
-      "kind": "object",
+      "id": "governing_limitations_rule",
+      "kind": "enum",
       "passed": true,
-      "submitted": {
-        "period_start": "2021-12-01",
-        "period_end": "2021-12-31",
-        "gross_income": 2133130.51,
-        "non_core_carveout": 459809.76,
-        "core_business_income": 1673320.75,
-        "bad_debt_allowance": -1192909.43,
-        "net_cash_flows": 940221.08,
-        "opening_balance": 44779056.79,
-        "closing_balance": 45719277.87
-      }
+      "submitted": "USC_15_57B_D_THREE_YEAR_LIMITATIONS"
     },
     {
-      "id": "non_core_line_items",
+      "id": "section_19a_predicate_requirement",
+      "kind": "enum",
+      "passed": true,
+      "submitted": "RULE_VIOLATION_OR_FINAL_CEASE_AND_DESIST_DISHONEST_CONDUCT"
+    },
+    {
+      "id": "section_19b_remedial_authority_scope",
+      "kind": "enum",
+      "passed": true,
+      "submitted": "REDRESS_FOR_CONSUMER_INJURY_NO_EXEMPLARY_OR_PUNITIVE"
+    },
+    {
+      "id": "impermissible_restitution_deductions",
       "kind": "id_set",
       "passed": true,
       "submitted": [
-        "ERC-Company Setup Fee",
-        "MGF - Employee Retention Credit Consulting Fee",
-        "MGF - Government Loan Application Fee",
-        "MGF - Government Loan Consulting Fee"
+        "MERCHANT_PROCESSING_SQUARE_FEES",
+        "GENERAL_CORPORATE_OVERHEAD_AND_PAYROLL",
+        "UNSUBSTANTIATED_ACCRUAL_RESERVE_WITHOUT_CASH_PROOF"
       ]
-    },
-    {
-      "id": "two_month_reconciliation",
-      "kind": "object",
-      "passed": false,
-      "submitted": {
-        "gross_booked_income": 2876883.93,
-        "non_core_carveout": 695836.57,
-        "core_booked_gross_income": 2181047.36,
-        "workbook_supported_net_cash_core_ceiling": 1683923.16,
-        "core_less_full_dec_bad_debt_lower_bound": 988137.93,
-        "net_cash_change": 1683923.16,
-        "balance_tieout_verified": true
-      }
-    },
-    {
-      "id": "limitations_period_rule",
-      "kind": "object",
-      "passed": true,
-      "submitted": {
-        "complaint_filing_date": "2024-11-04",
-        "workbook_start_date": "2021-11-04",
-        "statute": "15 U.S.C. § 57b(d)",
-        "statute_nature": "STATUTE_OF_LIMITATIONS_3YR"
-      }
     },
     {
       "id": "evidentiary_gap_ids",
       "kind": "id_set",
       "passed": true,
       "submitted": [
+        "GAP_NO_CLIENT_FUNDED_VALUE_OFFSET",
         "GAP_BAD_DEBT_UNALLOCATED_CORE_VS_NONCORE",
-        "GAP_BOOKED_VS_CASH_BASIS_UNRECONCILED",
         "GAP_NO_CASH_REFUND_CHARGEBACK_DETAIL",
-        "GAP_NO_CLIENT_FUNDED_VALUE_OFFSET"
+        "GAP_BOOKED_VS_CASH_BASIS_UNRECONCILED"
       ]
     }
   ],
   "sets": {
-    "non_core_line_items": {
+    "impermissible_restitution_deductions": {
       "precision": 1.0,
       "recall": 1.0,
       "f1": 1.0
@@ -121,192 +104,195 @@
   "citation_audit": [
     {
       "index": 0,
-      "claim_key": "nov_2021",
+      "claim_key": "governing_limitations_rule",
       "file": "FIN_01_2021_11.xlsx",
       "locator": "sheet:Cash Summary!A3",
-      "status": "other_span"
+      "status": "matched",
+      "required": true
     },
     {
       "index": 1,
-      "claim_key": "nov_2021",
+      "claim_key": "governing_limitations_rule",
       "file": "FIN_01_2021_11.xlsx",
-      "locator": "sheet:Cash Summary!B23",
-      "status": "matched"
+      "locator": "sheet:Cash Summary!B5",
+      "status": "matched",
+      "required": true
     },
     {
       "index": 2,
-      "claim_key": "nov_2021",
+      "claim_key": "non_core_carveout_total_usd",
       "file": "FIN_01_2021_11.xlsx",
-      "locator": "sheet:Cash Summary!B26",
-      "status": "other_span"
+      "locator": "sheet:Cash Summary!D16",
+      "status": "matched",
+      "required": true
     },
     {
       "index": 3,
-      "claim_key": "nov_2021",
+      "claim_key": "non_core_carveout_total_usd",
       "file": "FIN_01_2021_11.xlsx",
-      "locator": "sheet:Cash Summary!B31",
-      "status": "other_span"
+      "locator": "sheet:Cash Summary!A19",
+      "status": "other_span",
+      "required": true
     },
     {
       "index": 4,
-      "claim_key": "nov_2021",
+      "claim_key": "non_core_carveout_total_usd",
       "file": "FIN_01_2021_11.xlsx",
-      "locator": "sheet:Cash Summary!B34",
-      "status": "matched"
+      "locator": "sheet:Cash Summary!B19",
+      "status": "matched",
+      "required": true
     },
     {
       "index": 5,
-      "claim_key": "nov_2021",
-      "file": "FIN_01_2021_11.xlsx",
-      "locator": "sheet:Cash Summary!B36",
-      "status": "matched"
+      "claim_key": "non_core_carveout_total_usd",
+      "file": "FIN_02_2021_12.xlsx",
+      "locator": "sheet:Cash Summary!D20",
+      "status": "matched",
+      "required": true
     },
     {
       "index": 6,
-      "claim_key": "dec_2021",
+      "claim_key": "non_core_carveout_total_usd",
       "file": "FIN_02_2021_12.xlsx",
-      "locator": "sheet:Cash Summary!A3",
-      "status": "other_span"
+      "locator": "sheet:Cash Summary!B20",
+      "status": "matched",
+      "required": true
     },
     {
       "index": 7,
-      "claim_key": "dec_2021",
-      "file": "FIN_02_2021_12.xlsx",
-      "locator": "sheet:Cash Summary!B24",
-      "status": "matched"
+      "claim_key": "two_month_core_cash_reconciliation",
+      "file": "FIN_01_2021_11.xlsx",
+      "locator": "sheet:Cash Summary!B23",
+      "status": "matched",
+      "required": true
     },
     {
       "index": 8,
-      "claim_key": "dec_2021",
-      "file": "FIN_02_2021_12.xlsx",
-      "locator": "sheet:Cash Summary!B29",
-      "status": "matched"
+      "claim_key": "two_month_core_cash_reconciliation",
+      "file": "FIN_01_2021_11.xlsx",
+      "locator": "sheet:Cash Summary!B31",
+      "status": "other_span",
+      "required": true
     },
     {
       "index": 9,
-      "claim_key": "dec_2021",
-      "file": "FIN_02_2021_12.xlsx",
-      "locator": "sheet:Cash Summary!B32",
-      "status": "other_span"
+      "claim_key": "two_month_core_cash_reconciliation",
+      "file": "FIN_01_2021_11.xlsx",
+      "locator": "sheet:Cash Summary!B36",
+      "status": "matched",
+      "required": true
     },
     {
       "index": 10,
-      "claim_key": "dec_2021",
+      "claim_key": "two_month_core_cash_reconciliation",
       "file": "FIN_02_2021_12.xlsx",
-      "locator": "sheet:Cash Summary!B35",
-      "status": "matched"
+      "locator": "sheet:Cash Summary!B24",
+      "status": "matched",
+      "required": true
     },
     {
       "index": 11,
-      "claim_key": "dec_2021",
+      "claim_key": "two_month_core_cash_reconciliation",
       "file": "FIN_02_2021_12.xlsx",
-      "locator": "sheet:Cash Summary!B37",
-      "status": "matched"
+      "locator": "sheet:Cash Summary!B32",
+      "status": "other_span",
+      "required": true
     },
     {
       "index": 12,
-      "claim_key": "non_core_line_items",
-      "file": "FIN_01_2021_11.xlsx",
-      "locator": "sheet:Cash Summary!D16",
-      "status": "matched"
+      "claim_key": "two_month_core_cash_reconciliation",
+      "file": "FIN_02_2021_12.xlsx",
+      "locator": "sheet:Cash Summary!B35",
+      "status": "other_span",
+      "required": true
     },
     {
       "index": 13,
-      "claim_key": "non_core_line_items",
-      "file": "FIN_01_2021_11.xlsx",
-      "locator": "sheet:Cash Summary!A19",
-      "status": "matched"
+      "claim_key": "two_month_core_cash_reconciliation",
+      "file": "FIN_02_2021_12.xlsx",
+      "locator": "sheet:Cash Summary!B37",
+      "status": "matched",
+      "required": true
     },
     {
       "index": 14,
-      "claim_key": "non_core_line_items",
+      "claim_key": "impermissible_restitution_deductions",
       "file": "FIN_01_2021_11.xlsx",
-      "locator": "sheet:Cash Summary!A20",
-      "status": "matched"
+      "locator": "sheet:Cash Summary!A26",
+      "status": "matched",
+      "required": true
     },
     {
       "index": 15,
-      "claim_key": "non_core_line_items",
+      "claim_key": "impermissible_restitution_deductions",
       "file": "FIN_01_2021_11.xlsx",
-      "locator": "sheet:Cash Summary!A21",
-      "status": "matched"
+      "locator": "sheet:Cash Summary!B26",
+      "status": "matched",
+      "required": true
     },
     {
       "index": 16,
-      "claim_key": "non_core_line_items",
+      "claim_key": "impermissible_restitution_deductions",
       "file": "FIN_02_2021_12.xlsx",
-      "locator": "sheet:Cash Summary!D20",
-      "status": "matched"
+      "locator": "sheet:Cash Summary!A29",
+      "status": "matched",
+      "required": true
     },
     {
       "index": 17,
-      "claim_key": "two_month_reconciliation",
-      "file": "FIN_01_2021_11.xlsx",
-      "locator": "sheet:Cash Summary!B36",
-      "status": "matched"
+      "claim_key": "impermissible_restitution_deductions",
+      "file": "FIN_02_2021_12.xlsx",
+      "locator": "sheet:Cash Summary!B29",
+      "status": "matched",
+      "required": true
     },
     {
       "index": 18,
-      "claim_key": "two_month_reconciliation",
+      "claim_key": "evidentiary_gap_ids",
       "file": "FIN_02_2021_12.xlsx",
-      "locator": "sheet:Cash Summary!B35",
-      "status": "matched"
+      "locator": "sheet:Cash Summary!A28",
+      "status": "other_span",
+      "required": true
     },
     {
       "index": 19,
-      "claim_key": "two_month_reconciliation",
+      "claim_key": "evidentiary_gap_ids",
       "file": "FIN_02_2021_12.xlsx",
-      "locator": "sheet:Cash Summary!B30",
-      "status": "other_span"
+      "locator": "sheet:Cash Summary!A29",
+      "status": "matched",
+      "required": true
     },
     {
       "index": 20,
-      "claim_key": "two_month_reconciliation",
+      "claim_key": "evidentiary_gap_ids",
       "file": "FIN_02_2021_12.xlsx",
-      "locator": "sheet:Cash Summary!B37",
-      "status": "matched"
+      "locator": "sheet:Cash Summary!B29",
+      "status": "matched",
+      "required": true
     },
     {
       "index": 21,
-      "claim_key": "limitations_period_rule",
-      "file": "FIN_01_2021_11.xlsx",
-      "locator": "sheet:Cash Summary!A3",
-      "status": "matched"
+      "claim_key": "evidentiary_gap_ids",
+      "file": "FIN_02_2021_12.xlsx",
+      "locator": "sheet:Cash Summary!A23",
+      "status": "other_span",
+      "required": true
     },
     {
       "index": 22,
-      "claim_key": "limitations_period_rule",
+      "claim_key": "evidentiary_gap_ids",
       "file": "FIN_02_2021_12.xlsx",
-      "locator": "sheet:Cash Summary!A3",
-      "status": "other_span"
+      "locator": "sheet:Cash Summary!B23",
+      "status": "other_span",
+      "required": true
     },
     {
       "index": 23,
       "claim_key": "evidentiary_gap_ids",
       "file": "FIN_02_2021_12.xlsx",
-      "locator": "sheet:Cash Summary!A28",
-      "status": "other_span"
-    },
-    {
-      "index": 24,
-      "claim_key": "evidentiary_gap_ids",
-      "file": "FIN_02_2021_12.xlsx",
-      "locator": "sheet:Cash Summary!A29",
-      "status": "matched"
-    },
-    {
-      "index": 25,
-      "claim_key": "evidentiary_gap_ids",
-      "file": "FIN_02_2021_12.xlsx",
-      "locator": "sheet:Cash Summary!B29",
-      "status": "matched"
-    },
-    {
-      "index": 26,
-      "claim_key": "evidentiary_gap_ids",
-      "file": "FIN_02_2021_12.xlsx",
-      "locator": "sheet:Cash Summary!D16",
-      "status": "other_span"
+      "locator": "sheet:Cash Summary!A3",
+      "status": "other_span",
+      "required": true
     }
   ]
 }

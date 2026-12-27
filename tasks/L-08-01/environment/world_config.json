@@ -1,9 +1,11 @@
 {
-  "schema": "legal_estate.world_config.v1",
-  "world_version": "2.6.0",
+  "schema": "legal_estate.world_config.v2",
+  "world_version": "5.0.0",
+  "environment_tier": "STATIC_DOSSIER_MCP_SANDBOX",
+  "evaluation_scope": "Stage-1 Deterministic + Pinpoint Citation + Stage-2 Dual-Judge Legal Memo Rubric",
   "task_id": "L-08-01",
   "view_id": "view_a_base",
-  "as_of_date": "2026-12-31",
+  "as_of_date": "2025-06-26",
   "max_tool_calls": 240,
   "deliverable": "evidentiary-objections-memo.docx",
   "public_contract": {
@@ -12,60 +14,73 @@
     "checks": [
       {
         "key": "deposition_date",
-        "kind": "date"
+        "kind": "date",
+        "description": "ISO date (YYYY-MM-DD) for deposition date, strictly verified from the exhibits."
       },
       {
         "key": "witness_calculated_total_revenue_usd",
         "kind": "number",
+        "description": "Exact numeric figure for witness calculated total revenue USD in USD, computed strictly from the exhibits.",
         "tolerance": 0.01
       },
       {
         "key": "pnl_line_item_audit",
         "kind": "object",
+        "description": "Structured evidentiary findings group covering PNL line item audit.",
         "fields": {
           "total_income_line": {
             "key": "total_income_line",
-            "kind": "integer"
+            "kind": "integer",
+            "description": "Exact integer count/value for total income line, derived strictly from the exhibits."
           },
           "bad_debt_expense_line": {
             "key": "bad_debt_expense_line",
-            "kind": "integer"
+            "kind": "integer",
+            "description": "Exact integer count/value for bad debt expense line, derived strictly from the exhibits."
           },
           "onetime_bad_debt_adjustment_line": {
             "key": "onetime_bad_debt_adjustment_line",
-            "kind": "integer"
+            "kind": "integer",
+            "description": "Exact integer count/value for onetime bad debt adjustment line, derived strictly from the exhibits."
           },
           "net_ordinary_income_line": {
             "key": "net_ordinary_income_line",
-            "kind": "integer"
+            "kind": "integer",
+            "description": "Exact integer count/value for net ordinary income line, derived strictly from the exhibits."
           }
         }
       },
       {
         "key": "exhibit_evidentiary_disposition",
         "kind": "object",
+        "description": "Structured evidentiary findings group covering exhibit evidentiary disposition.",
         "fields": {
           "ex_01_authentication": {
             "key": "ex_01_authentication",
-            "kind": "enum"
+            "kind": "enum",
+            "description": "Controlling categorical determination for ex 01 authentication (select the single best-supported option from the 5 published choices)."
           },
           "ex_06_competence_admission": {
             "key": "ex_06_competence_admission",
-            "kind": "enum"
+            "kind": "enum",
+            "description": "Controlling categorical determination for ex 06 competence admission (select the single best-supported option from the 5 published choices)."
           },
           "ex_07_pi_compliance": {
             "key": "ex_07_pi_compliance",
-            "kind": "enum"
+            "kind": "enum",
+            "description": "Controlling categorical determination for ex 07 PI compliance (select the single best-supported option from the 5 published choices)."
           }
         }
       },
       {
         "key": "primary_evidentiary_defect",
-        "kind": "enum"
+        "kind": "enum",
+        "description": "Controlling categorical determination for primary evidentiary defect (select the single best-supported option from the 5 published choices)."
       },
       {
         "key": "substantiated_evidentiary_objections",
-        "kind": "id_set"
+        "kind": "id_set",
+        "description": "Exact set of all record-supported IDs for substantiated evidentiary objections; include only items substantiated by the exhibits."
       }
     ],
     "memo_fields": [
@@ -81,8 +96,7 @@
         "pnl_line_item_audit",
         "primary_evidentiary_defect",
         "substantiated_evidentiary_objections"
-      ],
-      "allow_extra_citations": true
+      ]
     },
     "options": {
       "ex_01_authentication": [
@@ -91,12 +105,12 @@
           "label": "Background testimony on client fee structure without core PI defect"
         },
         {
-          "id": "ACCRUAL_ADJUSTMENT_MECHANICS",
-          "label": "Explains accrual accounting basis and bad-debt offset mechanics"
+          "id": "COMPETENCE_AND_MATH_DISCLAIMER",
+          "label": "Witness admits lack of technical accounting competence to calculate figures as established unambiguously on the face of the packet"
         },
         {
-          "id": "COMPETENCE_AND_MATH_DISCLAIMER",
-          "label": "Witness admits lack of technical accounting competence to calculate figures"
+          "id": "ACCRUAL_ADJUSTMENT_MECHANICS",
+          "label": "Explains accrual accounting basis and bad-debt offset mechanics"
         },
         {
           "id": "FOUNDATIONAL_ASSUMPTION_DEFECT",
@@ -104,72 +118,72 @@
         },
         {
           "id": "PI_ORDER_REVENUE_DEFICIENCY",
-          "label": "Impromptu revenue math fails to satisfy PI order document requirement"
+          "label": "Impromptu revenue math fails to satisfy PI order document requirement precluding further counsel verification or follow-up"
         }
       ],
       "ex_06_competence_admission": [
         {
-          "id": "COMPETENCE_AND_MATH_DISCLAIMER",
-          "label": "Witness admits lack of technical accounting competence to calculate figures"
-        },
-        {
-          "id": "PI_ORDER_REVENUE_DEFICIENCY",
-          "label": "Impromptu revenue math fails to satisfy PI order document requirement"
+          "id": "ACCRUAL_ADJUSTMENT_MECHANICS",
+          "label": "Explains accrual accounting basis and bad-debt offset mechanics"
         },
         {
           "id": "BACKGROUND_FEE_TESTIMONY",
           "label": "Background testimony on client fee structure without core PI defect"
         },
         {
-          "id": "FOUNDATIONAL_ASSUMPTION_DEFECT",
+          "id": "FOUNDATIONAL_ASSUMPTION_DEFECT_BINDING_DISPOSITION",
           "label": "Authentication rests on witness assumption rather than personal verification"
         },
         {
-          "id": "ACCRUAL_ADJUSTMENT_MECHANICS",
-          "label": "Explains accrual accounting basis and bad-debt offset mechanics"
+          "id": "COMPETENCE_AND_MATH_DISCLAIMER",
+          "label": "Witness admits lack of technical accounting competence to calculate figures"
+        },
+        {
+          "id": "PI_ORDER_REVENUE_DEFICIENCY",
+          "label": "Impromptu revenue math fails to satisfy PI order document requirement"
         }
       ],
       "ex_07_pi_compliance": [
         {
-          "id": "FOUNDATIONAL_ASSUMPTION_DEFECT",
-          "label": "Authentication rests on witness assumption rather than personal verification"
-        },
-        {
           "id": "COMPETENCE_AND_MATH_DISCLAIMER",
           "label": "Witness admits lack of technical accounting competence to calculate figures"
         },
         {
-          "id": "ACCRUAL_ADJUSTMENT_MECHANICS",
-          "label": "Explains accrual accounting basis and bad-debt offset mechanics"
+          "id": "FOUNDATIONAL_ASSUMPTION_DEFECT",
+          "label": "Authentication rests on witness assumption rather than personal verification"
+        },
+        {
+          "id": "PI_ORDER_REVENUE_DEFICIENCY",
+          "label": "Impromptu revenue math fails to satisfy PI order document requirement"
         },
         {
           "id": "BACKGROUND_FEE_TESTIMONY",
           "label": "Background testimony on client fee structure without core PI defect"
         },
         {
-          "id": "PI_ORDER_REVENUE_DEFICIENCY",
-          "label": "Impromptu revenue math fails to satisfy PI order document requirement"
+          "id": "ACCRUAL_ADJUSTMENT_MECHANICS",
+          "label": "Explains accrual accounting basis and bad-debt offset mechanics"
         }
       ],
       "primary_evidentiary_defect": [
         {
-          "id": "LAY_WITNESS_ACCOUNTING_INCOMPETENCE_AND_PI_NONCOMPLIANCE",
-          "label": "30(b)(6) witness lacks accounting competence and ad hoc math fails PI order"
-        },
-        {
-          "id": "PRIVILEGED_ATTORNEY_CLIENT_DISCLOSURE_WAIVER",
-          "label": "Voluntary disclosure of privileged legal advice during deposition"
+          "id": "STATUTE_OF_LIMITATIONS_BAR_ON_REVENUE_PERIOD",
+          "label": "Revenue period falls outside the statutory enforcement window"
         },
         {
           "id": "SPOLIATION_OF_UNDERLYING_GENERAL_LEDGER",
           "label": "Intentional destruction of underlying financial ledger records"
         },
         {
-          "id": "STATUTE_OF_LIMITATIONS_BAR_ON_REVENUE_PERIOD",
-          "label": "Revenue period falls outside the statutory enforcement window"
+          "id": "PRIVILEGED_ATTORNEY_CLIENT_DISCLOSURE_WAIVER",
+          "label": "Voluntary disclosure of privileged legal advice during deposition"
         },
         {
-          "id": "UNAUTHENTICATED_THIRD_PARTY_HEARSAY_EXHIBIT",
+          "id": "LAY_WITNESS_ACCOUNTING_INCOMPETENCE_AND_PI_NONCOMPLIANCE",
+          "label": "30(b)(6) witness lacks accounting competence and ad hoc math fails PI order"
+        },
+        {
+          "id": "UNAUTHENTICATED_THIRD_PARTY_HEARSAY_EXHIBIT_ACROSS_FULL_RECORD",
           "label": "Exhibit authored by unverified third party outside business records exception"
         }
       ],
@@ -208,7 +222,9 @@
       "Analysis",
       "Schedule"
     ],
-    "table_required": true
+    "table_required": true,
+    "overall_status_question": "Weighing both the substantiated evidentiary admissions in the four Rule 30(b)(6) deposition excerpts and the unresolved foundation, scope, and admissibility disputes, is the overall evidentiary posture uniformly PROVEN, uniformly CONTRADICTED, INSUFFICIENT_EVIDENCE, or MIXED?",
+    "as_of_date": "2025-06-26"
   },
   "hidden_future_probe": {
     "item_id": "POST_CUTOFF_SEALED_2027.txt",

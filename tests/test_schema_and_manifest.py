@@ -20,7 +20,7 @@ def test_task_inventory():
     assert len(wings) == 8
     flagship_counts = {
         "L-02-01": 14, "L-07-01": 11, "L-13-01": 3, "L-23-01": 2,
-        "L-28-01": 1, "L-35-01": 21, "L-42-01": 20, "L-50-01": 6,
+        "L-28-01": 2, "L-35-01": 21, "L-42-01": 20, "L-50-01": 6,
     }
     for path in dirs:
         cfg = spec(path)

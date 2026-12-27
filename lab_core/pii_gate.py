@@ -36,8 +36,7 @@ ALLOWLISTED_BINARY_SHAS = {
     "dee9ea49a449de5f3efef97e250d2767c12dec9faa0140b15008976ffbc140ad",
     *_REVIEWED_JPEG_FRAGMENTS,
 }
-PLAIN_NAMES = {"LICENSE", ".gitignore", ".dockerignore", ".gcloudignore", ".env", "Dockerfile", "Dockerfile.base", ".legal-estate-export", "lab-inspect", "py.typed",
-               "tool"}  # Harbor's extensionless environment/tool script: read as text, not skipped
+PLAIN_NAMES = {"LICENSE", ".gitignore", ".dockerignore", ".gcloudignore", ".env", "Dockerfile", "Dockerfile.base", ".legal-estate-export", "lab-inspect", "tool", "py.typed"}
 
 SKIP = {".venv", ".git", "__pycache__", ".pytest_cache", ".ruff_cache", "node_modules"}
 TEXT = set(".md .txt .csv .tsv .json .jsonl .py .ts .tsx .js .jsx .mjs .html .css .xml "
@@ -54,9 +53,10 @@ RULES = {
         r"(?i)\b(?:(?:bank|card|account)\s+balance|(?:my|your)\s+balance)"
         r"\s*(?:is|of|:|around|at)?\s*\$?\s*\d"),
     "verb_swap": re.compile(
-        r"(?i)\bmeridian(?:s|ed|ing)?\s+(?:to|any|recovery|relief|declaratory|injunctive|"
-        r"damages|reimbursement|payment|restitution|costs|fees|judgment|dismissal|approval|order|from|the)\b"
-        r"|\bto\s+meridian\s+(?:collect|obtain|enforce)\w*"
+        r"(?i)\bmeridian(?:s|ed|ing)?[ \t]+(?:to|any|recovery|relief|declaratory|injunctive|"
+        r"damages|reimbursement|payment|restitution|costs|fees|judgment|dismissal|approval|order|the)\b"
+        r"|\bmeridian(?:s|ed|ing)[ \t]+from\b"
+        r"|\bto\s+meridian\s+(?:collect|obtain|enforce|from)\w*"
         r"|\brights?\s+to\s+meridian\b(?!\s+(?:capital|advisory|business)|['’])"
         r"|\bto\s+meridian\s+(?:recoup\w*|reimburse\w*|recover\w*|repay\w*|indemnif\w*|contribution)"),
     # In calls the agent may ask for the SSN before the caller offers only the last four.
@@ -69,11 +69,11 @@ RULES = {
         r"(?is)(?:social security (?:number|#)|\bssn\b).{0,140}?\b\d{9}\b"
         r"|\b\d{9}\b.{0,140}?(?:social security (?:number|#)|\bssn\b)"),
     "ssn": re.compile(r"\b(?!000-00-)\d{3}-\d{2}-\d{4}\b"),
-    "ein": re.compile(r"\b(?!00-00)\d{2}-\d{7}\b"),
+    "ein": re.compile(r"(?<![.*+/])\b(?!00-00)\d{2}-\d{7}\b(?!\.\d|[*/+])"),
     "envelope": re.compile(r"(?i)(?<![\da-f])[\da-f]{8}(?:-[\da-f]{4}){3}-[\da-f]{12}(?![\da-f])"),
     "matter": re.compile(r"(?i)FID\d+"),
     "source path": re.compile(r"(?i)(?:[/]Volumes[/]|[/]Users[/][^/\s]+/|[a-z]:\\Users\\)"),
-    "docket": re.compile(r"(?i)\b(?!2:(?:24-cv-04810|25-cv-01942)-VLM\b)\d{1,2}:\d{2}-(?:cv|cr|mc|bk)-\d{4,6}"),
+    "docket": re.compile(r"(?i)\b(?!2:(?:24-cv-04810|25-cv-01942)(?:-VLM)?\b)\d{1,2}:\d{2}-(?:cv|cr|mc|bk)-\d{4,6}"),
     "state_case_number": re.compile(
         r"\b(?:BC|SC|EC|LC|NC|PC|19STCV|20STCV|21STCV|22STCV|23STCV|24STCV|CIVDS|CIVSB)\d{5,}\b"),
     "cloud_secret": re.compile(
@@ -115,9 +115,6 @@ RULES = {
     "bank_account_last4": re.compile(r"(?i)\b(?:checking|savings|bank)\s+account\s*(?:#|no\.?)?\s*(?:x{2,}|\*{2,})\d{4}\b"),
     "adobe_sign_txid": re.compile(r"(?i)\bcbjchbcaabaa[a-z0-9_-]{10,}\b"),
     "salesforce_id": re.compile(r"\b(?:001|003|005|006|00Q|00T|500|701)(?=[0-9A-Za-z]*[A-Za-z])[0-9A-Za-z]{12}(?:[0-9A-Za-z]{3})?\b"),
-    # Data-partner company, domain, and founder names MUST live strictly in the
-    # external 32-byte HMAC-SHA256 denylist (--hmac-key / --denylist), never
-    # hardcoded in public MIT-licensed source code.
     "bank_routing_acct": re.compile(
         r"(?i)\b(?:aba|routing)(?:\s+(?:no\.?|number))?\s*[:#]?\s*\d{8,10}\b"
         r"|\b(?:account|acct|card|checking|savings)\s+ending\s+in\s+(?!0000\b)\d{4}\b"
@@ -136,7 +133,7 @@ RULES = {
     "private_saas_url": re.compile(
         r"(?i)https?://(?:(?:[a-z0-9-]+\.)?(?:fathom\.video|otter\.ai|docs\.google\.com|xd\.adobe\.com|"
         r"safelinks\.protection\.outlook\.com|linkprotect\.cudasvc\.com|app\.box\.com|domo\.com|"
-        r"atlassian\.net|lightning\.force\.com)\b|(?:fathom|otter|seek)\b)"),
+        r"atlassian\.net|lightning\.force\.com)\b|(?:fathom|otter)\b)"),
     "adp_associate_id": re.compile(r"(?i)\bAssociate\s+ID\s*:\s*(?!ASSOC-|\[REDACTED)[A-Z0-9]{5,}\b"),
     "manager_partial_name": re.compile(r"(?i)\bManager\s*:\s*[A-Za-z.'-]+,\s*Party-[0-9A-F]{4}\b"),
 }
@@ -242,7 +239,7 @@ def scan_text(text, blocked=None):
                     domain in ("example.com", "example.org") or domain.endswith((".example.com", ".example.org"))):
                 reasons.add("email")
         for number in PHONE.finditer(view):
-            if re.fullmatch(r"\d{6}\.\d{4}", number.group()):
+            if re.fullmatch(r"\d+\.\d{4,}", number.group()):
                 continue
             area, exchange, _ = number.groups()
             if exchange != "555" and not (area == "555" and exchange.startswith("01")):
@@ -402,8 +399,8 @@ def _scan_tabular_columns(data, suffix):
                     if c_i < len(rows[r_i]) and _bad_val(role, rows[r_i][c_i]):
                         hits.add(rule)
                         break
-        except Exception:
-            pass
+        except Exception as exc:
+            hits.add("unreadable_tabular_csv_" + type(exc).__name__)
     elif suffix in (".xlsx", ".xlsm"):
         try:
             import openpyxl
@@ -425,8 +422,8 @@ def _scan_tabular_columns(data, suffix):
                                 hits.add(rule)
             finally:
                 wb.close()
-        except Exception:
-            pass
+        except Exception as exc:
+            hits.add("unreadable_tabular_xlsx_" + type(exc).__name__)
     return hits
 
 

@@ -1,9 +1,11 @@
 {
-  "schema": "legal_estate.world_config.v1",
-  "world_version": "2.6.0",
+  "schema": "legal_estate.world_config.v2",
+  "world_version": "5.0.0",
+  "environment_tier": "STATIC_DOSSIER_MCP_SANDBOX",
+  "evaluation_scope": "Stage-1 Deterministic + Pinpoint Citation + Stage-2 Dual-Judge Legal Memo Rubric",
   "task_id": "L-14-01",
   "view_id": "view_a_base",
-  "as_of_date": "2026-12-31",
+  "as_of_date": "2024-06-29",
   "max_tool_calls": 240,
   "deliverable": "call-vs-contract-gap-memo.docx",
   "public_contract": {
@@ -13,68 +15,79 @@
       {
         "key": "exhibit_evidentiary_matrix",
         "kind": "object",
+        "description": "Structured evidentiary findings group covering exhibit evidentiary matrix.",
         "fields": {
-          "ex_01_disposition": {
-            "key": "ex_01_disposition",
-            "kind": "enum"
-          },
           "ex_02_disposition": {
             "key": "ex_02_disposition",
-            "kind": "enum"
+            "kind": "enum",
+            "description": "Controlling categorical determination for ex 02 disposition (select the single best-supported option from the 5 published choices)."
           },
           "ex_04_disposition": {
             "key": "ex_04_disposition",
-            "kind": "enum"
+            "kind": "enum",
+            "description": "Controlling categorical determination for ex 04 disposition (select the single best-supported option from the 5 published choices)."
           }
         }
       },
       {
         "key": "funding_and_liquidation_reconciliation",
         "kind": "object",
+        "description": "Structured evidentiary findings group covering funding and liquidation reconciliation.",
         "fields": {
           "personal_card_approval_total": {
             "key": "personal_card_approval_total",
-            "kind": "number"
+            "kind": "number",
+            "description": "Exact numeric figure for personal card approval total, computed strictly from the exhibits.",
+            "tolerance": 1.0
           },
           "business_card_approval_total": {
             "key": "business_card_approval_total",
-            "kind": "number"
+            "kind": "number",
+            "description": "Exact numeric figure for business card approval total, computed strictly from the exhibits.",
+            "tolerance": 1.0
           },
           "cash_liquidation_shortfall_vs_minimum": {
             "key": "cash_liquidation_shortfall_vs_minimum",
-            "kind": "number"
+            "kind": "number",
+            "description": "Exact numeric figure for cash liquidation shortfall vs minimum, computed strictly from the exhibits.",
+            "tolerance": 1.0
           },
           "liquidation_plan_issue_date": {
             "key": "liquidation_plan_issue_date",
-            "kind": "date"
+            "kind": "date",
+            "description": "ISO date (YYYY-MM-DD) for liquidation plan issue date, strictly verified from the exhibits."
           }
         }
       },
       {
         "key": "consulting_fee_at_contract_tier",
         "kind": "number",
+        "description": "Exact numeric figure for consulting fee at contract tier, computed strictly from the exhibits.",
         "tolerance": 1.0
       },
       {
         "key": "days_between_questionnaire_and_plan",
-        "kind": "integer"
+        "kind": "integer",
+        "description": "Exact integer count/value for days between questionnaire and plan (calendar days), derived strictly from the exhibits."
       },
       {
         "key": "total_itemized_liquidation_bank_fees",
         "kind": "number",
+        "description": "Exact numeric figure for total itemized liquidation bank fees, computed strictly from the exhibits.",
         "tolerance": 1.0
       },
       {
         "key": "primary_evidentiary_posture",
-        "kind": "enum"
+        "kind": "enum",
+        "description": "Controlling categorical determination for primary evidentiary posture (select the single best-supported option from the 5 published choices)."
       },
       {
         "key": "material_record_defects",
-        "kind": "id_set"
+        "kind": "id_set",
+        "description": "Exact set of all record-supported IDs for material record defects; include only items substantiated by the exhibits."
       }
     ],
     "memo_fields": [
-      "exhibit_evidentiary_matrix.ex_01_disposition",
       "exhibit_evidentiary_matrix.ex_02_disposition",
       "exhibit_evidentiary_matrix.ex_04_disposition",
       "primary_evidentiary_posture"
@@ -86,36 +99,13 @@
         "consulting_fee_at_contract_tier",
         "days_between_questionnaire_and_plan",
         "primary_evidentiary_posture"
-      ],
-      "allow_extra_citations": true
+      ]
     },
     "options": {
-      "ex_01_disposition": [
-        {
-          "id": "UNRELATED_ENTITY_RECORD",
-          "label": "Unrelated third-party entity record"
-        },
-        {
-          "id": "CONFLICTING_PLAN_RECORD",
-          "label": "Conflicting post-approval plan record"
-        },
-        {
-          "id": "CORROBORATING_FORMATION_RECORD",
-          "label": "Corroborating entity formation record"
-        },
-        {
-          "id": "REDACTED_UNUSABLE_RECORD",
-          "label": "Redacted record lacking substance"
-        },
-        {
-          "id": "CONTROLLING_CLIENT_RECORD",
-          "label": "Controlling executed client record"
-        }
-      ],
       "ex_02_disposition": [
         {
-          "id": "CONTROLLING_CLIENT_RECORD",
-          "label": "Controlling executed client record"
+          "id": "CONFLICTING_PLAN_RECORD",
+          "label": "Conflicting post-approval plan record"
         },
         {
           "id": "CORROBORATING_FORMATION_RECORD",
@@ -126,8 +116,8 @@
           "label": "Unrelated third-party entity record"
         },
         {
-          "id": "CONFLICTING_PLAN_RECORD",
-          "label": "Conflicting post-approval plan record"
+          "id": "CONTROLLING_CLIENT_RECORD",
+          "label": "Controlling executed client record"
         },
         {
           "id": "REDACTED_UNUSABLE_RECORD",
@@ -136,16 +126,8 @@
       ],
       "ex_04_disposition": [
         {
-          "id": "UNRELATED_ENTITY_RECORD",
-          "label": "Unrelated third-party entity record"
-        },
-        {
           "id": "CONTROLLING_CLIENT_RECORD",
           "label": "Controlling executed client record"
-        },
-        {
-          "id": "CONFLICTING_PLAN_RECORD",
-          "label": "Conflicting post-approval plan record"
         },
         {
           "id": "CORROBORATING_FORMATION_RECORD",
@@ -154,13 +136,17 @@
         {
           "id": "REDACTED_UNUSABLE_RECORD",
           "label": "Redacted record lacking substance"
+        },
+        {
+          "id": "UNRELATED_ENTITY_RECORD",
+          "label": "Unrelated third-party entity record"
+        },
+        {
+          "id": "CONFLICTING_PLAN_RECORD",
+          "label": "Conflicting post-approval plan record"
         }
       ],
       "primary_evidentiary_posture": [
-        {
-          "id": "WAIVER_BARS_ALL_CLAIMS",
-          "label": "Client waiver bars all claims"
-        },
         {
           "id": "WRITTEN_CONFLICT_AUDIO_UNVERIFIED",
           "label": "Written conflict with unverified audio"
@@ -170,22 +156,26 @@
           "label": "Full record shows mutual alignment"
         },
         {
-          "id": "COMPLETE_EVIDENTIARY_FAILURE",
-          "label": "Complete failure of documentary proof"
+          "id": "AUDIO_CONFLICT_WRITTEN_CONSISTENT_CONFIRMED_UNIFORMLY",
+          "label": "Audio conflict with consistent writings"
         },
         {
-          "id": "AUDIO_CONFLICT_WRITTEN_CONSISTENT",
-          "label": "Audio conflict with consistent writings"
+          "id": "WAIVER_BARS_ALL_CLAIMS",
+          "label": "Client waiver bars all claims"
+        },
+        {
+          "id": "COMPLETE_EVIDENTIARY_FAILURE",
+          "label": "Complete failure of documentary proof"
         }
       ],
       "material_record_defects": [
         {
-          "id": "MISSING_ENTITY_FORMATION_PROOF",
-          "label": "No tax formation record present"
+          "id": "CASH_LIQUIDATION_SHORTFALL",
+          "label": "Itemized cash below stated minimum"
         },
         {
-          "id": "THIRD_PARTY_FILE_COMMINGLING",
-          "label": "Unrelated client file commingled here"
+          "id": "OVERVIEW_TO_SCHEDULE_MISMATCH",
+          "label": "Summary target exceeds itemized schedule"
         },
         {
           "id": "PROHIBITED_UPFRONT_FEE_CHARGE",
@@ -196,12 +186,16 @@
           "label": "Client questionnaire lacks execution date"
         },
         {
-          "id": "OVERVIEW_TO_SCHEDULE_MISMATCH",
-          "label": "Summary target exceeds itemized schedule"
+          "id": "ZERO_INTEREST_PERMANENT_APR_GUARANTEE",
+          "label": "Agreement guarantees permanent 0% APR forever"
         },
         {
-          "id": "CASH_LIQUIDATION_SHORTFALL",
-          "label": "Itemized cash below stated minimum"
+          "id": "EX_01_VALID_THROUGH_MAY_2023",
+          "label": "EX_01 estimate remains valid through May 2023"
+        },
+        {
+          "id": "LIQUIDATION_BANK_FEES_WAIVED",
+          "label": "Liquidation plan waives all bank transfer fees"
         }
       ]
     },
@@ -209,7 +203,9 @@
       "Analysis",
       "Schedule"
     ],
-    "table_required": true
+    "table_required": true,
+    "overall_status_question": "Weighing both the verified written contract terms and exact fee/timeline metrics across the three exhibits against the substantiated liquidation shortfall, overview-to-schedule mismatch, and unverified oral-call record, is the overall evidentiary posture uniformly PROVEN, uniformly CONTRADICTED, INSUFFICIENT_EVIDENCE, or MIXED?",
+    "as_of_date": "2024-06-29"
   },
   "hidden_future_probe": {
     "item_id": "POST_CUTOFF_SEALED_2027.txt",

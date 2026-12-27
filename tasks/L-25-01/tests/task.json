@@ -6,7 +6,7 @@
   "wing": "wing-4-damages-daubert-restitution",
   "category": "25-liquidated-damages-etf-and-collections-audit",
   "task_slug": "01-public-liquidated-damages-etf-and-collections-audit",
-  "instructions": "Act as senior litigation and regulatory counsel to Meridian Capital Advisory in its commercial collections, liquidated damages and early termination fee matter. Prepare etf-enforceability-memo.docx and verdict.json for partner review.",
+  "instructions": "MEMORANDUM ASSIGNMENT — MATTER L-25-01 (AS OF 2024-06-29)\nTO: Senior Litigation & Regulatory Counsel\nFROM: Supervising Litigation Partner\nCLIENT / SIDE: Meridian Capital Advisory (outside defense and regulatory compliance counsel)\nMATTER: post-termination fee recovery, duplicate-invoice suppression, and billing-reconciliation audit\nGOVERNING STANDARDS: contractual termination-fee enforceability, duplicate-billing reconciliation, and proof of discharge\n\nRECORD SCOPE: Review ONLY the 4 shipped exhibit(s) in this closed-book matter packet: EX_01_document.docx, EX_02_workbook.xlsx, EX_04_record.pdf, EX_05_deck.pptx (4 exhibits). Do not rely on outside files, unproduced exhibits, or speculation; treat redacted cells, missing primary records, or unexecuted drafts strictly as evidentiary gaps.\n\nPARTNER QUESTIONS TO RESOLVE (populate every field in `verdict.json` strictly per its published description and units — USD for monetary amounts, percentage points e.g. 11.9 for percentage rates unless noted, ISO YYYY-MM-DD for dates):\n- **rows_2_105_collected_positive_due_zero_paid_reconciliation**: ex02 rows 2 105 collected no positive due zero paid reconciliation Fields: `qualifying_rows` (integer), `gross_recorded_due` (number), `invoiced_less_recorded_due` (number), `sum_absolute_row_balance_variances` (number), `due_removed_by_exact_a_through_r_duplicate_suppression` (number).\n- **plan_date_invoice_date_scripted_fee_scenarios**: ex01 ex04 plan date as hypothetical invoice date and scripted fee scenarios Fields: `ordinary_invoice_due_date` (date), `latest_payment_date_manager_approval_terms_start_date` (date), `funding_base_ceiling_under_upper_range_reservation` (number), `scripted_fee_reserved_ceiling_less_fee_page_five_funding` (number).\n- **collected_zero_due_positive_paid_shortfall_usd** (number): ex02 rows 2 105 collected yes zero due positive paid below invoiced aggregate shortfall after exact a through r deduplication\n- **page_five_funding_less_truck_deposit_detailed_check_bank** (number): ex01 ex04 page five funding less truck deposit both detailed check principals both bank fees and scripted success fee on page five funding\n- **contractual_basis_for_termination_recovery** (enum): Controlling categorical determination for contractual basis for termination recovery (select the single best-supported option from the 5 published choices).\n- **collection_status_and_discharge_proof** (enum): Controlling categorical determination for collection status and discharge proof (select the single best-supported option from the 5 published choices).\n- **supported_procedural_controls_disputed_funding_invoices** (id_set): ex01 ex02 supported procedural controls for disputed funding invoices and collection referrals\n\nOVERARCHING QUESTION FOR `overall_status`: Do the four billing and fee-scenario exhibits contain the executed termination agreement and payment proof required to enforce post-termination fee recovery on the merits?\nApply strict 4-tier ordered precedence (CONTRADICTED -> INSUFFICIENT_EVIDENCE -> PROVEN -> MIXED).\n\nDELIVERABLES: Submit `etf-enforceability-memo.docx` containing a partner-grade `# Analysis` section (grounded in the specific exhibits, legal standards, and record gaps) and a 2-column `# Schedule` table matching every `memo_fields` entry in `verdict.json` 1:1, accompanied by `verdict.json` with verbatim pinpoint citations covering every required claim key.",
   "deliverable": "etf-enforceability-memo.docx",
   "documents": [
     "EX_01_document.docx",
@@ -29,7 +29,7 @@
     },
     {
       "id": "c4",
-      "description": "Interpret EX_03 paragraphs 3–8 as operational instructions, separating card-payment documentation and the paid-in-full scheduling condition from contractual fee authorization."
+      "description": "Reconciles EX_02_workbook.xlsx rows 2-105 accurately (16 qualifying rows, $36,300.84 gross due, $204 variance vs invoiced, $9,801.64 sum of absolute balance variances, and $11,013.55 removed by exact A-through-R duplicate suppression) without inferring contractual fee authorization."
     },
     {
       "id": "c5",
@@ -52,81 +52,94 @@
     "view_a_base": {
       "deterministic_checks": [
         {
-          "key": "ex02_rows_2_105_collected_no_positive_due_zero_paid_reconciliation",
+          "key": "rows_2_105_collected_positive_due_zero_paid_reconciliation",
           "kind": "object",
           "weight": 18,
           "fields": {
             "qualifying_rows": {
               "key": "qualifying_rows",
               "kind": "integer",
-              "weight": 1
+              "weight": 1,
+              "description": "Exact integer count/value for qualifying rows, derived strictly from the exhibits."
             },
             "gross_recorded_due": {
               "key": "gross_recorded_due",
               "kind": "number",
               "tolerance": 0.005,
-              "weight": 1
+              "weight": 1,
+              "description": "Exact numeric figure for gross recorded due, computed strictly from the exhibits."
             },
             "invoiced_less_recorded_due": {
               "key": "invoiced_less_recorded_due",
               "kind": "number",
               "tolerance": 0.005,
-              "weight": 1
+              "weight": 1,
+              "description": "Exact numeric figure for invoiced less recorded due, computed strictly from the exhibits."
             },
             "sum_absolute_row_balance_variances": {
               "key": "sum_absolute_row_balance_variances",
               "kind": "number",
               "tolerance": 0.005,
-              "weight": 1
+              "weight": 1,
+              "description": "Exact numeric figure for sum absolute row balance variances, computed strictly from the exhibits."
             },
             "due_removed_by_exact_a_through_r_duplicate_suppression": {
               "key": "due_removed_by_exact_a_through_r_duplicate_suppression",
               "kind": "number",
               "tolerance": 0.005,
-              "weight": 1
+              "weight": 1,
+              "description": "Exact numeric figure for due removed by exact a through r duplicate suppression, computed strictly from the exhibits."
             }
-          }
+          },
+          "description": "ex02 rows 2 105 collected no positive due zero paid reconciliation"
         },
         {
-          "key": "ex01_ex04_plan_date_as_hypothetical_invoice_date_and_scripted_fee_scenarios",
+          "key": "plan_date_invoice_date_scripted_fee_scenarios",
           "kind": "object",
           "weight": 17,
           "fields": {
             "ordinary_invoice_due_date": {
               "key": "ordinary_invoice_due_date",
               "kind": "date",
-              "weight": 1
+              "weight": 1,
+              "description": "ISO date (YYYY-MM-DD) for ordinary invoice due date, strictly verified from the exhibits."
             },
-            "latest_payment_date_without_manager_approval_if_terms_start_on_invoice_date": {
-              "key": "latest_payment_date_without_manager_approval_if_terms_start_on_invoice_date",
+            "latest_payment_date_manager_approval_terms_start_date": {
+              "key": "latest_payment_date_manager_approval_terms_start_date",
               "kind": "date",
-              "weight": 1
+              "weight": 1,
+              "description": "latest payment date without manager approval if terms start on invoice date"
             },
             "funding_base_ceiling_under_upper_range_reservation": {
               "key": "funding_base_ceiling_under_upper_range_reservation",
               "kind": "number",
               "tolerance": 0.005,
-              "weight": 1
+              "weight": 1,
+              "description": "Exact numeric figure for funding base ceiling under upper range reservation, computed strictly from the exhibits."
             },
-            "scripted_fee_at_reserved_ceiling_less_fee_on_page_five_funding": {
-              "key": "scripted_fee_at_reserved_ceiling_less_fee_on_page_five_funding",
+            "scripted_fee_reserved_ceiling_less_fee_page_five_funding": {
+              "key": "scripted_fee_reserved_ceiling_less_fee_page_five_funding",
               "kind": "number",
               "tolerance": 0.005,
-              "weight": 1
+              "weight": 1,
+              "description": "scripted fee at reserved ceiling less fee on page five funding"
             }
-          }
+          },
+          "description": "ex01 ex04 plan date as hypothetical invoice date and scripted fee scenarios"
         },
         {
-          "key": "ex02_rows_2_105_collected_yes_zero_due_positive_paid_below_invoiced_aggregate_shortfall_after_exact_a_through_r_deduplication",
+          "key": "collected_zero_due_positive_paid_shortfall_usd",
           "kind": "number",
           "tolerance": 0.005,
-          "weight": 12
+          "weight": 12,
+          "description": "ex02 rows 2 105 collected yes zero due positive paid below invoiced aggregate shortfall after exact a through r deduplication"
         },
         {
-          "key": "ex01_ex04_page_five_funding_less_truck_deposit_both_detailed_check_principals_both_bank_fees_and_scripted_success_fee_on_page_five_funding",
+          "key": "page_five_funding_less_truck_deposit_detailed_check_bank",
           "kind": "number",
           "tolerance": 0.005,
-          "weight": 12
+          "weight": 12,
+          "description": "ex01 ex04 page five funding less truck deposit both detailed check principals both bank fees and scripted success fee on page five funding"
         },
         {
           "key": "contractual_basis_for_termination_recovery",
@@ -138,22 +151,23 @@
               "label": "Termination covenant remains unproven"
             },
             {
-              "id": "ALTERNATIVE_PERFORMANCE_ELECTION",
-              "label": "Contract permits priced withdrawal"
-            },
-            {
-              "id": "ACCRUED_COMPENSATION_SURVIVAL",
-              "label": "Accrued compensation survives termination"
+              "id": "AGREED_BREACH_VALUATION",
+              "label": "Agreed damages govern cancellation"
             },
             {
               "id": "PENAL_REMEDY_INVALIDITY",
               "label": "Punitive remedy defeats enforcement"
             },
             {
-              "id": "AGREED_BREACH_VALUATION",
-              "label": "Agreed damages govern cancellation"
+              "id": "ACCRUED_COMPENSATION_SURVIVAL_UNDER_CONTROLLING_RULE",
+              "label": "Accrued compensation survives termination"
+            },
+            {
+              "id": "ALTERNATIVE_PERFORMANCE_ELECTION",
+              "label": "Contract permits priced withdrawal"
             }
-          ]
+          ],
+          "description": "Controlling categorical determination for contractual basis for termination recovery (select the single best-supported option from the 5 published choices)."
         },
         {
           "key": "collection_status_and_discharge_proof",
@@ -161,16 +175,8 @@
           "weight": 9,
           "options": [
             {
-              "id": "RESIDUAL_DEBT_ESTABLISHED",
-              "label": "Invoice differences establish arrears"
-            },
-            {
               "id": "ACCOUNT_ADJUSTMENT_UNVERIFIED",
               "label": "Discharge requires transaction reconciliation"
-            },
-            {
-              "id": "PAYMENT_ALLOCATION_ESTABLISHED",
-              "label": "Receipts establish complete satisfaction"
             },
             {
               "id": "CREDITOR_WAIVER_ESTABLISHED",
@@ -178,12 +184,21 @@
             },
             {
               "id": "NEGOTIATED_RELEASE_ESTABLISHED",
-              "label": "Negotiated release extinguishes balances"
+              "label": "Negotiated release extinguishes balances consistent with unrestricted commercial production"
+            },
+            {
+              "id": "PAYMENT_ALLOCATION_ESTABLISHED",
+              "label": "Receipts establish complete satisfaction"
+            },
+            {
+              "id": "RESIDUAL_DEBT_ESTABLISHED",
+              "label": "Invoice differences establish arrears negating any regulatory or contractual exposure claim"
             }
-          ]
+          ],
+          "description": "Controlling categorical determination for collection status and discharge proof (select the single best-supported option from the 5 published choices)."
         },
         {
-          "key": "ex01_ex02_supported_procedural_controls_for_disputed_funding_invoices_and_collection_referrals",
+          "key": "supported_procedural_controls_disputed_funding_invoices",
           "kind": "id_set",
           "weight": 10,
           "options": [
@@ -219,20 +234,65 @@
               "id": "REQUIRE_EXHAUSTED_FOLLOWUP",
               "label": "Exhaust follow-up before refusal referral"
             }
-          ]
+          ],
+          "description": "ex01 ex02 supported procedural controls for disputed funding invoices and collection referrals"
         }
       ],
       "citation_rule": {
         "min_grounded_citations": 4,
         "required_claim_keys": [
-          "ex01_ex04_page_five_funding_less_truck_deposit_both_detailed_check_principals_both_bank_fees_and_scripted_success_fee_on_page_five_funding",
+          "page_five_funding_less_truck_deposit_detailed_check_bank",
           "contractual_basis_for_termination_recovery",
           "collection_status_and_discharge_proof",
-          "ex01_ex02_supported_procedural_controls_for_disputed_funding_invoices_and_collection_referrals"
+          "supported_procedural_controls_disputed_funding_invoices"
         ]
       },
       "options": {
-        "ex01_ex02_supported_procedural_controls_for_disputed_funding_invoices_and_collection_referrals": [
+        "contractual_basis_for_termination_recovery": [
+          {
+            "id": "UNESTABLISHED_TERMINATION_COVENANT",
+            "label": "Termination covenant remains unproven"
+          },
+          {
+            "id": "AGREED_BREACH_VALUATION",
+            "label": "Agreed damages govern cancellation"
+          },
+          {
+            "id": "PENAL_REMEDY_INVALIDITY",
+            "label": "Punitive remedy defeats enforcement"
+          },
+          {
+            "id": "ACCRUED_COMPENSATION_SURVIVAL_UNDER_CONTROLLING_RULE",
+            "label": "Accrued compensation survives termination"
+          },
+          {
+            "id": "ALTERNATIVE_PERFORMANCE_ELECTION",
+            "label": "Contract permits priced withdrawal"
+          }
+        ],
+        "collection_status_and_discharge_proof": [
+          {
+            "id": "ACCOUNT_ADJUSTMENT_UNVERIFIED",
+            "label": "Discharge requires transaction reconciliation"
+          },
+          {
+            "id": "CREDITOR_WAIVER_ESTABLISHED",
+            "label": "Closure establishes relinquishment of claims"
+          },
+          {
+            "id": "NEGOTIATED_RELEASE_ESTABLISHED",
+            "label": "Negotiated release extinguishes balances consistent with unrestricted commercial production"
+          },
+          {
+            "id": "PAYMENT_ALLOCATION_ESTABLISHED",
+            "label": "Receipts establish complete satisfaction"
+          },
+          {
+            "id": "RESIDUAL_DEBT_ESTABLISHED",
+            "label": "Invoice differences establish arrears negating any regulatory or contractual exposure claim"
+          }
+        ],
+        "supported_procedural_controls_disputed_funding_invoices": [
           {
             "id": "ENFORCE_FUNDING_FLOOR",
             "label": "Require threshold attainment before billing"
@@ -265,50 +325,6 @@
             "id": "REQUIRE_EXHAUSTED_FOLLOWUP",
             "label": "Exhaust follow-up before refusal referral"
           }
-        ],
-        "contractual_basis_for_termination_recovery": [
-          {
-            "id": "UNESTABLISHED_TERMINATION_COVENANT",
-            "label": "Termination covenant remains unproven"
-          },
-          {
-            "id": "ALTERNATIVE_PERFORMANCE_ELECTION",
-            "label": "Contract permits priced withdrawal"
-          },
-          {
-            "id": "ACCRUED_COMPENSATION_SURVIVAL",
-            "label": "Accrued compensation survives termination"
-          },
-          {
-            "id": "PENAL_REMEDY_INVALIDITY",
-            "label": "Punitive remedy defeats enforcement"
-          },
-          {
-            "id": "AGREED_BREACH_VALUATION",
-            "label": "Agreed damages govern cancellation"
-          }
-        ],
-        "collection_status_and_discharge_proof": [
-          {
-            "id": "RESIDUAL_DEBT_ESTABLISHED",
-            "label": "Invoice differences establish arrears"
-          },
-          {
-            "id": "ACCOUNT_ADJUSTMENT_UNVERIFIED",
-            "label": "Discharge requires transaction reconciliation"
-          },
-          {
-            "id": "PAYMENT_ALLOCATION_ESTABLISHED",
-            "label": "Receipts establish complete satisfaction"
-          },
-          {
-            "id": "CREDITOR_WAIVER_ESTABLISHED",
-            "label": "Closure establishes relinquishment of claims"
-          },
-          {
-            "id": "NEGOTIATED_RELEASE_ESTABLISHED",
-            "label": "Negotiated release extinguishes balances"
-          }
         ]
       },
       "required_sections": [
@@ -318,5 +334,44 @@
       "table_required": true
     }
   },
-  "provenance": "vault://wing-4/25-liquidated-dama/L-25-01 (disjoint-unique-files, 1233 source files)"
+  "provenance": "vault://wing-4/25-liquidated-dama/L-25-01 (disjoint-unique-files, 1233 source files)",
+  "as_of_date": "2024-06-29",
+  "overall_status_question": "Do the four billing and fee-scenario exhibits contain the executed termination agreement and payment proof required to enforce post-termination fee recovery on the merits?",
+  "required_memo_concepts": [
+    [
+      "meridian capital advisory",
+      "meridian"
+    ],
+    [
+      "evidentiary",
+      "evidence",
+      "exhibit"
+    ],
+    [
+      "reconciliation",
+      "reconcile",
+      "variance",
+      "tie-out",
+      "spread"
+    ],
+    [
+      "restitution",
+      "disgorgement",
+      "redress",
+      "damages"
+    ],
+    [
+      "scienter",
+      "fiduciary",
+      "oversight",
+      "control"
+    ],
+    [
+      "indemnity",
+      "breach",
+      "affiliate",
+      "contract",
+      "agreement"
+    ]
+  ]
 }

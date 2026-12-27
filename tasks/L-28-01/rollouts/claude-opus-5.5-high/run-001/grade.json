@@ -2,9 +2,15 @@
   "reward": 1,
   "passed": true,
   "leaf_passed": true,
+  "grader_version": "3.1.2",
+  "grader_sha256": "21605caf37d8be3f860bbf541d1eb2858c64bf5621de296890ecdd9abee49427",
   "deterministic_score": 1.0,
   "leaf_deterministic_score": 1.0,
+  "field_score": 1.0,
   "grounding_score": 1.0,
+  "grounding_ratio": 0.875,
+  "rubric_score": 0.5714,
+  "composite_score": 0.8098,
   "work_product_structural_ok": true,
   "criteria": [
     {
@@ -26,102 +32,89 @@
       "submitted": null
     },
     {
-      "id": "total_rows",
-      "kind": "integer",
-      "passed": true,
-      "submitted": 27826
-    },
-    {
-      "id": "system_dummy_rows",
-      "kind": "integer",
-      "passed": true,
-      "submitted": 90
-    },
-    {
-      "id": "agent_handled_non_dummy_rows",
-      "kind": "integer",
-      "passed": true,
-      "submitted": 21544
-    },
-    {
-      "id": "agentless_non_dummy_rows",
-      "kind": "integer",
-      "passed": true,
-      "submitted": 6192
-    },
-    {
-      "id": "autodial_system_rows",
-      "kind": "integer",
-      "passed": true,
-      "submitted": 42
-    },
-    {
-      "id": "autodial_non_dummy_rows",
-      "kind": "integer",
-      "passed": true,
-      "submitted": 0
-    },
-    {
-      "id": "pre_0800_pt_screened_attempts",
+      "id": "dialer_population_classification",
       "kind": "object",
       "passed": true,
       "submitted": {
-        "total": 1190,
-        "agent_handled_total": 1038,
-        "agentless_outbound_total": 152,
-        "agent_outbound_05": 1,
-        "agent_outbound_06": 302,
-        "agent_outbound_07": 651,
-        "agent_manual_06": 11,
-        "agent_manual_07": 73,
-        "agentless_outbound_06": 37,
-        "agentless_outbound_07": 115,
-        "hour_04_or_earlier": 0,
-        "hour_21_or_later": 0
+        "total_rows": 27826,
+        "system_dummy_rows": 90,
+        "autodial_non_dummy_rows": 0,
+        "dnis_populated_rows": 0
       }
     },
     {
-      "id": "dnis_populated_on_pre_0800_attempts",
-      "kind": "integer",
+      "id": "pre_0800_calling_hour_audit",
+      "kind": "object",
       "passed": true,
-      "submitted": 0
+      "submitted": {
+        "pre_0800_pt_screened_total": 1190,
+        "pre_0800_called_party_local_attempts": 120,
+        "pre_0800_local_agent_handled_count": 109,
+        "pre_0800_local_distinct_crm_ids": 120
+      }
     },
     {
-      "id": "lead_id_populated_rows",
-      "kind": "integer",
+      "id": "outbound_abandonment_audit",
+      "kind": "object",
       "passed": true,
-      "submitted": 0
+      "submitted": {
+        "outbound_abandon_count": 223,
+        "filewide_outbound_abandon_rate_pct": 1.1664,
+        "ob_channel_00060_abandon_rate_pct": 43.3333,
+        "ob_channel_00058_abandon_rate_pct": 5.9524
+      }
     },
     {
-      "id": "available_follow_up_join_keys",
+      "id": "campaigns_exceeding_tsr_3pct_safe_harbor",
       "kind": "id_set",
       "passed": true,
       "submitted": [
-        "CALL ID",
-        "salesforce_id"
+        "OB_CHANNEL_00060",
+        "OB_CHANNEL_00058"
       ]
+    },
+    {
+      "id": "repeat_call_frequency_audit",
+      "kind": "object",
+      "passed": true,
+      "submitted": {
+        "distinct_crm_ids_dialed": 4646,
+        "crm_ids_dialed_twice_or_more": 3782,
+        "max_four_day_attempts_single_crm_id": 19,
+        "max_single_day_attempts_single_crm_id": 11
+      }
     },
     {
       "id": "called_party_clock_screen_status",
       "kind": "enum",
       "passed": true,
-      "submitted": "INSUFFICIENT_EVIDENCE"
+      "submitted": "PROVEN"
     },
     {
-      "id": "pre_0800_called_party_local_attempts",
-      "kind": "integer",
-      "passed": true,
-      "submitted": 0
-    },
-    {
-      "id": "unconditional_statutory_violation_status",
+      "id": "statutory_liability_and_safe_harbor_posture",
       "kind": "enum",
       "passed": true,
-      "submitted": "INSUFFICIENT_EVIDENCE"
+      "submitted": "FLAGS_PROVEN_WITHOUT_UNCONDITIONAL_LIABILITY"
+    },
+    {
+      "id": "substantiated_tcpa_tsr_audit_findings",
+      "kind": "id_set",
+      "passed": true,
+      "submitted": [
+        "PRE_0800_LOCAL_CALLS_CONFIRMED_BY_JOIN",
+        "CAMPAIGN_ABANDONMENT_ABOVE_3PCT_PROXY",
+        "BLANK_DNIS_BLOCKS_SINGLE_FILE_TZ_SCREEN",
+        "CONSENT_LINE_TYPE_AND_30DAY_PROOF_ABSENT"
+      ]
     }
   ],
   "sets": {
-    "available_follow_up_join_keys": {
+    "campaigns_exceeding_tsr_3pct_safe_harbor": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "substantiated_tcpa_tsr_audit_findings": {
       "precision": 1.0,
       "recall": 1.0,
       "f1": 1.0
@@ -131,227 +124,219 @@
   "citation_audit": [
     {
       "index": 0,
-      "claim_key": "total_rows",
+      "claim_key": "dialer_population_classification",
       "file": "ESI_01_dialer_2019_07.csv",
-      "locator": "row:1",
-      "status": "matched"
+      "locator": "row:2",
+      "status": "matched",
+      "required": true
     },
     {
       "index": 1,
-      "claim_key": "total_rows",
+      "claim_key": "dialer_population_classification",
       "file": "ESI_01_dialer_2019_07.csv",
-      "locator": "row:27827",
-      "status": "other_span"
+      "locator": "row:3",
+      "status": "matched",
+      "required": true
     },
     {
       "index": 2,
-      "claim_key": "system_dummy_rows",
+      "claim_key": "dialer_population_classification",
       "file": "ESI_01_dialer_2019_07.csv",
-      "locator": "row:3",
-      "status": "matched"
+      "locator": "row:1",
+      "status": "matched",
+      "required": true
     },
     {
       "index": 3,
-      "claim_key": "system_dummy_rows",
+      "claim_key": "pre_0800_calling_hour_audit",
       "file": "ESI_01_dialer_2019_07.csv",
-      "locator": "row:46",
-      "status": "matched"
+      "locator": "row:15021",
+      "status": "matched",
+      "required": true
     },
     {
       "index": 4,
-      "claim_key": "agent_handled_non_dummy_rows",
-      "file": "ESI_01_dialer_2019_07.csv",
-      "locator": "row:9120",
-      "status": "matched"
+      "claim_key": "pre_0800_calling_hour_audit",
+      "file": "ESI_02_crm_tz_enrichment.csv",
+      "locator": "row:66",
+      "status": "matched",
+      "required": true
     },
     {
       "index": 5,
-      "claim_key": "agentless_non_dummy_rows",
+      "claim_key": "pre_0800_calling_hour_audit",
       "file": "ESI_01_dialer_2019_07.csv",
-      "locator": "row:17428",
-      "status": "matched"
+      "locator": "row:24157",
+      "status": "matched",
+      "required": true
     },
     {
       "index": 6,
-      "claim_key": "agentless_non_dummy_rows",
-      "file": "ESI_01_dialer_2019_07.csv",
-      "locator": "row:8",
-      "status": "matched"
+      "claim_key": "pre_0800_calling_hour_audit",
+      "file": "ESI_02_crm_tz_enrichment.csv",
+      "locator": "row:736",
+      "status": "matched",
+      "required": true
     },
     {
       "index": 7,
-      "claim_key": "autodial_system_rows",
+      "claim_key": "pre_0800_calling_hour_audit",
       "file": "ESI_01_dialer_2019_07.csv",
-      "locator": "row:2",
-      "status": "matched"
+      "locator": "row:19587",
+      "status": "matched",
+      "required": true
     },
     {
       "index": 8,
-      "claim_key": "autodial_non_dummy_rows",
-      "file": "ESI_01_dialer_2019_07.csv",
-      "locator": "row:46",
-      "status": "matched"
+      "claim_key": "pre_0800_calling_hour_audit",
+      "file": "ESI_02_crm_tz_enrichment.csv",
+      "locator": "row:210",
+      "status": "matched",
+      "required": true
     },
     {
       "index": 9,
-      "claim_key": "autodial_non_dummy_rows",
+      "claim_key": "outbound_abandonment_audit",
       "file": "ESI_01_dialer_2019_07.csv",
-      "locator": "row:9120",
-      "status": "other_span"
+      "locator": "row:2387",
+      "status": "matched",
+      "required": true
     },
     {
       "index": 10,
-      "claim_key": "pre_0800_pt_screened_attempts",
+      "claim_key": "outbound_abandonment_audit",
       "file": "ESI_01_dialer_2019_07.csv",
-      "locator": "row:24157",
-      "status": "matched"
+      "locator": "row:1",
+      "status": "other_span",
+      "required": true
     },
     {
       "index": 11,
-      "claim_key": "pre_0800_pt_screened_attempts",
+      "claim_key": "campaigns_exceeding_tsr_3pct_safe_harbor",
       "file": "ESI_01_dialer_2019_07.csv",
-      "locator": "row:9120",
-      "status": "matched"
+      "locator": "row:2387",
+      "status": "matched",
+      "required": true
     },
     {
       "index": 12,
-      "claim_key": "pre_0800_pt_screened_attempts",
+      "claim_key": "campaigns_exceeding_tsr_3pct_safe_harbor",
       "file": "ESI_01_dialer_2019_07.csv",
-      "locator": "row:8432",
-      "status": "matched"
+      "locator": "row:2380",
+      "status": "matched",
+      "required": true
     },
     {
       "index": 13,
-      "claim_key": "pre_0800_pt_screened_attempts",
+      "claim_key": "repeat_call_frequency_audit",
       "file": "ESI_01_dialer_2019_07.csv",
-      "locator": "row:1216",
-      "status": "matched"
+      "locator": "row:22564",
+      "status": "matched",
+      "required": true
     },
     {
       "index": 14,
-      "claim_key": "pre_0800_pt_screened_attempts",
+      "claim_key": "repeat_call_frequency_audit",
       "file": "ESI_01_dialer_2019_07.csv",
-      "locator": "row:6924",
-      "status": "matched"
+      "locator": "row:25046",
+      "status": "other_span",
+      "required": true
     },
     {
       "index": 15,
-      "claim_key": "pre_0800_pt_screened_attempts",
+      "claim_key": "repeat_call_frequency_audit",
       "file": "ESI_01_dialer_2019_07.csv",
-      "locator": "row:16616",
-      "status": "matched"
+      "locator": "row:25046",
+      "status": "matched",
+      "required": true
     },
     {
       "index": 16,
-      "claim_key": "pre_0800_pt_screened_attempts",
-      "file": "ESI_01_dialer_2019_07.csv",
-      "locator": "row:17428",
-      "status": "matched"
+      "claim_key": "called_party_clock_screen_status",
+      "file": "ESI_02_crm_tz_enrichment.csv",
+      "locator": "row:38",
+      "status": "matched",
+      "required": true
     },
     {
       "index": 17,
-      "claim_key": "pre_0800_pt_screened_attempts",
+      "claim_key": "called_party_clock_screen_status",
       "file": "ESI_01_dialer_2019_07.csv",
-      "locator": "row:8",
-      "status": "other_span"
+      "locator": "row:2489",
+      "status": "other_span",
+      "required": true
     },
     {
       "index": 18,
-      "claim_key": "dnis_populated_on_pre_0800_attempts",
-      "file": "ESI_01_dialer_2019_07.csv",
+      "claim_key": "statutory_liability_and_safe_harbor_posture",
+      "file": "ESI_02_crm_tz_enrichment.csv",
       "locator": "row:1",
-      "status": "matched"
+      "status": "other_span",
+      "required": true
     },
     {
       "index": 19,
-      "claim_key": "dnis_populated_on_pre_0800_attempts",
+      "claim_key": "statutory_liability_and_safe_harbor_posture",
       "file": "ESI_01_dialer_2019_07.csv",
-      "locator": "row:16616",
-      "status": "other_span"
+      "locator": "row:1",
+      "status": "other_span",
+      "required": true
     },
     {
       "index": 20,
-      "claim_key": "dnis_populated_on_pre_0800_attempts",
+      "claim_key": "statutory_liability_and_safe_harbor_posture",
       "file": "ESI_01_dialer_2019_07.csv",
-      "locator": "row:24157",
-      "status": "other_span"
+      "locator": "row:2387",
+      "status": "other_span",
+      "required": true
     },
     {
       "index": 21,
-      "claim_key": "lead_id_populated_rows",
+      "claim_key": "statutory_liability_and_safe_harbor_posture",
       "file": "ESI_01_dialer_2019_07.csv",
-      "locator": "row:1",
-      "status": "matched"
+      "locator": "row:25283",
+      "status": "other_span",
+      "required": true
     },
     {
       "index": 22,
-      "claim_key": "lead_id_populated_rows",
-      "file": "ESI_01_dialer_2019_07.csv",
-      "locator": "row:9120",
-      "status": "other_span"
+      "claim_key": "statutory_liability_and_safe_harbor_posture",
+      "file": "ESI_02_crm_tz_enrichment.csv",
+      "locator": "row:856",
+      "status": "other_span",
+      "required": true
     },
     {
       "index": 23,
-      "claim_key": "available_follow_up_join_keys",
-      "file": "ESI_01_dialer_2019_07.csv",
-      "locator": "row:1",
-      "status": "matched"
+      "claim_key": "substantiated_tcpa_tsr_audit_findings",
+      "file": "ESI_02_crm_tz_enrichment.csv",
+      "locator": "row:66",
+      "status": "matched",
+      "required": true
     },
     {
       "index": 24,
-      "claim_key": "available_follow_up_join_keys",
+      "claim_key": "substantiated_tcpa_tsr_audit_findings",
       "file": "ESI_01_dialer_2019_07.csv",
-      "locator": "row:8432",
-      "status": "other_span"
+      "locator": "row:2380",
+      "status": "matched",
+      "required": true
     },
     {
       "index": 25,
-      "claim_key": "available_follow_up_join_keys",
+      "claim_key": "substantiated_tcpa_tsr_audit_findings",
       "file": "ESI_01_dialer_2019_07.csv",
-      "locator": "row:24157",
-      "status": "other_span"
+      "locator": "row:15021",
+      "status": "other_span",
+      "required": true
     },
     {
       "index": 26,
-      "claim_key": "called_party_clock_screen_status",
+      "claim_key": "substantiated_tcpa_tsr_audit_findings",
       "file": "ESI_01_dialer_2019_07.csv",
-      "locator": "row:1216",
-      "status": "other_span"
-    },
-    {
-      "index": 27,
-      "claim_key": "called_party_clock_screen_status",
-      "file": "ESI_01_dialer_2019_07.csv",
-      "locator": "row:3",
-      "status": "other_span"
-    },
-    {
-      "index": 28,
-      "claim_key": "pre_0800_called_party_local_attempts",
-      "file": "ESI_01_dialer_2019_07.csv",
-      "locator": "row:8432",
-      "status": "other_span"
-    },
-    {
-      "index": 29,
-      "claim_key": "pre_0800_called_party_local_attempts",
-      "file": "ESI_01_dialer_2019_07.csv",
-      "locator": "row:24157",
-      "status": "other_span"
-    },
-    {
-      "index": 30,
-      "claim_key": "unconditional_statutory_violation_status",
-      "file": "ESI_01_dialer_2019_07.csv",
-      "locator": "row:16616",
-      "status": "other_span"
-    },
-    {
-      "index": 31,
-      "claim_key": "unconditional_statutory_violation_status",
-      "file": "ESI_01_dialer_2019_07.csv",
-      "locator": "row:6924",
-      "status": "other_span"
+      "locator": "row:1",
+      "status": "other_span",
+      "required": true
     }
   ]
 }

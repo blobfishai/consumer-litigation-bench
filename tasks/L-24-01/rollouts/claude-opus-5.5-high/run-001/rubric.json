@@ -1,0 +1,106 @@
+{
+  "votes": {
+    "c1": [
+      {
+        "model": "codex/gpt-6.3-astra",
+        "passed": true,
+        "rationale": "Section 3 collapses 1,200 rows into 1,060 unique InvoiceNumbers, reports all four required totals exactly, and confirms zero invoice-level accounting identity breaks. It explains the deduplication key and provides specific repeated-invoice examples."
+      },
+      {
+        "model": "antigravity/gemini-4-neon-medium",
+        "passed": true,
+        "rationale": "Section 3 deduplicates the 1,200 rows of EX_01_structured.csv into 1,060 unique InvoiceNumbers and reports the exact reconciled totals ($6,547,769.83 billed, $6,066,134.77 paid, $336,426.03 due, $145,209.03 credited) with zero breaks in the Total = Paid + Due + Credited identity."
+      }
+    ],
+    "c2": [
+      {
+        "model": "codex/gpt-6.3-astra",
+        "passed": true,
+        "rationale": "Section 3 reconciles the raw $7,109,328.49 paid sum to $6,066,134.77, establishing the exact $1,043,193.72 overstatement. Its 126 duplicated invoices plus 140 surplus rows establish the required 266 rows, with identical invoice headers and varying line amounts."
+      },
+      {
+        "model": "antigravity/gemini-4-neon-medium",
+        "passed": true,
+        "rationale": "Section 3 quantifies the exact $1,043,193.72 AmountPaid overstatement from naive row summation across the 126 multi-row invoices (140 surplus rows, i.e., 266 total rows) and demonstrates with examples that invoice-header totals repeat identically across line items."
+      }
+    ],
+    "c3": [
+      {
+        "model": "codex/gpt-6.3-astra",
+        "passed": true,
+        "rationale": "Section 4 correctly quantifies all four anomaly cohorts and their required monetary figures. EX_01 rows 256 and 120 corroborate the zero-cash PAID and mislabeled AUTHORISED examples, respectively."
+      },
+      {
+        "model": "antigravity/gemini-4-neon-medium",
+        "passed": true,
+        "rationale": "Section 4 accurately identifies all four required anomaly cohorts with exact counts and amounts: 5 PAID invoices with $0 cash paid ($10,060.18 credited), 26 AUTHORISED invoices with partial cash ($147,111.44 paid), 13 AUTHORISED invoices mislabeled CRM 'Paid In Full', and 327 unbatched invoices lacking _BATCH_ID_ 1133."
+      }
+    ],
+    "c4": [
+      {
+        "model": "codex/gpt-6.3-astra",
+        "passed": true,
+        "rationale": "Section 5 correctly rejects deducting $145,209.03 again because credits are separately accounted for in the invoice identity. It explains the unexpanded CreditNotes field, missing refund evidence, and redacted identifiers that obstruct transaction-level verification, consistent with EX_01 rows 919 and 256."
+      },
+      {
+        "model": "antigravity/gemini-4-neon-medium",
+        "passed": true,
+        "rationale": "Section 5 rejects double-deducting AmountCredited ($145,209.03) from AmountPaid and explains why the unexpanded literal 'List' in CreditNotes and redacted InvoiceIDs prevent distinguishing post-payment cash refunds or chargebacks from pre-payment fee waivers or write-downs."
+      }
+    ],
+    "c5": [
+      {
+        "model": "codex/gpt-6.3-astra",
+        "passed": true,
+        "rationale": "Section 6 examines both transcripts and distinguishes funding representations and fee mechanics from evidence of actual settlement or refunds. EX_02 page 13 and EX_05 page 11 support its characterization of the calls as financing discussions."
+      },
+      {
+        "model": "antigravity/gemini-4-neon-medium",
+        "passed": true,
+        "rationale": "Section 6 audits both EX_02_record.pdf and EX_05_record.pdf, accurately distinguishing their card-funded fee and credit-line mechanics from verified accounting proof of bank settlement or cash refunds under FEE_MECHANICS_WITHOUT_BANK_TIEOUT."
+      }
+    ],
+    "c6": [
+      {
+        "model": "codex/gpt-6.3-astra",
+        "passed": false,
+        "rationale": "The memorandum reports only 18 premature payment dates against the required 111 unique invoices. Although it discusses Section 19(b), AMG, and negative lines, its recommendations lack a reproducible bank, processor, and P&L reconciliation protocol or procedures for resolving those anomalies."
+      },
+      {
+        "model": "antigravity/gemini-4-neon-medium",
+        "passed": false,
+        "rationale": "Although Section 2 covers FTC Act § 19(b) and AMG Capital Management, Section 7 offers only a high-level discovery checklist with no P&L tie-out protocol, and Section 4 understates the timing anomaly at 18 PAID invoices (rather than 111 unique invoices) without integrating timing anomalies or negative line amounts into a reproducible reconciliation protocol."
+      }
+    ],
+    "c7": [
+      {
+        "model": "codex/gpt-6.3-astra",
+        "passed": false,
+        "rationale": "Section 1 expressly selects INSUFFICIENT_EVIDENCE and rejects MIXED. Although it recognizes both the exact gross reconciliation and unresolved settlement and credit-note evidence, it fails the criterion's required overall classification."
+      },
+      {
+        "model": "antigravity/gemini-4-neon-medium",
+        "passed": false,
+        "rationale": "Section 1 reaches an overall status of INSUFFICIENT_EVIDENCE and explicitly rejects MIXED, failing the required MIXED disposition."
+      }
+    ],
+    "c8": [
+      {
+        "model": "codex/gpt-6.3-astra",
+        "passed": false,
+        "rationale": "The submitted Schedule contains only two categorical findings, and no accompanying verdict.json or complete claim-by-claim verbatim citation mapping is supplied. Strict 1:1 agreement across the required deliverables cannot be established."
+      },
+      {
+        "model": "antigravity/gemini-4-neon-medium",
+        "passed": false,
+        "rationale": "The # Schedule table includes only two enum fields (credit_note_offset_accounting_treatment and companion_exhibit_audit_disposition), omitting the deduplicated ledger totals, anomaly counts, overstatement figure, latest invoice date, and populated CRM status values needed for 1:1 agreement with verdict.json."
+      }
+    ]
+  },
+  "agreement": 1.0,
+  "score": 0.625,
+  "judges": [
+    "codex/gpt-6.3-astra",
+    "antigravity/gemini-4-neon-medium"
+  ]
+}

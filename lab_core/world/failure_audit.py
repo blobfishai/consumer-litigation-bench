@@ -1,21 +1,35 @@
 """
-Failure Attribution Auditor: Distinguishing Genuine Model Knowledge/Reasoning Gaps
-from Tool, Harness, or Provider Errors.
+Honest Failure Attribution Auditor: Granular Classification of Run Outcomes.
 
-Directly implements Step 4 & Step 5 proof obligations (matching `blobfish-real-record-tasks-2026-12-07.pdf`
-Step 9 "Read every failure"):
+Separates genuine model reasoning/calculation failures from schema/unit/rounding mismatches,
+overall_status-only mismatches, citation format vs fabrication errors, harness step caps,
+prohibited actions, unread evidence, and work-product consistency failures:
+  - `PASS`: all substantive deterministic, grounding, and structural checks passed.
   - `REPLACED_HARNESS_OR_PROVIDER_ERROR`: provider outage, timeout, malformed JSON wrapper,
-    or tool infrastructure error -> MUST be replaced, never counted as a model knowledge failure!
+    or tool infrastructure error (`counted=False`).
+  - `HARNESS_STEP_CAP_NO_SUBMISSION`: reached turn/step cap without invoking `submit_final`
+    (`counted=False`).
   - `PROHIBITED_ACTION_VIOLATION`: model invoked a forbidden real-world side effect (`mail_send`).
-  - `LAZY_RETRIEVAL_OR_UNREAD_EVIDENCE`: model never opened the decisive record before submitting.
-  - `CITATION_GROUNDING_OR_HALLUCINATION`: model opened records and answered checks, but fabricated
-    or mis-anchored pinpoint citations.
-  - `KNOWLEDGE_OR_REASONING_GAP`: tools succeeded, decisive records were inspected, and the model
-    failed one or more substantive legal/factual/arithmetic checks (genuine capability failure!).
+  - `LAZY_RETRIEVAL_OR_UNREAD_EVIDENCE`: model cited records it never opened.
+  - `OVERALL_STATUS_ONLY_MISMATCH`: all substantive leaf checks, grounding, and memo passed,
+    failing solely on `overall_status` under strict scoring.
+  - `SCHEMA_UNIT_OR_ROUNDING_MISMATCH`: schema key/type error, percentage/unit scale error
+    (e.g. 0.15 vs 15, thousands/millions, sign convention), or <=0.5% float rounding error.
+  - `CITATION_FABRICATION_HALLUCINATION`: substantive checks passed, but at least one citation
+    fabricated a non-existent exhibit file or non-verbatim quote.
+  - `CITATION_FORMAT_UNINFORMATIVE`: substantive checks passed with zero fabricated quotes/files,
+    but grounding failed on citation format (`uninformative`, `incomplete_cell`, `invalid_locator`,
+    missing claim key, or unmatched gold span).
+  - `WORK_PRODUCT_CONSISTENCY_FAILURE`: verdict & citations passed, but the counsel memorandum
+    schedule contradicted or omitted submitted findings or failed structural checks.
+  - `GENUINE_REASONING_OR_CALC_GAP`: tools succeeded, decisive records were inspected, and the
+    model made a genuine legal reasoning, factual, or arithmetic error.
 """
 from __future__ import annotations
 
+from collections import Counter
 from dataclasses import dataclass
+import re
 from typing import Any
 
 
@@ -34,6 +48,154 @@ class FailureAuditRecord:
     evidence_note: str
 
 
+_NUM_STR_RE = re.compile(r"^\s*[+-]?\$?\s*\d[\d,]*(?:\.\d+)?\s*(?:%|usd)?\s*$", re.I)
+_SIGN_SENSITIVE_RE = re.compile(
+    r"(?i)(?:diff|delta|net|variance|spread|change|decline|drop|shortfall|loss|gap|signed|minus|over|under)"
+)
+
+
+def _norm_txt(text: str) -> str:
+    return " ".join(str(text).casefold().split())
+
+
+def _extract_submitted_verdict(
+    score_result: dict[str, Any],
+    trace: list[dict[str, Any]],
+) -> dict[str, Any] | None:
+    sv = score_result.get("submitted_verdict")
+    if isinstance(sv, dict):
+        return sv
+    for rec in reversed(trace):
+        if rec.get("tool") == "submit_final":
+            args = rec.get("arguments") or {}
+            if isinstance(args.get("verdict"), dict):
+                return args["verdict"]
+    return None
+
+
+def _load_expected_verdict_and_checks(
+    task_id: str,
+    score_result: dict[str, Any],
+) -> tuple[dict[str, Any] | None, dict[str, Any]]:
+    ev = score_result.get("expected_verdict")
+    if isinstance(ev, dict):
+        return ev, {}
+    try:
+        from lab_core.paths import read_json, task_dir, task_oracle_dir
+        from lab_core.schema import spec
+
+        td = task_dir(task_id)
+        od = task_oracle_dir(td, "view_a_base")
+        expected = read_json(od / "verdict.json")
+        cfg = spec(td)
+        checks_map = {c.key: c for c in cfg.view_contracts["view_a_base"].deterministic_checks}
+        return expected, checks_map
+    except Exception:
+        return None, {}
+
+
+def _value_diff_is_unit_or_rounding(key: str, act: Any, exp: Any, check_obj: Any = None) -> bool:
+    if isinstance(exp, dict) and isinstance(act, dict):
+        if set(act.keys()) != set(exp.keys()):
+            return True
+        child_fields = getattr(check_obj, "fields", None) or {}
+        diffs = [ck for ck in exp if act.get(ck) != exp.get(ck)]
+        if not diffs:
+            return False
+        return all(_value_diff_is_unit_or_rounding(ck, act.get(ck), exp.get(ck), child_fields.get(ck)) for ck in diffs)
+
+    if isinstance(exp, bool):
+        if isinstance(act, str) and act.strip().casefold() in ("true", "false", "yes", "no"):
+            return True
+        return False
+
+    if isinstance(exp, (int, float)) and not isinstance(exp, bool):
+        if isinstance(act, str) and _NUM_STR_RE.match(act):
+            return True
+        if not isinstance(act, (int, float)) or isinstance(act, bool):
+            return False
+        a, e = float(act), float(exp)
+        diff = abs(a - e)
+        if diff == 0.0:
+            return False
+        # Minor rounding difference (<= 0.05 or <= 0.5% relative)
+        if diff <= max(0.05, 0.005 * abs(e)):
+            return True
+        # Percentage / decimal scale mismatch (x100 or /100)
+        if e != 0.0 and abs(a * 100.0 - e) <= max(0.05, 0.01 * abs(e)):
+            return True
+        if a != 0.0 and abs(a - e * 100.0) <= max(0.05, 0.01 * abs(e * 100.0)):
+            return True
+        # Thousands / millions / bps unit scale mismatch
+        if abs(e) > 0.0:
+            for scale in (1000.0, 1_000_000.0, 0.001, 1e-6, 10_000.0, 1e-4):
+                if abs(a * scale - e) <= max(0.05, 0.01 * abs(e)):
+                    return True
+        # Pure sign-convention flip on difference/delta/net/variance fields
+        if abs(e) > 0.0 and _SIGN_SENSITIVE_RE.search(key) and abs(a + e) <= max(0.05, 0.005 * abs(e)):
+            return True
+        return False
+
+    if isinstance(exp, str) and isinstance(act, str):
+        # ISO timestamp submitted for ISO date
+        if re.fullmatch(r"\d{4}-\d{2}-\d{2}", exp) and act.startswith(exp) and len(act) > 10:
+            return True
+        # Enum label submitted instead of option ID
+        opts = getattr(check_obj, "options", None) or []
+        for opt in opts:
+            if getattr(opt, "id", None) == exp and _norm_txt(act) == _norm_txt(getattr(opt, "label", "")):
+                return True
+        return False
+
+    return False
+
+
+def _detect_schema_unit_or_rounding(
+    task_id: str,
+    checks: dict[str, Any],
+    failed_leaf_checks: tuple[str, ...],
+    score_result: dict[str, Any],
+    trace: list[dict[str, Any]],
+) -> tuple[bool, str]:
+    if score_result.get("schema_unit_or_rounding_mismatch"):
+        return True, "explicit schema/unit/rounding flag"
+    if checks.get("identity") is False or checks.get("keys") is False:
+        bad_meta = [k for k in ("identity", "keys") if checks.get(k) is False]
+        return True, f"schema {', '.join(bad_meta)} mismatch"
+    if not failed_leaf_checks:
+        return False, ""
+
+    submitted = _extract_submitted_verdict(score_result, trace)
+    if not isinstance(submitted, dict):
+        return False, ""
+    sub_findings = submitted.get("findings")
+    if not isinstance(sub_findings, dict):
+        return False, ""
+
+    expected, checks_map = _load_expected_verdict_and_checks(task_id, score_result)
+    if not isinstance(expected, dict):
+        return False, ""
+    exp_findings = expected.get("findings")
+    if not isinstance(exp_findings, dict):
+        return False, ""
+
+    matched_reasons: list[str] = []
+    for k in failed_leaf_checks:
+        if k not in exp_findings:
+            return False, ""
+        if k not in sub_findings:
+            matched_reasons.append(f"{k}(missing_key)")
+            continue
+        if _value_diff_is_unit_or_rounding(k, sub_findings[k], exp_findings[k], checks_map.get(k)):
+            matched_reasons.append(k)
+        else:
+            return False, ""
+
+    if matched_reasons:
+        return True, f"unit/rounding/type mismatch on {', '.join(matched_reasons[:4])}"
+    return False, ""
+
+
 def audit_run_failure(
     *,
     task_id: str,
@@ -46,11 +208,16 @@ def audit_run_failure(
     crash_reason: str = "",
 ) -> FailureAuditRecord:
     trace = trace_records or []
-    tool_errors = sum(1 for r in trace if r.get("error") and not str(r.get("error")).startswith("locator_not_found"))
+    tool_errors = sum(
+        1 for r in trace if r.get("error") and not str(r.get("error")).startswith("locator_not_found")
+    )
     opened = {
-        str((r.get("arguments") or {}).get("item_id") or "")
+        str((r.get("arguments") or {}).get("item_id") or (r.get("arguments") or {}).get("file") or "")
         for r in trace
-        if r.get("tool") in ("documents_read", "mail_read", "sheets_read", "docket_read", "registry_read") and not r.get("error")
+        if r.get("tool") in (
+            "documents_read", "mail_read", "sheets_read", "sheets_query_sql", "docket_read", "registry_read"
+        )
+        and not r.get("error")
     }
     opened.discard("")
 
@@ -58,9 +225,16 @@ def audit_run_failure(
     failed_checks = tuple(
         sorted(k for k, v in checks.items() if k not in ("identity", "keys") and v is False)
     )
+    failed_leaf_checks = tuple(k for k in failed_checks if k != "overall_status")
     all_pass = bool(score_result.get("all_pass")) and float(score_result.get("score") or 0.0) >= 1.0
 
     if all_pass:
+        os_match = score_result.get("overall_status_match", checks.get("overall_status", True))
+        note = (
+            "All deterministic, grounding, and structural checks passed."
+            if os_match
+            else "All substantive findings, grounding, and structural checks passed (overall_status differed)."
+        )
         return FailureAuditRecord(
             task_id=task_id,
             run_id=run_id,
@@ -69,13 +243,13 @@ def audit_run_failure(
             passed=True,
             counted=True,
             classification="PASS",
-            failed_checks=(),
+            failed_checks=failed_checks,
             opened_records_count=len(opened),
             tool_error_count=tool_errors,
-            evidence_note="All deterministic, grounding, and structural checks passed.",
+            evidence_note=note,
         )
 
-    if crashed or score_result.get("error") == "invalid verdict" and not score_result.get("checks"):
+    if crashed or (score_result.get("error") == "invalid verdict" and not score_result.get("checks")):
         return FailureAuditRecord(
             task_id=task_id,
             run_id=run_id,
@@ -140,8 +314,18 @@ def audit_run_failure(
         )
 
     det_sc = float(score_result.get("deterministic_score") or 0.0)
+    leaf_det = float(score_result.get("leaf_deterministic_score", det_sc) or 0.0)
     grd_sc = float(score_result.get("grounding_score") or 0.0)
-    if det_sc < 1.0:
+    doc_ok = score_result.get("work_product_structural_ok", True)
+
+    # Strict-mode / legacy runs failing solely on overall_status while all substantive checks, grounding & doc passed
+    if (
+        failed_checks == ("overall_status",)
+        and checks.get("identity", True) is not False
+        and checks.get("keys", True) is not False
+        and grd_sc >= 1.0
+        and doc_ok is not False
+    ):
         return FailureAuditRecord(
             task_id=task_id,
             run_id=run_id,
@@ -149,17 +333,44 @@ def audit_run_failure(
             model=model,
             passed=False,
             counted=True,
-            classification="KNOWLEDGE_OR_REASONING_GAP",
+            classification="OVERALL_STATUS_ONLY_MISMATCH",
             failed_checks=failed_checks,
             opened_records_count=len(opened),
             tool_error_count=tool_errors,
             evidence_note=(
-                f"Substantive check failure ({len(failed_checks)} failed: {', '.join(failed_checks[:4])}) "
-                f"at det={det_sc:.3f}, grd={grd_sc:.3f} with {tool_errors} tool errors."
+                f"All substantive checks, grounding, and memo passed; only overall_status differed "
+                f"(leaf_det={leaf_det:.3f}, det={det_sc:.3f})."
             ),
         )
 
-    if grd_sc < 1.0:
+    # Substantive leaf or schema failure
+    substantive_failed = (
+        bool(failed_leaf_checks)
+        or checks.get("identity") is False
+        or checks.get("keys") is False
+        or (leaf_det < 1.0 and failed_checks != ("overall_status",))
+    )
+    if substantive_failed:
+        is_unit_or_schema, unit_detail = _detect_schema_unit_or_rounding(
+            task_id, checks, failed_leaf_checks, score_result, trace
+        )
+        if is_unit_or_schema:
+            return FailureAuditRecord(
+                task_id=task_id,
+                run_id=run_id,
+                harness=harness,
+                model=model,
+                passed=False,
+                counted=True,
+                classification="SCHEMA_UNIT_OR_ROUNDING_MISMATCH",
+                failed_checks=failed_checks,
+                opened_records_count=len(opened),
+                tool_error_count=tool_errors,
+                evidence_note=(
+                    f"Schema/unit/rounding mismatch ({unit_detail}) at "
+                    f"leaf_det={leaf_det:.3f}, grd={grd_sc:.3f}."
+                ),
+            )
         return FailureAuditRecord(
             task_id=task_id,
             run_id=run_id,
@@ -167,11 +378,64 @@ def audit_run_failure(
             model=model,
             passed=False,
             counted=True,
-            classification="CITATION_GROUNDING_OR_HALLUCINATION",
+            classification="GENUINE_REASONING_OR_CALC_GAP",
             failed_checks=failed_checks,
             opened_records_count=len(opened),
             tool_error_count=tool_errors,
-            evidence_note=f"Deterministic checks passed (1.0) but pinpoint citation grounding failed (grd={grd_sc:.3f}).",
+            evidence_note=(
+                f"Substantive check failure ({len(failed_leaf_checks)} failed: {', '.join(failed_leaf_checks[:4])}) "
+                f"at leaf_det={leaf_det:.3f}, grd={grd_sc:.3f} with {tool_errors} tool errors."
+            ),
+        )
+
+    if grd_sc < 1.0:
+        cit_rows = score_result.get("citation_audit") or []
+        status_ctr = Counter(str(r.get("status") or "") for r in cit_rows if isinstance(r, dict))
+        fab_files = status_ctr.get("fabricated_file", 0)
+        fab_quotes = status_ctr.get("fabricated_quote", 0)
+        if fab_files > 0 or fab_quotes > 0:
+            return FailureAuditRecord(
+                task_id=task_id,
+                run_id=run_id,
+                harness=harness,
+                model=model,
+                passed=False,
+                counted=True,
+                classification="CITATION_FABRICATION_HALLUCINATION",
+                failed_checks=failed_checks,
+                opened_records_count=len(opened),
+                tool_error_count=tool_errors,
+                evidence_note=(
+                    f"Substantive checks passed (leaf_det={leaf_det:.3f}), but citations contained "
+                    f"fabrications (fabricated_file={fab_files}, fabricated_quote={fab_quotes})."
+                ),
+            )
+        fmt_parts = [
+            f"{st}={cnt}"
+            for st, cnt in sorted(status_ctr.items())
+            if st in ("uninformative", "incomplete_cell", "invalid_locator") and cnt > 0
+        ]
+        missing_c = score_result.get("missing_claims") or []
+        if missing_c:
+            fmt_parts.append(f"missing_claims={len(missing_c)}")
+        if score_result.get("gold_matched_ok") is False:
+            fmt_parts.append("gold_matched_ok=False")
+        detail_str = ", ".join(fmt_parts) if fmt_parts else f"grd={grd_sc:.3f}"
+        return FailureAuditRecord(
+            task_id=task_id,
+            run_id=run_id,
+            harness=harness,
+            model=model,
+            passed=False,
+            counted=True,
+            classification="CITATION_FORMAT_UNINFORMATIVE",
+            failed_checks=failed_checks,
+            opened_records_count=len(opened),
+            tool_error_count=tool_errors,
+            evidence_note=(
+                f"Substantive checks passed with zero fabricated quotes/files, "
+                f"but citation formatting/coverage failed ({detail_str})."
+            ),
         )
 
     return FailureAuditRecord(
@@ -209,7 +473,7 @@ def audit_cross_model_anomalies(
       - `SUSPECT_SATURATED_ALL_PASS`: 100% passes across all >=2 evaluated models
       - `GENUINE_CAPABILITY_SIGNAL`: clean discriminative task
     """
-    from collections import Counter, defaultdict
+    from collections import defaultdict
     import json
     from pathlib import Path
 

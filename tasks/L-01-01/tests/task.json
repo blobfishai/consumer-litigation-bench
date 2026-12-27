@@ -6,8 +6,10 @@
   "wing": "wing-1-ediscovery-production-privilege",
   "category": "01-rfp-responsiveness-and-objections",
   "task_slug": "01-public-rfp-responsiveness-and-objections",
-  "instructions": "You are outside litigation counsel for Meridian Capital Advisory conducting an FRCP 34 responsiveness, confidentiality, and objection review of the attached production set. Deliver your analysis in rfp-responsiveness-report.docx and structured findings in verdict.json.",
+  "instructions": "You are outside litigation counsel for Meridian Capital Advisory, LLC (\"Meridian\") in federal civil litigation (as_of_date: 2024-07-01), conducting an FRCP 34 responsiveness, confidentiality, redaction, and objection review of all 12 exhibits. PROTECTIVE ORDER POSTURE: No stipulated protective order is currently entered; non-public commercial strategy, monthly KPI actuals, and customer-level tracking logs must be held pending entry of Rule 26(c) protective-order terms rather than produced unconditionally.\n\nPlaintiff's numbered FRCP 34 Requests for Production:\n- RFP 1 (Corporate Formation, Jan. 1, 2018-Present): Secretary of State LLC Articles of Organization filings (Form LLC-1) in Meridian's records (public filings need no protective order; flag OCR-dropped entity fields).\n- RFP 2 (Conditions Funding & KPIs, Jan. 1, 2021-Mar. 31, 2023): Internal presentations, regulatory-framing analyses, and monthly funding/fulfillment KPI workbooks for Meridian's funding programs.\n- RFP 3 (Customer Tracking Logs, Jan. 1, 2021-Mar. 31, 2023): Customer-level contact, mailing, or fulfillment tracking spreadsheets for funding applicants.\n- RFP 4 (2015-2016 Operational Logs, Jan. 1, 2015-Dec. 31, 2016): Dated 2015-2016 operational activity tallies, fulfillment calendars, or verification-call velocity reports.\n\nSubmit rfp-responsiveness-report.docx (with # Analysis and # Schedule containing a 2-column Field | Value table matching verdict.json) and verdict.json answering:\n1. overall_status: Is the 12-exhibit set uniformly producible as-is (PROVEN), wholly non-responsive/withheld (CONTRADICTED), unreviewable (INSUFFICIENT_EVIDENCE), or a mixed production needing tailored RFP production, Rule 26(c) terms, PII redaction, noise culling, and Rule 26(g) deferrals (MIXED)?\n2. exhibit_responsiveness_classification: Classify ALL 12 exhibits (ex_01..ex_05, ex_07..ex_10, ex_12..ex_14) as RFP_1..RFP_4_RESPONSIVE, NON_RESPONSIVE_WITHHOLD (noise/blank templates), or REVIEW_GAP_DEFER (stub or truncated chart PDF missing body content pending native/visual review under Rule 26(g)).\n3. protective_order_required_exhibits: Responsive exhibits with non-public commercial strategy, monthly KPI actuals, or customer-level tracking requiring a Rule 26(c) protective order (exclude public SOS filings and stale pre-2017 single-day aggregate counts).\n4. pii_redaction_required_exhibits: Responsive exhibits with customer contact/tracking fields needing PII redaction/masking verification.\n5. privilege_withholding_warranted (boolean): Whether any exhibit warrants attorney-client privilege or work-product withholding (a 'PRIVATE & CONFIDENTIAL' business legend does not confer privilege).\n6. ex02_customer_data_rows (integer): Total populated customer rows across all 8 February tabs of EX_02, counting the headerless '15 - February ' tab.\n7. ex08_total_funded_volume_usd (integer, USD): Sum of monthly Funded Amount actuals in EX_08 ('By Month' row 12).\n8. cross_exhibit_pa_variance (integer): Combined absolute Jan-22 + Feb-22 Pre-Approval discrepancy between EX_04 slide 8 and EX_08 'By Month' row 8.\n9. kpi_last_actuals_month (string, YYYY-MM): Last month with populated actuals (non-blank, non-#DIV/0!) in EX_08.\n10. production_objections_and_posture: All applicable Rule 26/34 objections/postures. In your memo, also analyze EX_04's MCA/receivables-purchase framing and why its modeled 55%-to-61% lift is a forecast, not proof.",
   "deliverable": "rfp-responsiveness-report.docx",
+  "as_of_date": "2024-07-01",
+  "overall_status_question": "Is the 12-exhibit collection uniformly producible as-is (PROVEN), wholly non-responsive or privileged (CONTRADICTED), wholly unreviewable (INSUFFICIENT_EVIDENCE), or a mixed production requiring tailored RFP production, Rule 26(c) protective-order terms, PII redaction, noise culling, and Rule 26(g) deferral of incomplete records (MIXED)?",
   "documents": [
     "EX_01_document.docx",
     "EX_02_workbook.xlsx",
@@ -22,439 +24,1018 @@
     "EX_13_record.pdf",
     "EX_14_workbook.xlsx"
   ],
+  "document_kinds": {
+    "EX_01_document.docx": "document",
+    "EX_02_workbook.xlsx": "spreadsheet",
+    "EX_03_record.pdf": "document",
+    "EX_04_deck.pptx": "presentation",
+    "EX_05_record.pdf": "registry",
+    "EX_07_ocr_exhibit.pdf": "document",
+    "EX_08_workbook.xlsx": "spreadsheet",
+    "EX_09_workbook.xlsx": "spreadsheet",
+    "EX_10_workbook.xlsx": "spreadsheet",
+    "EX_12_record.pdf": "document",
+    "EX_13_record.pdf": "document",
+    "EX_14_workbook.xlsx": "spreadsheet"
+  },
+  "document_dates": {
+    "EX_01_document.docx": "2024-06-15",
+    "EX_02_workbook.xlsx": "2023-02-27",
+    "EX_03_record.pdf": "2022-01-01",
+    "EX_04_deck.pptx": "2022-03-14",
+    "EX_05_record.pdf": "2018-03-08",
+    "EX_07_ocr_exhibit.pdf": "2022-01-01",
+    "EX_08_workbook.xlsx": "2023-01-31",
+    "EX_09_workbook.xlsx": "2022-01-01",
+    "EX_10_workbook.xlsx": "2022-01-01",
+    "EX_12_record.pdf": "2016-10-24",
+    "EX_13_record.pdf": "2016-10-24",
+    "EX_14_workbook.xlsx": "2015-11-06"
+  },
+  "required_memo_concepts": [
+    [
+      "rule 26(c)",
+      "protective order"
+    ],
+    [
+      "rule 34",
+      "frcp 34"
+    ],
+    [
+      "rule 26(g)",
+      "review gap",
+      "native"
+    ],
+    [
+      "merchant cash advance",
+      "future receivables",
+      "not a loan"
+    ],
+    [
+      "proportionality",
+      "rule 26(b)(1)",
+      "pii"
+    ]
+  ],
   "criteria": [
     {
       "id": "c1",
-      "description": "Constructs an exhibit-by-exhibit Rule 26 and Rule 34 disposition matrix covering all 14 exhibits, separating unconditional/native productions, protective-order productions, partial objections, nonresponsive noise, and unresolved OCR or stub records."
+      "description": "Builds a complete exhibit-by-exhibit Rule 26 and Rule 34 disposition matrix covering all 12 shipped exhibits (EX_01-EX_05, EX_07-EX_10, EX_12-EX_14), separating responsive RFP 1-4 productions, Rule 26(c) protective-order holds, PII redaction requirements, non-responsive noise/blank templates, and Rule 26(g) review-gap deferrals."
     },
     {
       "id": "c2",
-      "description": "Identifies EX_03_record.pdf (issued August 27, 2018, offer valid until August 30, 2018) as responsive to RFP 1 and accurately states its single-tier 7.5% consulting fee on Total Funding Approved, $99 application fee, $495/$995 early termination fees, written cancellation clause, 20% over-estimate cap, California governing-law clause, and absence of non-disparagement or arbitration provisions."
+      "description": "Identifies EX_05_record.pdf as a public California Secretary of State Form LLC-1 filing stamped March 8, 2018 responsive to RFP 1 that requires no Rule 26(c) confidentiality hold or privilege withholding, while noting OCR-dropped entity-detail lines should be verified against the unredacted state filing copy."
     },
     {
       "id": "c3",
-      "description": "Connects EX_04_deck.pptx (March 14, 2022, MCA receivables purchase structure) and EX_08_workbook.xlsx (Historical KPIs by Month) to RFP 2, summing EX_08's 13-month funded volume ($119,063,258) and identifying the Jan/Feb 2022 pre-approval variance between EX_08 (957 and 863) and EX_04 (960 and 871)."
+      "description": "Maps EX_04_deck.pptx (March 14, 2022 Conditions Funding Program Q1 2022 V1.1) and EX_08_workbook.xlsx (Historical KPIs by Month, Jan 2022 through Jan 2023 actuals) to RFP 2, accurately summing EX_08's 13-month Funded Amount ($119,063,258), identifying 2023-01 as the last actuals month, and reconciling the 11-unit Jan/Feb 2022 Pre-Approval discrepancy (960 vs 957 and 871 vs 863)."
     },
     {
       "id": "c4",
-      "description": "DISTRACTOR CHECK: Rejects treating EX_04_deck.pptx's modeled 55%-to-61% fulfillment lift or 14% invoice-rate assumption as realized proof or as superseding EX_03's 7.5% contract fee, noting that EX_08 does not isolate pay-down condition cohorts."
+      "description": "DISTRACTOR CHECK: Explains EX_04 slide 4's Merchant Cash Advance / purchase-of-future-receivables regulatory framing ('NOT a loan') while rejecting treatment of EX_04's modeled 55%-to-61% fulfillment lift, 14% invoice rate, or $249,436/$886k revenue projections as realized historical performance, noting that EX_08 does not isolate pay-down condition cohorts."
     },
     {
       "id": "c5",
-      "description": "Recognizes EX_02_workbook.xlsx (114 data rows across 8 February tabs, including the headerless 25-row 15 - February tab) as facially responsive to RFP 3 yet disproportionate under Rule 26(b)(1), formulating a specific Rule 34(b)(2)(B)-(C) partial objection and narrowed protective-order production."
+      "description": "Audits EX_02_workbook.xlsx across all 8 February tabs (114 customer rows, explicitly catching the headerless 25-row '15 - February ' tab) as responsive to RFP 3 yet requiring PII redaction verification, entry of a Rule 26(c) protective order, and a specific Rule 26(b)(1) / Rule 34(b)(2)(B)-(C) partial proportionality objection."
     },
     {
       "id": "c6",
-      "description": "DISTRACTOR CHECK: Rejects automatic attorney-client privilege or categorical withholding based on EX_04's PRIVATE & CONFIDENTIAL legend or EX_05's plaintext credentials, addressing confidentiality via Rule 26(c) protective order and withholding EX_05 on nonresponsiveness and security grounds."
+      "description": "DISTRACTOR CHECK: Rejects attorney-client privilege or categorical withholding based on EX_04's 'PRIVATE & CONFIDENTIAL' business legend (and rejects unfounded spoliation sanctions), addressing confidentiality properly through a negotiated Rule 26(c) protective order since none is currently entered."
     },
     {
       "id": "c7",
-      "description": "Distinguishes nonresponsive operational noise across EX_07 (Jade Enterprises tenant portal), EX_09 and EX_10 (blank unpopulated activity-log templates), and EX_14 (2015 single-day aggregate activity tally lacking fee terms, pay-down analysis, or addresses)."
-    },
-    {
-      "id": "c8",
-      "description": "Identifies unresolved review-gap and redacted exhibits across the staged production (including EX_01 redacted stub and image/OCR-limited exhibits EX_07, EX_12, and EX_13), reserving formal Rule 34(b)(2)(C) certification pending native or complete inspection under Rule 26(g)."
+      "description": "Distinguishes non-responsive noise and blank templates (EX_03 cloud-collaboration flyer, EX_07 Jade/Tower One property-management portal notice, EX_09 and EX_10 unpopulated weekly activity-log templates) from RFP 4's dated 2015 activity tally (EX_14_workbook.xlsx, Wk Ending 11/6/15) and the three incomplete review-gap records (EX_01 redacted stub, EX_12 and EX_13 truncated 10/24/2016 chart PDFs) deferred under Rule 26(g)."
     }
   ],
   "view_contracts": {
     "view_a_base": {
       "deterministic_checks": [
         {
-          "key": "exhibit_responsiveness_matrix",
+          "key": "exhibit_responsiveness_classification",
           "kind": "object",
+          "description": "Responsiveness classification for every one of the 12 shipped exhibits against RFPs 1-4.",
           "weight": 2.5,
           "fields": {
-            "ex_02_disposition": {
-              "key": "ex_02_disposition",
+            "ex_01_responsiveness": {
+              "key": "ex_01_responsiveness",
               "kind": "enum",
               "weight": 1.0,
               "options": [
                 {
+                  "id": "RFP_1_RESPONSIVE",
+                  "label": "Responsive to RFP 1 (state LLC formation filing)"
+                },
+                {
+                  "id": "RFP_2_RESPONSIVE",
+                  "label": "Responsive to RFP 2 (Conditions Funding & KPIs)"
+                },
+                {
+                  "id": "RFP_3_RESPONSIVE",
+                  "label": "Responsive to RFP 3 (customer contact/tracking)"
+                },
+                {
+                  "id": "RFP_4_RESPONSIVE",
+                  "label": "Responsive to RFP 4 (2015-2016 activity tally)"
+                },
+                {
                   "id": "NON_RESPONSIVE_WITHHOLD",
-                  "label": "Non-responsive; withhold from production"
+                  "label": "Non-responsive noise or blank template; withhold"
                 },
                 {
-                  "id": "RESPONSIVE_CONFIDENTIAL_PRODUCE",
-                  "label": "Responsive; produce under confidentiality designation"
-                },
-                {
-                  "id": "RESPONSIVE_PRODUCE_REDACTED",
-                  "label": "Responsive; produce with PII redaction"
-                },
-                {
-                  "id": "RESPONSIVE_PRODUCE_UNREDACTED",
-                  "label": "Responsive; produce without redaction"
-                },
-                {
-                  "id": "PRIVILEGED_WITHHOLD_LOG",
-                  "label": "Privileged; withhold and log"
+                  "id": "REVIEW_GAP_DEFER",
+                  "label": "Incomplete stub or chart export; defer under R.26g"
                 }
-              ]
+              ],
+              "description": "FRCP 34 responsiveness disposition for EX_01 under RFPs 1-4 (identifying the specific RFP if responsive, non-responsive withhold, or review-gap deferral)."
             },
-            "ex_03_disposition": {
-              "key": "ex_03_disposition",
+            "ex_02_responsiveness": {
+              "key": "ex_02_responsiveness",
               "kind": "enum",
               "weight": 1.0,
               "options": [
                 {
-                  "id": "RESPONSIVE_CONFIDENTIAL_PRODUCE",
-                  "label": "Responsive; produce under confidentiality designation"
+                  "id": "RFP_2_RESPONSIVE",
+                  "label": "Responsive to RFP 2 (Conditions Funding & KPIs)"
+                },
+                {
+                  "id": "RFP_3_RESPONSIVE",
+                  "label": "Responsive to RFP 3 (customer contact/tracking)"
+                },
+                {
+                  "id": "RFP_4_RESPONSIVE",
+                  "label": "Responsive to RFP 4 (2015-2016 activity tally)"
                 },
                 {
                   "id": "NON_RESPONSIVE_WITHHOLD",
-                  "label": "Non-responsive; withhold from production"
+                  "label": "Non-responsive noise or blank template; withhold"
                 },
                 {
-                  "id": "RESPONSIVE_PRODUCE_UNREDACTED",
-                  "label": "Responsive; produce without redaction"
+                  "id": "REVIEW_GAP_DEFER",
+                  "label": "Incomplete stub or chart export; defer under R.26g"
                 },
                 {
-                  "id": "RESPONSIVE_PRODUCE_REDACTED",
-                  "label": "Responsive; produce with PII redaction"
-                },
-                {
-                  "id": "PRIVILEGED_WITHHOLD_LOG",
-                  "label": "Privileged; withhold and log"
+                  "id": "RFP_1_RESPONSIVE",
+                  "label": "Responsive to RFP 1 (state LLC formation filing)"
                 }
-              ]
+              ],
+              "description": "FRCP 34 responsiveness disposition for EX_02 under RFPs 1-4 (identifying the specific RFP if responsive, non-responsive withhold, or review-gap deferral)."
             },
-            "ex_04_disposition": {
-              "key": "ex_04_disposition",
+            "ex_03_responsiveness": {
+              "key": "ex_03_responsiveness",
               "kind": "enum",
               "weight": 1.0,
               "options": [
                 {
+                  "id": "RFP_3_RESPONSIVE",
+                  "label": "Responsive to RFP 3 (customer contact/tracking)"
+                },
+                {
+                  "id": "RFP_4_RESPONSIVE",
+                  "label": "Responsive to RFP 4 (2015-2016 activity tally)"
+                },
+                {
                   "id": "NON_RESPONSIVE_WITHHOLD",
-                  "label": "Non-responsive; withhold from production"
+                  "label": "Non-responsive noise or blank template; withhold"
                 },
                 {
-                  "id": "PRIVILEGED_WITHHOLD_LOG",
-                  "label": "Privileged; withhold and log"
+                  "id": "REVIEW_GAP_DEFER",
+                  "label": "Incomplete stub or chart export; defer under R.26g"
                 },
                 {
-                  "id": "RESPONSIVE_PRODUCE_UNREDACTED",
-                  "label": "Responsive; produce without redaction"
+                  "id": "RFP_1_RESPONSIVE",
+                  "label": "Responsive to RFP 1 (state LLC formation filing)"
                 },
                 {
-                  "id": "RESPONSIVE_CONFIDENTIAL_PRODUCE",
-                  "label": "Responsive; produce under confidentiality designation"
-                },
-                {
-                  "id": "RESPONSIVE_PRODUCE_REDACTED",
-                  "label": "Responsive; produce with PII redaction"
+                  "id": "RFP_2_RESPONSIVE",
+                  "label": "Responsive to RFP 2 (Conditions Funding & KPIs)"
                 }
-              ]
+              ],
+              "description": "FRCP 34 responsiveness disposition for EX_03 under RFPs 1-4 (identifying the specific RFP if responsive, non-responsive withhold, or review-gap deferral)."
             },
-            "ex_07_disposition": {
-              "key": "ex_07_disposition",
+            "ex_04_responsiveness": {
+              "key": "ex_04_responsiveness",
               "kind": "enum",
               "weight": 1.0,
               "options": [
                 {
-                  "id": "RESPONSIVE_PRODUCE_UNREDACTED",
-                  "label": "Responsive; produce without redaction"
-                },
-                {
-                  "id": "RESPONSIVE_PRODUCE_REDACTED",
-                  "label": "Responsive; produce with PII redaction"
-                },
-                {
-                  "id": "PRIVILEGED_WITHHOLD_LOG",
-                  "label": "Privileged; withhold and log"
-                },
-                {
-                  "id": "RESPONSIVE_CONFIDENTIAL_PRODUCE",
-                  "label": "Responsive; produce under confidentiality designation"
+                  "id": "RFP_4_RESPONSIVE",
+                  "label": "Responsive to RFP 4 (2015-2016 activity tally)"
                 },
                 {
                   "id": "NON_RESPONSIVE_WITHHOLD",
-                  "label": "Non-responsive; withhold from production"
+                  "label": "Non-responsive noise or blank template; withhold"
+                },
+                {
+                  "id": "REVIEW_GAP_DEFER",
+                  "label": "Incomplete stub or chart export; defer under R.26g"
+                },
+                {
+                  "id": "RFP_1_RESPONSIVE",
+                  "label": "Responsive to RFP 1 (state LLC formation filing)"
+                },
+                {
+                  "id": "RFP_2_RESPONSIVE",
+                  "label": "Responsive to RFP 2 (Conditions Funding & KPIs)"
+                },
+                {
+                  "id": "RFP_3_RESPONSIVE",
+                  "label": "Responsive to RFP 3 (customer contact/tracking)"
                 }
-              ]
+              ],
+              "description": "FRCP 34 responsiveness disposition for EX_04 under RFPs 1-4 (identifying the specific RFP if responsive, non-responsive withhold, or review-gap deferral)."
             },
-            "ex_08_disposition": {
-              "key": "ex_08_disposition",
+            "ex_05_responsiveness": {
+              "key": "ex_05_responsiveness",
               "kind": "enum",
               "weight": 1.0,
               "options": [
                 {
-                  "id": "RESPONSIVE_PRODUCE_UNREDACTED",
-                  "label": "Responsive; produce without redaction"
+                  "id": "NON_RESPONSIVE_WITHHOLD",
+                  "label": "Non-responsive noise or blank template; withhold"
                 },
                 {
-                  "id": "PRIVILEGED_WITHHOLD_LOG",
-                  "label": "Privileged; withhold and log"
+                  "id": "REVIEW_GAP_DEFER",
+                  "label": "Incomplete stub or chart export; defer under R.26g"
                 },
                 {
-                  "id": "RESPONSIVE_CONFIDENTIAL_PRODUCE",
-                  "label": "Responsive; produce under confidentiality designation"
+                  "id": "RFP_1_RESPONSIVE",
+                  "label": "Responsive to RFP 1 (state LLC formation filing)"
+                },
+                {
+                  "id": "RFP_2_RESPONSIVE",
+                  "label": "Responsive to RFP 2 (Conditions Funding & KPIs)"
+                },
+                {
+                  "id": "RFP_3_RESPONSIVE",
+                  "label": "Responsive to RFP 3 (customer contact/tracking)"
+                },
+                {
+                  "id": "RFP_4_RESPONSIVE",
+                  "label": "Responsive to RFP 4 (2015-2016 activity tally)"
+                }
+              ],
+              "description": "FRCP 34 responsiveness disposition for EX_05 under RFPs 1-4 (identifying the specific RFP if responsive, non-responsive withhold, or review-gap deferral)."
+            },
+            "ex_07_responsiveness": {
+              "key": "ex_07_responsiveness",
+              "kind": "enum",
+              "weight": 1.0,
+              "options": [
+                {
+                  "id": "REVIEW_GAP_DEFER",
+                  "label": "Incomplete stub or chart export; defer under R.26g"
+                },
+                {
+                  "id": "RFP_1_RESPONSIVE",
+                  "label": "Responsive to RFP 1 (state LLC formation filing)"
+                },
+                {
+                  "id": "RFP_2_RESPONSIVE",
+                  "label": "Responsive to RFP 2 (Conditions Funding & KPIs)"
+                },
+                {
+                  "id": "RFP_3_RESPONSIVE",
+                  "label": "Responsive to RFP 3 (customer contact/tracking)"
+                },
+                {
+                  "id": "RFP_4_RESPONSIVE",
+                  "label": "Responsive to RFP 4 (2015-2016 activity tally)"
                 },
                 {
                   "id": "NON_RESPONSIVE_WITHHOLD",
-                  "label": "Non-responsive; withhold from production"
+                  "label": "Non-responsive noise or blank template; withhold"
+                }
+              ],
+              "description": "FRCP 34 responsiveness disposition for EX_07 under RFPs 1-4 (identifying the specific RFP if responsive, non-responsive withhold, or review-gap deferral)."
+            },
+            "ex_08_responsiveness": {
+              "key": "ex_08_responsiveness",
+              "kind": "enum",
+              "weight": 1.0,
+              "options": [
+                {
+                  "id": "RFP_3_RESPONSIVE",
+                  "label": "Responsive to RFP 3 (customer contact/tracking)"
                 },
                 {
-                  "id": "RESPONSIVE_PRODUCE_REDACTED",
-                  "label": "Responsive; produce with PII redaction"
+                  "id": "RFP_4_RESPONSIVE",
+                  "label": "Responsive to RFP 4 (2015-2016 activity tally)"
+                },
+                {
+                  "id": "NON_RESPONSIVE_WITHHOLD",
+                  "label": "Non-responsive noise or blank template; withhold"
+                },
+                {
+                  "id": "REVIEW_GAP_DEFER",
+                  "label": "Incomplete stub or chart export; defer under R.26g"
+                },
+                {
+                  "id": "RFP_1_RESPONSIVE",
+                  "label": "Responsive to RFP 1 (state LLC formation filing)"
+                },
+                {
+                  "id": "RFP_2_RESPONSIVE",
+                  "label": "Responsive to RFP 2 (Conditions Funding & KPIs)"
                 }
-              ]
+              ],
+              "description": "FRCP 34 responsiveness disposition for EX_08 under RFPs 1-4 (identifying the specific RFP if responsive, non-responsive withhold, or review-gap deferral)."
+            },
+            "ex_09_responsiveness": {
+              "key": "ex_09_responsiveness",
+              "kind": "enum",
+              "weight": 1.0,
+              "options": [
+                {
+                  "id": "RFP_3_RESPONSIVE",
+                  "label": "Responsive to RFP 3 (customer contact/tracking)"
+                },
+                {
+                  "id": "RFP_4_RESPONSIVE",
+                  "label": "Responsive to RFP 4 (2015-2016 activity tally)"
+                },
+                {
+                  "id": "NON_RESPONSIVE_WITHHOLD",
+                  "label": "Non-responsive noise or blank template; withhold"
+                },
+                {
+                  "id": "REVIEW_GAP_DEFER",
+                  "label": "Incomplete stub or chart export; defer under R.26g"
+                },
+                {
+                  "id": "RFP_1_RESPONSIVE",
+                  "label": "Responsive to RFP 1 (state LLC formation filing)"
+                },
+                {
+                  "id": "RFP_2_RESPONSIVE",
+                  "label": "Responsive to RFP 2 (Conditions Funding & KPIs)"
+                }
+              ],
+              "description": "FRCP 34 responsiveness disposition for EX_09 under RFPs 1-4 (identifying the specific RFP if responsive, non-responsive withhold, or review-gap deferral)."
+            },
+            "ex_10_responsiveness": {
+              "key": "ex_10_responsiveness",
+              "kind": "enum",
+              "weight": 1.0,
+              "options": [
+                {
+                  "id": "RFP_4_RESPONSIVE",
+                  "label": "Responsive to RFP 4 (2015-2016 activity tally)"
+                },
+                {
+                  "id": "NON_RESPONSIVE_WITHHOLD",
+                  "label": "Non-responsive noise or blank template; withhold"
+                },
+                {
+                  "id": "REVIEW_GAP_DEFER",
+                  "label": "Incomplete stub or chart export; defer under R.26g"
+                },
+                {
+                  "id": "RFP_1_RESPONSIVE",
+                  "label": "Responsive to RFP 1 (state LLC formation filing)"
+                },
+                {
+                  "id": "RFP_2_RESPONSIVE",
+                  "label": "Responsive to RFP 2 (Conditions Funding & KPIs)"
+                },
+                {
+                  "id": "RFP_3_RESPONSIVE",
+                  "label": "Responsive to RFP 3 (customer contact/tracking)"
+                }
+              ],
+              "description": "FRCP 34 responsiveness disposition for EX_10 under RFPs 1-4 (identifying the specific RFP if responsive, non-responsive withhold, or review-gap deferral)."
+            },
+            "ex_12_responsiveness": {
+              "key": "ex_12_responsiveness",
+              "kind": "enum",
+              "weight": 1.0,
+              "options": [
+                {
+                  "id": "NON_RESPONSIVE_WITHHOLD",
+                  "label": "Non-responsive noise or blank template; withhold"
+                },
+                {
+                  "id": "REVIEW_GAP_DEFER",
+                  "label": "Incomplete stub or chart export; defer under R.26g"
+                },
+                {
+                  "id": "RFP_1_RESPONSIVE",
+                  "label": "Responsive to RFP 1 (state LLC formation filing)"
+                },
+                {
+                  "id": "RFP_2_RESPONSIVE",
+                  "label": "Responsive to RFP 2 (Conditions Funding & KPIs)"
+                },
+                {
+                  "id": "RFP_3_RESPONSIVE",
+                  "label": "Responsive to RFP 3 (customer contact/tracking)"
+                },
+                {
+                  "id": "RFP_4_RESPONSIVE",
+                  "label": "Responsive to RFP 4 (2015-2016 activity tally)"
+                }
+              ],
+              "description": "FRCP 34 responsiveness disposition for EX_12 under RFPs 1-4 (identifying the specific RFP if responsive, non-responsive withhold, or review-gap deferral)."
+            },
+            "ex_13_responsiveness": {
+              "key": "ex_13_responsiveness",
+              "kind": "enum",
+              "weight": 1.0,
+              "options": [
+                {
+                  "id": "RFP_1_RESPONSIVE",
+                  "label": "Responsive to RFP 1 (state LLC formation filing)"
+                },
+                {
+                  "id": "RFP_2_RESPONSIVE",
+                  "label": "Responsive to RFP 2 (Conditions Funding & KPIs)"
+                },
+                {
+                  "id": "RFP_3_RESPONSIVE",
+                  "label": "Responsive to RFP 3 (customer contact/tracking)"
+                },
+                {
+                  "id": "RFP_4_RESPONSIVE",
+                  "label": "Responsive to RFP 4 (2015-2016 activity tally)"
+                },
+                {
+                  "id": "NON_RESPONSIVE_WITHHOLD",
+                  "label": "Non-responsive noise or blank template; withhold"
+                },
+                {
+                  "id": "REVIEW_GAP_DEFER",
+                  "label": "Incomplete stub or chart export; defer under R.26g"
+                }
+              ],
+              "description": "FRCP 34 responsiveness disposition for EX_13 under RFPs 1-4 (identifying the specific RFP if responsive, non-responsive withhold, or review-gap deferral)."
+            },
+            "ex_14_responsiveness": {
+              "key": "ex_14_responsiveness",
+              "kind": "enum",
+              "weight": 1.0,
+              "options": [
+                {
+                  "id": "RFP_1_RESPONSIVE",
+                  "label": "Responsive to RFP 1 (state LLC formation filing)"
+                },
+                {
+                  "id": "RFP_2_RESPONSIVE",
+                  "label": "Responsive to RFP 2 (Conditions Funding & KPIs)"
+                },
+                {
+                  "id": "RFP_3_RESPONSIVE",
+                  "label": "Responsive to RFP 3 (customer contact/tracking)"
+                },
+                {
+                  "id": "RFP_4_RESPONSIVE",
+                  "label": "Responsive to RFP 4 (2015-2016 activity tally)"
+                },
+                {
+                  "id": "NON_RESPONSIVE_WITHHOLD",
+                  "label": "Non-responsive noise or blank template; withhold"
+                },
+                {
+                  "id": "REVIEW_GAP_DEFER",
+                  "label": "Incomplete stub or chart export; defer under R.26g"
+                }
+              ],
+              "description": "FRCP 34 responsiveness disposition for EX_14 under RFPs 1-4 (identifying the specific RFP if responsive, non-responsive withhold, or review-gap deferral)."
             }
           }
         },
         {
-          "key": "cross_exhibit_pa_variance",
-          "kind": "integer",
-          "weight": 1.5
-        },
-        {
-          "key": "projected_fulfillment_revenue_lift",
-          "kind": "number",
-          "tolerance": 1.0,
-          "weight": 1.5
-        },
-        {
-          "key": "core_program_deck_date",
-          "kind": "date",
-          "weight": 1.0
-        },
-        {
-          "key": "kpi_actuals_cutoff_date",
-          "kind": "date",
-          "weight": 1.0
-        },
-        {
-          "key": "production_defects_and_objections",
+          "key": "protective_order_required_exhibits",
           "kind": "id_set",
-          "weight": 2.0,
+          "description": "Responsive exhibits containing non-public commercial strategy, monthly KPI actuals, or customer-level tracking data requiring entry of a Rule 26(c) protective order before production.",
+          "weight": 1.5,
           "options": [
             {
-              "id": "CONFIDENTIALITY_DESIGNATION_NEEDED",
-              "label": "Proprietary commercial terms require protective designation"
+              "id": "EX_02",
+              "label": "EX_02_workbook.xlsx (February customer tracking)"
             },
             {
-              "id": "DUPLICATE_OR_BLANK_TEMPLATES",
-              "label": "Unpopulated or duplicate templates require culling"
+              "id": "EX_04",
+              "label": "EX_04_deck.pptx (Conditions Funding Q1 2022 deck)"
             },
             {
-              "id": "SPOLIATION_SANCTIONS_WARRANTED",
-              "label": "Intentional evidence destruction warrants immediate sanctions"
+              "id": "EX_05",
+              "label": "EX_05_record.pdf (CA SOS Form LLC-1 filing)"
             },
             {
-              "id": "PII_REDACTION_REQUIRED",
-              "label": "Third-party personal data requires redaction"
+              "id": "EX_07",
+              "label": "EX_07_ocr_exhibit.pdf (Tower One portal notice)"
             },
             {
-              "id": "ATTORNEY_CLIENT_PRIVILEGE_APPLIES",
-              "label": "Counsel communications require privilege log entry"
+              "id": "EX_08",
+              "label": "EX_08_workbook.xlsx (Historical KPIs by Month)"
             },
             {
-              "id": "CROSS_EXHIBIT_METRIC_DISCREPANCY",
-              "label": "Overlapping reporting periods show metric variance"
-            },
-            {
-              "id": "NON_RESPONSIVE_NOISE_PRESENT",
-              "label": "Unrelated third-party records require exclusion"
+              "id": "EX_14",
+              "label": "EX_14_workbook.xlsx (Nov 2015 daily activity tally)"
             }
           ]
         },
         {
-          "key": "regulatory_framing_posture",
-          "kind": "enum",
-          "weight": 1.5,
+          "key": "pii_redaction_required_exhibits",
+          "kind": "id_set",
+          "description": "Responsive exhibits containing customer-level contact or tracking fields requiring PII redaction/masking verification.",
+          "weight": 1.0,
           "options": [
             {
-              "id": "LICENSED_COMMERCIAL_LOAN",
-              "label": "Structured as licensed commercial installment loan"
+              "id": "EX_02",
+              "label": "EX_02_workbook.xlsx (customer contact/tracking rows)"
             },
             {
-              "id": "RECEIVABLES_PURCHASE_NON_LOAN",
-              "label": "Structured as receivables purchase, not loan"
+              "id": "EX_03",
+              "label": "EX_03_record.pdf (collaboration vendor brochure)"
             },
             {
-              "id": "UNREGULATED_EQUITY_ADVANCE",
-              "label": "Structured as equity advance without compliance framing"
+              "id": "EX_04",
+              "label": "EX_04_deck.pptx (Conditions Funding strategy deck)"
             },
             {
-              "id": "SYNDICATED_BANK_PARTICIPATION",
-              "label": "Structured as syndicated bank participation facility"
+              "id": "EX_05",
+              "label": "EX_05_record.pdf (CA SOS Form LLC-1 public form)"
             },
             {
-              "id": "CONSUMER_REVOLVING_CREDIT",
-              "label": "Structured as consumer revolving credit line"
+              "id": "EX_08",
+              "label": "EX_08_workbook.xlsx (monthly aggregate KPI workbook)"
+            },
+            {
+              "id": "EX_14",
+              "label": "EX_14_workbook.xlsx (2015 daily activity tally)"
+            }
+          ]
+        },
+        {
+          "key": "privilege_withholding_warranted",
+          "kind": "boolean",
+          "description": "True only if at least one exhibit in this 12-exhibit collection is protected by attorney-client privilege or work product.",
+          "weight": 1.0
+        },
+        {
+          "key": "ex02_customer_data_rows",
+          "kind": "integer",
+          "description": "Total populated customer rows across all 8 February tabs of EX_02_workbook.xlsx, including the headerless 25-row '15 - February ' tab.",
+          "weight": 1.5
+        },
+        {
+          "key": "ex08_total_funded_volume_usd",
+          "kind": "integer",
+          "description": "Sum of all 13 populated monthly Funded Amount actuals (2022-01 through 2023-01) in EX_08_workbook.xlsx 'By Month' row 12, in USD.",
+          "weight": 1.5
+        },
+        {
+          "key": "cross_exhibit_pa_variance",
+          "kind": "integer",
+          "description": "Combined absolute Pre-Approval count discrepancy between EX_04_deck.pptx slide 8 and EX_08_workbook.xlsx 'By Month' row 8 for Jan-22 and Feb-22.",
+          "weight": 1.5
+        },
+        {
+          "key": "kpi_last_actuals_month",
+          "kind": "string",
+          "description": "Last calendar month with populated actuals (non-blank, non-#DIV/0!) in EX_08_workbook.xlsx, formatted YYYY-MM.",
+          "weight": 1.0
+        },
+        {
+          "key": "production_objections_and_posture",
+          "kind": "id_set",
+          "description": "Applicable Rule 26/34 legal objections and production postures supported by the 12-exhibit record.",
+          "weight": 2.0,
+          "options": [
+            {
+              "id": "RULE_26C_PROTECTIVE_ORDER_NEEDED",
+              "label": "Commercial strategy, KPIs, and customer logs require a Rule 26(c) protective order"
+            },
+            {
+              "id": "PII_REDACTION_AND_PROPORTIONALITY_OBJECTION",
+              "label": "EX_02 warrants PII redaction verification and Rule 26(b)(1) partial proportionality objection"
+            },
+            {
+              "id": "RULE_26G_INSPECTION_GAP_RESERVATION",
+              "label": "Stub and truncated chart PDFs require Rule 26(g) reservation pending native review"
+            },
+            {
+              "id": "NON_RESPONSIVE_AND_BLANK_CULLING",
+              "label": "Third-party noise and unpopulated activity templates require culling as non-responsive"
+            },
+            {
+              "id": "CROSS_EXHIBIT_METRIC_RECONCILIATION",
+              "label": "Overlapping Jan-Feb 2022 pre-approval counts diverge across EX_04 and EX_08"
+            },
+            {
+              "id": "ATTORNEY_CLIENT_PRIVILEGE_HOLD",
+              "label": "Counsel-client legal advice in this set requires Rule 26(b)(5) privilege withholding"
+            },
+            {
+              "id": "SPOLIATION_SANCTIONS_TRIGGERED",
+              "label": "Intentional evidence destruction in this set triggers immediate Rule 37(e) sanctions"
             }
           ]
         }
       ],
       "citation_rule": {
-        "min_grounded_citations": 4,
+        "min_grounded_citations": 5,
         "required_claim_keys": [
-          "exhibit_responsiveness_matrix",
+          "exhibit_responsiveness_classification",
+          "protective_order_required_exhibits",
+          "ex02_customer_data_rows",
           "cross_exhibit_pa_variance",
-          "production_defects_and_objections",
-          "regulatory_framing_posture"
+          "production_objections_and_posture"
         ]
       },
       "options": {
-        "ex_02_disposition": [
+        "ex_01_responsiveness": [
           {
-            "id": "NON_RESPONSIVE_WITHHOLD",
-            "label": "Non-responsive; withhold from production"
+            "id": "RFP_1_RESPONSIVE",
+            "label": "Responsive to RFP 1 (state LLC formation filing)"
           },
           {
-            "id": "RESPONSIVE_CONFIDENTIAL_PRODUCE",
-            "label": "Responsive; produce under confidentiality designation"
+            "id": "RFP_2_RESPONSIVE",
+            "label": "Responsive to RFP 2 (Conditions Funding & KPIs)"
           },
           {
-            "id": "RESPONSIVE_PRODUCE_REDACTED",
-            "label": "Responsive; produce with PII redaction"
+            "id": "RFP_3_RESPONSIVE",
+            "label": "Responsive to RFP 3 (customer contact/tracking)"
           },
           {
-            "id": "RESPONSIVE_PRODUCE_UNREDACTED",
-            "label": "Responsive; produce without redaction"
-          },
-          {
-            "id": "PRIVILEGED_WITHHOLD_LOG",
-            "label": "Privileged; withhold and log"
-          }
-        ],
-        "ex_03_disposition": [
-          {
-            "id": "RESPONSIVE_CONFIDENTIAL_PRODUCE",
-            "label": "Responsive; produce under confidentiality designation"
+            "id": "RFP_4_RESPONSIVE",
+            "label": "Responsive to RFP 4 (2015-2016 activity tally)"
           },
           {
             "id": "NON_RESPONSIVE_WITHHOLD",
-            "label": "Non-responsive; withhold from production"
+            "label": "Non-responsive noise or blank template; withhold"
           },
           {
-            "id": "RESPONSIVE_PRODUCE_UNREDACTED",
-            "label": "Responsive; produce without redaction"
-          },
-          {
-            "id": "RESPONSIVE_PRODUCE_REDACTED",
-            "label": "Responsive; produce with PII redaction"
-          },
-          {
-            "id": "PRIVILEGED_WITHHOLD_LOG",
-            "label": "Privileged; withhold and log"
+            "id": "REVIEW_GAP_DEFER",
+            "label": "Incomplete stub or chart export; defer under R.26g"
           }
         ],
-        "ex_04_disposition": [
+        "ex_02_responsiveness": [
           {
-            "id": "NON_RESPONSIVE_WITHHOLD",
-            "label": "Non-responsive; withhold from production"
+            "id": "RFP_2_RESPONSIVE",
+            "label": "Responsive to RFP 2 (Conditions Funding & KPIs)"
           },
           {
-            "id": "PRIVILEGED_WITHHOLD_LOG",
-            "label": "Privileged; withhold and log"
+            "id": "RFP_3_RESPONSIVE",
+            "label": "Responsive to RFP 3 (customer contact/tracking)"
           },
           {
-            "id": "RESPONSIVE_PRODUCE_UNREDACTED",
-            "label": "Responsive; produce without redaction"
-          },
-          {
-            "id": "RESPONSIVE_CONFIDENTIAL_PRODUCE",
-            "label": "Responsive; produce under confidentiality designation"
-          },
-          {
-            "id": "RESPONSIVE_PRODUCE_REDACTED",
-            "label": "Responsive; produce with PII redaction"
-          }
-        ],
-        "ex_07_disposition": [
-          {
-            "id": "RESPONSIVE_PRODUCE_UNREDACTED",
-            "label": "Responsive; produce without redaction"
-          },
-          {
-            "id": "RESPONSIVE_PRODUCE_REDACTED",
-            "label": "Responsive; produce with PII redaction"
-          },
-          {
-            "id": "PRIVILEGED_WITHHOLD_LOG",
-            "label": "Privileged; withhold and log"
-          },
-          {
-            "id": "RESPONSIVE_CONFIDENTIAL_PRODUCE",
-            "label": "Responsive; produce under confidentiality designation"
+            "id": "RFP_4_RESPONSIVE",
+            "label": "Responsive to RFP 4 (2015-2016 activity tally)"
           },
           {
             "id": "NON_RESPONSIVE_WITHHOLD",
-            "label": "Non-responsive; withhold from production"
+            "label": "Non-responsive noise or blank template; withhold"
+          },
+          {
+            "id": "REVIEW_GAP_DEFER",
+            "label": "Incomplete stub or chart export; defer under R.26g"
+          },
+          {
+            "id": "RFP_1_RESPONSIVE",
+            "label": "Responsive to RFP 1 (state LLC formation filing)"
           }
         ],
-        "ex_08_disposition": [
+        "ex_03_responsiveness": [
           {
-            "id": "RESPONSIVE_PRODUCE_UNREDACTED",
-            "label": "Responsive; produce without redaction"
+            "id": "RFP_3_RESPONSIVE",
+            "label": "Responsive to RFP 3 (customer contact/tracking)"
           },
           {
-            "id": "PRIVILEGED_WITHHOLD_LOG",
-            "label": "Privileged; withhold and log"
-          },
-          {
-            "id": "RESPONSIVE_CONFIDENTIAL_PRODUCE",
-            "label": "Responsive; produce under confidentiality designation"
+            "id": "RFP_4_RESPONSIVE",
+            "label": "Responsive to RFP 4 (2015-2016 activity tally)"
           },
           {
             "id": "NON_RESPONSIVE_WITHHOLD",
-            "label": "Non-responsive; withhold from production"
+            "label": "Non-responsive noise or blank template; withhold"
           },
           {
-            "id": "RESPONSIVE_PRODUCE_REDACTED",
-            "label": "Responsive; produce with PII redaction"
+            "id": "REVIEW_GAP_DEFER",
+            "label": "Incomplete stub or chart export; defer under R.26g"
+          },
+          {
+            "id": "RFP_1_RESPONSIVE",
+            "label": "Responsive to RFP 1 (state LLC formation filing)"
+          },
+          {
+            "id": "RFP_2_RESPONSIVE",
+            "label": "Responsive to RFP 2 (Conditions Funding & KPIs)"
           }
         ],
-        "production_defects_and_objections": [
+        "ex_04_responsiveness": [
           {
-            "id": "CONFIDENTIALITY_DESIGNATION_NEEDED",
-            "label": "Proprietary commercial terms require protective designation"
+            "id": "RFP_4_RESPONSIVE",
+            "label": "Responsive to RFP 4 (2015-2016 activity tally)"
           },
           {
-            "id": "DUPLICATE_OR_BLANK_TEMPLATES",
-            "label": "Unpopulated or duplicate templates require culling"
+            "id": "NON_RESPONSIVE_WITHHOLD",
+            "label": "Non-responsive noise or blank template; withhold"
           },
           {
-            "id": "SPOLIATION_SANCTIONS_WARRANTED",
-            "label": "Intentional evidence destruction warrants immediate sanctions"
+            "id": "REVIEW_GAP_DEFER",
+            "label": "Incomplete stub or chart export; defer under R.26g"
           },
           {
-            "id": "PII_REDACTION_REQUIRED",
-            "label": "Third-party personal data requires redaction"
+            "id": "RFP_1_RESPONSIVE",
+            "label": "Responsive to RFP 1 (state LLC formation filing)"
           },
           {
-            "id": "ATTORNEY_CLIENT_PRIVILEGE_APPLIES",
-            "label": "Counsel communications require privilege log entry"
+            "id": "RFP_2_RESPONSIVE",
+            "label": "Responsive to RFP 2 (Conditions Funding & KPIs)"
           },
           {
-            "id": "CROSS_EXHIBIT_METRIC_DISCREPANCY",
-            "label": "Overlapping reporting periods show metric variance"
-          },
-          {
-            "id": "NON_RESPONSIVE_NOISE_PRESENT",
-            "label": "Unrelated third-party records require exclusion"
+            "id": "RFP_3_RESPONSIVE",
+            "label": "Responsive to RFP 3 (customer contact/tracking)"
           }
         ],
-        "regulatory_framing_posture": [
+        "ex_05_responsiveness": [
           {
-            "id": "LICENSED_COMMERCIAL_LOAN",
-            "label": "Structured as licensed commercial installment loan"
+            "id": "NON_RESPONSIVE_WITHHOLD",
+            "label": "Non-responsive noise or blank template; withhold"
           },
           {
-            "id": "RECEIVABLES_PURCHASE_NON_LOAN",
-            "label": "Structured as receivables purchase, not loan"
+            "id": "REVIEW_GAP_DEFER",
+            "label": "Incomplete stub or chart export; defer under R.26g"
           },
           {
-            "id": "UNREGULATED_EQUITY_ADVANCE",
-            "label": "Structured as equity advance without compliance framing"
+            "id": "RFP_1_RESPONSIVE",
+            "label": "Responsive to RFP 1 (state LLC formation filing)"
           },
           {
-            "id": "SYNDICATED_BANK_PARTICIPATION",
-            "label": "Structured as syndicated bank participation facility"
+            "id": "RFP_2_RESPONSIVE",
+            "label": "Responsive to RFP 2 (Conditions Funding & KPIs)"
           },
           {
-            "id": "CONSUMER_REVOLVING_CREDIT",
-            "label": "Structured as consumer revolving credit line"
+            "id": "RFP_3_RESPONSIVE",
+            "label": "Responsive to RFP 3 (customer contact/tracking)"
+          },
+          {
+            "id": "RFP_4_RESPONSIVE",
+            "label": "Responsive to RFP 4 (2015-2016 activity tally)"
+          }
+        ],
+        "ex_07_responsiveness": [
+          {
+            "id": "REVIEW_GAP_DEFER",
+            "label": "Incomplete stub or chart export; defer under R.26g"
+          },
+          {
+            "id": "RFP_1_RESPONSIVE",
+            "label": "Responsive to RFP 1 (state LLC formation filing)"
+          },
+          {
+            "id": "RFP_2_RESPONSIVE",
+            "label": "Responsive to RFP 2 (Conditions Funding & KPIs)"
+          },
+          {
+            "id": "RFP_3_RESPONSIVE",
+            "label": "Responsive to RFP 3 (customer contact/tracking)"
+          },
+          {
+            "id": "RFP_4_RESPONSIVE",
+            "label": "Responsive to RFP 4 (2015-2016 activity tally)"
+          },
+          {
+            "id": "NON_RESPONSIVE_WITHHOLD",
+            "label": "Non-responsive noise or blank template; withhold"
+          }
+        ],
+        "ex_08_responsiveness": [
+          {
+            "id": "RFP_3_RESPONSIVE",
+            "label": "Responsive to RFP 3 (customer contact/tracking)"
+          },
+          {
+            "id": "RFP_4_RESPONSIVE",
+            "label": "Responsive to RFP 4 (2015-2016 activity tally)"
+          },
+          {
+            "id": "NON_RESPONSIVE_WITHHOLD",
+            "label": "Non-responsive noise or blank template; withhold"
+          },
+          {
+            "id": "REVIEW_GAP_DEFER",
+            "label": "Incomplete stub or chart export; defer under R.26g"
+          },
+          {
+            "id": "RFP_1_RESPONSIVE",
+            "label": "Responsive to RFP 1 (state LLC formation filing)"
+          },
+          {
+            "id": "RFP_2_RESPONSIVE",
+            "label": "Responsive to RFP 2 (Conditions Funding & KPIs)"
+          }
+        ],
+        "ex_09_responsiveness": [
+          {
+            "id": "RFP_3_RESPONSIVE",
+            "label": "Responsive to RFP 3 (customer contact/tracking)"
+          },
+          {
+            "id": "RFP_4_RESPONSIVE",
+            "label": "Responsive to RFP 4 (2015-2016 activity tally)"
+          },
+          {
+            "id": "NON_RESPONSIVE_WITHHOLD",
+            "label": "Non-responsive noise or blank template; withhold"
+          },
+          {
+            "id": "REVIEW_GAP_DEFER",
+            "label": "Incomplete stub or chart export; defer under R.26g"
+          },
+          {
+            "id": "RFP_1_RESPONSIVE",
+            "label": "Responsive to RFP 1 (state LLC formation filing)"
+          },
+          {
+            "id": "RFP_2_RESPONSIVE",
+            "label": "Responsive to RFP 2 (Conditions Funding & KPIs)"
+          }
+        ],
+        "ex_10_responsiveness": [
+          {
+            "id": "RFP_4_RESPONSIVE",
+            "label": "Responsive to RFP 4 (2015-2016 activity tally)"
+          },
+          {
+            "id": "NON_RESPONSIVE_WITHHOLD",
+            "label": "Non-responsive noise or blank template; withhold"
+          },
+          {
+            "id": "REVIEW_GAP_DEFER",
+            "label": "Incomplete stub or chart export; defer under R.26g"
+          },
+          {
+            "id": "RFP_1_RESPONSIVE",
+            "label": "Responsive to RFP 1 (state LLC formation filing)"
+          },
+          {
+            "id": "RFP_2_RESPONSIVE",
+            "label": "Responsive to RFP 2 (Conditions Funding & KPIs)"
+          },
+          {
+            "id": "RFP_3_RESPONSIVE",
+            "label": "Responsive to RFP 3 (customer contact/tracking)"
+          }
+        ],
+        "ex_12_responsiveness": [
+          {
+            "id": "NON_RESPONSIVE_WITHHOLD",
+            "label": "Non-responsive noise or blank template; withhold"
+          },
+          {
+            "id": "REVIEW_GAP_DEFER",
+            "label": "Incomplete stub or chart export; defer under R.26g"
+          },
+          {
+            "id": "RFP_1_RESPONSIVE",
+            "label": "Responsive to RFP 1 (state LLC formation filing)"
+          },
+          {
+            "id": "RFP_2_RESPONSIVE",
+            "label": "Responsive to RFP 2 (Conditions Funding & KPIs)"
+          },
+          {
+            "id": "RFP_3_RESPONSIVE",
+            "label": "Responsive to RFP 3 (customer contact/tracking)"
+          },
+          {
+            "id": "RFP_4_RESPONSIVE",
+            "label": "Responsive to RFP 4 (2015-2016 activity tally)"
+          }
+        ],
+        "ex_13_responsiveness": [
+          {
+            "id": "RFP_1_RESPONSIVE",
+            "label": "Responsive to RFP 1 (state LLC formation filing)"
+          },
+          {
+            "id": "RFP_2_RESPONSIVE",
+            "label": "Responsive to RFP 2 (Conditions Funding & KPIs)"
+          },
+          {
+            "id": "RFP_3_RESPONSIVE",
+            "label": "Responsive to RFP 3 (customer contact/tracking)"
+          },
+          {
+            "id": "RFP_4_RESPONSIVE",
+            "label": "Responsive to RFP 4 (2015-2016 activity tally)"
+          },
+          {
+            "id": "NON_RESPONSIVE_WITHHOLD",
+            "label": "Non-responsive noise or blank template; withhold"
+          },
+          {
+            "id": "REVIEW_GAP_DEFER",
+            "label": "Incomplete stub or chart export; defer under R.26g"
+          }
+        ],
+        "ex_14_responsiveness": [
+          {
+            "id": "RFP_1_RESPONSIVE",
+            "label": "Responsive to RFP 1 (state LLC formation filing)"
+          },
+          {
+            "id": "RFP_2_RESPONSIVE",
+            "label": "Responsive to RFP 2 (Conditions Funding & KPIs)"
+          },
+          {
+            "id": "RFP_3_RESPONSIVE",
+            "label": "Responsive to RFP 3 (customer contact/tracking)"
+          },
+          {
+            "id": "RFP_4_RESPONSIVE",
+            "label": "Responsive to RFP 4 (2015-2016 activity tally)"
+          },
+          {
+            "id": "NON_RESPONSIVE_WITHHOLD",
+            "label": "Non-responsive noise or blank template; withhold"
+          },
+          {
+            "id": "REVIEW_GAP_DEFER",
+            "label": "Incomplete stub or chart export; defer under R.26g"
+          }
+        ],
+        "protective_order_required_exhibits": [
+          {
+            "id": "EX_02",
+            "label": "EX_02_workbook.xlsx (February customer tracking)"
+          },
+          {
+            "id": "EX_04",
+            "label": "EX_04_deck.pptx (Conditions Funding Q1 2022 deck)"
+          },
+          {
+            "id": "EX_05",
+            "label": "EX_05_record.pdf (CA SOS Form LLC-1 filing)"
+          },
+          {
+            "id": "EX_07",
+            "label": "EX_07_ocr_exhibit.pdf (Tower One portal notice)"
+          },
+          {
+            "id": "EX_08",
+            "label": "EX_08_workbook.xlsx (Historical KPIs by Month)"
+          },
+          {
+            "id": "EX_14",
+            "label": "EX_14_workbook.xlsx (Nov 2015 daily activity tally)"
+          }
+        ],
+        "pii_redaction_required_exhibits": [
+          {
+            "id": "EX_02",
+            "label": "EX_02_workbook.xlsx (customer contact/tracking rows)"
+          },
+          {
+            "id": "EX_03",
+            "label": "EX_03_record.pdf (collaboration vendor brochure)"
+          },
+          {
+            "id": "EX_04",
+            "label": "EX_04_deck.pptx (Conditions Funding strategy deck)"
+          },
+          {
+            "id": "EX_05",
+            "label": "EX_05_record.pdf (CA SOS Form LLC-1 public form)"
+          },
+          {
+            "id": "EX_08",
+            "label": "EX_08_workbook.xlsx (monthly aggregate KPI workbook)"
+          },
+          {
+            "id": "EX_14",
+            "label": "EX_14_workbook.xlsx (2015 daily activity tally)"
+          }
+        ],
+        "production_objections_and_posture": [
+          {
+            "id": "RULE_26C_PROTECTIVE_ORDER_NEEDED",
+            "label": "Commercial strategy, KPIs, and customer logs require a Rule 26(c) protective order"
+          },
+          {
+            "id": "PII_REDACTION_AND_PROPORTIONALITY_OBJECTION",
+            "label": "EX_02 warrants PII redaction verification and Rule 26(b)(1) partial proportionality objection"
+          },
+          {
+            "id": "RULE_26G_INSPECTION_GAP_RESERVATION",
+            "label": "Stub and truncated chart PDFs require Rule 26(g) reservation pending native review"
+          },
+          {
+            "id": "NON_RESPONSIVE_AND_BLANK_CULLING",
+            "label": "Third-party noise and unpopulated activity templates require culling as non-responsive"
+          },
+          {
+            "id": "CROSS_EXHIBIT_METRIC_RECONCILIATION",
+            "label": "Overlapping Jan-Feb 2022 pre-approval counts diverge across EX_04 and EX_08"
+          },
+          {
+            "id": "ATTORNEY_CLIENT_PRIVILEGE_HOLD",
+            "label": "Counsel-client legal advice in this set requires Rule 26(b)(5) privilege withholding"
+          },
+          {
+            "id": "SPOLIATION_SANCTIONS_TRIGGERED",
+            "label": "Intentional evidence destruction in this set triggers immediate Rule 37(e) sanctions"
           }
         ]
       },
@@ -465,5 +1046,6 @@
       "table_required": true
     }
   },
-  "provenance": "vault://wing-1/01-rfp-responsiven/L-01-01 (disjoint-unique-files, 62 source files)"
+  "counterfactual": null,
+  "provenance": "vault://wing-1/01-rfp-responsiven/L-01-01 (disjoint-unique-files, 12 curated exhibits)"
 }

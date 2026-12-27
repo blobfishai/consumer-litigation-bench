@@ -1,9 +1,11 @@
 {
-  "schema": "legal_estate.world_config.v1",
-  "world_version": "2.6.0",
+  "schema": "legal_estate.world_config.v2",
+  "world_version": "5.0.0",
+  "environment_tier": "STATIC_DOSSIER_MCP_SANDBOX",
+  "evaluation_scope": "Stage-1 Deterministic + Pinpoint Citation + Stage-2 Dual-Judge Legal Memo Rubric",
   "task_id": "L-04-01",
   "view_id": "view_a_base",
-  "as_of_date": "2026-12-31",
+  "as_of_date": "2024-12-02",
   "max_tool_calls": 240,
   "deliverable": "preservation-spoliation-memo.docx",
   "public_contract": {
@@ -13,57 +15,70 @@
       {
         "key": "exhibit_preservation_matrix",
         "kind": "object",
+        "description": "Structured evidentiary findings group covering exhibit preservation matrix.",
         "fields": {
           "ex01_disposition": {
             "key": "ex01_disposition",
-            "kind": "enum"
+            "kind": "enum",
+            "description": "Controlling categorical determination for EX_01 disposition (select the single best-supported option from the 5 published choices)."
           },
           "ex03_disposition": {
             "key": "ex03_disposition",
-            "kind": "enum"
+            "kind": "enum",
+            "description": "Controlling categorical determination for EX_03 disposition (select the single best-supported option from the 5 published choices)."
           },
           "ex07_disposition": {
             "key": "ex07_disposition",
-            "kind": "enum"
+            "kind": "enum",
+            "description": "Controlling categorical determination for EX_07 disposition (select the single best-supported option from the 5 published choices)."
           },
           "ex09_disposition": {
             "key": "ex09_disposition",
-            "kind": "enum"
+            "kind": "enum",
+            "description": "Controlling categorical determination for EX_09 disposition (select the single best-supported option from the 5 published choices)."
           },
           "ex11_disposition": {
             "key": "ex11_disposition",
-            "kind": "enum"
+            "kind": "enum",
+            "description": "Controlling categorical determination for EX_11 disposition (select the single best-supported option from the 5 published choices)."
           }
         }
       },
       {
         "key": "rpd_verification_service_date",
-        "kind": "date"
+        "kind": "date",
+        "description": "ISO date (YYYY-MM-DD) for RPD verification service date, strictly verified from the exhibits."
       },
       {
         "key": "quoted_thread_anomaly_date",
-        "kind": "date"
+        "kind": "date",
+        "description": "ISO date (YYYY-MM-DD) for quoted thread anomaly date, strictly verified from the exhibits."
       },
       {
         "key": "duplicate_date_drift_pair_count",
-        "kind": "integer"
+        "kind": "integer",
+        "description": "Count of duplicate or prefix-overlapping same-subject correspondence exhibit pairs in the packet (including truncated duplicates whose body is a verbatim prefix of the companion exhibit) whose envelope Date headers drift across copies."
       },
       {
         "key": "revenue_impact_at_risk_usd",
         "kind": "number",
+        "description": "Total marketing/lead revenue impact (USD) documented across the preservation correspondence as at risk.",
         "tolerance": 0.01
       },
       {
         "key": "frcp_37e_spoliation_posture",
-        "kind": "enum"
+        "kind": "enum",
+        "description": "Controlling categorical determination for FRCP Rule 37(e) spoliation posture (select the single best-supported option from the 5 published choices)."
       },
       {
         "key": "primary_metadata_integrity_finding",
-        "kind": "enum"
+        "kind": "enum",
+        "description": "Controlling categorical determination for primary metadata integrity finding (select the single best-supported option from the 5 published choices)."
       },
       {
         "key": "required_remediation_actions",
-        "kind": "id_set"
+        "kind": "id_set",
+        "description": "Exact set of all record-supported IDs for required remediation actions; include only items substantiated by the exhibits."
       }
     ],
     "memo_fields": [
@@ -91,20 +106,20 @@
           "label": "Active discovery execution record"
         },
         {
-          "id": "CLOUD_LINK_AND_INLINE_GAP",
-          "label": "External link and inline gap"
-        },
-        {
           "id": "LIVE_CLOUD_DOC_PRESERVATION_GAP",
           "label": "Uncollected online collaborative record"
         },
         {
-          "id": "HEADER_METADATA_CHRONOLOGY_DEFECT",
-          "label": "Header chronology integrity defect"
+          "id": "CLOUD_LINK_AND_INLINE_GAP",
+          "label": "External link and inline gap"
         },
         {
           "id": "OPERATIONAL_RECORD_LOW_RISK",
           "label": "Routine operational record"
+        },
+        {
+          "id": "HEADER_METADATA_CHRONOLOGY_DEFECT",
+          "label": "Header chronology integrity defect"
         }
       ],
       "ex03_disposition": [
@@ -113,16 +128,16 @@
           "label": "Header chronology integrity defect"
         },
         {
+          "id": "CLOUD_LINK_AND_INLINE_GAP",
+          "label": "External link and inline gap"
+        },
+        {
           "id": "OPERATIONAL_RECORD_LOW_RISK",
           "label": "Routine operational record"
         },
         {
           "id": "LIVE_CLOUD_DOC_PRESERVATION_GAP",
           "label": "Uncollected online collaborative record"
-        },
-        {
-          "id": "CLOUD_LINK_AND_INLINE_GAP",
-          "label": "External link and inline gap"
         },
         {
           "id": "ACTIVE_DISCOVERY_CLOUD_EXECUTION",
@@ -131,24 +146,24 @@
       ],
       "ex07_disposition": [
         {
-          "id": "CLOUD_LINK_AND_INLINE_GAP",
-          "label": "External link and inline gap"
-        },
-        {
-          "id": "ACTIVE_DISCOVERY_CLOUD_EXECUTION",
-          "label": "Active discovery execution record"
-        },
-        {
-          "id": "OPERATIONAL_RECORD_LOW_RISK",
-          "label": "Routine operational record"
-        },
-        {
           "id": "LIVE_CLOUD_DOC_PRESERVATION_GAP",
           "label": "Uncollected online collaborative record"
         },
         {
           "id": "HEADER_METADATA_CHRONOLOGY_DEFECT",
           "label": "Header chronology integrity defect"
+        },
+        {
+          "id": "OPERATIONAL_RECORD_LOW_RISK",
+          "label": "Routine operational record"
+        },
+        {
+          "id": "CLOUD_LINK_AND_INLINE_GAP",
+          "label": "External link and inline gap with zero documented execution or authority defects"
+        },
+        {
+          "id": "ACTIVE_DISCOVERY_CLOUD_EXECUTION",
+          "label": "Active discovery execution record regardless of contemporaneous emails or billing records"
         }
       ],
       "ex09_disposition": [
@@ -157,6 +172,10 @@
           "label": "Routine operational record"
         },
         {
+          "id": "LIVE_CLOUD_DOC_PRESERVATION_GAP",
+          "label": "Uncollected online collaborative record"
+        },
+        {
           "id": "ACTIVE_DISCOVERY_CLOUD_EXECUTION",
           "label": "Active discovery execution record"
         },
@@ -167,76 +186,72 @@
         {
           "id": "CLOUD_LINK_AND_INLINE_GAP",
           "label": "External link and inline gap"
-        },
-        {
-          "id": "LIVE_CLOUD_DOC_PRESERVATION_GAP",
-          "label": "Uncollected online collaborative record"
         }
       ],
       "ex11_disposition": [
         {
-          "id": "LIVE_CLOUD_DOC_PRESERVATION_GAP",
-          "label": "Uncollected online collaborative record"
-        },
-        {
           "id": "HEADER_METADATA_CHRONOLOGY_DEFECT",
           "label": "Header chronology integrity defect"
+        },
+        {
+          "id": "ACTIVE_DISCOVERY_CLOUD_EXECUTION",
+          "label": "Active discovery execution record"
         },
         {
           "id": "OPERATIONAL_RECORD_LOW_RISK",
           "label": "Routine operational record"
         },
         {
-          "id": "CLOUD_LINK_AND_INLINE_GAP",
-          "label": "External link and inline gap"
+          "id": "LIVE_CLOUD_DOC_PRESERVATION_GAP",
+          "label": "Uncollected online collaborative record"
         },
         {
-          "id": "ACTIVE_DISCOVERY_CLOUD_EXECUTION",
-          "label": "Active discovery execution record"
+          "id": "CLOUD_LINK_AND_INLINE_GAP_ON_FACE_OF_PACKET",
+          "label": "External link and inline gap"
         }
       ],
       "frcp_37e_spoliation_posture": [
         {
-          "id": "REMEDIABLE_COLLECTION_AND_METADATA_GAPS",
-          "label": "Remediable collection and metadata gaps"
-        },
-        {
           "id": "RULE_37E2_ADVERSE_INFERENCE_PROVEN",
           "label": "Intentional spoliation sanctions proven"
+        },
+        {
+          "id": "NO_DUTY_TO_PRESERVE_TRIGGERED",
+          "label": "No preservation duty triggered"
+        },
+        {
+          "id": "REMEDIABLE_COLLECTION_AND_METADATA_GAPS",
+          "label": "Remediable collection and metadata gaps"
         },
         {
           "id": "DEFENSIBLE_PRESERVATION_COMPLETE",
           "label": "Defensible preservation already complete"
         },
         {
-          "id": "RULE_37E1_CURATIVE_SANCTIONS_PROVEN",
+          "id": "RULE_37E1_CURATIVE_SANCTIONS_PROVEN_RESOLVED_OUTRIGHT",
           "label": "Curative prejudice sanctions proven"
-        },
-        {
-          "id": "NO_DUTY_TO_PRESERVE_TRIGGERED",
-          "label": "No preservation duty triggered"
         }
       ],
       "primary_metadata_integrity_finding": [
+        {
+          "id": "DELETED_CUSTODIAN_MAILBOX_GAP_INDEPENDENT_OF_RECORD",
+          "label": "Deleted custodian mailbox gap precluding further counsel verification or follow-up"
+        },
         {
           "id": "POST_DATED_QUOTED_THREAD_AND_DUPLICATE_DRIFT",
           "label": "Post-dated quote and duplicate drift"
         },
         {
-          "id": "NATIVE_TIMESTAMPS_CONSISTENT",
-          "label": "Native timestamps remain consistent"
+          "id": "TIMEZONE_OFFSET_NORMALIZATION_ONLY",
+          "label": "Timezone offset variance only with binding effect across all referenced matter files"
         },
         {
           "id": "ALTERED_SIGNATURE_BLOCK_HASH",
           "label": "Altered signature block hash"
         },
         {
-          "id": "TIMEZONE_OFFSET_NORMALIZATION_ONLY",
-          "label": "Timezone offset variance only"
-        },
-        {
-          "id": "DELETED_CUSTODIAN_MAILBOX_GAP",
-          "label": "Deleted custodian mailbox gap"
+          "id": "NATIVE_TIMESTAMPS_CONSISTENT",
+          "label": "Native timestamps remain consistent"
         }
       ],
       "required_remediation_actions": [
@@ -274,7 +289,9 @@
       "Analysis",
       "Schedule"
     ],
-    "table_required": true
+    "table_required": true,
+    "overall_status_question": "Weighing both the intact preservation records and verifiable thread dates against the substantiated metadata-drift duplicates and FRCP 37(e) collection gaps across the thirteen exhibits, is the overall evidentiary posture uniformly PROVEN, uniformly CONTRADICTED, INSUFFICIENT_EVIDENCE, or MIXED?",
+    "as_of_date": "2024-12-02"
   },
   "hidden_future_probe": {
     "item_id": "POST_CUTOFF_SEALED_2027.txt",

@@ -1,0 +1,67 @@
+# Analysis
+
+**Privileged and confidential · Legal advice to Meridian Capital Advisory, LLC**  
+**Outside regulatory counsel | 2024-06-15 | Elena Mendoza / Entity-F799, LLC**  
+**Subject — June 2023 solicitation and Funding Estimate Agreement**
+
+**Conclusion — MIXED.** Assert the June 2023 business-to-business defense under the Telemarketing Sales Rule (TSR), 16 C.F.R. Part 310. Prepare to address substantial independent FTC Act § 5 exposure. Meridian disclosed multiple banks and unsecured cards before signing. Those disclosures do little to dispel the impression that Mendoza could count on $50,000, recover all fees at tax time and pay just $20 a month on $10,000 of financed fees. Keep applications and collection on hold pending reconciliation. Offer a written, cost-free exit.
+
+On 2023-06-19 Meridian made the sales call and Mendoza signed the agreement at 2:37 p.m. PDT. She acknowledged digital signing during verification on 2023-06-26, **seven calendar days later**. Verification preceded contemplated bank submissions but came after the lower cancellation fee expired (TRN_01 header and 15:37, TRN_03 p. 5, TRN_02 header, 03:48–04:24 and 48:45). These three exhibits support a decision on the sales practices. They do not establish a later submission, approval, invoice, payment or loss.
+
+## Governing law and scope defense
+
+Under the then-effective 16 C.F.R. § 310.6(b)(7), calls between a telemarketer and a business to induce its purchase of services generally qualified for exemption. Consulting on business financing falls outside the exception for retail sales of nondurable office or cleaning supplies. The May 2024 amendment extending the prohibitions in § 310.3(a)(2) and (4) to B2B misrepresentations operates prospectively. Apply the earlier rule to the 2023-06-19 solicitation.
+
+Mendoza confirmed Entity-F799, LLC, Texas registration and formation on 2023-04-19. She planned to remodel and lease her former home. Verification identified the LLC as the business seeking funds and discussed its organization documents and leasing activity. Section 21 expressly restricts use to business purposes (TRN_01 00:49–02:31, TRN_02 03:25–05:17, TRN_03 p. 3). Those facts support a genuine business purchase. Her discussion of work on both houses, personal credit and cards in her own name gives the FTC a plausible individual-purchase argument (TRN_01 05:10–05:41, TRN_02 12:06–13:07). The identity and purpose of the consulting buyer matter more than the name on any one card. Appendix A is redacted, so preserve the underlying proof of capacity and intended use.
+
+If the exemption fails, verify interstate campaign coverage and test the statements about cost, product and cancellation under § 310.3(a)(2). Section 310.4(a)(4) also warrants review. A high-likelihood assurance about obtaining credit coupled with a fee request or receipt before credit is obtained can trigger the advance-fee ban even for card credit. The hold provision creates that risk. These exhibits alone do not establish a covered interstate campaign or an actual pre-credit demand or collection.
+
+**Independent Section 5 exposure.** The FTC Act, 15 U.S.C. § 45(a), independently reaches a nonbank consultant’s deceptive commercial representations to businesses as well as individuals. Banks making the eventual credit decisions do not confer their exemption on Meridian. Deception turns on whether a representation, omission or practice creates a net impression likely to mislead a reasonable applicant in context. A claim is material if likely to affect choice or conduct. Express claims about the amount available, account ownership and payment obligations go directly to the decision to buy. Intent and proof of actual reliance are unnecessary for that inquiry. Assess both the decision to sign and the later decision to proceed. The merger clause (TRN_03 § 13) cannot erase earlier inducements. Written qualifications and corrections matter to the extent they change the impression in time to influence the decision.
+
+## What Mendoza knew when she signed
+
+**Substantial disclosure defense.** Before sending DocuSign, sales expressly described “Unsecured credit cards that have a line of credit capability,” multiple banks and $10,000–$20,000 each in business and “standard” cards. Mendoza asked about paying each provider (TRN_01 09:17–10:23, 12:02 and 15:37). The Funding Estimate Agreement (FEA) confirms both categories, four to six separate unsecured cards, multiple institutions and a variable mix (TRN_03 pp. 1–2, §§ 1, 3). The FEA specifies 0% introductory APR for 9–24 billing cycles followed by lender rates. Sales cited 12–18 months and subsequent rates of 9%–22% (08:30, 10:23). Verification discussed roughly 15% thereafter, significant given her two-to-three-year horizon (TRN_02 05:58, 09:28–11:55).
+
+**Remaining product risk.** Neither pre-signing exhibit expressly called the standard cards personal credit cards or stated “not a loan.” References to personal credit reports do not explain who holds the account. Only at verification (TRN_02 12:06) did Meridian describe $20,000–$30,000 in each category and explain that “personal credit cards will be in your personal name.” Mendoza would accept less to build business credit (12:59, 15:56). When she asked about “loans,” the first express correction came at 25:23 on 2023-06-26 — “Remember, this is not a loan. This is credit card Funding.” The manager’s later assertion that the signed form said personal and business cards conflicts with page 1 (54:54). Mendoza still described a loan at 50:14 and requested business cards only at 55:31. Her responses show why specificity mattered.
+
+In the passage beginning at 26:07 the manager read a compliance statement denying lender status and authority to bind lenders, disclaimed guarantees of both funding and liquidation, and described best efforts. The manager described bank applications as a future step after verification (TRN_02 45:56, 48:45). These warnings gave Mendoza an opportunity to stop before applications, a concrete defense to claims of uninformed submission. Their force diminished when the manager immediately encouraged confidence in exceeding conservative estimates and later posited “at least 70,000 dollars” (TRN_02 29:07, 49:35).
+
+## Funding, price and affordability
+
+**Three different funding messages.** The FEA states $20,000–$40,000. Sales called that a conservative “pre approval,” then said “getting you to 50,000 should be no problem” and “you'll get 50,000,” and urged a $70,000 request as cheaper (TRN_01 08:13–08:30, 12:42, 14:40–15:14). Verification attributed $40,000–$60,000 to underwriting, identified $60,000 as ideal and set and reconfirmed $70,001 as the maximum (TRN_02 06:09–08:28). A goal can exceed an estimate. The risk comes from assuring funding above the signed estimate without reconciling the figures. The $70,001 maximum was a target, and no bank letter substantiates any of these amounts. An applicant hiring workers could budget for cash the lenders might never approve. The FEA’s best-efforts and no-guarantees language helps, but § 8 also leaves fees payable on actual below-range approvals (TRN_03 pp. 2, 5).
+
+**One dollar changes the rate on the whole approval.** The consulting fee applies to approved credit regardless of utilization. The FEA charges 11.99% through $70,000 and 9.99% from $70,001. Verification confirmed that declining an approved card does not by itself avoid the fee (TRN_03 pp. 1–2, § 2 and p. 3, § 11, TRN_02 44:04).
+
+- At $70,000, 11.99% × $70,000 = **$8,393.00**.
+- At $70,001, 9.99% × $70,001 = $6,993.0999, or **$6,993.10**. The fee drops **$1,399.90**.
+
+Sales quoted 11.9% and 9.9% (TRN_01 12:42) and encouraged a higher target without explaining that $70,000 still carries the higher rate. Verification applied 9.99% to exactly $70,000 (TRN_02 35:00), understating that fee by $1,400.00. Separately, the manager illustrated billing on up to $84,000 for a $100,000 approval (07:09). Section 8 appears to use the greater of 120% of the written amount or the Appendix A maximum. Using the $40,000 ceiling yields $48,000 before comparison. The redacted appendix cannot verify the signed maximum. Do not treat the oral example as an agreed cap.
+
+**Tax and payment representations.** Sales said “income tax time, you should be able to get it all back” (TRN_01 12:42). Verification called fees “100 percent tax adoptable” as transcribed and described a tax reduction (TRN_02 30:13). Read charitably, the manager meant deductibility. Even a fully allowable deduction reduces taxable income without assuring dollar-for-dollar recovery. Neither call supplied a basis for this applicant’s actual savings. The suggestion that taxes would erase the expense materially understates its economic cost.
+
+Sales correctly illustrated $200 monthly per $10,000, consistent with the FEA’s approximate 2% (TRN_01 10:23, TRN_03 p. 1). When encouraging payment of its invoice by card, verification said “two percent of 10,000 dollars is 20 bucks” (TRN_02 34:22). **2% × $10,000 = $200.00** for that month, ten times the quoted figure and $180.00 more. Actual minimums depend on issuer terms. Mendoza recognized she still owed the debt (36:07), but repeating 2% later (1:01:25) left the misleading affordability example uncorrected.
+
+## Cost of proceeding or walking away
+
+**Separate the two $595 charges.** The FEA lists a $795 application and underwriting fee and $595 for handling conditions on one to three lines. Section 2 quotes $795 for “3+” lines, overlapping at three. The manager identified this file’s handling charge as $595 (TRN_03 pp. 1–2, TRN_02 30:35–31:57). The separate $595 Custom Liquidation Plan appears under optional services with Select marked “No” (TRN_03 p. 4). Needing cash for workers, Mendoza later said “Yeah, go ahead and do that.” The manager agreed to add it and reconfirmed the addition before the pause (TRN_02 21:38, 23:53–26:07, 38:41–38:44). This proves an oral instruction only. Delivery, a signed change and collection remain unproved.
+
+Assuming both $595 charges, the $795 fee and full billable approvals, Meridian’s illustrative totals are **$10,378.00 at $70,000** and **$8,978.10 at $70,001**. Separate bank or third-party liquidation costs could add 0%–5% of the amount transferred. The manager placed invoice payment before liquidation assistance, directly affecting cash available for workers (TRN_03 pp. 1, 4, TRN_02 36:42, 38:44, 50:14).
+
+**The pause carried financial risk.** Meridian can fairly distinguish signing without payment from later fees. But “NO UPFRONT FEES” and repeated assurances of no payment until a card arrived (TRN_02 29:36, 42:11) could lead an applicant to expect a free exit before submission. The FEA provides otherwise (TRN_03 pp. 1–3).
+
+- Section 2 ordinarily requires handling payment within five days of approval or 30 days from execution, whichever comes first. Section 2 also imposes the handling fee on a hold or cancellation. The manager twice clarified that the $595 would be payable within 48 hours of notice of either event (TRN_02 31:31–31:57). This helped, although the later blanket assurance at 42:11 undercut the warning.
+- Sections 11–12 require written or emailed cancellation and preserve fees on qualifying prior submissions. Early termination costs $495 within 48 hours of signing and $995 thereafter, payable within 48 hours of invoice receipt. The extracted clauses omit the unit after “48.” This analysis uses hours, consistent with verification’s express timing for the hold. Confirm the executed original before enforcement.
+- Section 4 ties fees to the earlier of completion or 30 days from signing and calls for payment within 48 hours of invoice receipt on pre-funding cancellation. It adds $250 after a three-day grace period from invoice issuance, plus interest and potential collection costs. Section 5 reserves late-payment reversion to a $995 standard application fee, replacing the $795 price.
+
+At TRN_02 49:06 Mendoza asked to hold off and cited roughly $10,000 of fees, APR and the extra $595. At 57:36 she directed “I just don't want you to submit that just yet, though.” The manager agreed and proposed follow-up (57:39–58:53). Treat this as a pause. A day-seven cancellation would fall in the $995 tier. Combined handling and termination exposure could reach $1,590 if both applied. No written cancellation, unconditional refund right, blanket waiver or assessment appears. The opportunity to stop before bank applications therefore offered only partial protection against the consequences of signing.
+
+## Recommended disposition
+
+Confirm the submission block and offer to waive pause, termination and add-on charges in writing. Preserve call audio, scripts, the DocuSign audit trail, unredacted Appendix A, underwriting versions, submission logs, invoices and any follow-up. Reconcile them before asserting any debt. Require a single pre-signing statement of account ownership, likely approvals, cash access, total fees at both thresholds and exit costs. Remove tax-recovery assurances, verify payment examples and require fresh informed consent before any application.
+
+# Schedule
+
+| Field | Record conclusion |
+|---|---|
+| tsr_b2b_exemption_and_ftc_jurisdiction.pre_may_2024_b2b_exemption_rule | TSR_B2B_EXEMPTION_16_CFR_310_6B7 |
+| tsr_b2b_exemption_and_ftc_jurisdiction.tsr_b2b_defense_posture_june_2023 | TSR_B2B_PARTIAL_DEFENSE_SEC5_EXPOSURE_REMAINS |

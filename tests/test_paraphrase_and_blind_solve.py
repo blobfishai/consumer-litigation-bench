@@ -15,9 +15,10 @@ def test_paraphrase_and_exposed_vocabulary(packet):
     assert result["overall_score"] is result["rubric"] is result["rubric_score"] is None
     cfg = spec(task)
     prompt = assignment(cfg, view)
+    import re
     for private in ["view_id", "view_b", "view_a_base", "gold_evidence", "required_ids",
-                    "allowed_extra_ids", "critical_ids", "oracle/", "mutations/"]:
-        assert private not in prompt
+                    "oracle/", "mutations/"]:
+        assert not re.search(rf"(?<![a-z0-9_]){re.escape(private)}(?![a-z0-9_])", prompt), f"Leaked {private!r}"
     contract = json.loads(prompt.splitlines()[-1])
     assert {c["key"] for c in contract["checks"]} == source["findings"].keys()
 

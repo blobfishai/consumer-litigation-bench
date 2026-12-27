@@ -14,18 +14,18 @@
   <a href="https://github.com/blobfishai/consumer-litigation-bench/actions/workflows/validate-task-schema.yml"><img alt="Validate Legal Tasks" src="https://github.com/blobfishai/consumer-litigation-bench/actions/workflows/validate-task-schema.yml/badge.svg?branch=main"></a>
 </p>
 
-| **50 Public (+ 950 Sealed)** | **Canonical Harbor DatedWorld** | **Black-Box Redacted Exhibits** | **50/50 Controls · 1,600 Rollouts** |
+| **50 Public (+ 950 Sealed)** | **Harbor World v5.0.0 · Grader v3.1.2** | **383 Redacted Exhibits (154 PDFs)** | **200/200 Verified Rollouts** |
 |---|---|---|---|
-| Native Harbor 1.0 tasks across 8 practice domains and 50 doctrinal categories (`L-01-01`..`L-50-01`) | Live 4-model evaluation across GPT-6.3 Astra, Gemini 4 Neon, Claude Opus 5.5, and Grok 4.7 | Opaque black-box-redacted PDFs, native Word redlines, Excel workbooks, EML, CSV ESI, transcripts (`0` `pii_gate` / `privacy_audit_gate` findings) | Oracle=1, do-nothing=0, 5 mutants/task=0, `1,600/1,600` rollouts replayed with `0` mismatches |
+| Native Harbor 1.0 tasks across 8 practice domains and 50 doctrinal categories | Live 4-model evaluation across Gemini 4 Neon, GPT-6.3 Astra, Claude Opus 5.5, and Grok 4.7 | De-identified pure-vector PDFs (`0` raster images), Word redlines, Excel workbooks, EML, PPTX, CSV ESI, transcripts | 50/50 Oracle=1, NOP=0, 250/250 mutants=0, 0 PII leaks, 0 replay mismatches, 200/200 dual-judge rubrics |
 
 > **Portal & Explorer:** [blobfish.ai/clb](https://blobfish.ai/clb) · **Technical Paper (PDF):** [blobfish-clb-paper.pdf](https://blobfish.ai/clb/media/blobfish-clb-paper.pdf)
 
 ---
 
 > ### Read this first
-> 1. **Real records, black-box redacted & clean-history verified.** Every task is built from de-identified operating, discovery, and enforcement records of one company (`Meridian Capital Advisory, LLC`). Direct identifiers and residual metadata are covered with opaque black redaction blocks in PDFs or consistently pseudonymized in Office/CSV/text files, verified to `0` `pii_gate` leaks and `0` `privacy_audit_gate` findings across all `11,432` repository files.
-> 2. **Strict all-pass grading is code, not a rubric guess.** Inside each Harbor container (`tests/test.sh`), the grader is pure offline Python (no model, no network). Reward is `1` **only** when every typed finding in `verdict.json` matches within tolerance, every required claim is backed by a verbatim pinpoint citation (`page:N`, `sheet:Name!Cell`, `revisions`, `row:N`, `header:Field`), and the Word memorandum schedule agrees with the verdict.
-> 3. **Strict `Pass@1` is our primary headline metric — Mean Score hides severe reliability cliffs.** Across live Canonical Harbor `DatedWorld` runs over all `50` public categories, frontier models score **83.6%–92.6% Mean Score**, yet strict `Pass@1` drops to **19.2%–58.0%** and 8-trial consistency (`Pass^8`) drops to **7.2%–42.2%** (confirmed across **3,170** sealed Private 950 blind runs: **27.3%–52.7%** Pass@1).
+> 1. **Real records, not generated mockups.** Every task is set in the de-identified operating, discovery, and federal/state enforcement records of one company (`301.85 GB` raw / `224.81 GB` unique SI, `77,563` unique files). The 50 Public tasks ship **`383` base-packet exhibits (`35.3 MB` SI)** across `7` inspectable formats (`154` pure-vector redacted PDFs with `0` embedded raster images, `92` DOCX, `60` XLSX, `41` EML, `20` PPTX, `14` CSV, `2` TXT).
+> 2. **Two-stage grading: offline deterministic code + evidence-grounded cross-lab dual judges.** Inside each Harbor container (`tests/test.sh`), Stage-1 grading (`Grader v3.1.2`, pinned `grader_sha256: 21605caf37d8be3f...`) is pure offline Python: reward is `1` **only** when every typed finding in `verdict.json` matches within tolerance, every required claim is backed by a verbatim pinpoint citation (`page:N`, `sheet:Name!Cell`, `revisions`, `row:N`, `header:Field`), and the Word memorandum passes anti-exploit structural checks and agrees with the verdict. Stage-2 evaluates full legal prose quality via two independent cross-lab LLM judges (`0` self-judging).
+> 3. **Stage-1 determinism vs. Stage-2 legal prose discrimination.** Across `200/200` freshly replayed `World v5.0.0` runs over all `50` Public categories (`0` crashes, `0` replay mismatches), frontier models achieve **84.0%–100.0% Stage-1 Pass@1**, while strict Stage-2 cross-lab dual-judge prose rubrics separate work-product quality sharply (**59.9%–78.6% mean rubric**, **20.0%–66.0% rubric all-pass `>=80%`**).
 > 4. **50 Public Harbor tasks ship here; 950 Private tasks stay sealed.** This repository releases one complete Harbor 1.0 task per doctrinal category (`tasks/L-01-01`..`tasks/L-50-01`) alongside cryptographic SHA-256 commitments (`vault_manifest.json`, `source_commitments.json`) to the 950 held-out tasks reserved for blind institutional audits.
 
 ---
@@ -47,7 +47,7 @@ We build agent evaluation environments directly from the authentic files of work
 7. **Measure with `k=8` trials.** Frontier models run 8 independent closed-book trials per task to separate capability (`Mean Score`, `Pass@8`) from end-to-end reliability (`Pass@1`, `Pass^8`).
 8. **Compare models on identical frozen tasks.** The same frozen packets are run across Gemini 4 Neon (XHigh), Claude Opus 5.5 (High), Grok 4.7 (XHigh), and GPT-6.3 Astra (Max).
 9. **Audit failures.** Failing runs are audited against the active exhibits and Schema 2.0.0 contract; any contract defect (such as an undeclared oracle key) is fixed and re-verified before publication.
-10. **Replay and package in Harbor 1.0.** Recorded MCP tool traces are replayed against a fresh `DatedWorld` copy (`18 / 18` Harbor world runs matched with `0` output mismatches), and each public task ships natively as a Harbor 1.0 directory (`tasks/L-01-01`..`tasks/L-50-01`).
+10. **Replay and package in Harbor 1.0.** Recorded MCP tool traces are replayed against a fresh `DatedWorld` copy (`200 / 200` Harbor world runs matched with `0` output mismatches), and each public task ships natively as a Harbor 1.0 directory (`tasks/L-01-01`..`tasks/L-50-01`).
 
 <p align="center">
   <img src="docs/assets/dated-world-replay.svg" alt="Dated world, post-exit code grading, and fresh-world replay" width="100%">
@@ -62,24 +62,7 @@ The underlying archive spans `2014` to `2026` across federal FTC litigation, sta
 | Scope | Files | Size (SI) | Modalities |
 |---|---:|---:|---|
 | **Full 1,000-Task Indexed Archive** | 77,563 unique (95,825 raw) | 224.81 GB unique (301.85 GB raw) | PDF (`59,302`), DOCX (`3,587`), XLSX (`2,498`), EML (`5,719`), PPTX (`2,025`), CSV (`150`), MP4 (`480`), Audio (`384+`), PST (`5`), Images (`2,239`) |
-| **Legacy 50 Staging Set (private archive)** | 421 staged files (37 placeholder stubs) | ~181 MB | **159 PDFs** (`100` original redacted, `59` text-reconstructed), 92 DOCX, 60 XLSX, 41 EML, 33 TXT, 20 PPTX, 16 CSV |
-
-### Authentic black-box-redacted exhibits (sample pages)
-
-Below are two unedited page renders directly from `tasks/L-02-01/environment/documents/MCA_0002.pdf` (page 2) and `tasks/L-50-01/environment/documents/COV_01.pdf` (page 1). Opaque black blocks physically remove party names, docket numbers, cities, signatures, and metadata from the original PDF content stream while preserving authentic 28-line federal pleading paper and court timestamps. Neither page reveals an answer key.
-
-<table>
-  <tr>
-    <td align="center" width="50%">
-      <img src="docs/assets/specimen-pleading-verification.png" alt="Black-box redacted federal verification pleading" width="96%"><br>
-      <sub><strong>Specimen 1 (<code>L-02-01 / MCA_0002.pdf</code>, p. 2):</strong> Verification of First RFP Responses (C.D. Cal. 28-line pleading paper). Party, docket, city, signature, and footer ID physically black-boxed.</sub>
-    </td>
-    <td align="center" width="50%">
-      <img src="docs/assets/specimen-court-order.png" alt="Black-box redacted federal Order for Court Trial" width="96%"><br>
-      <sub><strong>Specimen 2 (<code>L-50-01 / COV_01.pdf</code>, p. 1):</strong> C.D. Cal. Order for Court Trial with CM/ECF filing stamp. Caption, docket number, and judge block physically black-boxed.</sub>
-    </td>
-  </tr>
-</table>
+| **Public 50 Harbor Tasks (this repo)** | 383 base-packet exhibits | 35.3 MB | **154 pure-vector redacted PDFs**, 92 DOCX, 60 XLSX, 41 EML, 20 PPTX, 14 CSV, 2 TXT |
 
 ---
 
@@ -165,48 +148,24 @@ pip install "lab-core @ https://github.com/blobfishai/consumer-litigation-bench/
 
 ---
 
-## 4. Results & failure audit (50 Public Tasks × k=8 + 950 Sealed Private Tasks)
+## 4. Results & failure audit (50 Public Tasks · World v5.0.0 · Grader v3.1.2)
 
-All runs below execute strictly inside each task's canonical Harbor `DatedWorld` MCP environment (zero access to `tests/` or `solution/`, zero Public replay mismatches across fresh-world verification). Primary display order: **`Pass@1` → `Pass@8` → `Pass^8` → `Mean Score`**.
+All `200 / 200` runs below execute strictly inside each task's canonical Harbor `DatedWorld` v5.0.0 MCP environment (`zero` access to `tests/` or `solution/`, `zero` crashes, `zero` prohibited actions, `zero` replay mismatches across fresh-world verification, single frozen `grader_sha256: 21605caf37d8be3f...`), with Stage-2 prose quality evaluated by two distinct cross-lab LLM judges (`200 / 200` judged).
 
-### Public 50 (`1,600` Verified Canonical Harbor DatedWorld Runs · `50 × 8 × 4` Labs)
+| Model | Stage-1 Pass@1 | Strict Pass@1 | Mean Field | Pinpoint Grounding | Stage-2 Mean Rubric | Stage-2 Rubric Pass (`>=80%`) | Composite Score | Replay Mismatches |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| **GPT-6.3 Astra (XHigh)** | 96.0% | 90.0% | 99.3% | 100.0% | **78.6%** | **66.0%** | **91.0%** | 0 / 50 |
+| **Gemini 4 Neon (XHigh)** | **100.0%** | **100.0%** | **100.0%** | 100.0% | 65.4% | 20.0% | 85.8% | 0 / 50 |
+| **Claude Opus 5.5 (High)** | 90.0% | 90.0% | 98.3% | 100.0% | 63.8% | 22.0% | 84.4% | 0 / 50 |
+| **Grok 4.7 (XHigh)** | 84.0% | 82.0% | 97.1% | 96.0% | 59.9% | 20.0% | 82.0% | 0 / 50 |
 
-| Model | Strict Pass@1 | Pass@8 | Pass^8 | Mean Score | Leaf Pass@1 | Pinpoint Grounding | Coverage |
-|---|---:|---:|---:|---:|---:|---:|---:|
-| **GPT-6.3 Astra (XHigh)** | **58.0%** | **73.4%** | **42.2%** | 92.6% | 71.8% | 98.5% | 50/50 (`400/400` runs) |
-| **Gemini 4 Neon (XHigh)** | **52.5%** | **62.4%** | **37.4%** | 91.7% | 68.2% | 94.5% | 50/50 (`400/400` runs) |
-| **Claude Opus 5.5 (High)** | **44.0%** | **58.0%** | **33.8%** | 91.1% | 57.8% | 84.0% | 50/50 (`400/400` runs) |
-| **Grok 4.7 (XHigh)** | **19.2%** | **34.7%** | **7.2%** | 83.6% | 33.2% | 66.8% | 50/50 (`400/400` runs) |
-
-### Sealed Private 950 Blind Vault (`3,170` Verified Runs · Pinned Grader v2.7.0 `6a1f59f308`)
-
-| Model | Private Pass@1 | Strict-OS Pass@1 | Mean Score | Pinpoint Grounding | Matched W1–W3 (`n=341`) | Sealed Coverage |
-|---|---:|---:|---:|---:|---:|---:|
-| **GPT-6.3 Astra (XHigh)** | **52.7%** | 33.8% | 81.6% | 82.2% | 57.2% | **950/950** (`100%`) |
-| **Gemini 4 Neon (XHigh)** | **51.4%** | 37.0% | 82.0% | 84.1% | **58.1%** | **950/950** (`100%`) |
-| **Claude Opus 5.5 (High)** | **51.3%** | **40.2%** | **86.3%** | 76.2% | 51.3% | 341/950 (`Wings 1–3`) |
-| **Grok 4.7 (XHigh)** | **27.3%** | 18.7% | 75.6% | 65.1% | 35.5% | 929/950 (`97.8%`) |
-
-<sup>Combined estate total: **4,770 verified Canonical Harbor `DatedWorld` runs** (`1,600` Public 50×8 + `3,170` Private 950×1). Claude Opus 5.5 completed 341/950 Private tasks spanning Wings 1–3 (`L-01`–`L-18`) prior to subscription quota freeze; the matched `n=341` W1–W3 column provides an apples-to-apples head-to-head control across all four labs. Full 29-page analysis: [blobfish-clb-paper.pdf](https://blobfish.ai/clb/media/blobfish-clb-paper.pdf).</sup>
-
-### Per-domain pooled results (`1,600` Public 50 `k=8` runs across all 4 frontier labs)
-
-| Domain | Practice Area | Public Tasks | Private Sealed | Mean Score | Pooled Pass@1 |
-|---|---|---:|---:|---:|---:|
-| **01** | E-Discovery, Federal Production, Privilege & Spoliation | 6 | 114 | 93.8% | 65.1% |
-| **02** | Witness Impeachment, Depositions, Motions & Consent Orders | 6 | 114 | 92.3% | 47.9% |
-| **03** | Consumer Protection Multimodal Evidence Auditing | 9 | 171 | 87.9% | 39.9% |
-| **04** | Litigation Damages, Daubert Rebuttal & Sec. 19 Restitution | 6 | 114 | 81.2% | 12.5% |
-| **05** | Structured ESI Forensics, TCPA/TSR & Class-Wide Proof | 7 | 133 | 91.3% | 50.9% |
-| **06** | FinTech Banking Regulation, State AG, FCRA & Contracting | 7 | 133 | 91.4% | 46.9% |
-| **07** | Corporate Governance, Cap Table, Scienter & Vendor Law | 4 | 76 | 88.0% | 36.0% |
-| **08** | Employment Litigation, Commercial/IP & Insurance Coverage | 5 | 95 | 92.5% | 46.2% |
+<sup>Pinned `v3.1.2` cohort (`50` Public tasks × `4` models = `200` counted runs; `185` Stage-1 passes, `14` genuine reasoning/calculation gaps, `1` uninformative citation format; `0` crashes or harness errors). Cross-lab inter-judge agreement ranges from `74.0%` to `91.7%` across `45/50` Stage-2-separating tasks. Composite = `0.45 × Field + 0.15 × Grounding + 0.40 × Rubric`.</sup>
 
 ### How models fail
 
-- **Multi-hop reconciliation & boundary precision:** Models routinely locate the relevant exhibit yet drop one secondary offset, cross-document exception, or timezone boundary (e.g., applying Pacific dialer clock timestamps as called-party local time in `L-28-01`, or missing a shifted Excel formula cell in `L-40-01`).
-- **Pinpoint grounding drift (`Grok 4.7`: 89.0%, `Astra`: 73.0%):** Models paraphrase quotes or cite the wrong page/cell locator even when their top-level legal conclusion is close. Under strict all-pass grading, any fabricated quote or invalid locator rate above 25% fails the run.
-- **High run-to-run variance (`Pass^8` collapse):** Even models achieving >84% Mean Score and >50% `Pass@8` drop sharply on 8-of-8 reliability (`Claude Opus 5.5`: `23.5%`, `Grok 4.7`: `8.4%`), exposing non-deterministic omissions on multi-exhibit audits.
+- **Multi-hop reconciliation & boundary precision (`14` Stage-1 failures):** Even at high Stage-1 pass rates, models occasionally drop one secondary offset, cross-document exception, or regulatory boundary on dense multi-exhibit audits.
+- **Stage-2 legal reasoning & work-product completeness gap:** Passing every Stage-1 deterministic field and pinpoint citation does not guarantee a partner-ready legal memorandum. Cross-lab dual judges catch omitted doctrinal counterarguments, unaddressed statutory elements, and incomplete remediation steps (separating `66.0%` vs. `20.0%–22.0%` at the `>=80%` rubric threshold).
+- **Pinpoint citation informativeness (`1` failure):** Under strict anti-exploit grounding, citing an overly brief or non-substantive span fails the run even when all typed findings are right.
 
 ### Limits the manifest states
 
@@ -221,8 +180,8 @@ All runs below execute strictly inside each task's canonical Harbor `DatedWorld`
 - **One-field mutations & negative controls:** `250 / 250` public controls (`5,000 / 5,000` full estate) — three single-field substantive mutations with intact citations, bad memo structure, and junk citations per task — all score `0`.
 - **Counterfactual interventions:** `3 / 3` paired View A ↔ View B packets (`L-02-01`, `L-07-01`, `L-28-01`) pass in both directions and cross-fail when scored against the opposite packet.
 - **Tamper-proof & offline:** `tests/test.sh` verifies SHA-256 of every file in `/app/documents/` against `/tests/documents_sha256.json` and clears any agent-planted `/logs/verifier/reward.txt` before grading.
-- **Fresh-world replay:** `18 / 18` Harbor `DatedWorld` MCP runs (`6` tasks × `3` models) replayed identically against fresh world copies with `0` output-hash mismatches.
-- **Privacy & credential audit:** `python -m lab_core.pii_gate .` passes with `0` leaks across the full repository (patterns, verb-swap guards, Office metadata, PDF annotations/XMP, and cloud credentials), alongside `SHA256SUMS.manifest.json`.
+- **Fresh-world replay:** `200 / 200` Harbor `DatedWorld` v5.0.0 MCP runs (`50` tasks × `4` models) replayed identically against fresh world copies with `0` world/tool output mismatches.
+- **Privacy & credential audit:** `python -m lab_core.pii_gate .` (with external 32-byte HMAC denylist), `python -m lab_core.privacy_audit_gate .`, and `intent_drift_gate --split PUBLIC` all pass with `0` leaks across all 50 Public tasks, 200 exported rollouts, and documentation, alongside `SHA256SUMS.manifest.json`.
 
 ---
 
@@ -334,6 +293,6 @@ python3 -IB verify.py --all
   author = {{Blobfish AI Research}},
   year   = {2026},
   url    = {https://github.com/blobfishai/consumer-litigation-bench},
-  note   = {Harbor 1.0 release v2.6.2; portal: \url{https://blobfish.ai/clb}; technical paper: \url{https://blobfish.ai/clb/media/blobfish-clb-paper.pdf}}
+  note   = {Harbor 1.0 release v3.1.2 (World v5.0.0, Grader v3.1.2); portal: \url{https://blobfish.ai/clb}; technical paper: \url{https://blobfish.ai/clb/media/blobfish-clb-paper.pdf}}
 }
 ```

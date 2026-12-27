@@ -72,6 +72,9 @@ TEXT_RULES: dict[str, re.Pattern[str]] = {
     "unredacted_signature_name": re.compile(
         r"\b(?!Party-|Entity-|Senior\s|Account\s|Business\s|Regional\s|Sales\s|Client\s)[A-Z][a-z]{2,14}\s+[A-Z][a-z]{2,16}(?:Account\s+Manager)\b"
     ),
+    "encoded_tel_link": re.compile(
+        r"(?i)\btel:(?:=3D)?\+?(?:%20|[ \t]|\(|%28)*(?!1?[\-\. \t%20\(\)]*555[\-\. \t%20\(\)]*01)(?!0{7,}\b)(?!1?[\-\. \t%20\(\)]*000[\-\. \t%20\(\)]*000)(?=(?:[^\n\r\d]*\d){7})\d[\d\-\.\(\) \t%]{6,}(?:(?:%20|[ \t])*ext\.?(?:%20|[ \t])*\d{1,6})?"
+    ),
 }
 
 CRED_LABEL_RE = re.compile(
@@ -83,7 +86,8 @@ SAFE_CRED_VAL_RE = re.compile(
 )
 NON_NEUTRAL_META_RE = re.compile(r"(?i)\b(?:Records\s+Archive|Evidence\s+Review|Records\s+Office)\b")
 PARTIAL_PARTY_CELL_RE = re.compile(
-    r"^(?:Party-[0-9A-Fa-f]{4,8}(?:\s*,\s*|\s+[A-Z]\.\s*|\s+)(?!LLC\b|Inc\b|LLP\b|Corp\b|Team\b|Group\b|Partners\b|Lead\b|Manager\b|Director\b|Total\b|Summary\b|Law\b|Bank\b|Consulting\b|Capital\b|Funding\b|Financial\b|Advisory\b|Services\b|Solutions\b)[A-Z][a-z]{2,15}"
+    r"^(?:Party-[0-9A-Fa-f]{4,8}(?:\s*[\"'\u201c\u201d][^\"'\u201c\u201d]{1,20}[\"'\u201c\u201d])?(?:\s*,\s*|\s+[A-Z]\.\s*|\s+)(?!LLC\b|Inc\b|LLP\b|Corp\b|Team\b|Group\b|Partners\b|Lead\b|Manager\b|Director\b|Total\b|Summary\b|Law\b|Bank\b|Consulting\b|Capital\b|Funding\b|Financial\b|Advisory\b|Services\b|Solutions\b)[A-Z][a-z]{2,15}"
+    r"|Party-[0-9A-Fa-f]{4,8}\s+[A-Z]\.?"
     r"|(?!Team\b|Group\b|Manager\b|Director\b|Client\b|Customer\b|Lead\b|Agent\b|Advisor\b|Include\b|Alert\b|Stand\b|Cost\b|Sept\b|Adobe\b|Tree\b|Salesforce\b|Staging\b|Custodial\b|Agenda\b|New\b|Total\b|May\b|April\b|June\b|July\b|March\b|Bank\b)[A-Z][a-z]{2,15}(?:\s*,\s*|\s+)Party-[0-9A-Fa-f]{4,8})$"
 )
 FULL_PERSON_HDR_RE = re.compile(r"^[A-Z][a-z]{2,14}\s+[A-Z][a-z]{2,16}$")

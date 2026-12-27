@@ -1,5 +1,5 @@
 """Deterministic dated-world enterprise environment, HTTP/MCP server, fresh-world replay, and failure audit."""
-from .dated_world import DatedWorld, WorldItem, WorldSnapshot
+from .dated_world import WORLD_VERSION, DatedWorld, WorldItem, WorldSnapshot
 from .mcp_server import LegalWorldMCPServer, ToolCallRecord
 from .http_server import (
     ENTRYPOINT_SCRIPT,
@@ -18,6 +18,7 @@ from .replay import ReplayReport, grade_world_state, replay_trace
 from .failure_audit import FailureAuditRecord, audit_cross_model_anomalies, audit_run_failure
 
 __all__ = [
+    "WORLD_VERSION",
     "DatedWorld",
     "WorldItem",
     "WorldSnapshot",

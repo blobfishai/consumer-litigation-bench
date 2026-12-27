@@ -62,7 +62,7 @@ def test_two_evidence_grounded_judges(monkeypatch):
 
     def transport(url, headers, payload):
         calls.append(url)
-        assert "MCA_0010.eml" in str(payload) and "Non-Disclosing Basis" in str(payload)
+        assert "MCA_0010.eml" in str(payload) and "Neutral Rule 26(b)(5)(A) Description" in str(payload)
         provider = next(k for k, (_, base) in ENDPOINTS.items() if url.startswith(base))
         return mock_reply(provider, None, json.dumps(dict(passed=provider != "google", rationale="Record reviewed")))
 
@@ -159,4 +159,4 @@ def test_judges_get_active_source_spans(packet):
     if v["task_id"] == "L-28-01":
         counts = json.loads(actual["Active CSV counts by hour and disposition"])
         assert counts["pre_0800_id_counts"] == dict(attempts=1190, populated=1156, distinct=642, unlinked=34)
-        assert ("pre_0800_called_party_local_attempts" in counts) == (view == "view_b")
+        assert "pre_0800_called_party_local_attempts" in counts

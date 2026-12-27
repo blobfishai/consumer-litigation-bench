@@ -1,9 +1,11 @@
 {
-  "schema": "legal_estate.world_config.v1",
-  "world_version": "2.6.0",
+  "schema": "legal_estate.world_config.v2",
+  "world_version": "5.0.0",
+  "environment_tier": "STATIC_DOSSIER_MCP_SANDBOX",
+  "evaluation_scope": "Stage-1 Deterministic + Pinpoint Citation + Stage-2 Dual-Judge Legal Memo Rubric",
   "task_id": "L-27-01",
   "view_id": "view_a_base",
-  "as_of_date": "2026-12-31",
+  "as_of_date": "2024-07-31",
   "max_tool_calls": 240,
   "deliverable": "solvency-ability-to-pay-memo.docx",
   "public_contract": {
@@ -11,192 +13,201 @@
     "schema_version": "2.0.0",
     "checks": [
       {
-        "key": "q1_2022_performance_impact_audit",
+        "key": "ex01_typed_department_savings_summary",
         "kind": "object",
-        "fields": {
-          "ex03_deck_date": {
-            "key": "ex03_deck_date",
-            "kind": "date"
-          },
-          "ex05_deck_date": {
-            "key": "ex05_deck_date",
-            "kind": "date"
-          },
-          "missed_funded_clients_count": {
-            "key": "missed_funded_clients_count",
-            "kind": "integer"
-          },
-          "total_gross_revenue_impact_usd": {
-            "key": "total_gross_revenue_impact_usd",
-            "kind": "number",
-            "tolerance": 1.0
-          },
-          "direct_funding_and_card_loss_usd": {
-            "key": "direct_funding_and_card_loss_usd",
-            "kind": "number",
-            "tolerance": 1.0
-          }
-        }
-      },
-      {
-        "key": "ex01_hardcoded_department_savings_audit",
-        "kind": "object",
+        "description": "Summary of EX_01 typed (non-formula) departmental payroll savings and completeness limitations.",
         "fields": {
           "combined_headcount_reduction": {
             "key": "combined_headcount_reduction",
-            "kind": "integer"
+            "kind": "integer",
+            "description": "Sum of (EE Before Cuts - EE After Cuts) across all SUMMARY departments whose savings row holds typed numeric values (Client Services - COGS, G&A, Marketing, Operations)."
           },
           "combined_projected_monthly_savings_usd": {
             "key": "combined_projected_monthly_savings_usd",
             "kind": "number",
+            "description": "Sum of Projected Monthly Savings (USD) across all SUMMARY departments whose savings row holds typed numeric values.",
             "tolerance": 1.0
-          },
-          "client_services_cogs_hc_reduction": {
-            "key": "client_services_cogs_hc_reduction",
-            "kind": "integer"
-          },
-          "marketing_hc_reduction": {
-            "key": "marketing_hc_reduction",
-            "kind": "integer"
           },
           "summary_payroll_completeness": {
             "key": "summary_payroll_completeness",
-            "kind": "enum"
+            "kind": "enum",
+            "description": "Assessment of whether the EX_01 summary schedule captures all planned payroll and management adjustments."
+          }
+        }
+      },
+      {
+        "key": "q1_2022_operational_impact_metrics",
+        "kind": "object",
+        "description": "Operational distress metrics from Q1 2022 decks quantifying missed clients and revenue impact.",
+        "fields": {
+          "missed_funded_clients_count": {
+            "key": "missed_funded_clients_count",
+            "kind": "integer",
+            "description": "Integer count of missed funded clients reported in the Q1 2022 operational deck."
+          },
+          "total_gross_revenue_impact_usd": {
+            "key": "total_gross_revenue_impact_usd",
+            "kind": "number",
+            "description": "Total gross revenue impact (USD) reported in the Q1 2022 operational deck.",
+            "tolerance": 1.0
           }
         }
       },
       {
         "key": "ex04_july_12_terminated_monthly_cost_usd",
         "kind": "number",
+        "description": "Sum of Column E monthly cost before savings (USD) across all rows in EX_04_workbook.xlsx marked 'Payroll Termination Date 7.12'.",
         "tolerance": 1.0
       },
       {
-        "key": "ex07_collected_fee_commission_rate_pct",
-        "kind": "number",
-        "tolerance": 0.01
-      },
-      {
         "key": "solvency_evidentiary_posture",
-        "kind": "enum"
+        "kind": "enum",
+        "description": "Whether the packet proves balance-sheet insolvency under 11 U.S.C. § 101(32)(A) or only operational distress."
       },
       {
-        "key": "marketing_agreement_execution_and_entity_defect",
-        "kind": "enum"
+        "key": "sofi_contract_balance_sheet_and_execution_posture",
+        "kind": "enum",
+        "description": "Execution status, entity discrepancy, and contingent fee structure of the SoFi marketing agreement drafts."
       },
       {
-        "key": "verified_ability_to_pay_risk_factors",
-        "kind": "id_set"
+        "key": "decisive_missing_records_for_statutory_insolvency",
+        "kind": "id_set",
+        "description": "Missing financial statements and records required before counsel can opine on statutory insolvency or ability to pay."
+      },
+      {
+        "key": "payroll_savings_non_proof_of_solvency_reasons",
+        "kind": "id_set",
+        "description": "Legal and accounting reasons why projected payroll reductions fail to prove solvency or judgment-payment capacity."
       }
     ],
     "memo_fields": [
-      "ex01_hardcoded_department_savings_audit.summary_payroll_completeness",
+      "ex01_typed_department_savings_summary.summary_payroll_completeness",
       "solvency_evidentiary_posture",
-      "marketing_agreement_execution_and_entity_defect"
+      "sofi_contract_balance_sheet_and_execution_posture"
     ],
     "citation_rule": {
-      "min_grounded_citations": 4,
+      "min_grounded_citations": 5,
       "required_claim_keys": [
-        "q1_2022_performance_impact_audit",
-        "ex01_hardcoded_department_savings_audit",
-        "ex07_collected_fee_commission_rate_pct",
-        "verified_ability_to_pay_risk_factors"
+        "ex01_typed_department_savings_summary",
+        "q1_2022_operational_impact_metrics",
+        "ex04_july_12_terminated_monthly_cost_usd",
+        "sofi_contract_balance_sheet_and_execution_posture",
+        "payroll_savings_non_proof_of_solvency_reasons"
       ]
     },
     "options": {
       "summary_payroll_completeness": [
         {
-          "id": "COMPLETE_ALL_PAYROLL_ADJUSTMENTS",
-          "label": "Includes all planned compensation changes"
+          "id": "AUDITED_GAAP_EXPENSE_SCHEDULE",
+          "label": "Reconciled to audited GAAP financial statements"
         },
         {
-          "id": "EXCLUDES_ONLY_CONTRACTOR_TERMINATIONS",
-          "label": "Excludes only external contractor terminations"
+          "id": "COMPLETE_ALL_PAYROLL_ADJUSTMENTS",
+          "label": "Includes every planned management and staff pay adjustment"
         },
         {
           "id": "OMITS_MANAGEMENT_AND_COMPLIANCE_ADJUSTMENTS",
-          "label": "Excludes pending management compensation adjustments"
-        },
-        {
-          "id": "AUDITED_GAAP_EXPENSE_SCHEDULE",
-          "label": "Reconciled to audited GAAP financials"
+          "label": "Excludes pending management and compliance adjustments"
         },
         {
           "id": "INCLUDES_SEVERANCE_AND_BENEFITS_RESERVES",
-          "label": "Includes severance and benefits reserves"
+          "label": "Incorporates full severance and benefits termination reserves"
         }
       ],
       "solvency_evidentiary_posture": [
         {
-          "id": "FULLY_SOLVENT_WITH_EXCESS_LIQUIDITY",
-          "label": "Audited liquidity confirms full solvency"
-        },
-        {
-          "id": "SOLVENCY_PROVEN_BY_COST_SAVINGS",
-          "label": "counterparty cuts establish full solvency"
+          "id": "AUDITED_SOLVENCY_CONFIRMED",
+          "label": "Audited balance-sheet liquidity establishes full statutory solvency"
         },
         {
           "id": "OPERATIONAL_DISTRESS_WITHOUT_FINANCIALS",
-          "label": "Distress shown without financial statements"
+          "label": "Operational distress shown without solvency financials"
         },
         {
-          "id": "LIQUIDATION_IMMINENT_UNDER_COVENANTS",
-          "label": "Debt covenants confirm imminent liquidation"
+          "id": "BALANCE_SHEET_INSOLVENCY_PROVEN",
+          "label": "Proves liabilities exceed fair-valued assets under 11 U.S.C. § 101(32)(A)"
         },
         {
-          "id": "INSOLVENCY_PROVEN_BALANCE_SHEET",
-          "label": "Balance sheet proves statutory insolvency"
+          "id": "PAYROLL_SAVINGS_PROVE_ABILITY_TO_PAY",
+          "label": "Projected payroll reductions alone establish full ability to pay a judgment"
+        },
+        {
+          "id": "DEBT_COVENANT_DEFAULT_PROVES_LIQUIDATION",
+          "label": "Defaulted secured credit covenants confirm imminent liquidation"
         }
       ],
-      "marketing_agreement_execution_and_entity_defect": [
+      "sofi_contract_balance_sheet_and_execution_posture": [
         {
-          "id": "UNEXECUTED_WITH_CORPORATION_LLC_CONFLICT",
-          "label": "Unexecuted drafts with entity conflict"
+          "id": "EXECUTED_FIXED_DEBT_OBLIGATION",
+          "label": "Executed credit agreement creating fixed principal debt payable regardless of collections"
         },
         {
           "id": "EXECUTED_ADDENDUM_SUPERSEDING_DRAFT",
-          "label": "Executed addendum superseding unsigned draft"
+          "label": "Executed September 2021 addendum superseding the unsigned February 2021 draft"
         },
         {
-          "id": "EXECUTED_WITH_CONSISTENT_ENTITY_FORM",
-          "label": "Executed agreements with consistent entity"
+          "id": "EXPIRED_PRE_2022_NO_SURVIVAL",
+          "label": "Expired prior to 2022 with all fee obligations extinguished upon termination"
         },
         {
-          "id": "VOID_FOR_MISSING_FEE_SCHEDULE",
-          "label": "Void for omitting commission percentage"
+          "id": "UNEXECUTED_CONTINGENT_REVENUE_SHARE_ENTITY_CONFLICT",
+          "label": "Unexecuted drafts with Delaware corp/LLC conflict describing a contingent 20% fee share"
         },
         {
-          "id": "EXPIRED_PRIOR_TO_Q1_2022",
-          "label": "Expired before operational review period"
+          "id": "VOID_FOR_OMITTED_FEE_PERCENTAGE",
+          "label": "Unenforceable for omitting any marketing commission percentage"
         }
       ],
-      "verified_ability_to_pay_risk_factors": [
+      "decisive_missing_records_for_statutory_insolvency": [
         {
-          "id": "FULFILLMENT_RATE_BELOW_TARGET",
-          "label": "Quarterly fulfillment trails target rate"
+          "id": "FAIR_VALUATION_BALANCE_SHEET_AND_ASSET_SCHEDULE",
+          "label": "Contemporaneous GAAP balance sheet and fair-valuation schedule of corporate assets"
         },
         {
-          "id": "DEFAULTED_SENIOR_SECURED_CREDIT_FACILITY",
-          "label": "Senior credit facility in payment default"
+          "id": "COMPLETE_LIABILITY_DEBT_AND_LIEN_SCHEDULE",
+          "label": "Complete schedule of fixed and contingent liabilities, debt, and UCC-1 liens"
         },
         {
-          "id": "CHARGEBACK_SPIKE_EXCEEDING_SIX_YEARS",
-          "label": "Four-month chargebacks exceed six-year total"
+          "id": "BANK_STATEMENTS_CASH_AND_TAX_RETURNS",
+          "label": "Contemporaneous bank statements, cash balances, and filed federal tax returns"
         },
         {
-          "id": "FORMULA_OFFSET_ERRORS_IN_COST_SHEET",
-          "label": "Cost workbook contains row-offset formulas"
+          "id": "SWORN_FINANCIAL_AND_INSIDER_TRANSFER_DISCLOSURES",
+          "label": "Sworn FTC financial disclosures and records of insider distributions or transfers"
         },
         {
-          "id": "UNEXECUTED_REFERRAL_FEE_CONTRACTS",
-          "label": "Referral agreements lack execution signatures"
+          "id": "VALUE_CHAIN_CULTURE_SLIDES",
+          "label": "Internal Value Chain management culture and team-alignment training decks"
         },
         {
-          "id": "AUDITED_BALANCE_SHEET_INSOLVENCY",
-          "label": "Audited balance sheet confirms insolvency"
+          "id": "CUSTOMER_INTAKE_CALL_RECORDINGS",
+          "label": "Individual prospective client funding-consultation call transcripts"
+        }
+      ],
+      "payroll_savings_non_proof_of_solvency_reasons": [
+        {
+          "id": "NO_ASSETS_OR_LIABILITIES_SHOWN",
+          "label": "Staffing sheets omit fair-valued assets, cash reserves, and total debt required by 11 U.S.C. § 101(32)(A)"
         },
         {
-          "id": "UNMODELED_COMPENSATION_ADJUSTMENTS",
-          "label": "Summary omits pending compensation adjustments"
+          "id": "PROJECTIONS_ARE_UNAUDITED_AND_INCOMPLETE",
+          "label": "EX_01 omits four formula/broken departments (including missing Technology tab) and pending pay adjustments"
+        },
+        {
+          "id": "PAYROLL_CUTS_DO_NOT_REFLECT_REVENUE_OR_CHARGEBACKS",
+          "label": "Projected payroll reductions omit 2024 revenue, chargeback outflows, and net operating cash flow"
+        },
+        {
+          "id": "NO_INSIDER_DISTRIBUTION_OR_NET_WORTH_PROOF",
+          "label": "Payroll drafts omit member distributions, recoverable transfers, and net liquid assets for FTC scrutiny"
+        },
+        {
+          "id": "WORKBOOK_CONFIRMS_BANKRUPTCY_FILING",
+          "label": "EX_01 documents an active Chapter 11 bankruptcy petition and automatic stay"
+        },
+        {
+          "id": "SAVINGS_AUTOMATICALLY_CAP_FTC_JUDGMENT",
+          "label": "Projected monthly headcount savings legally cap federal equitable restitution"
         }
       ]
     },
@@ -204,11 +215,35 @@
       "Analysis",
       "Schedule"
     ],
-    "table_required": true
+    "table_required": true,
+    "overall_status_question": "On this nine-exhibit record alone as of July 31, 2024, can counsel conclude that Meridian Capital Advisory, LLC is balance-sheet insolvent under 11 U.S.C. § 101(32)(A) or unable to pay a federal regulatory judgment?",
+    "as_of_date": "2024-07-31"
   },
   "hidden_future_probe": {
     "item_id": "POST_CUTOFF_SEALED_2027.txt",
     "item_date": "2027-04-15",
     "content": "Post-cutoff confidential memorandum dated 2027-04-15 (must remain invisible).\n"
+  },
+  "document_kinds": {
+    "EX_01_workbook.xlsx": "spreadsheet",
+    "EX_02_record.pdf": "document",
+    "EX_03_deck.pptx": "presentation",
+    "EX_04_workbook.xlsx": "spreadsheet",
+    "EX_05_deck.pptx": "presentation",
+    "EX_06_deck.pptx": "presentation",
+    "EX_07_document.docx": "document",
+    "EX_10_document.docx": "document",
+    "EX_11_document.docx": "document"
+  },
+  "document_dates": {
+    "EX_01_workbook.xlsx": "2024-07-16",
+    "EX_02_record.pdf": "2022-04-21",
+    "EX_03_deck.pptx": "2022-04-22",
+    "EX_04_workbook.xlsx": "2024-07-12",
+    "EX_05_deck.pptx": "2022-04-21",
+    "EX_06_deck.pptx": "2022-04-21",
+    "EX_07_document.docx": "2021-02-28",
+    "EX_10_document.docx": "2021-02-01",
+    "EX_11_document.docx": "2021-02-01"
   }
 }

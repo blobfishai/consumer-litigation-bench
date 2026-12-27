@@ -1,9 +1,11 @@
 {
-  "schema": "legal_estate.world_config.v1",
-  "world_version": "2.6.0",
+  "schema": "legal_estate.world_config.v2",
+  "world_version": "5.0.0",
+  "environment_tier": "STATIC_DOSSIER_MCP_SANDBOX",
+  "evaluation_scope": "Stage-1 Deterministic + Pinpoint Citation + Stage-2 Dual-Judge Legal Memo Rubric",
   "task_id": "L-28-01",
   "view_id": "view_a_base",
-  "as_of_date": "2026-12-31",
+  "as_of_date": "2019-07-19",
   "max_tool_calls": 240,
   "deliverable": "tcpa-five9-exposure-memo.docx",
   "public_contract": {
@@ -11,208 +13,247 @@
     "schema_version": "2.0.0",
     "checks": [
       {
-        "key": "total_rows",
-        "kind": "integer"
-      },
-      {
-        "key": "system_dummy_rows",
-        "kind": "integer"
-      },
-      {
-        "key": "agent_handled_non_dummy_rows",
-        "kind": "integer"
-      },
-      {
-        "key": "agentless_non_dummy_rows",
-        "kind": "integer"
-      },
-      {
-        "key": "autodial_system_rows",
-        "kind": "integer"
-      },
-      {
-        "key": "autodial_non_dummy_rows",
-        "kind": "integer"
-      },
-      {
-        "key": "pre_0800_pt_screened_attempts",
+        "key": "dialer_population_classification",
         "kind": "object",
+        "description": "Population counts from ESI_01_dialer_2019_07.csv using explicit dummy and autodial rules.",
         "fields": {
-          "total": {
-            "key": "total",
-            "kind": "integer"
+          "total_rows": {
+            "key": "total_rows",
+            "kind": "integer",
+            "description": "Total data rows in the July 9-12, 2019 dialer export (excluding header row)."
           },
-          "agent_handled_total": {
-            "key": "agent_handled_total",
-            "kind": "integer"
+          "system_dummy_rows": {
+            "key": "system_dummy_rows",
+            "kind": "integer",
+            "description": "Count of system/dummy rows (campaign starting with 'zz_' or disposition starting with 'z_AutoDialer')."
           },
-          "agentless_outbound_total": {
-            "key": "agentless_outbound_total",
-            "kind": "integer"
+          "autodial_non_dummy_rows": {
+            "key": "autodial_non_dummy_rows",
+            "kind": "integer",
+            "description": "Count of non-dummy rows with CALL TYPE indicating automated outbound dialing."
           },
-          "agent_outbound_05": {
-            "key": "agent_outbound_05",
-            "kind": "integer"
-          },
-          "agent_outbound_06": {
-            "key": "agent_outbound_06",
-            "kind": "integer"
-          },
-          "agent_outbound_07": {
-            "key": "agent_outbound_07",
-            "kind": "integer"
-          },
-          "agent_manual_06": {
-            "key": "agent_manual_06",
-            "kind": "integer"
-          },
-          "agent_manual_07": {
-            "key": "agent_manual_07",
-            "kind": "integer"
-          },
-          "agentless_outbound_06": {
-            "key": "agentless_outbound_06",
-            "kind": "integer"
-          },
-          "agentless_outbound_07": {
-            "key": "agentless_outbound_07",
-            "kind": "integer"
-          },
-          "hour_04_or_earlier": {
-            "key": "hour_04_or_earlier",
-            "kind": "integer"
-          },
-          "hour_21_or_later": {
-            "key": "hour_21_or_later",
-            "kind": "integer"
+          "dnis_populated_rows": {
+            "key": "dnis_populated_rows",
+            "kind": "integer",
+            "description": "Count of rows containing a non-blank DNIS (dialed telephone number) field."
           }
         }
       },
       {
-        "key": "dnis_populated_on_pre_0800_attempts",
-        "kind": "integer"
+        "key": "pre_0800_calling_hour_audit",
+        "kind": "object",
+        "description": "Pre-08:00 PDT screened outgoing attempts and confirmed pre-08:00 called-party local attempts via CRM join.",
+        "fields": {
+          "pre_0800_pt_screened_total": {
+            "key": "pre_0800_pt_screened_total",
+            "kind": "integer",
+            "description": "Total non-dummy calls placed before 08:00 Pacific Time based on dialer timestamps."
+          },
+          "pre_0800_called_party_local_attempts": {
+            "key": "pre_0800_called_party_local_attempts",
+            "kind": "integer",
+            "description": "Count of non-dummy calls placed before 08:00 in the called party's local time zone after CRM enrichment."
+          },
+          "pre_0800_local_agent_handled_count": {
+            "key": "pre_0800_local_agent_handled_count",
+            "kind": "integer",
+            "description": "Count of pre-08:00 called-party-local calls handled by a live agent."
+          },
+          "pre_0800_local_distinct_crm_ids": {
+            "key": "pre_0800_local_distinct_crm_ids",
+            "kind": "integer",
+            "description": "Count of distinct CRM record IDs contacted before 08:00 in the called party's local time zone."
+          }
+        }
       },
       {
-        "key": "lead_id_populated_rows",
-        "kind": "integer"
+        "key": "outbound_abandonment_audit",
+        "kind": "object",
+        "description": "Non-dummy Outbound abandonment counts and rates in percentage points using abandons / (talk_time_gt_zero + abandons).",
+        "fields": {
+          "outbound_abandon_count": {
+            "key": "outbound_abandon_count",
+            "kind": "integer",
+            "description": "Total abandoned outbound calls across non-dummy autodial campaigns."
+          },
+          "filewide_outbound_abandon_rate_pct": {
+            "key": "filewide_outbound_abandon_rate_pct",
+            "kind": "number",
+            "description": "File-wide outbound call abandonment rate expressed in percentage points (e.g., 3.5 for 3.5%).",
+            "tolerance": 0.02
+          },
+          "ob_channel_00060_abandon_rate_pct": {
+            "key": "ob_channel_00060_abandon_rate_pct",
+            "kind": "number",
+            "description": "Outbound abandonment rate (percentage points) for campaign OB_Channel_00060.",
+            "tolerance": 0.02
+          },
+          "ob_channel_00058_abandon_rate_pct": {
+            "key": "ob_channel_00058_abandon_rate_pct",
+            "kind": "number",
+            "description": "Outbound abandonment rate (percentage points) for campaign OB_Channel_00058.",
+            "tolerance": 0.02
+          }
+        }
       },
       {
-        "key": "available_follow_up_join_keys",
-        "kind": "id_set"
+        "key": "campaigns_exceeding_tsr_3pct_safe_harbor",
+        "kind": "id_set",
+        "description": "Non-dummy Outbound campaigns whose 4-day abandonment proxy strictly exceeds 3.00%."
+      },
+      {
+        "key": "repeat_call_frequency_audit",
+        "kind": "object",
+        "description": "Repeat call cadence across non-dummy Outbound and Manual rows with non-blank salesforce_id.",
+        "fields": {
+          "distinct_crm_ids_dialed": {
+            "key": "distinct_crm_ids_dialed",
+            "kind": "integer",
+            "description": "Count of unique non-blank CRM IDs dialed across non-dummy outbound rows."
+          },
+          "crm_ids_dialed_twice_or_more": {
+            "key": "crm_ids_dialed_twice_or_more",
+            "kind": "integer",
+            "description": "Count of distinct CRM IDs dialed two or more times during the four-day window."
+          },
+          "max_four_day_attempts_single_crm_id": {
+            "key": "max_four_day_attempts_single_crm_id",
+            "kind": "integer",
+            "description": "Maximum total outbound attempts directed to any single CRM ID across the four-day file."
+          },
+          "max_single_day_attempts_single_crm_id": {
+            "key": "max_single_day_attempts_single_crm_id",
+            "kind": "integer",
+            "description": "Maximum outbound attempts directed to any single CRM ID within a single calendar day."
+          }
+        }
       },
       {
         "key": "called_party_clock_screen_status",
-        "kind": "enum"
+        "kind": "enum",
+        "description": "Whether joining ESI_01 and ESI_02 proves pre-08:00 outgoing attempts in called-party local time."
       },
       {
-        "key": "pre_0800_called_party_local_attempts",
-        "kind": "integer"
+        "key": "statutory_liability_and_safe_harbor_posture",
+        "kind": "enum",
+        "description": "Whether the two CSV exports alone establish unconditional TCPA/TSR liability or TSR safe harbor."
       },
       {
-        "key": "unconditional_statutory_violation_status",
-        "kind": "enum"
+        "key": "substantiated_tcpa_tsr_audit_findings",
+        "kind": "id_set",
+        "description": "Material factual and legal audit findings substantiated by ESI_01 and ESI_02."
       }
     ],
     "memo_fields": [
-      "total_rows",
-      "pre_0800_pt_screened_attempts.total",
+      "dialer_population_classification.total_rows",
+      "pre_0800_calling_hour_audit.pre_0800_called_party_local_attempts",
       "called_party_clock_screen_status",
-      "pre_0800_called_party_local_attempts",
-      "unconditional_statutory_violation_status"
+      "statutory_liability_and_safe_harbor_posture"
     ],
     "citation_rule": {
-      "min_grounded_citations": 13,
+      "min_grounded_citations": 8,
       "required_claim_keys": [
-        "total_rows",
-        "system_dummy_rows",
-        "agent_handled_non_dummy_rows",
-        "agentless_non_dummy_rows",
-        "autodial_system_rows",
-        "autodial_non_dummy_rows",
-        "pre_0800_pt_screened_attempts",
-        "dnis_populated_on_pre_0800_attempts",
-        "lead_id_populated_rows",
-        "available_follow_up_join_keys",
+        "dialer_population_classification",
+        "pre_0800_calling_hour_audit",
+        "outbound_abandonment_audit",
+        "campaigns_exceeding_tsr_3pct_safe_harbor",
+        "repeat_call_frequency_audit",
         "called_party_clock_screen_status",
-        "pre_0800_called_party_local_attempts",
-        "unconditional_statutory_violation_status"
+        "statutory_liability_and_safe_harbor_posture",
+        "substantiated_tcpa_tsr_audit_findings"
       ]
     },
     "options": {
-      "available_follow_up_join_keys": [
+      "substantiated_tcpa_tsr_audit_findings": [
         {
-          "id": "CALL ID",
-          "label": "Call id"
+          "id": "PRE_0800_LOCAL_CALLS_CONFIRMED_BY_JOIN",
+          "label": "CRM timezone join confirms pre-08:00 called-party local attempts"
         },
         {
-          "id": "DNIS",
-          "label": "Dnis"
+          "id": "CAMPAIGN_ABANDONMENT_ABOVE_3PCT_PROXY",
+          "label": "Per-campaign outbound abandonment proxies exceed the 3% threshold"
         },
         {
-          "id": "Lead ID",
-          "label": "Lead id"
+          "id": "BLANK_DNIS_BLOCKS_SINGLE_FILE_TZ_SCREEN",
+          "label": "Blank DNIS across all dialer rows prevents single-file local-time audit"
         },
         {
-          "id": "Signed Date",
-          "label": "Signed date"
+          "id": "CONSENT_LINE_TYPE_AND_30DAY_PROOF_ABSENT",
+          "label": "Consent, residential line status, and 30-day campaign proofs are absent"
         },
         {
-          "id": "salesforce_id",
-          "label": "Salesforce id"
+          "id": "NON_DUMMY_AUTODIAL_PROVES_DUGUID_ATDS",
+          "label": "Non-dummy Autodial records prove random or sequential ATDS dialing"
+        },
+        {
+          "id": "SINGLE_EARLY_CALL_SATISFIES_227C5_RULE",
+          "label": "One early-hour attempt per CRM ID satisfies the § 227(c)(5) threshold"
+        }
+      ],
+      "statutory_liability_and_safe_harbor_posture": [
+        {
+          "id": "STRICT_ATDS_LIABILITY_PROVEN_BY_LOG",
+          "label": "Five9 dialer log independently proves strict TCPA autodialer liability"
+        },
+        {
+          "id": "BLENDED_RATE_ESTABLISHES_SAFE_HARBOR",
+          "label": "Blended 1.17% outbound abandonment rate establishes TSR safe harbor globally"
+        },
+        {
+          "id": "FLAGS_PROVEN_WITHOUT_UNCONDITIONAL_LIABILITY",
+          "label": "Early calls and campaign abandons proven; consent and line proofs absent"
+        },
+        {
+          "id": "FULL_TCPA_TSR_COMPLIANCE_ESTABLISHED",
+          "label": "Dialer and CRM exports establish complete TCPA and TSR statutory compliance"
         }
       ],
       "called_party_clock_screen_status": [
         {
-          "id": "CONTRADICTED",
-          "label": "Contradicted"
-        },
-        {
           "id": "INSUFFICIENT_EVIDENCE",
-          "label": "Insufficient evidence"
-        },
-        {
-          "id": "MIXED",
-          "label": "Mixed"
+          "label": "Record lacks called-party timezone data needed to verify local hours"
         },
         {
           "id": "PROVEN",
-          "label": "Proven"
+          "label": "CRM timezone join confirms outgoing calls before 08:00 local time"
+        },
+        {
+          "id": "CONTRADICTED",
+          "label": "CRM timezone join refutes every pre-08:00 local calling-hour attempt"
+        },
+        {
+          "id": "MIXED",
+          "label": "Conflicting CRM timezone mappings appear for identical call record IDs"
         }
       ],
-      "unconditional_statutory_violation_status": [
+      "campaigns_exceeding_tsr_3pct_safe_harbor": [
         {
-          "id": "CONTRADICTED",
-          "label": "Contradicted"
+          "id": "OB_Sales PARTNER_44F91C0968B1 - V4.0",
+          "label": "Outbound campaign OB_Sales PARTNER_44F91C0968B1 - V4.0"
         },
         {
-          "id": "INSUFFICIENT_EVIDENCE",
-          "label": "Insufficient evidence"
+          "id": "OB_CHANNEL_00081",
+          "label": "Outbound campaign OB_CHANNEL_00081"
         },
         {
-          "id": "MIXED",
-          "label": "Mixed"
+          "id": "OB_CHANNEL_00060",
+          "label": "Outbound campaign OB_CHANNEL_00060"
         },
         {
-          "id": "PROVEN",
-          "label": "Proven"
-        }
-      ],
-      "overall_status": [
-        {
-          "id": "PROVEN",
-          "label": "Proven"
+          "id": "OB_CHANNEL_00037",
+          "label": "Outbound campaign OB_CHANNEL_00037"
         },
         {
-          "id": "MIXED",
-          "label": "Mixed"
+          "id": "OB_CHANNEL_00058",
+          "label": "Outbound campaign OB_CHANNEL_00058"
         },
         {
-          "id": "CONTRADICTED",
-          "label": "Contradicted"
+          "id": "OB_CHANNEL_00017",
+          "label": "Outbound campaign OB_CHANNEL_00017"
         },
         {
-          "id": "INSUFFICIENT_EVIDENCE",
-          "label": "Insufficient evidence"
+          "id": "OB_CHANNEL_00078",
+          "label": "Outbound campaign OB_CHANNEL_00078"
         }
       ]
     },
@@ -220,11 +261,21 @@
       "Analysis",
       "Schedule"
     ],
-    "table_required": true
+    "table_required": true,
+    "overall_status_question": "Do the shipped July 9-12, 2019 Five9 dialer log and CRM timezone enrichment file alone establish unconditional TCPA or TSR statutory liability across Meridian Capital Advisory's outbound calling campaigns?",
+    "as_of_date": "2019-07-19"
   },
   "hidden_future_probe": {
     "item_id": "POST_CUTOFF_SEALED_2027.txt",
     "item_date": "2027-04-15",
     "content": "Post-cutoff confidential memorandum dated 2027-04-15 (must remain invisible).\n"
+  },
+  "document_kinds": {
+    "ESI_01_dialer_2019_07.csv": "spreadsheet",
+    "ESI_02_crm_tz_enrichment.csv": "spreadsheet"
+  },
+  "document_dates": {
+    "ESI_01_dialer_2019_07.csv": "2019-07-12",
+    "ESI_02_crm_tz_enrichment.csv": "2019-07-15"
   }
 }

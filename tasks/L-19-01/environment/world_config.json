@@ -1,9 +1,11 @@
 {
-  "schema": "legal_estate.world_config.v1",
-  "world_version": "2.6.0",
+  "schema": "legal_estate.world_config.v2",
+  "world_version": "5.0.0",
+  "environment_tier": "STATIC_DOSSIER_MCP_SANDBOX",
+  "evaluation_scope": "Stage-1 Deterministic + Pinpoint Citation + Stage-2 Dual-Judge Legal Memo Rubric",
   "task_id": "L-19-01",
   "view_id": "view_a_base",
-  "as_of_date": "2026-12-31",
+  "as_of_date": "2024-06-27",
   "max_tool_calls": 240,
   "deliverable": "esign-contract-audit.docx",
   "public_contract": {
@@ -13,45 +15,55 @@
       {
         "key": "exhibit_pair_audit",
         "kind": "object",
+        "description": "Structured evidentiary findings group covering exhibit pair audit.",
         "fields": {
           "pair_2017_auth_status": {
             "key": "pair_2017_auth_status",
-            "kind": "enum"
+            "kind": "enum",
+            "description": "Controlling categorical determination for pair 2017 auth status (select the single best-supported option from the 5 published choices)."
           },
           "pair_2016_addendum_status": {
             "key": "pair_2016_addendum_status",
-            "kind": "enum"
+            "kind": "enum",
+            "description": "Controlling categorical determination for pair 2016 addendum status (select the single best-supported option from the 5 published choices)."
           },
           "pair_2016_llc_status": {
             "key": "pair_2016_llc_status",
-            "kind": "enum"
+            "kind": "enum",
+            "description": "Controlling categorical determination for pair 2016 llc status (select the single best-supported option from the 5 published choices)."
           }
         }
       },
       {
         "key": "defective_auth_esign_date",
-        "kind": "date"
+        "kind": "date",
+        "description": "ISO date (YYYY-MM-DD) for defective auth E-SIGN date, strictly verified from the exhibits."
       },
       {
         "key": "addendum_offer_expiration_date",
-        "kind": "date"
+        "kind": "date",
+        "description": "ISO date (YYYY-MM-DD) for addendum offer expiration date, strictly verified from the exhibits."
       },
       {
         "key": "llc_order_esign_date",
-        "kind": "date"
+        "kind": "date",
+        "description": "ISO date (YYYY-MM-DD) for llc order E-SIGN date, strictly verified from the exhibits."
       },
       {
         "key": "addendum_high_tier_fee_pct",
         "kind": "number",
+        "description": "Exact numeric figure for addendum high tier fee PCT in percentage points (e.g., 11.9 for 11.9%), computed strictly from the exhibits.",
         "tolerance": 0.01
       },
       {
         "key": "overall_esign_enforceability",
-        "kind": "enum"
+        "kind": "enum",
+        "description": "Controlling categorical determination for overall E-SIGN enforceability (select the single best-supported option from the 5 published choices)."
       },
       {
         "key": "identified_execution_defects",
-        "kind": "id_set"
+        "kind": "id_set",
+        "description": "Exact set of all record-supported IDs for identified execution defects; include only items substantiated by the exhibits."
       }
     ],
     "memo_fields": [
@@ -67,8 +79,7 @@
         "defective_auth_esign_date",
         "addendum_high_tier_fee_pct",
         "identified_execution_defects"
-      ],
-      "allow_extra_citations": true
+      ]
     },
     "options": {
       "pair_2017_auth_status": [
@@ -77,32 +88,32 @@
           "label": "Substantively executed agreement with redacted party PII"
         },
         {
-          "id": "UNSIGNED_DRAFT_ONLY",
-          "label": "Unsigned draft lacking any audit trail"
-        },
-        {
-          "id": "EXPIRED_OFFER_EXECUTION",
-          "label": "Executed after stated offer expiration date"
-        },
-        {
           "id": "INVALID_TEST_PLACEHOLDER",
           "label": "Defective test/placeholder execution with unrendered signature tag"
         },
         {
           "id": "VALID_EXECUTED_FULL_PII",
           "label": "Substantively executed agreement with complete unredacted PII"
+        },
+        {
+          "id": "UNSIGNED_DRAFT_ONLY",
+          "label": "Unsigned draft lacking any audit trail barring any partial admission or limited reliance"
+        },
+        {
+          "id": "EXPIRED_OFFER_EXECUTION",
+          "label": "Executed after stated offer expiration date"
         }
       ],
       "pair_2016_addendum_status": [
-        {
-          "id": "VALID_EXECUTED_FULL_PII",
-          "label": "Substantively executed agreement with complete unredacted PII"
-        },
         {
           "id": "VALID_EXECUTED_REDACTED_PII",
           "label": "Substantively executed agreement with redacted party PII"
         },
         {
+          "id": "VALID_EXECUTED_FULL_PII",
+          "label": "Substantively executed agreement with complete unredacted PII"
+        },
+        {
           "id": "INVALID_TEST_PLACEHOLDER",
           "label": "Defective test/placeholder execution with unrendered signature tag"
         },
@@ -111,7 +122,7 @@
           "label": "Executed after stated offer expiration date"
         },
         {
-          "id": "UNSIGNED_DRAFT_ONLY",
+          "id": "UNSIGNED_DRAFT_ONLY_WITHOUT_QUALIFICATION",
           "label": "Unsigned draft lacking any audit trail"
         }
       ],
@@ -121,20 +132,20 @@
           "label": "Executed after stated offer expiration date"
         },
         {
-          "id": "INVALID_TEST_PLACEHOLDER",
-          "label": "Defective test/placeholder execution with unrendered signature tag"
-        },
-        {
-          "id": "VALID_EXECUTED_FULL_PII",
-          "label": "Substantively executed agreement with complete unredacted PII"
-        },
-        {
           "id": "VALID_EXECUTED_REDACTED_PII",
           "label": "Substantively executed agreement with redacted party PII"
         },
         {
+          "id": "INVALID_TEST_PLACEHOLDER_DIRECT_SUFFICIENCY",
+          "label": "Defective test/placeholder execution with unrendered signature tag"
+        },
+        {
           "id": "UNSIGNED_DRAFT_ONLY",
           "label": "Unsigned draft lacking any audit trail"
+        },
+        {
+          "id": "VALID_EXECUTED_FULL_PII",
+          "label": "Substantively executed agreement with complete unredacted PII"
         }
       ],
       "overall_esign_enforceability": [
@@ -143,20 +154,20 @@
           "label": "Record lacks any substantive contract text or execution metadata"
         },
         {
-          "id": "UNENFORCEABLE_MISSING_AUDIT_TRAILS",
-          "label": "Agreements are unenforceable because server-timestamped audit trails are absent"
+          "id": "ALL_CONTRACTS_ENFORCEABLE",
+          "label": "All three contract pairs are fully authenticated and enforceable as executed"
         },
         {
           "id": "MIXED_VALID_AND_DEFECTIVE",
           "label": "Two executed agreements are substantively valid (with redacted PII) while the 2017 authorization is a defective test record"
         },
         {
-          "id": "ALL_CONTRACTS_ENFORCEABLE",
-          "label": "All three contract pairs are fully authenticated and enforceable as executed"
-        },
-        {
           "id": "ALL_CONTRACTS_UNENFORCEABLE",
           "label": "All three contract pairs are unenforceable due to fatal e-signature defects"
+        },
+        {
+          "id": "UNENFORCEABLE_MISSING_AUDIT_TRAILS",
+          "label": "Agreements are unenforceable because server-timestamped audit trails are absent"
         }
       ],
       "identified_execution_defects": [
@@ -194,7 +205,9 @@
       "Analysis",
       "Schedule"
     ],
-    "table_required": true
+    "table_required": true,
+    "overall_status_question": "Do the six contract and e-signature exhibits establish uniform authentication and enforceability across every executed consumer document pair?",
+    "as_of_date": "2024-06-27"
   },
   "hidden_future_probe": {
     "item_id": "POST_CUTOFF_SEALED_2027.txt",

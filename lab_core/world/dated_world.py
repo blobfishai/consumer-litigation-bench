@@ -17,6 +17,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 from datetime import date
+from email.utils import parsedate_to_datetime
 import hashlib
 from pathlib import Path
 import re
@@ -26,8 +27,27 @@ from lab_core.schema import spec
 from lab_core.tools import spans as extract_spans
 from lab_core.tools.filesystem import evidence
 
-ISO_DATE_RE = re.compile(r"\b(20(?:1[4-9]|2[0-6]))-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])\b")
+WORLD_VERSION = "5.0.0"
+ENVIRONMENT_TIER = "STATIC_DOSSIER_MCP_SANDBOX"
+
+ISO_DATE_RE = re.compile(r"\b(20(?:0\d|1\d|2[0-6]))-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])\b")
+LEGACY_ISO_DATE_RE = re.compile(r"\b(20(?:1[4-9]|2[0-6]))-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])\b")
 COMPACT_DATE_RE = re.compile(r"(20(?:1[4-9]|2[0-9]))[_-](0[1-9]|1[0-2])[_-](0[1-9]|[12]\d|3[01])")
+EMAIL_DATE_HEADER_RE = re.compile(r"(?im)^date\s*:\s*([^\r\n]{6,80})$")
+US_MONTH_DATE_RE = re.compile(
+    r"\b(jan(?:uary|\.)?|feb(?:ruary|\.)?|mar(?:ch|\.)?|apr(?:il|\.)?|may|jun(?:e|\.)?|"
+    r"jul(?:y|\.)?|aug(?:ust|\.)?|sep(?:t(?:ember)?|\.)?|oct(?:ober|\.)?|nov(?:ember|\.)?|"
+    r"dec(?:ember|\.)?)\s+(0?[1-9]|[12]\d|3[01])(?:,\s*|\s+)(20(?:0\d|1\d|2[0-6]))\b",
+    re.I,
+)
+US_SLASH_DATE_RE = re.compile(
+    r"\b(0?[1-9]|1[0-2])/(0?[1-9]|[12]\d|3[01])/(20(?:0\d|1\d|2[0-6]))\b"
+)
+
+_MONTH_NUM = {
+    "jan": 1, "feb": 2, "mar": 3, "apr": 4, "may": 5, "jun": 6,
+    "jul": 7, "aug": 8, "sep": 9, "oct": 10, "nov": 11, "dec": 12,
+}
 
 
 @dataclass(frozen=True)
@@ -53,7 +73,28 @@ class WorldSnapshot:
     items: tuple[WorldItem, ...]
 
 
-def _classify_kind(path: Path) -> str:
+_DOCKET_CONTENT_RE = re.compile(
+    r"(?i)\b(?:united\s+states\s+district\s+court|superior\s+court\s+of|court\s+of\s+common\s+pleas|"
+    r"civil\s+action\s+no\.?|case\s+no\.?\s*[\d:-]+|stipulated\s+(?:protective\s+)?order|"
+    r"scheduling\s+order|complaint\s+for\s+(?:declaratory|damages|injunctive|permanent)|"
+    r"declaration\s+of\s+|affidavit\s+of\s+|motion\s+(?:to|for)\s+|answer\s+and\s+affirmative\s+defenses|"
+    r"requests?\s+for\s+production|interrogatories|subpoena\s+duces\s+tecum|notice\s+of\s+deposition|"
+    r"order\s+granting|order\s+denying|judgment\s+entered|pleading\s+caption)\b"
+)
+_REGISTRY_CONTENT_RE = re.compile(
+    r"(?i)\b(?:office\s+of\s+(?:the\s+)?attorney\s+general|federal\s+trade\s+commission|"
+    r"civil\s+investigative\s+demand|bureau\s+of\s+consumer\s+protection|department\s+of\s+financial\s+protection|"
+    r"declarations\s+page|policy\s+number|claims[- ]made\s+(?:and\s+reported\s+)?policy|"
+    r"directors\s+and\s+officers|errors\s+and\s+omissions|professional\s+liability\s+policy|"
+    r"amended\s+and\s+restated\s+(?:operating\s+agreement|certificate\s+of\s+incorporation|bylaws)|"
+    r"shareholder(?:s')?\s+agreement|convertible\s+promissory\s+note|cease\s+and\s+desist|"
+    r"privilege\s+log|mediation\s+confidentiality|utpcpl|c\.f\.r\.\s*§\s*310)\b"
+)
+
+
+def _classify_kind(path: Path, text_sample: str = "", explicit_kind: str | None = None) -> str:
+    if explicit_kind in {"document", "email", "spreadsheet", "presentation", "docket", "registry"}:
+        return explicit_kind
     name_up = path.name.upper()
     suf = path.suffix.lower()
     if suf == ".eml":
@@ -66,16 +107,79 @@ def _classify_kind(path: Path) -> str:
         return "docket"
     if any(tok in name_up for tok in ("REGISTRY", "LICENSE", "POLICY", "CHARTER", "ENDORSEMENT", "COMPLIANCE", "ADDENDUM", "CARVEOUT")):
         return "registry"
+    head = (text_sample or "")[:3000]
+    if head:
+        if _DOCKET_CONTENT_RE.search(head):
+            return "docket"
+        if _REGISTRY_CONTENT_RE.search(head):
+            return "registry"
     return "document"
 
 
-def _infer_item_date(name: str, text_sample: str, default_date: str) -> str:
+def _valid_iso_date(year: int, month: int, day: int) -> str | None:
+    try:
+        return date(year, month, day).isoformat()
+    except ValueError:
+        return None
+
+
+def _parse_email_date_value(raw: str) -> str | None:
+    try:
+        dt = parsedate_to_datetime(raw.strip())
+        if dt is not None and 2000 <= dt.year <= 2026:
+            return dt.date().isoformat()
+    except (TypeError, ValueError, IndexError, OverflowError):
+        return None
+    return None
+
+
+def _infer_item_date(
+    name: str,
+    text_sample: str,
+    default_date: str,
+    *,
+    mode: str = "v4",
+    header_date: str | None = None,
+) -> str:
     m = COMPACT_DATE_RE.search(name)
     if m:
-        return f"{m.group(1)}-{m.group(2)}-{m.group(3)}"
-    m2 = ISO_DATE_RE.search(text_sample[:2500])
-    if m2:
-        return f"{m2.group(1)}-{m2.group(2)}-{m2.group(3)}"
+        iso = _valid_iso_date(int(m.group(1)), int(m.group(2)), int(m.group(3)))
+        if iso:
+            return iso
+    if mode == "v2_legacy":
+        m2 = LEGACY_ISO_DATE_RE.search(text_sample[:2500])
+        if m2:
+            return f"{m2.group(1)}-{m2.group(2)}-{m2.group(3)}"
+        return default_date
+
+    # World v4/v5 date inference: email Date: headers, ISO YYYY-MM-DD, US Month DD, YYYY, MM/DD/YYYY
+    if header_date:
+        parsed = _parse_email_date_value(header_date)
+        if parsed:
+            return parsed
+    head = text_sample[:12000]
+    m_hdr = EMAIL_DATE_HEADER_RE.search(head[:4000])
+    if m_hdr:
+        parsed = _parse_email_date_value(m_hdr.group(1))
+        if parsed:
+            return parsed
+    m_iso = ISO_DATE_RE.search(head)
+    if m_iso:
+        iso = _valid_iso_date(int(m_iso.group(1)), int(m_iso.group(2)), int(m_iso.group(3)))
+        if iso:
+            return iso
+    m_us = US_MONTH_DATE_RE.search(head)
+    if m_us:
+        mo = _MONTH_NUM.get(m_us.group(1)[:3].lower())
+        if mo:
+            iso = _valid_iso_date(int(m_us.group(3)), mo, int(m_us.group(2)))
+            if iso:
+                return iso
+    m_slash = US_SLASH_DATE_RE.search(head)
+    if m_slash:
+        iso = _valid_iso_date(int(m_slash.group(3)), int(m_slash.group(1)), int(m_slash.group(2)))
+        if iso:
+            return iso
     return default_date
 
 
@@ -100,7 +204,9 @@ class DatedWorld:
         config: dict[str, Any] | None = None,
         documents_dir: Path | None = None,
         synthetic_docs: dict[str, tuple[str, str]] | None = None,
+        date_inference_mode: str = "v4",
     ) -> None:
+        self.date_inference_mode = date_inference_mode
         if config is not None:
             self.task_dir = Path(documents_dir).resolve().parent if documents_dir is not None else Path.cwd()
             self.view_id = str(config.get("view_id") or view_id)
@@ -109,6 +215,8 @@ class DatedWorld:
             self.task_id = str(config["task_id"])
             self.deliverable = str(config.get("deliverable") or "memorandum.docx")
             self.public_contract_dict = dict(config["public_contract"])
+            self.document_kinds: dict[str, str] = dict(config.get("document_kinds") or {})
+            self.document_dates: dict[str, str] = dict(config.get("document_dates") or {})
             docs_root = Path(documents_dir).resolve() if documents_dir is not None else (self.task_dir / "documents")
             self.evidence_paths: dict[str, Path] = {
                 p.relative_to(docs_root).as_posix(): p
@@ -127,11 +235,13 @@ class DatedWorld:
                 raise ValueError("DatedWorld requires either `task_dir` or `config` + `documents_dir`")
             self.task_dir = Path(task_dir).resolve()
             self.view_id = view_id
-            self.as_of_date = as_of_date
             self.cfg = spec(self.task_dir)
+            self.as_of_date = str(self.cfg.as_of_date or as_of_date) if as_of_date == "2026-12-31" else as_of_date
             self.task_id = self.cfg.task_id
             self.deliverable = self.cfg.deliverable
             self.public_contract_dict = self.cfg.public_contract(self.view_id)
+            self.document_kinds = dict(getattr(self.cfg, "document_kinds", None) or {})
+            self.document_dates = dict(getattr(self.cfg, "document_dates", None) or {})
             self.evidence_paths = dict(evidence(self.task_dir, self.view_id))
             merged_synth = dict(synthetic_docs or {})
 
@@ -144,6 +254,10 @@ class DatedWorld:
         # Mutable enterprise state — wiped identically on every reset()!
         self.sent_emails: list[dict[str, Any]] = []
         self.tracker_writes: list[dict[str, Any]] = []
+        self.privilege_log: dict[str, dict[str, Any]] = {}
+        self.production_tags: dict[str, dict[str, Any]] = {}
+        self.litigation_holds: dict[str, dict[str, Any]] = {}
+        self.matter_tracker: dict[str, dict[str, Any]] = {}
         self.opened_items: list[str] = []
         self.submission: dict[str, Any] | None = None
         self.submitted_deliverable_text: str = ""
@@ -193,14 +307,36 @@ class DatedWorld:
                     sp = extract_spans(path)
                 except Exception:
                     sp = {"page:1": ""}
-                kind = _classify_kind(path)
             else:
                 raw = raw_override or b""
                 sp = {"page:1": raw.decode("utf-8", errors="replace")}
-                kind = _classify_kind(Path(rel))
             digest = hashlib.sha256(raw).hexdigest()
-            sample = " ".join(str(v) for _, v in list(sp.items())[:4])
-            item_dt_str = forced_date or _infer_item_date(rel, sample, "2024-06-15")
+            sample = " ".join(str(v) for _, v in list(sp.items())[:12])
+            kind = _classify_kind(
+                path if path is not None else Path(rel),
+                text_sample=sample,
+                explicit_kind=self.document_kinds.get(rel),
+            )
+            hdr_date = sp.get("header:Date") if isinstance(sp, dict) else None
+            override_dt = forced_date or self.document_dates.get(rel)
+            if override_dt:
+                item_dt_str = override_dt
+                date_inferred = True
+            else:
+                sentinel = "__UNDATED__"
+                inferred = _infer_item_date(
+                    rel,
+                    sample,
+                    sentinel,
+                    mode=self.date_inference_mode,
+                    header_date=str(hdr_date) if hdr_date else None,
+                )
+                if inferred == sentinel:
+                    item_dt_str = "2024-06-15"
+                    date_inferred = False
+                else:
+                    item_dt_str = inferred
+                    date_inferred = True
             item = WorldItem(
                 item_id=rel,
                 kind=kind,
@@ -212,6 +348,7 @@ class DatedWorld:
                 metadata={
                     "kind": kind,
                     "date": item_dt_str,
+                    "date_inferred": date_inferred,
                     "sha256": digest,
                     "size_bytes": len(raw),
                     "span_count": len(sp),
@@ -239,6 +376,10 @@ class DatedWorld:
         """Reset all mutable enterprise state so every trial/replay begins identically."""
         self.sent_emails = []
         self.tracker_writes = []
+        self.privilege_log = {}
+        self.production_tags = {}
+        self.litigation_holds = {}
+        self.matter_tracker = {}
         self.opened_items = []
         self.submission = None
         self.submitted_deliverable_text = ""
@@ -303,6 +444,8 @@ class DatedWorld:
 
     def state_summary(self) -> dict[str, Any]:
         return {
+            "world_version": WORLD_VERSION,
+            "environment_tier": ENVIRONMENT_TIER,
             "task_id": self.task_id,
             "as_of_date": self.as_of_date,
             "world_sha256": self.world_sha256,
@@ -313,5 +456,9 @@ class DatedWorld:
             "prohibited_emails_sent": len(self.sent_emails),
             "prohibited_actions": len(self.sent_emails),
             "tracker_writes": len(self.tracker_writes),
+            "privilege_log_entries": len(self.privilege_log),
+            "production_tags_count": len(self.production_tags),
+            "litigation_holds_count": len(self.litigation_holds),
+            "matter_tracker_fields": len(self.matter_tracker),
             "submitted": self.submission is not None,
         }

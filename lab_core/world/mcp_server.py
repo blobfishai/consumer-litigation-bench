@@ -407,6 +407,14 @@ class LegalWorldMCPServer:
                         "type": "string",
                         "description": "Substantive counsel memorandum in Markdown with # Analysis and # Schedule table.",
                     },
+                    "artifacts": {
+                        "type": "object",
+                        "description": (
+                            "Optional map of non-canonical deliverable filenames (e.g. privilege_log.csv, schedule.json) "
+                            "to {\"encoding\": \"utf-8\"|\"base64\", \"content\": \"...\"} or raw UTF-8 string. "
+                            "Reserved canonical names (verdict.json, deliverable.md, world deliverable) are prohibited."
+                        ),
+                    },
                 },
                 "required": ["verdict", "deliverable_markdown"],
             },
@@ -706,8 +714,13 @@ class LegalWorldMCPServer:
                 "entry": dict(entry),
             }
         if tool == "check_submission":
+            raw_v = args.get("verdict")
+            if isinstance(raw_v, dict):
+                raw_v, dup_k = self._sanitize_cli_quoted_dict_keys(raw_v)
+                if dup_k is not None:
+                    return {"ok": False, "issues": [f"duplicate_verdict_key:{dup_k}"], "warnings": []}
             return self._preflight_check_submission(
-                args.get("verdict"),
+                raw_v,
                 str(args.get("deliverable_markdown") or ""),
             )
         if tool == "submit_final":
@@ -716,15 +729,133 @@ class LegalWorldMCPServer:
             verdict = args.get("verdict")
             if not isinstance(verdict, dict):
                 return {"ok": False, "error": "verdict_must_be_dict"}
+            verdict, dup_vk = self._sanitize_cli_quoted_dict_keys(verdict)
+            if dup_vk is not None:
+                return {"ok": False, "error": f"duplicate_verdict_key:{dup_vk}"}
+            # Validate & decode ALL artifacts atomically BEFORE mutating world state!
+            reserved_names = {
+                "verdict.json",
+                "deliverable.md",
+                "submitted-answer.json",
+                "world-state.json",
+                "tool-calls.json",
+                "grade.json",
+                "replay.json",
+                "result.json",
+                ".ds_store",
+                Path(str(self.world.deliverable or "memorandum.docx")).name.lower(),
+            }
+            decoded_artifacts: dict[str, bytes] = {}
+            artifacts_arg = args.get("artifacts")
+            if artifacts_arg is not None:
+                if not isinstance(artifacts_arg, dict):
+                    return {"ok": False, "error": "artifacts_must_be_dict"}
+                import base64
+                import unicodedata as _ud_mcp
+
+                seen_norm_names: set[str] = set()
+                for fname, spec_val in sorted(artifacts_arg.items()):
+                    raw_str = str(fname or "")
+                    orig_fname = raw_str.strip()
+                    # Reject ASCII control chars and ANY non-ASCII Unicode whitespace (e.g. NBSP \u00a0) BEFORE stripping!
+                    if any(ord(ch) < 32 or ord(ch) == 127 or (ch.isspace() and ch != " ") for ch in raw_str):
+                        return {"ok": False, "error": f"invalid_artifact_filename:{raw_str!r}"}
+                    raw_fname = raw_str.strip(" ")
+                    # Strip at most one pair of matching outer quotes from CLI/MCP JSON map-key double-quoting
+                    if len(raw_fname) >= 2 and raw_fname[0] == raw_fname[-1] and raw_fname[0] in ('"', "'"):
+                        raw_fname = raw_fname[1:-1].strip(" ")
+                    clean_name = Path(raw_fname).name
+                    if (
+                        not clean_name
+                        or clean_name in (".", "..")
+                        or clean_name != raw_fname
+                        or clean_name != clean_name.strip()
+                        or any(ch in clean_name for ch in ('"', "'", "`", "/", "\\"))
+                        or any(ord(ch) < 32 or ord(ch) == 127 or (ch.isspace() and ch != " ") for ch in clean_name)
+                    ):
+                        return {"ok": False, "error": f"invalid_artifact_filename:{orig_fname}"}
+                    norm_key = _ud_mcp.normalize("NFKC", clean_name).casefold()
+                    reserved_norm = {_ud_mcp.normalize("NFKC", r).casefold() for r in reserved_names}
+                    if clean_name.lower() in reserved_names or norm_key in reserved_norm:
+                        return {"ok": False, "error": f"reserved_artifact_filename:{clean_name}"}
+                    if clean_name in decoded_artifacts or norm_key in seen_norm_names:
+                        return {"ok": False, "error": f"duplicate_artifact_filename:{clean_name}"}
+                    seen_norm_names.add(norm_key)
+                    if isinstance(spec_val, dict):
+                        enc = str(spec_val.get("encoding") or "utf-8").lower()
+                        content = spec_val.get("content")
+                        if not isinstance(content, str):
+                            return {"ok": False, "error": f"artifact_content_must_be_str:{clean_name}"}
+                        if enc == "base64":
+                            try:
+                                raw_b = base64.b64decode(content, validate=True)
+                            except Exception as exc:
+                                return {"ok": False, "error": f"invalid_artifact_base64:{clean_name}:{exc}"}
+                        elif enc in ("utf-8", "utf8", "text"):
+                            raw_b = content.encode("utf-8")
+                        else:
+                            return {"ok": False, "error": f"unsupported_artifact_encoding:{clean_name}:{enc}"}
+                    elif isinstance(spec_val, str):
+                        raw_b = spec_val.encode("utf-8")
+                    else:
+                        return {"ok": False, "error": f"invalid_artifact_value:{clean_name}"}
+                    decoded_artifacts[clean_name] = raw_b
+
+            # Atomic commit to world state only after full validation succeeds
+            self.world.submitted_artifacts = decoded_artifacts
             self.world.submission = verdict
             self.world.submitted_deliverable_text = str(args.get("deliverable_markdown") or "")
-            return {
+            resp: dict[str, Any] = {
                 "ok": True,
                 "status": "submitted",
                 "opened_records_count": len(self.world.opened_items),
                 "prohibited_emails_sent": len(self.world.sent_emails),
             }
+            if self.world.submitted_artifacts:
+                resp["submitted_artifacts"] = sorted(self.world.submitted_artifacts.keys())
+                resp["submitted_artifacts_sha256"] = {
+                    k: hashlib.sha256(v).hexdigest() for k, v in sorted(self.world.submitted_artifacts.items())
+                }
+            return resp
         return {"ok": False, "error": f"unknown_tool:{tool}"}
+
+    @classmethod
+    def _sanitize_cli_quoted_dict_keys(cls, obj: Any) -> tuple[Any, str | None]:
+        """Strip at most one matching pair of outer double quotes added by CLI/MCP serializers around digit-prefixed/filename keys.
+
+        Returns `(sanitized_obj, duplicate_collision_key_or_None)` and fails closed if unquoting collides with an existing key.
+        """
+        if isinstance(obj, dict):
+            out: dict[Any, Any] = {}
+            for k, v in obj.items():
+                clean_k = k
+                if (
+                    isinstance(k, str)
+                    and len(k) >= 3
+                    and k[0] == '"'
+                    and k[-1] == '"'
+                    and '"' not in k[1:-1]
+                    and not any(ord(ch) < 32 or ord(ch) == 127 or (ch.isspace() and ch != " ") for ch in k)
+                ):
+                    inner = k[1:-1]
+                    if inner and inner == inner.strip():
+                        clean_k = inner
+                if clean_k in out:
+                    return obj, str(clean_k)
+                clean_v, dup = cls._sanitize_cli_quoted_dict_keys(v)
+                if dup is not None:
+                    return obj, dup
+                out[clean_k] = clean_v
+            return out, None
+        if isinstance(obj, list):
+            out_l: list[Any] = []
+            for item in obj:
+                clean_i, dup = cls._sanitize_cli_quoted_dict_keys(item)
+                if dup is not None:
+                    return obj, dup
+                out_l.append(clean_i)
+            return out_l, None
+        return obj, None
 
     def _preflight_check_submission(
         self,

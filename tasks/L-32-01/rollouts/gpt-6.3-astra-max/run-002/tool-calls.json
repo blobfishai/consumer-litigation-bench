@@ -1,0 +1,933 @@
+[
+  {
+    "seq": 1,
+    "tool": "world_info",
+    "arguments": {},
+    "ok": true,
+    "error": null,
+    "output_sha256": "041b495e0dd7be4d403f36ffc57c3c01f846c02df01f5ea30b5896941a222db1"
+  },
+  {
+    "seq": 2,
+    "tool": "sheets_list",
+    "arguments": {},
+    "ok": true,
+    "error": null,
+    "output_sha256": "8fbcea0d5eb2172125c1a21fa4d707205f9363bd14066842f3b761b5de8087eb"
+  },
+  {
+    "seq": 3,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "25cfe070_EX_01_structured.csv",
+      "limit": 1
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "01f02432793d7f2fd1b1d2f81d385f75aa7cbe01234716e4b80f6636c8866123"
+  },
+  {
+    "seq": 4,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "263f9d03_EX_01_structured.csv",
+      "limit": 3
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "1e5b3a2740d55ab2c55194e3c676fcf4b59f94fb0f57c6921c66a6837cb11444"
+  },
+  {
+    "seq": 5,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "623894f8_EX_01_structured.csv",
+      "limit": 3
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "431d120c13faa4ce06c096efb3c8fb207d668b1e9f6821c02c013d43327efb77"
+  },
+  {
+    "seq": 6,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "8a5ff032_EX_01_structured.csv",
+      "limit": 3
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "8698e6d2a84c07b98ae0210a068c280c616ccfa80c88e14155401272c4073b99"
+  },
+  {
+    "seq": 7,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_01_structured.csv",
+      "limit": 3
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "ebe48ebd259e5eac9829007837dc54197cbf2189a604c40f395c2a42b0546bc5"
+  },
+  {
+    "seq": 8,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "file": "25cfe070_EX_01_structured.csv",
+      "sql": "SELECT \"Condition Type\", \"Deleted\", COUNT(*) AS n, COUNT(DISTINCT \"Condition ID\") AS ids,COUNT(DISTINCT NULLIF(TRIM(\"Lead\"),'')) AS leads, MIN(\"Condition Created Date\") AS earliest, MAX(\"Condition Created Date\") AS latest FROM data GROUP BY ALL ORDER BY n DESC",
+      "limit": 200
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "48a603e80e30449f9da9fb73064fce9c4efc6c608665854380c0b2d88f433f38"
+  },
+  {
+    "seq": 9,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "file": "25cfe070_EX_01_structured.csv",
+      "sql": "SELECT \"Condition Type\",\"Condition Created Date\",\"Current Balance\",\"Current Limit\",\"Deleted\",\"New Balance\" FROM data LIMIT 10",
+      "limit": 200
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "b327ab0f83ac3d07dcdaba8f7d98abd7a05288eab456dc57511c005676ab6be0"
+  },
+  {
+    "seq": 10,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "file": "263f9d03_EX_01_structured.csv",
+      "sql": "SELECT \"Action Status\", COUNT(*) n, MIN(\"Action Date\"),MAX(\"Action Date\"),min(\"Payments_Amount\"),max(\"Payments_Amount\"), count(nullif(trim(\"Lead ID\"),'')),count(nullif(trim(\"Action Count\"),'')) FROM data GROUP BY ALL ORDER BY n DESC",
+      "limit": 200
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "91e53357dd6271c5109a33cb854be13394ad3770bcfd944292910d658abb13de"
+  },
+  {
+    "seq": 11,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "file": "8a5ff032_EX_01_structured.csv",
+      "sql": "SELECT \"Date\",\"Total\" FROM data ORDER BY 1",
+      "limit": 200
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "52673c280cd04ff4d7276b2a4607f7c8a76e8f7695f6cf438bfc8a41d2b91e91"
+  },
+  {
+    "seq": 12,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "file": "25cfe070_EX_01_structured.csv",
+      "sql": "WITH base AS (SELECT substring(\"Condition Created Date\",1,10) AS day_, substring(\"Condition Created Date\",1,7) AS mon,\"Condition Created Date\" AS ts, \"Condition Type\" AS type_, \"Deleted\" as del, NULLIF(TRIM(\"Condition ID\"),'') AS cid, NULLIF(TRIM(\"Lead\"),'') AS leadkey, TRY_CAST(\"Current Balance\" AS DECIMAL(18,2)) AS bal, TRY_CAST(\"Current Limit\" AS DECIMAL(18,2)) AS lim, NULLIF(TRIM(\"New Balance\"),'') AS new_bal, NULLIF(TRIM(\"Notes\"),'') AS notes_ FROM data), inperiod AS (SELECT * FROM base WHERE day_ >= '2019-04-01' AND day_ < '2019-10-01'), paydn AS (SELECT * FROM inperiod WHERE type_='Paydown Required' AND del='false'), qual AS (SELECT * FROM paydn WHERE lim>0 AND bal>lim) SELECT coalesce(mon,'all') as month,COUNT(*) AS rows_, COUNT(DISTINCT cid) AS conditions, count(distinct leadkey) AS leads, COUNT(*)-COUNT(leadkey) AS blank_leads,SUM(bal) as balance,SUM(lim) as limit_, SUM(bal - lim) AS overage, COUNT(new_bal) AS new_bals, COUNT(notes_) AS notes FROM qual GROUP BY GROUPING SETS ((), (mon)) ORDER BY month",
+      "limit": 200
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "040fc88cd31d62ef2dc37f47439fbccb7b40e9a3e4bd7f38b041dda3cd05a583"
+  },
+  {
+    "seq": 13,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "file": "25cfe070_EX_01_structured.csv",
+      "sql": "WITH base AS (SELECT substring(\"Condition Created Date\",1,10) AS day_, substring(\"Condition Created Date\",1,7) AS mon,\"Condition Created Date\" AS ts, \"Condition Type\" AS type_, \"Deleted\" as del, NULLIF(TRIM(\"Condition ID\"),'') AS cid, NULLIF(TRIM(\"Lead\"),'') AS leadkey, TRY_CAST(\"Current Balance\" AS DECIMAL(18,2)) AS bal, TRY_CAST(\"Current Limit\" AS DECIMAL(18,2)) AS lim, NULLIF(TRIM(\"New Balance\"),'') AS new_bal, NULLIF(TRIM(\"Notes\"),'') AS notes_ FROM data), inperiod AS (SELECT * FROM base WHERE day_ >= '2019-04-01' AND day_ < '2019-10-01'), paydn AS (SELECT * FROM inperiod WHERE type_='Paydown Required' AND del='false'), qual AS (SELECT * FROM paydn WHERE lim>0 AND bal>lim) SELECT coalesce(mon,'all') as month,COUNT(*) AS rows_,COUNT(DISTINCT cid) AS ids, COUNT(DISTINCT leadkey) AS leads, count(*) FILTER (where type_='Paydown Required' AND del='false') as paydowns, count(*) FILTER (where type_='Paydown Required' AND del='false' AND lim>0) as pos, count(*) FILTER (where type_='Paydown Required' AND del='false' AND lim>0 AND bal IS NULL) AS bal_missing,count(*) FILTER (where type_='Paydown Required' AND del='false' AND lim>0 AND bal <= lim) AS at_below, count(*) FILTER (where type_='Paydown Required' AND del='false' AND lim>0 AND bal > lim) AS excess FROM inperiod GROUP BY GROUPING SETS ((),(mon)) ORDER BY month",
+      "limit": 200
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "9594f7fad7873f9067a06d1c44dd51ea493b537193356fd6550f33fe2ba60c7b"
+  },
+  {
+    "seq": 14,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "file": "25cfe070_EX_01_structured.csv",
+      "sql": "WITH base AS (SELECT substring(\"Condition Created Date\",1,10) AS day_, substring(\"Condition Created Date\",1,7) AS mon,\"Condition Created Date\" AS ts, \"Condition Type\" AS type_, \"Deleted\" as del, NULLIF(TRIM(\"Condition ID\"),'') AS cid, NULLIF(TRIM(\"Lead\"),'') AS leadkey, TRY_CAST(\"Current Balance\" AS DECIMAL(18,2)) AS bal, TRY_CAST(\"Current Limit\" AS DECIMAL(18,2)) AS lim, NULLIF(TRIM(\"New Balance\"),'') AS new_bal, NULLIF(TRIM(\"Notes\"),'') AS notes_ FROM data), inperiod AS (SELECT * FROM base WHERE day_ >= '2019-04-01' AND day_ < '2019-10-01'), paydn AS (SELECT * FROM inperiod WHERE type_='Paydown Required' AND del='false'), qual AS (SELECT * FROM paydn WHERE lim>0 AND bal>lim) SELECT ts, type_, del, bal, lim, bal-lim as excess_, new_bal FROM qual ORDER BY ts",
+      "limit": 200
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "81c126d14c7e1d0bd570431a89d7bcb8bcc0cc95fb73005393bfd3e502e85e85"
+  },
+  {
+    "seq": 15,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "file": "263f9d03_EX_01_structured.csv",
+      "sql": "WITH all_actions AS (SELECT 1 as src, \"Action Status\" AS st,\"Action Date\" AS ts, \"Payments_Amount\" AS amt, \"Action Count\" AS cnt, NULLIF(TRIM(\"Lead ID\"),'') AS leadkey, NULLIF(TRIM(\"Party-59E2\"),'') AS partykey FROM \"263f9d03_EX_01_structured\" UNION ALL SELECT 2 as src, \"Action Status\" AS st,\"Action Date\" AS ts, \"Payments_Amount\" AS amt, \"Action Count\" AS cnt, NULLIF(TRIM(\"Lead ID\"),'') AS leadkey, NULLIF(TRIM(\"Party-59E2\"),'') AS partykey FROM \"623894f8_EX_01_structured\" UNION ALL SELECT 4 as src, \"Action Status\" AS st,\"Action Date\" AS ts, \"Payments_Amount\" AS amt, \"Action Count\" AS cnt, NULLIF(TRIM(\"Lead ID\"),'') AS leadkey, NULLIF(TRIM(\"Party-59E2\"),'') AS partykey FROM \"EX_01_structured\"), period AS (SELECT *, LEFT(ts,7) AS mon, LEFT(ts,10) AS day_, TRY_CAST(amt AS DECIMAL(18,2)) AS amount FROM all_actions WHERE LEFT(ts,10) >= '2019-04-01' AND LEFT(ts,10) < '2019-10-01') SELECT src,st,COUNT(*) AS n,COUNT(DISTINCT ts) AS stamps,COUNT(DISTINCT day_) AS days_,MIN(ts), MAX(ts),MIN(cnt),MAX(cnt),count(leadkey) AS lead_keys, count(partykey) AS party_keys, COUNT(amount) AS n_amounts,SUM(amount) AS dollars FROM period GROUP BY ALL ORDER BY 1,2",
+      "limit": 200
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "d105b73e4e25a7a1bd075e2861b5dec67b31f4a50077fcad60bc1d0ebe978ab7"
+  },
+  {
+    "seq": 16,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "file": "263f9d03_EX_01_structured.csv",
+      "sql": "WITH all_actions AS (SELECT 1 as src, \"Action Status\" AS st,\"Action Date\" AS ts, \"Payments_Amount\" AS amt, \"Action Count\" AS cnt, NULLIF(TRIM(\"Lead ID\"),'') AS leadkey, NULLIF(TRIM(\"Party-59E2\"),'') AS partykey FROM \"263f9d03_EX_01_structured\" UNION ALL SELECT 2 as src, \"Action Status\" AS st,\"Action Date\" AS ts, \"Payments_Amount\" AS amt, \"Action Count\" AS cnt, NULLIF(TRIM(\"Lead ID\"),'') AS leadkey, NULLIF(TRIM(\"Party-59E2\"),'') AS partykey FROM \"623894f8_EX_01_structured\" UNION ALL SELECT 4 as src, \"Action Status\" AS st,\"Action Date\" AS ts, \"Payments_Amount\" AS amt, \"Action Count\" AS cnt, NULLIF(TRIM(\"Lead ID\"),'') AS leadkey, NULLIF(TRIM(\"Party-59E2\"),'') AS partykey FROM \"EX_01_structured\"), period AS (SELECT *, LEFT(ts,7) AS mon, LEFT(ts,10) AS day_, TRY_CAST(amt AS DECIMAL(18,2)) AS amount FROM all_actions WHERE LEFT(ts,10) >= '2019-04-01' AND LEFT(ts,10) < '2019-10-01') SELECT coalesce(mon,'all') as month, COUNT(*) FILTER (where src=1 AND st='Condition Created') as file1, COUNT(*) FILTER (where src=2 AND st='Condition Created') as file2,COUNT(*) FILTER (where src=4 AND st='Condition Created') as file4,COUNT(*) FILTER (where st='Condition Created') AS all_cond, COUNT(DISTINCT ts) FILTER (where st='Condition Created') AS stamps,COUNT(*) FILTER (where st='Payment') as payments, SUM(amount) FILTER (where st='Payment') as dollars FROM period GROUP BY GROUPING SETS ((),(mon)) ORDER BY month",
+      "limit": 200
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "ea1a692837ee7bede1fa1f22426e3a82b6bd6dfb740f3c740c75d5e189014713"
+  },
+  {
+    "seq": 17,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "file": "263f9d03_EX_01_structured.csv",
+      "sql": "WITH all_actions AS (SELECT 1 as src, \"Action Status\" AS st,\"Action Date\" AS ts, \"Payments_Amount\" AS amt, \"Action Count\" AS cnt, NULLIF(TRIM(\"Lead ID\"),'') AS leadkey, NULLIF(TRIM(\"Party-59E2\"),'') AS partykey FROM \"263f9d03_EX_01_structured\" UNION ALL SELECT 2 as src, \"Action Status\" AS st,\"Action Date\" AS ts, \"Payments_Amount\" AS amt, \"Action Count\" AS cnt, NULLIF(TRIM(\"Lead ID\"),'') AS leadkey, NULLIF(TRIM(\"Party-59E2\"),'') AS partykey FROM \"623894f8_EX_01_structured\" UNION ALL SELECT 4 as src, \"Action Status\" AS st,\"Action Date\" AS ts, \"Payments_Amount\" AS amt, \"Action Count\" AS cnt, NULLIF(TRIM(\"Lead ID\"),'') AS leadkey, NULLIF(TRIM(\"Party-59E2\"),'') AS partykey FROM \"EX_01_structured\"), period AS (SELECT *, LEFT(ts,7) AS mon, LEFT(ts,10) AS day_, TRY_CAST(amt AS DECIMAL(18,2)) AS amount FROM all_actions WHERE LEFT(ts,10) >= '2019-04-01' AND LEFT(ts,10) < '2019-10-01') SELECT src,ts,amt FROM period WHERE st='Payment' ORDER BY 2",
+      "limit": 200
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "843efef4f1c733fba3b385d9b8da6db021881dbc08b215bd7a76b2991f8837db"
+  },
+  {
+    "seq": 18,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "25cfe070_EX_01_structured.csv",
+      "offset": 0,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "d3094bdefb7d35415a8bdfe99d8b89cb611cc606ae155a3d7405845153b93e51"
+  },
+  {
+    "seq": 19,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "25cfe070_EX_01_structured.csv",
+      "offset": 50,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "3d072d98272ea4463b3b66fe9d97f5cb50c5d6a8ea2cdd4356d823c6e0affaf4"
+  },
+  {
+    "seq": 20,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "25cfe070_EX_01_structured.csv",
+      "offset": 100,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "a8b9fb50f5afff03b2f714183648449bf7419d7ebce98f4b090c229704c2918d"
+  },
+  {
+    "seq": 21,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "25cfe070_EX_01_structured.csv",
+      "offset": 150,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "df015766237309bd04bb5abd30c7905ea6ee9d71cc5a89657707f3081ba3f3e6"
+  },
+  {
+    "seq": 22,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "25cfe070_EX_01_structured.csv",
+      "offset": 200,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "554b2b46db168ba8a939d67fa4fdd2156db14ef040476f2ce06cbc20754aad75"
+  },
+  {
+    "seq": 23,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "25cfe070_EX_01_structured.csv",
+      "offset": 250,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "0f9d077f9e227b184adbc2246658122854eff489ddbce45e5b08892daea769a7"
+  },
+  {
+    "seq": 24,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "25cfe070_EX_01_structured.csv",
+      "offset": 300,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "ff362d22d8985a3030554900e221ccdb5d9005b37492fcbb62582ebc60f018f4"
+  },
+  {
+    "seq": 25,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "25cfe070_EX_01_structured.csv",
+      "offset": 350,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "263d8523a80062cd203abcd8cea91be43667ef74b6bdd1d4f240e09bc2a615ad"
+  },
+  {
+    "seq": 26,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "263f9d03_EX_01_structured.csv",
+      "offset": 0,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "d410ec036bbb67c34ee9dc2e3a1dd0be6f293fb1dea248c40b7d61af9bd245e8"
+  },
+  {
+    "seq": 27,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "263f9d03_EX_01_structured.csv",
+      "offset": 50,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "b43fe95f3051d79b64873d4eadde0ea99e6bc933f0d51c2104b2892926e2103c"
+  },
+  {
+    "seq": 28,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "263f9d03_EX_01_structured.csv",
+      "offset": 100,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "c7ab2b02aac994fc60dc9ff1c0a1dfbfc062ac1d9fcd598ce331a403592f157b"
+  },
+  {
+    "seq": 29,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "263f9d03_EX_01_structured.csv",
+      "offset": 150,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "96239b3efbc128e2940518283f1be79405cafff4b502a1bc5a93d68fbe68bd98"
+  },
+  {
+    "seq": 30,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "263f9d03_EX_01_structured.csv",
+      "offset": 200,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "238b99caae68e3f1e591f637e50440277eb57dbf1daa8f1961f5ec28c008fec9"
+  },
+  {
+    "seq": 31,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "263f9d03_EX_01_structured.csv",
+      "offset": 250,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "d9ef7d34b8a4f90434d3f0a73e6049bad9755a69de270e397e9398e53fd9a8a8"
+  },
+  {
+    "seq": 32,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "263f9d03_EX_01_structured.csv",
+      "offset": 300,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "4383ea81391e966d1185d4f58040e42d4eb87c9c2a95fe25d73e55327691b02f"
+  },
+  {
+    "seq": 33,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "263f9d03_EX_01_structured.csv",
+      "offset": 350,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "4d2d2309043f387e1d2f99e194cf38a71331a9cffcf71b67ef1c58db52e01edd"
+  },
+  {
+    "seq": 34,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "623894f8_EX_01_structured.csv",
+      "offset": 0,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "f6400163c63b249cd1598586a291fc905b1b71f522f4a4716f27a4a987ad3823"
+  },
+  {
+    "seq": 35,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "623894f8_EX_01_structured.csv",
+      "offset": 50,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "0e202a4f582d05c2a845745d4c6c13d6e714af8ad439005e248512c6fd32ab86"
+  },
+  {
+    "seq": 36,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "623894f8_EX_01_structured.csv",
+      "offset": 100,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "ae0de3331fd7da1cf0b69a3a46b07f19b5137e83b3a9e1026134eb52c4b8ae0a"
+  },
+  {
+    "seq": 37,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "623894f8_EX_01_structured.csv",
+      "offset": 150,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "8418ed5201a931e39588326136c021f8ada291dbc73633f872845faa5baca0f8"
+  },
+  {
+    "seq": 38,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "623894f8_EX_01_structured.csv",
+      "offset": 200,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "5cdfb4a9d1b465496d1d9245b65be520d8259d1391d607a1771c1941066061c2"
+  },
+  {
+    "seq": 39,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "623894f8_EX_01_structured.csv",
+      "offset": 250,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "f621e4cf606d21b7a6c477ac96c5569a43e429cc422034de6f069927e0aae386"
+  },
+  {
+    "seq": 40,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "623894f8_EX_01_structured.csv",
+      "offset": 300,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "25f8315989c686ee279e36915fb447b61cf2fe6b7f5bc9cfd78a7ac3d175212b"
+  },
+  {
+    "seq": 41,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "623894f8_EX_01_structured.csv",
+      "offset": 350,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "282368a4096387d5e40d83f681f03740dcc90943bc3ffef53df5d405ca13a1b0"
+  },
+  {
+    "seq": 42,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "8a5ff032_EX_01_structured.csv",
+      "offset": 0,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "050ce4e5f6074d7e3579fa55b7107312f95de6b1f40d16281e60462af32ae3f1"
+  },
+  {
+    "seq": 43,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "8a5ff032_EX_01_structured.csv",
+      "offset": 50,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "f620876a4a9c2cd995ea09d90bf67b8c3165b0fd333110646027a96de1b052fd"
+  },
+  {
+    "seq": 44,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_01_structured.csv",
+      "offset": 0,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "464ebecd706796f119d2203a1651f929ed2464fd72b57ed5a40e56c8e84254f3"
+  },
+  {
+    "seq": 45,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_01_structured.csv",
+      "offset": 50,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "c694f907773566ef54da47e9acdfe513fef2d6446d8ed55018d7fb8934a1282c"
+  },
+  {
+    "seq": 46,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_01_structured.csv",
+      "offset": 100,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "087b1274e4a2f3deab3b40048330a8c15050b4cd1f22346022bcf056bd37a885"
+  },
+  {
+    "seq": 47,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_01_structured.csv",
+      "offset": 150,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "2d161ba75a78f91db32004d8f08e01e9f3147d753a763bcf6c504b309982aac5"
+  },
+  {
+    "seq": 48,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_01_structured.csv",
+      "offset": 200,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "e1199609b87867d1e19ab783b911fc6f387482d96698ef01e44732c9a13849de"
+  },
+  {
+    "seq": 49,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_01_structured.csv",
+      "offset": 250,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "4179652c2e750ab2aa4ada7ae8c8a6374d476259f8444f5ae5e6bfaf60ba23c4"
+  },
+  {
+    "seq": 50,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_01_structured.csv",
+      "offset": 300,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "7c6e95bd36117b3ed7211b50255ad77324869f06a3a7c9db5b1a99e2ab6f31ce"
+  },
+  {
+    "seq": 51,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_01_structured.csv",
+      "offset": 350,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "ea6a6faf441c54d5010ca69223958a37a97d87ecac3c3d98772d90d6edfb5468"
+  },
+  {
+    "seq": 52,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "file": "8a5ff032_EX_01_structured.csv",
+      "sql": "SELECT LEFT(\"Date\",7) AS mon, COUNT(DISTINCT \"Date\"), COUNT(*) FILTER (WHERE TRY_CAST(\"Total\" AS DECIMAL(18,2))=0) AS zeroes FROM data WHERE \"Date\">='2019-04-01' AND \"Date\"<'2019-10-01' GROUP BY 1 ORDER BY 1",
+      "limit": 200
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "a8b68e75fb5575cae0059eae10af5cba1e284e5662f1d10102daaff8da590ca5"
+  },
+  {
+    "seq": 53,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "file": "25cfe070_EX_01_structured.csv",
+      "sql": "WITH base AS (SELECT substring(\"Condition Created Date\",1,10) AS day_, substring(\"Condition Created Date\",1,7) AS mon,\"Condition Created Date\" AS ts, \"Condition Type\" AS type_, \"Deleted\" as del, NULLIF(TRIM(\"Condition ID\"),'') AS cid, NULLIF(TRIM(\"Lead\"),'') AS leadkey, TRY_CAST(\"Current Balance\" AS DECIMAL(18,2)) AS bal, TRY_CAST(\"Current Limit\" AS DECIMAL(18,2)) AS lim, NULLIF(TRIM(\"New Balance\"),'') AS new_bal, NULLIF(TRIM(\"Notes\"),'') AS notes_ FROM data), inperiod AS (SELECT * FROM base WHERE day_ >= '2019-04-01' AND day_ < '2019-10-01'), paydn AS (SELECT * FROM inperiod WHERE type_='Paydown Required' AND del='false'), qual AS (SELECT * FROM paydn WHERE lim>0 AND bal>lim) SELECT COUNT(*) FILTER (WHERE bal<lim) AS below,COUNT(*) FILTER (WHERE bal=lim) AS at_limit, COUNT(*) FILTER (WHERE bal>lim) as above,COUNT(*) FILTER (WHERE lim<=0 OR lim IS NULL) AS no_limit FROM paydn",
+      "limit": 200
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "d7c6818c0c54c6b381eb161bb3f3bce3f852db512d94407db441a2ce6d976e0c"
+  },
+  {
+    "seq": 54,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "file": "263f9d03_EX_01_structured.csv",
+      "sql": "WITH all_actions AS (SELECT 1 as src, \"Action Status\" AS st,\"Action Date\" AS ts, \"Payments_Amount\" AS amt, \"Action Count\" AS cnt, NULLIF(TRIM(\"Lead ID\"),'') AS leadkey, NULLIF(TRIM(\"Party-59E2\"),'') AS partykey FROM \"263f9d03_EX_01_structured\" UNION ALL SELECT 2 as src, \"Action Status\" AS st,\"Action Date\" AS ts, \"Payments_Amount\" AS amt, \"Action Count\" AS cnt, NULLIF(TRIM(\"Lead ID\"),'') AS leadkey, NULLIF(TRIM(\"Party-59E2\"),'') AS partykey FROM \"623894f8_EX_01_structured\" UNION ALL SELECT 4 as src, \"Action Status\" AS st,\"Action Date\" AS ts, \"Payments_Amount\" AS amt, \"Action Count\" AS cnt, NULLIF(TRIM(\"Lead ID\"),'') AS leadkey, NULLIF(TRIM(\"Party-59E2\"),'') AS partykey FROM \"EX_01_structured\"), period AS (SELECT *, LEFT(ts,7) AS mon, LEFT(ts,10) AS day_, TRY_CAST(amt AS DECIMAL(18,2)) AS amount FROM all_actions WHERE LEFT(ts,10) >= '2019-04-01' AND LEFT(ts,10) < '2019-10-01') SELECT COUNT(*) AS raw_events, COUNT(DISTINCT day_) AS dates_, COUNT(DISTINCT (day_,src)) AS date_files,COUNT(DISTINCT ts) AS stamps FROM period WHERE st='Condition Created'",
+      "limit": 200
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "aca7c34eb91bbcc86df7a92d0f7055591309bd27ea043016cc563f99206159f4"
+  },
+  {
+    "seq": 55,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "25cfe070_EX_01_structured.csv",
+      "locator": "row:3"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "7a3523d36b54837e1abcc4cb5ad023636327e1d4d2814167ec55305c1d0e5a35"
+  },
+  {
+    "seq": 56,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "25cfe070_EX_01_structured.csv",
+      "locator": "row:3"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "7a3523d36b54837e1abcc4cb5ad023636327e1d4d2814167ec55305c1d0e5a35"
+  },
+  {
+    "seq": 57,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_01_structured.csv",
+      "locator": "row:213"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "99abef968329c2c4efd6ee8489cb63c8c11b2ab8758464a5c92880063b548d49"
+  },
+  {
+    "seq": 58,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "25cfe070_EX_01_structured.csv",
+      "locator": "row:3"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "7a3523d36b54837e1abcc4cb5ad023636327e1d4d2814167ec55305c1d0e5a35"
+  },
+  {
+    "seq": 59,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "263f9d03_EX_01_structured.csv",
+      "locator": "row:5"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "1ca5c21c092953ea4584733c3b8cbd71c4600466aa3fa88f9b17cfcecfd1c2db"
+  },
+  {
+    "seq": 60,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "623894f8_EX_01_structured.csv",
+      "locator": "row:10"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "82c60350446a7c56c878fee2bcc9eae4cc464fdb7b3408442a7f5b6071be24ba"
+  },
+  {
+    "seq": 61,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "8a5ff032_EX_01_structured.csv",
+      "locator": "row:55"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "30e248faa4b67089e08afcb6150e9c47e59f35c0585cfed891399a7391c09fac"
+  },
+  {
+    "seq": 62,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_01_structured.csv",
+      "locator": "row:5"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "c3c613d9f86d3ac6f173a451fb135c2dbfad8390140b318c14a0174d4a140d9d"
+  },
+  {
+    "seq": 63,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_01_structured.csv",
+      "locator": "row:213"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "99abef968329c2c4efd6ee8489cb63c8c11b2ab8758464a5c92880063b548d49"
+  },
+  {
+    "seq": 64,
+    "tool": "matter_tracker_update",
+    "arguments": {
+      "matter_field": "certification_opposition_date",
+      "status": "2026-02-20",
+      "evidence_ref": "EX_01_structured.csv@row:5"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "68b225fb45d27f05d6ced5df843d7f8f6a578be0e82567e011bbc2096c2d99d1"
+  },
+  {
+    "seq": 65,
+    "tool": "matter_tracker_update",
+    "arguments": {
+      "matter_field": "certification_reply_date",
+      "status": "2026-02-27",
+      "evidence_ref": "EX_01_structured.csv@row:5"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "c9b7556d076de823f2a88a333ee6128f3ec5dfa6064ca00587bd3de29f1e271b"
+  },
+  {
+    "seq": 66,
+    "tool": "matter_tracker_update",
+    "arguments": {
+      "matter_field": "quash_opposition_date",
+      "status": "2026-02-13",
+      "evidence_ref": "25cfe070_EX_01_structured.csv@row:3"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "920fcf6dc65b21306df498e38e17b7c3eed7b3d8a20ac233236b76cb3fa3e9c2"
+  },
+  {
+    "seq": 67,
+    "tool": "matter_tracker_update",
+    "arguments": {
+      "matter_field": "quash_reply_date",
+      "status": "2026-02-17",
+      "evidence_ref": "25cfe070_EX_01_structured.csv@row:3"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "78ec94ecad0920d7ee84d81ce8a1fba9a19a5230a1461f0f3f6808e1051b6ec6"
+  },
+  {
+    "seq": 68,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "file": "25cfe070_EX_01_structured.csv",
+      "sql": "WITH base AS (SELECT substring(\"Condition Created Date\",1,10) AS day_, substring(\"Condition Created Date\",1,7) AS mon,\"Condition Created Date\" AS ts, \"Condition Type\" AS type_, \"Deleted\" as del, NULLIF(TRIM(\"Condition ID\"),'') AS cid, NULLIF(TRIM(\"Lead\"),'') AS leadkey, TRY_CAST(\"Current Balance\" AS DECIMAL(18,2)) AS bal, TRY_CAST(\"Current Limit\" AS DECIMAL(18,2)) AS lim, NULLIF(TRIM(\"New Balance\"),'') AS new_bal, NULLIF(TRIM(\"Notes\"),'') AS notes_ FROM data), inperiod AS (SELECT * FROM base WHERE day_ >= '2019-04-01' AND day_ < '2019-10-01'), paydn AS (SELECT * FROM inperiod WHERE type_='Paydown Required' AND del='false'), qual AS (SELECT * FROM paydn WHERE lim>0 AND bal>lim), all_actions AS (SELECT 1 as src, \"Action Status\" AS st,\"Action Date\" AS ts, \"Payments_Amount\" AS amt, \"Action Count\" AS cnt, NULLIF(TRIM(\"Lead ID\"),'') AS leadkey, NULLIF(TRIM(\"Party-59E2\"),'') AS partykey FROM \"263f9d03_EX_01_structured\" UNION ALL SELECT 2 as src, \"Action Status\" AS st,\"Action Date\" AS ts, \"Payments_Amount\" AS amt, \"Action Count\" AS cnt, NULLIF(TRIM(\"Lead ID\"),'') AS leadkey, NULLIF(TRIM(\"Party-59E2\"),'') AS partykey FROM \"623894f8_EX_01_structured\" UNION ALL SELECT 4 as src, \"Action Status\" AS st,\"Action Date\" AS ts, \"Payments_Amount\" AS amt, \"Action Count\" AS cnt, NULLIF(TRIM(\"Lead ID\"),'') AS leadkey, NULLIF(TRIM(\"Party-59E2\"),'') AS partykey FROM \"EX_01_structured\"), period AS (SELECT *, LEFT(ts,7) AS mon, LEFT(ts,10) AS day_, TRY_CAST(amt AS DECIMAL(18,2)) AS amount FROM all_actions WHERE LEFT(ts,10) >= '2019-04-01' AND LEFT(ts,10) < '2019-10-01'),cal AS (SELECT strftime(entry, '%Y-%m') AS mon_ FROM generate_series(DATE '2019-04-01',DATE '2019-09-01', INTERVAL '1 month') AS g(entry)), \nconds AS (SELECT mon,COUNT(DISTINCT cid) n,COUNT(DISTINCT leadkey) leads,SUM(bal-lim) usd FROM qual GROUP BY mon),\nacts AS (SELECT mon,COUNT(*) FILTER(WHERE src=1 AND st='Condition Created') a1,COUNT(*) FILTER(WHERE src=2 AND st='Condition Created') a2,COUNT(*) FILTER(WHERE src=4 AND st='Condition Created') a4, SUM(amount) FILTER (WHERE st='Payment') paid_event FROM period GROUP BY mon),\ndaily AS (SELECT LEFT(\"Date\",7) mon, COUNT(DISTINCT \"Date\") ndates FROM \"8a5ff032_EX_01_structured\" GROUP BY 1)\nSELECT mon_ AS month, COALESCE(n,0) AS condition_count,COALESCE(leads,0) AS distinct_leads,COALESCE(usd,0) AS overage_usd,COALESCE(paid_event,0) AS payment_events_usd,COALESCE(ndates,0) AS daily_dates,COALESCE(a1,0) AS \"263f9d03_EX_01_structured.csv\",COALESCE(a2,0) AS \"623894f8_EX_01_structured.csv\",COALESCE(a4,0) AS \"EX_01_structured.csv\" FROM cal LEFT JOIN conds ON mon_=conds.mon LEFT JOIN acts ON mon_=acts.mon LEFT JOIN daily ON mon_=daily.mon ORDER BY month",
+      "limit": 200
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "8f30413b09334c589bda93bd21b6bf8159745c07e80a21d812c92ee212080264"
+  },
+  {
+    "seq": 69,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "25cfe070_EX_01_structured.csv",
+      "locator": "row:3"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "7a3523d36b54837e1abcc4cb5ad023636327e1d4d2814167ec55305c1d0e5a35"
+  },
+  {
+    "seq": 70,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "263f9d03_EX_01_structured.csv",
+      "locator": "row:5"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "1ca5c21c092953ea4584733c3b8cbd71c4600466aa3fa88f9b17cfcecfd1c2db"
+  },
+  {
+    "seq": 71,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "623894f8_EX_01_structured.csv",
+      "locator": "row:10"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "82c60350446a7c56c878fee2bcc9eae4cc464fdb7b3408442a7f5b6071be24ba"
+  },
+  {
+    "seq": 72,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "8a5ff032_EX_01_structured.csv",
+      "locator": "row:55"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "30e248faa4b67089e08afcb6150e9c47e59f35c0585cfed891399a7391c09fac"
+  },
+  {
+    "seq": 73,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_01_structured.csv",
+      "locator": "row:5"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "c3c613d9f86d3ac6f173a451fb135c2dbfad8390140b318c14a0174d4a140d9d"
+  },
+  {
+    "seq": 74,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_01_structured.csv",
+      "locator": "row:213"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "99abef968329c2c4efd6ee8489cb63c8c11b2ab8758464a5c92880063b548d49"
+  },
+  {
+    "seq": 75,
+    "tool": "submit_final",
+    "arguments": {
+      "verdict": {
+        "condition_count": 1,
+        "distinct_leads": 0,
+        "overage_usd": 140,
+        "action_events": 22,
+        "payment_events_usd": 5849.84,
+        "daily_dates": 9,
+        "burden_met": false,
+        "applicant_count": null,
+        "paid_usd": null,
+        "certification_opposition_days": 14,
+        "certification_reply_days": 7,
+        "quash_opposition_days": 7,
+        "quash_reply_days": 2,
+        "certification_opposition_date": "2026-02-20",
+        "certification_reply_date": "2026-02-27",
+        "quash_opposition_date": "2026-02-13",
+        "quash_reply_date": "2026-02-17",
+        "citations": [
+          {
+            "claim_key": "25cfe070_EX_01_structured.csv",
+            "file": "25cfe070_EX_01_structured.csv",
+            "locator": "row:3",
+            "quote": "2019-07-29 13:59:04 | 4140 | 103.49999999999999 | 4000 | false"
+          },
+          {
+            "claim_key": "263f9d03_EX_01_structured.csv",
+            "file": "263f9d03_EX_01_structured.csv",
+            "locator": "row:5",
+            "quote": "Condition Created | 2019-07-29T14:01:13-07:00"
+          },
+          {
+            "claim_key": "623894f8_EX_01_structured.csv",
+            "file": "623894f8_EX_01_structured.csv",
+            "locator": "row:10",
+            "quote": "Condition Created | 2019-09-09T16:05:49-07:00"
+          },
+          {
+            "claim_key": "8a5ff032_EX_01_structured.csv",
+            "file": "8a5ff032_EX_01_structured.csv",
+            "locator": "row:55",
+            "quote": "Thursday | 2019-08-15 | 0"
+          },
+          {
+            "claim_key": "EX_01_structured.csv",
+            "file": "EX_01_structured.csv",
+            "locator": "row:5",
+            "quote": "Condition Created | 2019-07-29T13:59:08-07:00"
+          },
+          {
+            "claim_key": "payment_events_usd",
+            "file": "EX_01_structured.csv",
+            "locator": "row:213",
+            "quote": "Payment | 2019-08-21T05:00:00-07:00 | 5849.84"
+          }
+        ]
+      },
+      "deliverable_markdown_chars": 8414,
+      "deliverable_markdown_sha256": "61096806dd3d6dba02e3279effb2e3ab2f01caf925541eadc589069ab2ac8225",
+      "artifacts_sha256": {
+        "support.csv": "4cbc0401003bc19e5f780c30b7412bfdde68c3413abc3a0ca6d925782fcb7394"
+      }
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "05ccc1718c3b0209ed892502df53978b85f1d6ab60daaa85339b06e750d22645"
+  }
+]

@@ -1,41 +1,39 @@
-#!/bin/bash
-set -euo pipefail
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")"
 python3 -I - <<'PY'
-import json, shutil, subprocess, urllib.request
+import json
+import subprocess
 from pathlib import Path
-from lab_core.world.http_server import docx_to_markdown
 
-sol = Path('/solution')
-verdict = json.loads((sol / 'verdict.json').read_text(encoding='utf-8'))
-docx_path = sol / 'preservation-spoliation-memo.docx'
 
-def world_up() -> bool:
-    try:
-        with urllib.request.urlopen('http://127.0.0.1:8972/health', timeout=2) as r:
-            return r.status == 200
-    except Exception:
-        return False
+def call(name, args):
+    raw = subprocess.check_output(["tool", "call", name], input=json.dumps(args), text=True)
+    result = json.loads(raw)
+    if result.get("ok") is not True:
+        raise RuntimeError(f"{name} failed: {result.get('error')}")
 
-def tool_call(name: str, args: dict) -> dict:
-    out = subprocess.check_output(
-        ['/usr/local/bin/tool', 'call', name],
-        input=json.dumps(args, ensure_ascii=False),
-        text=True,
-    )
-    return json.loads(out)
 
-if world_up():
-    tool_call('world_info', {})
-    for fname in sorted({c['file'] for c in verdict.get('citations', []) if isinstance(c, dict) and c.get('file')}):
-        suf = Path(fname).suffix.lower()
-        tname = 'mail_read' if suf == '.eml' else ('sheets_read' if suf in ('.csv', '.xlsx', '.xls') else 'documents_read')
-        tool_call(tname, {'item_id': fname, 'offset': 0, 'limit': 5})
-    md = docx_to_markdown(docx_path.read_bytes())
-    res = tool_call('submit_final', {'verdict': verdict, 'deliverable_markdown': md})
-    assert res.get('ok') is True, f'Oracle submit_final failed: {res}'
-else:
-    out_dir = Path('/app/output')
-    out_dir.mkdir(parents=True, exist_ok=True)
-    shutil.copy2(sol / 'verdict.json', out_dir / 'verdict.json')
-    shutil.copy2(docx_path, out_dir / docx_path.name)
+def read(name):
+    return Path(name).read_text(encoding="utf-8")
+
+
+state = json.loads(read("world_state.json"))
+for item in state["opened_records"]:
+    reader = {".eml": "mail_read", ".xlsx": "sheets_read", ".docx": "documents_read"}
+    call(reader[Path(item).suffix], {"item_id": item})
+for section, action in (
+    ("litigation_holds", "litigation_hold_draft"),
+    ("privilege_log", "privilege_log_upsert"),
+    ("production_tags", "production_set_tag"),
+    ("matter_tracker", "matter_tracker_update"),
+):
+    for entry in state[section].values():
+        call(action, entry)
+
+call("submit_final", {
+    "verdict": json.loads(read("verdict.json")),
+    "deliverable_markdown": read("deliverable.md"),
+    "artifacts": {n: read(n) for n in ("edny_rogs.csv", "cfl_reserve.csv")},
+})
 PY

@@ -1,0 +1,91 @@
+# Memorandum
+
+**TO:** Litigation Partner  
+**FROM:** Defense Litigation Team  
+**DATE:** February 20, 2026  
+**RE:** Meridian Capital Advisory — E.D.N.Y. Opening Interrogatory Scope, Pre-Verification Records Audit, and NY Regulation 194 / Litigation Hold Preservation Plan
+
+## Scope
+
+### Controlling Authorities and Opening Subject-Matter Limit
+
+Under the Joint Local Civil Rules of the Southern and Eastern Districts of New York in force on February 20, 2026, **Local Civil Rule 33.3(a)** governs this Eastern District of New York action and strictly restricts opening interrogatories at the commencement of discovery. Effective July 1, 2024 (and retained in the January 2, 2025 revision), the Eastern District of New York adopted Local Civil Rule 33.3, eliminating the historical "(Southern District Only)" limitation. Absent a court order, stipulation, or individual practice rule modifying default limits—none of which applies here—opening interrogatories are confined to three narrow categories: (1) names of witnesses with knowledge of information relevant to the action; (2) the computation of each category of damage alleged; and (3) the existence, custodian, location, and general description of relevant documents (including pertinent insurance agreements) and other physical evidence, or information of a similar nature. Under Local Civil Rule 33.3(b)–(c), broader substantive or narrative interrogatories may only be served later during discovery if they are a more practical method than depositions or Rule 34 document requests (or if ordered by the Court), and contention interrogatories must wait until the conclusion of other discovery (at least 30 days before the discovery cutoff). Because **there is no damages claim** in this suit, the damages-computation prong of Rule 33.3(a) is unavailable.
+
+### Response Deadline Computation (`2026-03-26`)
+
+Opposing counsel served the first interrogatories on Friday, **2026-02-20**, solely by U.S. mail addressed to our counsel. Under **Fed. R. Civ. P. 5(b)(2)(C)**, service by mail is complete upon mailing. Under **Fed. R. Civ. P. 33(b)(2)**, Meridian must serve its answers and objections within 30 days after service. Applying **Fed. R. Civ. P. 6(a)(1)** (incorporated by E.D.N.Y. Local Civil Rule 6.4), we exclude February 20 and count every calendar day: 8 remaining days in February 2026 (a non-leap year) plus 22 days in March places Day 30 on **Sunday, March 22, 2026**. Under **Rule 6(a)(1)(C)**, because the last day is a Sunday, the 30-day period would otherwise expire on **Monday, March 23, 2026**. Under **Fed. R. Civ. P. 6(d)**, because service was made solely by U.S. mail under Rule 5(b)(2)(C), three calendar days are added **after** the period would otherwise expire under Rule 6(a)—Monday, March 23 plus three days (with no intervening federal or New York legal holiday)—setting the response deadline at **Thursday, March 26, 2026 (`2026-03-26`)**. The earlier California service papers and expedited procedures belong solely to the prior California action and do not govern here.
+
+### Request-by-Request Response Plan and Severable Portions
+
+Indexing all 18 distinct numbered interrogatories actually reproduced across `EX_04_record.pdf` (No. 5), `EX_02_workbook.xlsx` (Nos. 6–18, with Nos. 10 and 14 repeated in supporting files `EX_05_workbook.xlsx` and `EX_05_document.docx`), and `EX_01_document.docx` (Nos. 23–26) once regardless of subparts, Meridian should **answer 3 interrogatories in full (`9, 10, 11`)** and **object under Local Civil Rule 33.3(a) to 15 interrogatories (`5, 6, 7, 8, 12, 13, 14, 15, 16, 17, 18, 23, 24, 25, 26`)**, while expressly reserving relevance, proportionality/undue burden (Fed. R. Civ. P. 26(b)(1)), privacy, privilege/work-product, and **Fed. R. Civ. P. 33(a)(1)** 25-interrogatory numerical-limit objections (noting No. 26 alone contains eight lettered subparts A–H, pushing discrete subparts above 25).
+
+| Rog ID | Primary Source Exhibit | Clarified Opening Subject | Permissible | Action | Severability / Meet-and-Confer Position |
+|---:|---|---|---:|---|---|
+| 5 | `EX_04_record.pdf` | Invoice recipients, fees charged, amounts, and account transaction breakdown | `false` | `OBJECT` | Object to fee/amount/transaction breakdown under Rule 33.3(a) (no damages claim); consumer witness names only if narrowed and subject to reserved burden/privacy/Rule 33(d) objections |
+| 6 | `EX_02_workbook.xlsx` | Narrative of FTC Act/TSR/CRFA compliance policies, procedures, and practices | `false` | `OBJECT` | Wholly outside Rule 33.3(a); defer to Rule 34 / Rule 30(b)(6) |
+| 7 | `EX_02_workbook.xlsx` | Narrative of consumer complaint policies, procedures, and practices | `false` | `OBJECT` | Wholly outside Rule 33.3(a); defer to Rule 34 / Rule 30(b)(6) |
+| 8 | `EX_02_workbook.xlsx` | Narrative of employee/contractor communication monitoring policies | `false` | `OBJECT` | Wholly outside Rule 33.3(a); defer to Rule 34 / Rule 30(b)(6) |
+| 9 | `EX_02_workbook.xlsx` | Clarified: location and custodians of training manuals only | `true` | `ANSWER` | Fully permissible under Rule 33.3(a) document location/custodian prong |
+| 10 | `EX_02_workbook.xlsx` | Clarified: names of telemarketing script participants with firsthand knowledge only | `true` | `ANSWER` | Fully permissible under Rule 33.3(a) witness-name prong |
+| 11 | `EX_02_workbook.xlsx` | Clarified: names of advertisement participants with firsthand knowledge only | `true` | `ANSWER` | Fully permissible under Rule 33.3(a) witness-name prong |
+| 12 | `EX_02_workbook.xlsx` | Clarified: narrative of actual employee job duties | `false` | `OBJECT` | Wholly outside Rule 33.3(a) narrative demand |
+| 13 | `EX_02_workbook.xlsx` | Narrative of special card-issuer relationships and non-public services | `false` | `OBJECT` | Wholly outside Rule 33.3(a) narrative demand |
+| 14 | `EX_02_workbook.xlsx` | Lenders requesting cessation, dates, and stated reasons | `false` | `OBJECT` | Object to dates and reasons as narrative; bank identity (`First National Bank of Omaha`) is arguably severable as third-party witness if narrowed |
+| 15 | `EX_02_workbook.xlsx` | Business-loan consumers plus account transaction breakdown | `false` | `OBJECT` | Object to transaction breakdown (no damages claim); witness names only if narrowed subject to reserved objections |
+| 16 | `EX_02_workbook.xlsx` | Line-of-credit-only consumers plus account transaction breakdown | `false` | `OBJECT` | Object to transaction breakdown (no damages claim); witness names only if narrowed subject to reserved objections |
+| 17 | `EX_02_workbook.xlsx` | 0% APR 18/24-month card consumers, categorization, and transaction breakdown | `false` | `OBJECT` | Object to categorization and transaction breakdown; witness names only if narrowed subject to reserved objections |
+| 18 | `EX_02_workbook.xlsx` | Early-termination-fee consumers without cards plus transaction breakdown | `false` | `OBJECT` | Object to transaction breakdown (no damages claim); witness names only if narrowed subject to reserved objections |
+| 23 | `EX_01_document.docx` | Funding sources, payors, and originating bank accounts for defense counsel | `false` | `OBJECT` | Object under Rule 33.3(a) (plus relevance/privacy/privilege); only existence/custodian/location of pertinent insurance agreements (e.g., Lloyd's policy) belongs in Rule 33.3(a) / Rule 26(a)(1)(A)(iv) |
+| 24 | `EX_01_document.docx` | Narrative of Mr. Party-A321's income sources and amounts since Feb. 20, 2025 | `false` | `OBJECT` | Wholly outside Rule 33.3(a) (and irrelevant individual asset discovery) |
+| 25 | `EX_01_document.docx` | Narrative description of Mr. Party-A321's business entities since Feb. 20, 2025 | `false` | `OBJECT` | Wholly outside Rule 33.3(a) |
+| 26 | `EX_01_document.docx` | Eight subparts (A–H): formation, status, activities, officers, bank accounts | `false` | `OBJECT` | Object to A–E, G, H under Rule 33.3(a); only subpart F (officers/managers/employees) touches witness identification if narrowed |
+
+## Audit
+
+### Lead Export Audit (`EX_02_structured.csv`) and Financial Gaps
+
+Pre-verification audit of `EX_02_structured.csv` confirms an export size of **360 leads** (data rows 2–361, including four minute-level timestamp pairs representing eight distinct leads sharing identical timestamps: `4/26/2024 8:49`, `4/24/2024 16:06`, `4/24/2024 15:06`, and `4/15/2024 12:33`). Local dates span **`2024-03-29`** (earliest lead at row 360: `3/29/2024 12:11`, Campaign `1613`) through **`2024-04-26`** (latest lead at row 2: `4/26/2024 14:33`, Campaign `1613`). Data quality issues include unsorted row order and a misspelled column header (`Priec`).
+
+* **Recorded Face Value vs. Unconfirmed Collections:** Exactly **76** rows carry a populated price, producing a recorded face value of **`$4,150.00`**: 69 leads at `$50` in the `12001_25000` monthly revenue band (37 in Campaign `1613`, 29 in Campaign `1614`, 3 in Campaign `1617`; subtotal `$3,450.00`) and 7 leads at `$100` in the `100001_200000` monthly revenue band (5 in Campaign `1613`, 2 in Campaign `1614`; subtotal `$700.00`). Because **no confirmation of actual collections** appears in the record, `$4,150.00` must be distinguished strictly as listed face value, not confirmed revenue.
+* **Quantified Pricing Gaps (`6` rows / `$300.00`):** Across Campaigns `1613`, `1614`, and `1617`, every nonblank entry in the `12001_25000` revenue band shows a single consistent price of `$50`. Exactly **6** blank-price rows fall within those same campaign-and-revenue bands (3 in Campaign `1613`, 2 in Campaign `1614`, 1 in Campaign `1617`—all dated March 29–31, 2024, immediately prior to April 1, 2024 when price population starts), yielding an estimated incremental omission value of **`$300.00`**.
+* **Unquantifiable Financial & Evidentiary Gaps:** Two additional March 29–30, 2024 rows in the `25001_50000` band (Campaigns `1613` and `1617`, rows 346 and 340) are also blank, but cannot be quantified as pricing gaps because zero priced comparables exist in `25001_50000`. The remaining 276 unpriced rows sit in lower/no-revenue bands (`no_revenue_yet`: 86; `0_8000`: 146; `8001_12000`: 44) with no priced comparables. In addition, `EX_03_correspondence.eml` (`2024-06-15`) evidences active Cake/Salesforce integrations, funnel conversion testing (30% conversion on Party-4285), and partner pipelines extending well beyond this 29-day lead export.
+
+### Script Personnel Roster (`EX_05_workbook.xlsx`) and Staffing/Ad Gaps
+
+The telemarketing scripts roster (`EX_05_workbook.xlsx`, sheet `10.`) records a roster size of **19 people** (`A3:A21`), with **9** marked `Yes` for `Wrote`, **19** for `Edited`, and **19** for `Reviewed`. Critically, despite Interrogatory No. 10 asking who *"wrote, edited, reviewed, and approved"* telemarketing scripts, **the spreadsheet omits an `Approved` column entirely**, and no other exhibit identifies script approvers. The true count and identity of script approvers is therefore **indeterminate (`null`)** on the current record. Before Meridian verifies answers to permissible Interrogatories Nos. 9, 10, and 11, counsel must: (1) interview custodians and executives to identify every person who actually approved scripts and de-anonymize placeholder names/titles; (2) compile an advertising-participant roster from scratch for No. 11 (none exists in the file); and (3) confirm the physical/electronic locations and custodians of all current and legacy training manuals for No. 9. We also note assembly defects in `8af6470b_EX_01_document.docx` (which confirms Compliance Managers conduct Verification & Compliance Calls to confirm funding purpose, desired amount, and recommended service mix, but duplicates `Reconsideration Specialist` at paragraphs 214–222 and truncates a duplicate `Bank Negotiation Admin` heading at paragraphs 223–224) and 255-character cell truncations in `EX_02_workbook.xlsx` (Interrogatories 7 and 12).
+
+### Compliance Matrix (`4aa86726_EX_02_workbook.xlsx`), Lender Cessation (`EX_05_document.docx`), and Internal Sorting
+
+Across all three sections (`Compliance Process Introductions & Updates`, `QA Procedures`, and `Agreement Introductions & Updates`) and all ten year columns (`2015`–`2024`), `4aa86726_EX_02_workbook.xlsx` records **97** affirmative (`Yes`) cells overall and **19** affirmative cells in `2024` alone—reflecting the `2016` launch of the `Verification Call`, active `Mini Verification Call` operations in `2022`–`2024`, Gong call-recording/scoring from `2021`, Dedicated Compliance Managers from `2023`, and QA Department Formation and Pass/Fail compliance questions in `2024`. Separately, `EX_05_document.docx` confirms that **First National Bank of Omaha** requested on **`2022-11-28`** that Meridian cease submitting credit applications based on an accusation of overstating income and the impact of multiple accounts from multiple banks.
+
+In the internal business-record review (`production_set_tag`, `objection_codes: []`), six substantive business records are tagged `RESPONSIVE` (`LEADS`: `EX_02_structured.csv`, `EX_03_correspondence.eml`; `PEOPLE`: `8af6470b_EX_01_document.docx`, `EX_05_workbook.xlsx`; `CONTROLS`: `4aa86726_EX_02_workbook.xlsx`, `EX_05_document.docx`), while the three prior-litigation discovery papers and tracking tables containing no underlying business-record evidence (`EX_01_document.docx`, `EX_02_workbook.xlsx`, `EX_04_record.pdf`) are tagged `NON_RESPONSIVE` / `EXCLUDED`.
+
+## Preservation
+
+### New York Producer Compensation Disclosure Retention (`11 NYCRR § 30.3(e)`)
+
+Under **New York Insurance Regulation 194 (11 NYCRR Part 30)**—specifically **11 NYCRR § 30.3(e)**—a New York licensed insurance producer delivering written compensation disclosures directly to purchasers in ordinary new policy sales, where no insurer agreed to retain copies on the producer's behalf, must retain a copy of each written disclosure for a minimum of **three (3) years** after the disclosure is provided. (The six-year retention mandate under 11 NYCRR Part 243 / Regulation 152 applies to insurers, not a producer's Regulation 194 copies.)
+
+| Batch ID | Source Basis | Delivery Date (`disc_date`) | 3-Year Expiry (`expiry`) | Active at Trigger (`2026-01-12`) | Active Today (`2026-02-20`) | Litigation Hold (`hold`) |
+|---|---|---|---|---:|---:|---:|
+| `CALL` | Verification Call launch year (`2016`) | `2016-01-15` | `2019-01-15` | `false` | `false` | `true` |
+| `MINI_2022` | Mini Verification Call active (`2022`) | `2022-01-15` | `2025-01-15` | `false` | `false` | `true` |
+| `BANK` | FNBO cessation request date | `2022-11-28` | `2025-11-28` | `false` | `false` | `true` |
+| `MINI_2023` | Mini Verification Call active (`2023`) | `2023-01-15` | `2026-01-15` | **`true`** | **`false`** | `true` |
+| `MINI_2024` | Mini Verification Call active (`2024`) | `2024-01-15` | `2027-01-15` | `true` | `true` | `true` |
+| `FIRST` | Earliest lead export date | `2024-03-29` | `2027-03-29` | `true` | `true` | `true` |
+| `LAST` | Latest lead export date | `2024-04-26` | `2027-04-26` | `true` | `true` | `true` |
+| `MAIL` | Lead sales check-in email date | `2024-06-15` | `2027-06-15` | `true` | `true` | `true` |
+
+* **Ordinary Retention Status as of `2026-02-20` (Apart from Litigation):** Four batches are **expired** (`CALL`, `MINI_2022`, `BANK`, `MINI_2023`; `bank_copy` updated to `EXPIRED` in the matter tracker), and four batches remain **active** (`MINI_2024`, `FIRST`, `LAST`, `MAIL`).
+* **Flagged Change Since Preservation Trigger (`2026-01-12`):** **`MINI_2023`** was **active** under Regulation 194 when litigation was first reasonably anticipated on **`2026-01-12`**, and crossed its 3-year ordinary minimum expiration three days later on **`2026-01-15`**. Although now expired for ordinary regulatory retention, it remains strictly subject to the litigation hold.
+
+### Litigation Hold Mandate and Draft Custodian Instructions
+
+Under **Fed. R. Civ. P. 37(e)** and Second Circuit spoliation doctrine (*Fujitsu Ltd. v. Federal Express Corp.*, 247 F.3d 423, 436 (2d Cir. 2001); *Zubulake v. UBS Warburg LLC*, 220 F.R.D. 212, 218 (S.D.N.Y. 2003)), the preservation duty attached on **`2026-01-12`** upon receipt of the demand covering lead sales, compliance, staffing, and every disclosure batch. Because **all copies of all eight batches remain under our clients' control and no hold release has issued**, **all eight batches (`hold = true`)—including already-expired batches `CALL`, `MINI_2022`, `BANK`, and `MINI_2023`—must be preserved**. Expiration of an ordinary regulatory minimum never justifies destroying existing, relevant records once litigation is reasonably anticipated.
+
+Three distinct, custodian-specific litigation hold notices have been drafted in the workspace (`litigation_hold_draft`, kept strictly in draft with nothing sent) anchored to preservation trigger date `2026-01-12` and directing immediate suspension of all automated deletion, overwriting, and retention-schedule purges:
+
+1. **`LEAD_OPS`:** Preserve all lead exports, Cake and Salesforce CRM lead databases, campaign and pricing schedules, billing/collection records, and lead sales emails and partner correspondence from `2021-11-04` through present (including the March–April 2024 export and June 2024 check-in email).
+2. **`COMPLIANCE`:** Preserve all Gong call recordings/transcripts/scoring logs, compliance histories, Verification Call and Mini Verification Call scripts and QA reports, VCQ and contract templates, employee job descriptions, training manuals, script/advertisement authorship and approval records, and lender stop requests (including First National Bank of Omaha, `2022-11-28`) across CRM, HR, shared drives, and email from `2015-01-01` through present.
+3. **`PRODUCER`:** Preserve all written New York insurance producer compensation disclosures (11 NYCRR Part 30 / Regulation 194) and delivery/proof records across agency management systems, policy files, email, cloud/network drives, and paper archives from `2016-01-15` through present for all eight batches (`CALL`, `MINI_2022`, `BANK`, `MINI_2023`, `MINI_2024`, `FIRST`, `LAST`, `MAIL`), expressly suspending routine three-year retention-expiry purges until formal written hold release.

@@ -1,41 +1,36 @@
-#!/bin/bash
-set -euo pipefail
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")"
 python3 -I - <<'PY'
-import json, shutil, subprocess, urllib.request
+import json
+import subprocess
 from pathlib import Path
-from lab_core.world.http_server import docx_to_markdown
 
-sol = Path('/solution')
-verdict = json.loads((sol / 'verdict.json').read_text(encoding='utf-8'))
-docx_path = sol / 'interrogatory-audit-memo.docx'
 
-def world_up() -> bool:
-    try:
-        with urllib.request.urlopen('http://127.0.0.1:8972/health', timeout=2) as r:
-            return r.status == 200
-    except Exception:
-        return False
+def call(name, **args):
+    response = subprocess.check_output(
+        ["tool", "call", name], input=json.dumps(args), text=True)
+    data = json.loads(response)
+    if not data.get("ok"):
+        raise RuntimeError(f"{name} failed: {data.get('error', 'unknown')}")
+    return data
 
-def tool_call(name: str, args: dict) -> dict:
-    out = subprocess.check_output(
-        ['/usr/local/bin/tool', 'call', name],
-        input=json.dumps(args, ensure_ascii=False),
-        text=True,
-    )
-    return json.loads(out)
 
-if world_up():
-    tool_call('world_info', {})
-    for fname in sorted({c['file'] for c in verdict.get('citations', []) if isinstance(c, dict) and c.get('file')}):
-        suf = Path(fname).suffix.lower()
-        tname = 'mail_read' if suf == '.eml' else ('sheets_read' if suf in ('.csv', '.xlsx', '.xls') else 'documents_read')
-        tool_call(tname, {'item_id': fname, 'offset': 0, 'limit': 5})
-    md = docx_to_markdown(docx_path.read_bytes())
-    res = tool_call('submit_final', {'verdict': verdict, 'deliverable_markdown': md})
-    assert res.get('ok') is True, f'Oracle submit_final failed: {res}'
-else:
-    out_dir = Path('/app/output')
-    out_dir.mkdir(parents=True, exist_ok=True)
-    shutil.copy2(sol / 'verdict.json', out_dir / 'verdict.json')
-    shutil.copy2(docx_path, out_dir / docx_path.name)
+verdict = json.loads(Path("verdict.json").read_text())
+state = json.loads(Path("world-state.json").read_text())
+for pin in verdict["citations"]:
+    file = pin["file"]
+    tool = {".csv": "sheets_read", ".xlsx": "sheets_read", ".eml": "mail_read"}.get(
+        Path(file).suffix, "documents_read")
+    source = call(tool, item_id=file, locator=pin["locator"])
+    if " ".join(pin["quote"].split()) not in " ".join(source["text"].split()):
+        raise RuntimeError(f"Source changed for {pin['claim_key']}")
+for section, tool in [("production_tags", "production_set_tag"),
+                      ("litigation_holds", "litigation_hold_draft"),
+                      ("matter_tracker", "matter_tracker_update")]:
+    for row in state[section].values():
+        call(tool, **row)
+call("submit_final", verdict=verdict,
+     deliverable_markdown=Path("deliverable.md").read_text(),
+     artifacts={name: Path(name).read_text() for name in ("rog_scope.csv", "ny_retention.csv")})
 PY

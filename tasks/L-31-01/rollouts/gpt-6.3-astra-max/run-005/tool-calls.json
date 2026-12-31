@@ -1,0 +1,1182 @@
+[
+  {
+    "seq": 1,
+    "tool": "world_info",
+    "arguments": {},
+    "ok": true,
+    "error": null,
+    "output_sha256": "5ee9ffcf74f7b089a24005e32627014328715505e21fd76cfbf671f8636bc111"
+  },
+  {
+    "seq": 2,
+    "tool": "documents_list",
+    "arguments": {},
+    "ok": true,
+    "error": null,
+    "output_sha256": "384b075723c2765d97677572dc815027cc19d41faa2a4e495cc6449006b6e228"
+  },
+  {
+    "seq": 3,
+    "tool": "sheets_list",
+    "arguments": {},
+    "ok": true,
+    "error": null,
+    "output_sha256": "db5e947742ebe592c6c9545b146819ddabbadcdae9647a416ebf716c07588529"
+  },
+  {
+    "seq": 4,
+    "tool": "registry_list",
+    "arguments": {},
+    "ok": true,
+    "error": null,
+    "output_sha256": "e9371222f87302b61e356e5e189921eeecd0164af1bd16ccdb8e44c09df465e0"
+  },
+  {
+    "seq": 5,
+    "tool": "mail_list",
+    "arguments": {},
+    "ok": true,
+    "error": null,
+    "output_sha256": "e9371222f87302b61e356e5e189921eeecd0164af1bd16ccdb8e44c09df465e0"
+  },
+  {
+    "seq": 6,
+    "tool": "docket_list",
+    "arguments": {},
+    "ok": true,
+    "error": null,
+    "output_sha256": "e9371222f87302b61e356e5e189921eeecd0164af1bd16ccdb8e44c09df465e0"
+  },
+  {
+    "seq": 7,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "469a4f04_EX_01_structured.csv",
+      "limit": 3
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "13ba7b5041e69d98706293ff05e414507ad080cde4ecbb3afa9532905ba61762"
+  },
+  {
+    "seq": 8,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "5d2faff3_EX_01_structured.csv",
+      "limit": 3
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "612d1af22e4b4df31900ca0797096c6bfdbf3b41fe1403cd3a213488b5e2a851"
+  },
+  {
+    "seq": 9,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_01_structured.csv",
+      "limit": 3
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "0d39801f2279c5b2e0c082a6f59378dde3d9a12c5997744c2fb3851b61e8a14b"
+  },
+  {
+    "seq": 10,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "f09d893a_EX_01_structured.csv",
+      "limit": 3
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "d6d6c68292f41e4e0fe2fbb60248b7f3e2b1ae0dd74390cde781cbbee28badd5"
+  },
+  {
+    "seq": 11,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_03_workbook.xlsx",
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "9163abd716209423a4fdc9688a795db72690e0f959cde6d7dae4ce07dc47e130"
+  },
+  {
+    "seq": 12,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_03_workbook.xlsx",
+      "offset": 50,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "58c1da577bf573b397642230324dd181c76fac073391480b4044f9b7005ca4c6"
+  },
+  {
+    "seq": 13,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "file": "469a4f04_EX_01_structured.csv",
+      "sql": "WITH numbered AS (SELECT row_number() OVER ()+1 AS rn, \"Email Sent\" sent, \"Send Date\" AS raw_dt, try_cast(\"Send Date\" AS timestamp) AS send_time FROM data) SELECT sent, count(*) AS rows_total, count(send_time) dates_parsed, count(distinct cast(send_time as date)) AS days, min(raw_dt) AS first_raw, max(raw_dt) as last_raw, arg_max(rn,send_time) as last_line, strftime(max(send_time)+ interval '3 years','%Y-%m-%d') as last_expiry FROM numbered GROUP BY sent"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "a1137a88a26b3e90b685c05a79afca02571a5235deb8e1d2105d3921fe167912"
+  },
+  {
+    "seq": 14,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "file": "5d2faff3_EX_01_structured.csv",
+      "sql": "WITH numbered AS (SELECT row_number() OVER ()+1 AS rn, \"Email Sent\" sent, \"Send Date\" AS raw_dt, try_cast(\"Send Date\" AS timestamp) AS send_time FROM data) SELECT sent, count(*) AS rows_total, count(send_time) dates_parsed, count(distinct cast(send_time as date)) AS days, min(raw_dt) AS first_raw, max(raw_dt) as last_raw, arg_max(rn,send_time) as last_line, strftime(max(send_time)+ interval '3 years','%Y-%m-%d') as last_expiry FROM numbered GROUP BY sent"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "025347b44984050d2c6b6a8be6596b0bc1f5c9df834298419ab6f5fab39fad9b"
+  },
+  {
+    "seq": 15,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "file": "EX_01_structured.csv",
+      "sql": "WITH numbered AS (SELECT row_number() OVER ()+1 AS rn, \"Email Sent\" sent, \"Send Date\" AS raw_dt, try_cast(\"Send Date\" AS timestamp) AS send_time FROM data) SELECT sent, count(*) AS rows_total, count(send_time) dates_parsed, count(distinct cast(send_time as date)) AS days, min(raw_dt) AS first_raw, max(raw_dt) as last_raw, arg_max(rn,send_time) as last_line, strftime(max(send_time)+ interval '3 years','%Y-%m-%d') as last_expiry FROM numbered GROUP BY sent"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "508838cf90865841296692d3d2afd9b0750aff650cf3f2d5e121fc4c402f28b1"
+  },
+  {
+    "seq": 16,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "file": "f09d893a_EX_01_structured.csv",
+      "sql": "WITH numbered AS (SELECT row_number() OVER ()+1 AS rn, \"Email Sent\" sent, \"Send Date\" AS raw_dt, try_cast(\"Send Date\" AS timestamp) AS send_time FROM data) SELECT sent, count(*) AS rows_total, count(send_time) dates_parsed, count(distinct cast(send_time as date)) AS days, min(raw_dt) AS first_raw, max(raw_dt) as last_raw, arg_max(rn,send_time) as last_line, strftime(max(send_time)+ interval '3 years','%Y-%m-%d') as last_expiry FROM numbered GROUP BY sent"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "f6f5476e4d4f25b00d7d1ee0bee2a1146beccf455b12d844b13438433436e2a9"
+  },
+  {
+    "seq": 17,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "469a4f04_EX_01_structured.csv",
+      "locator": "row:361"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "700c6f743d67e924abfc6b6b8c1daab3e010133d8390edb6b2a2189f22337cec"
+  },
+  {
+    "seq": 18,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "5d2faff3_EX_01_structured.csv",
+      "locator": "row:361"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "ae2042d8fd9086212f7e80fb5e489d03f3e40718ec005470588f221104a995dd"
+  },
+  {
+    "seq": 19,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_01_structured.csv",
+      "locator": "row:1201"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "06cf2782af9d3899040ff29a2789f7a781fd26ce6573f56ea594613c126bf318"
+  },
+  {
+    "seq": 20,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "f09d893a_EX_01_structured.csv",
+      "locator": "row:361"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "535ff86bc5e64337777e869b1ecb8ed1b759944f37b764ad37cc0720b8de8e21"
+  },
+  {
+    "seq": 21,
+    "tool": "documents_read",
+    "arguments": {
+      "item_id": "EX_02_record.pdf",
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "954dfd10354f8a0f7add13304c66314a16cf62b71275b1d6171199223af6a4fa"
+  },
+  {
+    "seq": 22,
+    "tool": "documents_read",
+    "arguments": {
+      "item_id": "EX_04_record.pdf",
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "33eddd852297acb64ad3b3d7968c6a51ed3dcbf260090e6dfa56f7750ec5505a"
+  },
+  {
+    "seq": 23,
+    "tool": "documents_read",
+    "arguments": {
+      "item_id": "EX_05_record.pdf",
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "a81e0d159dc5338612c245fc335f1bd23ca9b61505fe9e5f25011d98f7ac0632"
+  },
+  {
+    "seq": 24,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "file": "EX_01_structured.csv",
+      "sql": "WITH sends AS (SELECT '469a4f04' AS src, CAST(\"Send Date\" AS TIMESTAMP) AS dt FROM \"469a4f04_EX_01_structured\" WHERE \"Email Sent\"='1' UNION ALL SELECT '5d2faff3' AS src, CAST(\"Send Date\" AS TIMESTAMP) AS dt FROM \"5d2faff3_EX_01_structured\" WHERE \"Email Sent\"='1' UNION ALL SELECT 'main' AS src, CAST(\"Send Date\" AS TIMESTAMP) AS dt FROM \"EX_01_structured\" WHERE \"Email Sent\"='1' UNION ALL SELECT 'f09d893a' AS src, CAST(\"Send Date\" AS TIMESTAMP) AS dt FROM \"f09d893a_EX_01_structured\" WHERE \"Email Sent\"='1'), days AS (SELECT src, CAST(dt AS DATE) AS sent_day FROM sends) SELECT strftime(sent_day,'%Y-%m-%d') AS send_date, count(*) AS send_count, strftime(sent_day+INTERVAL '3 years','%Y-%m-%d') AS expiry_date, CASE WHEN sent_day + INTERVAL '3 years' > DATE '2026-02-15' THEN 'HOLD' ELSE 'RELEASE' END AS status, count(*) FILTER (WHERE src='469a4f04') AS \"count_469a4f04\", count(*) FILTER (WHERE src='5d2faff3') AS \"count_5d2faff3\", count(*) FILTER (WHERE src='main') AS \"count_main\", count(*) FILTER (WHERE src='f09d893a') AS \"count_f09d893a\" FROM days GROUP BY sent_day ORDER BY sent_day"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "f2d789b119d40893342849291c85e3c18dc84e2f1992fa0c3e39e3f67c5bf5f7"
+  },
+  {
+    "seq": 25,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "file": "EX_03_workbook.xlsx",
+      "sql": "SELECT * FROM data"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "9c68b9dcd233d14059f8aa3cce56835c992b139f07e1a66444d7d6f0837b3e20"
+  },
+  {
+    "seq": 26,
+    "tool": "search_all",
+    "arguments": {
+      "query": "Harper",
+      "limit": 100
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "ad263aaf3484920778653f3d1facad340e0493cbf90e6de23e971ab232c247da"
+  },
+  {
+    "seq": 27,
+    "tool": "search_all",
+    "arguments": {
+      "query": "producer compensation",
+      "limit": 100
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "1748b5c611091848c840d7c63e333a5b4bd3b050372692f097ce8d24acfe2232"
+  },
+  {
+    "seq": 28,
+    "tool": "search_all",
+    "arguments": {
+      "query": "compensation",
+      "limit": 100
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "cef1d233810f9020b0179cc5ea01866e316bfa0833998b0e1d3247358f9a45af"
+  },
+  {
+    "seq": 29,
+    "tool": "search_all",
+    "arguments": {
+      "query": "insurance",
+      "limit": 100
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "9a78eedae6c86a6217847b40098044849e544e5a324d93b8da7bf3b7d361662c"
+  },
+  {
+    "seq": 30,
+    "tool": "search_all",
+    "arguments": {
+      "query": "disclosure",
+      "limit": 100
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "b02e0469a74afab9bc02ea2cf8e61a62ee50d6f24862dc7e1ca31dcbb3de382c"
+  },
+  {
+    "seq": 31,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "file": "EX_03_workbook.xlsx",
+      "sql": "WITH reps AS (SELECT 'NY Team A' AS team, col_4 AS rep FROM data UNION ALL SELECT 'NY Team B' AS team, col_5 AS rep FROM data UNION ALL SELECT 'NY Team C' AS team, col_6 AS rep FROM data) SELECT coalesce(team,'All NY') AS team_name, count(*) AS entries, count(DISTINCT rep) AS unique_reps FROM reps WHERE rep LIKE 'Rep-%' GROUP BY GROUPING SETS ((team),()) ORDER BY team_name"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "8a2f7ccc5cd587a7f5cacba21303cacd9626c03b577021160f8a75991482bbdf"
+  },
+  {
+    "seq": 32,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_03_workbook.xlsx",
+      "locator": "sheet:Sheet1!F2"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "f40bece1f2fccf38d00ad4fb68b57d8f4d0728fb6627765d43b7b156e38f35b2"
+  },
+  {
+    "seq": 33,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_03_workbook.xlsx",
+      "locator": "sheet:Sheet1!F3"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "1fd98edce081bd12b3adf069e0c403aa1867dfc75d18354e01be6657f89e5d0b"
+  },
+  {
+    "seq": 34,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_03_workbook.xlsx",
+      "locator": "sheet:Sheet1!F4"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "a2c55e46deef153efe9d9417e2bf823fceb9ed15833e3530267c6d78fe8b83fb"
+  },
+  {
+    "seq": 35,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "469a4f04_EX_01_structured.csv",
+      "offset": 1,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "24f589e11e50977115b3098a66939bfa772928c65a69e930e45b77419e71a8d5"
+  },
+  {
+    "seq": 36,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "469a4f04_EX_01_structured.csv",
+      "offset": 51,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "7eeff16fd5cf427beac29c2a72f258c9f0577b222c388eb7661bb7dae348314e"
+  },
+  {
+    "seq": 37,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "469a4f04_EX_01_structured.csv",
+      "offset": 101,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "e817fca49fb1795bf2d902717ea29ff3486ad244995b6df657bb52d52498150e"
+  },
+  {
+    "seq": 38,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "469a4f04_EX_01_structured.csv",
+      "offset": 151,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "c02ed8593178c3d9399406f78d9f84989abb016c5af3e3c2bd21a042aa7c9522"
+  },
+  {
+    "seq": 39,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "469a4f04_EX_01_structured.csv",
+      "offset": 201,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "7505bfcde1ffecf0c6cdfe7a20de141493836d9873671ae20c0b99d93a4c5dd9"
+  },
+  {
+    "seq": 40,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "469a4f04_EX_01_structured.csv",
+      "offset": 251,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "99e20b156150bfbb56d74f7c4e3e08272513cea7ffc49dd15c8123d8aeb957fa"
+  },
+  {
+    "seq": 41,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "469a4f04_EX_01_structured.csv",
+      "offset": 301,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "6eb407e29733c176ded8c9b3d2aa009aa8e2b9dce017387871899c0100176513"
+  },
+  {
+    "seq": 42,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "469a4f04_EX_01_structured.csv",
+      "offset": 351,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "f0179808e3bdf2efb8ec22d2ecf1e57e9585c97dd553ebc4c1a7977d3c8bf30b"
+  },
+  {
+    "seq": 43,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "5d2faff3_EX_01_structured.csv",
+      "offset": 1,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "a10fad406f45be06b1c14359b22b07852ec91e3db54e1fc3d0f984a61f846789"
+  },
+  {
+    "seq": 44,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "5d2faff3_EX_01_structured.csv",
+      "offset": 51,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "c6a4891332654e11466c21c74937dbc00329618309ceccdc1fc7ea73ad8ee477"
+  },
+  {
+    "seq": 45,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "5d2faff3_EX_01_structured.csv",
+      "offset": 101,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "e379af3f3d6cc519ff1f1cd95fe14734c35fd01907aed9e931bd3701203d2cdc"
+  },
+  {
+    "seq": 46,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "5d2faff3_EX_01_structured.csv",
+      "offset": 151,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "715391c229c9c982f291c2425311cbdd998f6877da355e452e2d6512de6c513a"
+  },
+  {
+    "seq": 47,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "5d2faff3_EX_01_structured.csv",
+      "offset": 201,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "5db7979cad478d6e7623d22281fa61e610d8ef2f1309d715dfe84c9b5de9b61b"
+  },
+  {
+    "seq": 48,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "5d2faff3_EX_01_structured.csv",
+      "offset": 251,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "507a0b7b9564458f20a6f53fb026420f9ea91848f65eb51bda068b27c2e58f58"
+  },
+  {
+    "seq": 49,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "5d2faff3_EX_01_structured.csv",
+      "offset": 301,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "1ffb2feb5f88b213f9885f1aa5748e759a05e3f2ffc620b7d861c7cfa406da52"
+  },
+  {
+    "seq": 50,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "5d2faff3_EX_01_structured.csv",
+      "offset": 351,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "dbc4149a556b65e656185a8a260abbc0e7d5e90733dd633b8869e8f37eb14fb9"
+  },
+  {
+    "seq": 51,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_01_structured.csv",
+      "offset": 1,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "6f5c92af06b9a09df6538bc7a4b9f38d41cd74942d9172c5827e00ab761c1db9"
+  },
+  {
+    "seq": 52,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_01_structured.csv",
+      "offset": 51,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "0b616be643086e256f9e90db89fb8ae2a7fb4b06d0e3ef3afdcf3c6f4e62b8d8"
+  },
+  {
+    "seq": 53,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_01_structured.csv",
+      "offset": 101,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "e55caf4b65d7828ae2b9c7c1890112161f95a76517964f226e4f47e8d632fcdd"
+  },
+  {
+    "seq": 54,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_01_structured.csv",
+      "offset": 151,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "d9264087e5c0c16088d0a4bab5680847f8f81493f1e96f08dd28775da560ff10"
+  },
+  {
+    "seq": 55,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_01_structured.csv",
+      "offset": 201,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "eeffd9e6d25abe0c27305eb0f1e5a4fe8af616b6ddb5b502f1b80b75b44a5439"
+  },
+  {
+    "seq": 56,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_01_structured.csv",
+      "offset": 251,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "6944b6ff8e89910e2c06d6f0e900af9f883f73f9a317c251cb7d5156cd801305"
+  },
+  {
+    "seq": 57,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_01_structured.csv",
+      "offset": 301,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "148eb6ce80fdb275c3777ff5273697ddf9f7bd5f1f454c0155c5dc75dadceffb"
+  },
+  {
+    "seq": 58,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_01_structured.csv",
+      "offset": 351,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "0a46c30badceabb75f5825fc77aa6d7c446fdf043fc5663b98e7a19b45bb0813"
+  },
+  {
+    "seq": 59,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_01_structured.csv",
+      "offset": 401,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "1b732b14be49a26e8deccdeffdc17b2d3cd434196ae6abdf0310d2295bc40d05"
+  },
+  {
+    "seq": 60,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_01_structured.csv",
+      "offset": 451,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "c64e71c8b7fad86039850ac2e30da5d6237c210ec2bebabab3644fef8bc4e1dd"
+  },
+  {
+    "seq": 61,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_01_structured.csv",
+      "offset": 501,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "feb5287a92e6e1bf000e9597c42202694e38609a18aa0774839bd8fa4e3e0cc1"
+  },
+  {
+    "seq": 62,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_01_structured.csv",
+      "offset": 551,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "dcb71fbd7aa794ec88c6f2905d90c4fcafc5e8fee6e6984ea832a6ea64c51dc3"
+  },
+  {
+    "seq": 63,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_01_structured.csv",
+      "offset": 601,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "51bdc475b2b86fd90d434f5fc415d1186cddfa1decf42dae9e3a8f09cfe20c22"
+  },
+  {
+    "seq": 64,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_01_structured.csv",
+      "offset": 651,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "e0692e2d1298a491946c86a3d293c15d9efbb532505d7187dcb09982e1261839"
+  },
+  {
+    "seq": 65,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_01_structured.csv",
+      "offset": 701,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "d867cec27b7ec43f3221c3d545b2122a9d061b1ac186e7a4c05b7d959cc04262"
+  },
+  {
+    "seq": 66,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_01_structured.csv",
+      "offset": 751,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "0abbf82a673e1e116b974faa5cbdab2e6580b913ba2f98628ce27a955292f039"
+  },
+  {
+    "seq": 67,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_01_structured.csv",
+      "offset": 801,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "eba8b54c8f25507ef98a203ffe03f4a9eeaef8d15353eca619b25dd73aca42af"
+  },
+  {
+    "seq": 68,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_01_structured.csv",
+      "offset": 851,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "14a5de4251c89bd21049e1fb5db72c6d11d106a22252a9c016f15515fc0f7a70"
+  },
+  {
+    "seq": 69,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_01_structured.csv",
+      "offset": 901,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "4023c9d3e11f3c745ceeee7d6aabca27b286f361eb892e8c7d3975a07d49bfdc"
+  },
+  {
+    "seq": 70,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_01_structured.csv",
+      "offset": 951,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "c3ab3cf0d97168f934fca6e38b486a95ac30166f5cc5c06b7ab6ace2b8c37412"
+  },
+  {
+    "seq": 71,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_01_structured.csv",
+      "offset": 1001,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "255ee9621d144b8d4349c3d41c4f5e298f0ea0cd0cf669fc9836929d9185132f"
+  },
+  {
+    "seq": 72,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_01_structured.csv",
+      "offset": 1051,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "6a994a01fee852f302c16ef1950236e83a031726de36be0b361214849095cc1b"
+  },
+  {
+    "seq": 73,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_01_structured.csv",
+      "offset": 1101,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "7d18902b35a273151d2913c0450a5f655d63a1f79c82509f8510a3755ac6eba4"
+  },
+  {
+    "seq": 74,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_01_structured.csv",
+      "offset": 1151,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "f008b05dca2d6df414003f617d264abd2adaa87e28d0f31031b984d35ecb4709"
+  },
+  {
+    "seq": 75,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "f09d893a_EX_01_structured.csv",
+      "offset": 1,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "ba9b8eb0077284ff636a4832d6f875eb01e343e3e4fa33217aa7b2fd2c58fdcd"
+  },
+  {
+    "seq": 76,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "f09d893a_EX_01_structured.csv",
+      "offset": 51,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "f5a91ff21a7ac24f33ecb78368c809f10a990172acdc02be0e0638d4cb2a4dc5"
+  },
+  {
+    "seq": 77,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "f09d893a_EX_01_structured.csv",
+      "offset": 101,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "d70685c9d5e19b72526496a1ba19b07288014e7a57bf5c232edc20cc8f5e0074"
+  },
+  {
+    "seq": 78,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "f09d893a_EX_01_structured.csv",
+      "offset": 151,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "9559434890a1dcb9a85b3a71db420c7b57b32429468860448081b3809db764ef"
+  },
+  {
+    "seq": 79,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "f09d893a_EX_01_structured.csv",
+      "offset": 201,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "c46ee76f59e5b21c4a7e0138e4e945bf44ad973d5d8b400f2f7aadf736531552"
+  },
+  {
+    "seq": 80,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "f09d893a_EX_01_structured.csv",
+      "offset": 251,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "dcd3b6fd2dc5bb3a174af20153c2fe7d521e6355a1b67b064f4657a80c010636"
+  },
+  {
+    "seq": 81,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "f09d893a_EX_01_structured.csv",
+      "offset": 301,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "4a236527ceb30855761a799cbfcb6db645a9ba92b925e3d8640c88c61000048e"
+  },
+  {
+    "seq": 82,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "f09d893a_EX_01_structured.csv",
+      "offset": 351,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "fbf1d62642720a61d2dcd34822cb45f3c494a31c9f29cfec9cfeb60d30c65ef4"
+  },
+  {
+    "seq": 83,
+    "tool": "documents_read",
+    "arguments": {
+      "item_id": "EX_02_record.pdf",
+      "locator": "page:2"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "a40ba1bcb4e8cdab23edfa33a6f2c8431c76ad5cdf9c41c1075b17fadd859f20"
+  },
+  {
+    "seq": 84,
+    "tool": "documents_read",
+    "arguments": {
+      "item_id": "EX_04_record.pdf",
+      "locator": "page:3"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "dd97a18c45360a189d8f3487d97ae7f31480edd0a0e15297343dfb4ed8c8568b"
+  },
+  {
+    "seq": 85,
+    "tool": "documents_read",
+    "arguments": {
+      "item_id": "EX_05_record.pdf",
+      "locator": "page:6"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "1b44a11f7ad7a7de1d8213dcbed7ce937351dda13e1e5b6b3e11c09b11cb7672"
+  },
+  {
+    "seq": 86,
+    "tool": "production_set_tag",
+    "arguments": {
+      "item_id": "469a4f04_EX_01_structured.csv",
+      "responsiveness": "RESPONSIVE",
+      "objection_codes": [],
+      "bates_group": "NY_HOLD"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "7ceb5fdc7326996f2d455166b9de91421d0ee8754d74395cbdb6db845e693780"
+  },
+  {
+    "seq": 87,
+    "tool": "production_set_tag",
+    "arguments": {
+      "item_id": "5d2faff3_EX_01_structured.csv",
+      "responsiveness": "RESPONSIVE",
+      "objection_codes": [],
+      "bates_group": "NY_HOLD"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "4f6b826ec298f384c09e30d6b2ce4474438fdc71369589001c6c39fe3f7045c5"
+  },
+  {
+    "seq": 88,
+    "tool": "production_set_tag",
+    "arguments": {
+      "item_id": "EX_01_structured.csv",
+      "responsiveness": "RESPONSIVE",
+      "objection_codes": [],
+      "bates_group": "NY_HOLD"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "c12801966506e72a5c8da9bfbf8840749ddacb3e3c7969ccbe41337ec85a3c84"
+  },
+  {
+    "seq": 89,
+    "tool": "production_set_tag",
+    "arguments": {
+      "item_id": "f09d893a_EX_01_structured.csv",
+      "responsiveness": "RESPONSIVE",
+      "objection_codes": [],
+      "bates_group": "NY_HOLD"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "5598acc222c9509e128445b95ed747547ce54308285233f6fc8846df0767524a"
+  },
+  {
+    "seq": 90,
+    "tool": "litigation_hold_draft",
+    "arguments": {
+      "custodian_id": "IT_MAIL",
+      "preservation_trigger_date": "2023-03-27",
+      "scope_summary": "Exclude the 2280 NY producer compensation disclosure emails sent 2023-03-27 through 2023-04-21 inclusive from automated mail-store deletion. Preserve the message bodies and attachments matched to all four EX_01 exports until each send's scheduled three-year expiry, ending 2026-04-21."
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "5ad6f73904d6466d623fc4b8a18d7e450e784e5ff82c4631e2be4d42903739e4"
+  },
+  {
+    "seq": 91,
+    "tool": "litigation_hold_draft",
+    "arguments": {
+      "custodian_id": "COMPLIANCE",
+      "preservation_trigger_date": "2023-03-27",
+      "scope_summary": "Preserve the disclosure files containing the written NY producer compensation disclosures given to purchasers from 2023-03-27 through 2023-04-21 inclusive. Reconcile copies to each EX_01 send and retain each writing until its individual calendar expiry from 2026-03-27 through 2026-04-21."
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "c39b037c9e6f2c82c913d9eb48d71131f743cc8317adfa19f1b811d3878922ef"
+  },
+  {
+    "seq": 92,
+    "tool": "matter_tracker_update",
+    "arguments": {
+      "matter_field": "ny_expiry_469a4f04",
+      "status": "2026-04-04",
+      "evidence_ref": "469a4f04_EX_01_structured.csv#row:361"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "cd5bdbc7e129541f4cc02cbcd6cd7be3cb64c2ecb95fa916b996378b721a3c2a"
+  },
+  {
+    "seq": 93,
+    "tool": "matter_tracker_update",
+    "arguments": {
+      "matter_field": "ny_expiry_5d2faff3",
+      "status": "2026-04-04",
+      "evidence_ref": "5d2faff3_EX_01_structured.csv#row:361"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "960047479f5384d7493eeb5199ca7eb2b5b3bc2ae5409f6ed063d922543d7bb3"
+  },
+  {
+    "seq": 94,
+    "tool": "matter_tracker_update",
+    "arguments": {
+      "matter_field": "ny_expiry_f09d893a",
+      "status": "2026-04-04",
+      "evidence_ref": "f09d893a_EX_01_structured.csv#row:361"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "69d633370a04cc3036bf7eb04b97e653d7e17409340ddedad2fe991b98796519"
+  },
+  {
+    "seq": 95,
+    "tool": "matter_tracker_update",
+    "arguments": {
+      "matter_field": "ny_expiry_main",
+      "status": "2026-04-21",
+      "evidence_ref": "EX_01_structured.csv#row:1201"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "0f35c8d621feef7d0af58e3c25b6d2d1b33879aeb87b5e8af4d472acac064641"
+  },
+  {
+    "seq": 96,
+    "tool": "submit_final",
+    "arguments": {
+      "verdict": {
+        "ny_retention_yrs": 3,
+        "first_expiry": "2026-03-27",
+        "last_expiry": "2026-04-21",
+        "purge_permitted": false,
+        "ny_reps": 32,
+        "exc_cnt": 2280,
+        "dc_2026_cutoff": 162164,
+        "dc_barred": [
+          "Rep-24DB",
+          "Rep-EBFD",
+          "Rep-9FA7",
+          "Rep-72A5"
+        ],
+        "dc_eligible": [
+          "Rep-9111",
+          "Rep-EA87"
+        ],
+        "harper_written_delivery": false,
+        "harper_exhibits": [
+          "EX_02_record.pdf",
+          "EX_04_record.pdf",
+          "EX_05_record.pdf"
+        ],
+        "citations": [
+          {
+            "claim_key": "latest_main",
+            "file": "EX_01_structured.csv",
+            "locator": "row:1201",
+            "quote": "2023-04-21 10:28:39"
+          },
+          {
+            "claim_key": "latest_469a4f04",
+            "file": "469a4f04_EX_01_structured.csv",
+            "locator": "row:361",
+            "quote": "2023-04-04 09:26:59"
+          },
+          {
+            "claim_key": "latest_5d2faff3",
+            "file": "5d2faff3_EX_01_structured.csv",
+            "locator": "row:361",
+            "quote": "2023-04-04 09:27:29"
+          },
+          {
+            "claim_key": "latest_f09d893a",
+            "file": "f09d893a_EX_01_structured.csv",
+            "locator": "row:361",
+            "quote": "2023-04-04 09:27:05"
+          },
+          {
+            "claim_key": "transfer_roster",
+            "file": "EX_03_workbook.xlsx",
+            "locator": "sheet:Sheet1!F2:F4",
+            "quote": "NY Team C Rep-9FA7 Rep-72A5"
+          },
+          {
+            "claim_key": "harper_02",
+            "file": "EX_02_record.pdf",
+            "locator": "page:2",
+            "quote": "5 This is calling from I\n6 see that you made an inquiry in inquiring\n7 about business funding a short while ago. Is that\n8 correct?\n9 Harper: That is correct. Yes, ma’am."
+          },
+          {
+            "claim_key": "harper_04",
+            "file": "EX_04_record.pdf",
+            "locator": "page:3",
+            "quote": "5 So I did send you that agreement yesterday. Do you\n6 have access to it at this time?\n7 Harper: Are you talking about the DocuSign thing?\n8 The DocuSign. Mm-hmm, correct.\n9 Harper: Yeah, yeah. I have that."
+          },
+          {
+            "claim_key": "harper_05",
+            "file": "EX_05_record.pdf",
+            "locator": "page:6",
+            "quote": "14 Okay. Please confirm we received the following\n15 documents directly from yourself. The\n16 Funding Proposal Agreement, did you personally sign\n17 this document via digital signature?\n18 Harper: Yes."
+          }
+        ]
+      },
+      "deliverable_markdown_chars": 4665,
+      "deliverable_markdown_sha256": "b6385f46c6e8d479bbab2ca3b9313bb4d70a4d150c36c90287ceeb26fd364d73",
+      "artifacts_sha256": {
+        "dc_noncompete_audit.csv": "eb770a26e0fd0ef159d9c17a6c9cc3537aeb28a4c1965153c3d3924b5956eef9",
+        "disclosure_retention_schedule.csv": "3400e3f82d2900d33b77a0d72ca85795b5fcaa80e84b9852c16d68ef73c24396"
+      }
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "b7e29c29547784f8b9ae4966384922788c92e08f849d29d0fa30de60cb4043cd"
+  }
+]

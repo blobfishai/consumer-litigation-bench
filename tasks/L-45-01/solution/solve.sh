@@ -1,41 +1,43 @@
-#!/bin/bash
-set -euo pipefail
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")"
 python3 -I - <<'PY'
-import json, shutil, subprocess, urllib.request
+import json
 from pathlib import Path
-from lab_core.world.http_server import docx_to_markdown
+from subprocess import check_output
 
-sol = Path('/solution')
-verdict = json.loads((sol / 'verdict.json').read_text(encoding='utf-8'))
-docx_path = sol / 'corporate-vendor-compliance-memo.docx'
 
-def world_up() -> bool:
-    try:
-        with urllib.request.urlopen('http://127.0.0.1:8972/health', timeout=2) as r:
-            return r.status == 200
-    except Exception:
-        return False
+def call(method, **arguments):
+    raw = check_output(["tool", "call", method], input=json.dumps(arguments), text=True)
+    response = json.loads(raw)
+    if not response.get("ok"):
+        raise RuntimeError((method, response.get("error")))
+    return response
 
-def tool_call(name: str, args: dict) -> dict:
-    out = subprocess.check_output(
-        ['/usr/local/bin/tool', 'call', name],
-        input=json.dumps(args, ensure_ascii=False),
-        text=True,
-    )
-    return json.loads(out)
 
-if world_up():
-    tool_call('world_info', {})
-    for fname in sorted({c['file'] for c in verdict.get('citations', []) if isinstance(c, dict) and c.get('file')}):
-        suf = Path(fname).suffix.lower()
-        tname = 'mail_read' if suf == '.eml' else ('sheets_read' if suf in ('.csv', '.xlsx', '.xls') else 'documents_read')
-        tool_call(tname, {'item_id': fname, 'offset': 0, 'limit': 5})
-    md = docx_to_markdown(docx_path.read_bytes())
-    res = tool_call('submit_final', {'verdict': verdict, 'deliverable_markdown': md})
-    assert res.get('ok') is True, f'Oracle submit_final failed: {res}'
-else:
-    out_dir = Path('/app/output')
-    out_dir.mkdir(parents=True, exist_ok=True)
-    shutil.copy2(sol / 'verdict.json', out_dir / 'verdict.json')
-    shutil.copy2(docx_path, out_dir / docx_path.name)
+state = json.loads(Path("world_state.json").read_text(encoding="utf-8"))
+world = call("world_info")
+if world["task_id"] != "L-45-01" or world["as_of_date"] != "2026-02-20":
+    raise RuntimeError("Unexpected matter or review date")
+for filename in state["opened_records"]:
+    method = "sheets_read" if filename.endswith(".xlsx") else "documents_read"
+    offset = 0
+    while True:
+        page = call(method, item_id=filename, offset=offset, limit=50)
+        if not page["truncated"]:
+            break
+        if page["returned"] == 0:
+            raise RuntimeError("Incomplete exhibit read")
+        offset += page["returned"]
+
+for group, method in (("production_tags", "production_set_tag"),
+                      ("litigation_holds", "litigation_hold_draft"),
+                      ("matter_tracker", "matter_tracker_update")):
+    for entry in state[group].values():
+        call(method, **{k: v for k, v in entry.items() if k != "revision"})
+
+schedules = ("interrogatory_triage.csv", "producer_retention.csv")
+call("submit_final", verdict=json.loads(Path("verdict.json").read_text(encoding="utf-8")),
+     deliverable_markdown=Path("deliverable.md").read_text(encoding="utf-8"),
+     artifacts={name: Path(name).read_text(encoding="utf-8") for name in schedules})
 PY

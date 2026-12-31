@@ -1,0 +1,357 @@
+[
+  {
+    "seq": 1,
+    "tool": "world_info",
+    "arguments": {},
+    "ok": true,
+    "error": null,
+    "output_sha256": "a8861d10f6177f6de0dc9a69219cedeb4063dc3c0663565a9b4458099f20b6eb"
+  },
+  {
+    "seq": 2,
+    "tool": "sheets_list",
+    "arguments": {},
+    "ok": true,
+    "error": null,
+    "output_sha256": "80a5a07c4b868660ba232460c1b27cac788be92f2264882135e4362fa69b3360"
+  },
+  {
+    "seq": 3,
+    "tool": "documents_list",
+    "arguments": {},
+    "ok": true,
+    "error": null,
+    "output_sha256": "e9371222f87302b61e356e5e189921eeecd0164af1bd16ccdb8e44c09df465e0"
+  },
+  {
+    "seq": 4,
+    "tool": "registry_list",
+    "arguments": {},
+    "ok": true,
+    "error": null,
+    "output_sha256": "e9371222f87302b61e356e5e189921eeecd0164af1bd16ccdb8e44c09df465e0"
+  },
+  {
+    "seq": 5,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "6d10ffc8_EX_02_structured.csv",
+      "limit": 5
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "4f887f918eba4baeacff61ba3e63f3e3f1297e643a5d9035d028e0252f7d79c2"
+  },
+  {
+    "seq": 6,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "54511ff3_EX_02_structured.csv",
+      "limit": 5
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "44790d42336b36b030d95447260d000f43172444a050af67792bbc7acced93e3"
+  },
+  {
+    "seq": 7,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_02_structured.csv",
+      "limit": 5
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "74a21b74ae599997abd3467a989ad2a28c2bd4832e21e0f4bd239bbe6f9ad094"
+  },
+  {
+    "seq": 8,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "ccf034e8_EX_02_structured.csv",
+      "limit": 5
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "f20ea29d7ffddfbd8a72ce7b51d374335162b2074d864c91a2b00a4643035f8b"
+  },
+  {
+    "seq": 9,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_01_structured.csv",
+      "limit": 5
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "a90ce4c1f66783576b7c677c00b0bb26de18ba694508d0a47612d74e40a09fbf"
+  },
+  {
+    "seq": 10,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "ccb933d5_EX_01_structured.csv",
+      "limit": 5
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "7bfcce87388472f764a928403e6944fbf51ef27eeec0ed4945741a9d83943321"
+  },
+  {
+    "seq": 11,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "sql": "WITH raw AS (SELECT 'A' AS employee, \"Call ID\" as id, NULLIF(\"SFA Compliance\",'') as comp, NULLIF(\"SFA Multiple Banks\",'') as banks, NULLIF(\"JFA Monthly Revenue\",'') as rev FROM \"6d10ffc8_EX_02_structured\"\nUNION ALL\nSELECT 'B' AS employee, \"Call ID\" as id, NULLIF(\"SFA Compliance\",'') as comp, NULLIF(\"SFA Multiple Banks\",'') as banks, NULLIF(\"JFA Monthly Revenue\",'') as rev FROM \"54511ff3_EX_02_structured\"\nUNION ALL\nSELECT 'C' AS employee, \"Call ID\" as id, NULLIF(\"SFA Compliance\",'') as comp, NULLIF(\"SFA Multiple Banks\",'') as banks, NULLIF(\"JFA Monthly Revenue\",'') as rev FROM \"EX_02_structured\"\nUNION ALL\nSELECT 'D' AS employee, \"Call ID\" as id, NULLIF(\"SFA Compliance\",'') as comp, NULLIF(\"SFA Multiple Banks\",'') as banks, NULLIF(\"JFA Monthly Revenue\",'') as rev FROM \"ccf034e8_EX_02_structured\") SELECT employee,count(*) n,count(distinct id) ids, count(*) filter(where regexp_full_match(id, '[0-9]+')) AS digits,count(id) as valid_ids, min(length(id)) min_length, max(length(id)) max_length, string_agg(distinct comp, ',') AS c, string_agg(distinct banks, ',') AS b, string_agg(distinct rev, ',') AS r, count(comp) AS has_comp, count(banks) AS has_bank,count(rev) AS has_rev FROM raw GROUP BY 1 ORDER BY 1",
+      "limit": 200,
+      "file": "6d10ffc8_EX_02_structured.csv"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "681465a80ff3b3249b0322946181f1f68cce94ecc5a7a4b5f402df8644c82f55"
+  },
+  {
+    "seq": 12,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "sql": "WITH alltr AS (SELECT 'T1' AS source, \"callId\" as id FROM \"EX_01_structured\"\nUNION ALL\nSELECT 'T2' AS source, \"callId\" as id FROM \"ccb933d5_EX_01_structured\") SELECT source,id,regexp_full_match(id,'[0-9]+') AS digits,count(*) AS n FROM alltr GROUP BY 1,2 ORDER BY 1,2",
+      "limit": 200,
+      "file": "EX_01_structured.csv"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "824b8c6077b03ca651ebd5ec8decc3ab851e5b6009978334acd018986bb3c21d"
+  },
+  {
+    "seq": 13,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "sql": "WITH raw AS (SELECT 'A' AS employee, \"Call ID\" as id, NULLIF(\"SFA Compliance\",'') as comp, NULLIF(\"SFA Multiple Banks\",'') as banks, NULLIF(\"JFA Monthly Revenue\",'') as rev FROM \"6d10ffc8_EX_02_structured\"\nUNION ALL\nSELECT 'B' AS employee, \"Call ID\" as id, NULLIF(\"SFA Compliance\",'') as comp, NULLIF(\"SFA Multiple Banks\",'') as banks, NULLIF(\"JFA Monthly Revenue\",'') as rev FROM \"54511ff3_EX_02_structured\"\nUNION ALL\nSELECT 'C' AS employee, \"Call ID\" as id, NULLIF(\"SFA Compliance\",'') as comp, NULLIF(\"SFA Multiple Banks\",'') as banks, NULLIF(\"JFA Monthly Revenue\",'') as rev FROM \"EX_02_structured\"\nUNION ALL\nSELECT 'D' AS employee, \"Call ID\" as id, NULLIF(\"SFA Compliance\",'') as comp, NULLIF(\"SFA Multiple Banks\",'') as banks, NULLIF(\"JFA Monthly Revenue\",'') as rev FROM \"ccf034e8_EX_02_structured\"),\nowners AS (SELECT id, min(employee) AS employee FROM raw GROUP BY id),\nreadings AS (\n SELECT employee,id,max(cast(comp AS INTEGER)) AS c, max(cast(banks AS INTEGER)) AS b,max(cast(rev AS INTEGER)) AS r FROM raw JOIN owners USING (employee,id) GROUP BY employee,id\n),\nscored AS (SELECT *,CASE WHEN c IS NULL OR c<=0 THEN 'noncandidate' WHEN b=0 THEN 'direct' WHEN r>0 THEN 'reinstated' ELSE 'excluded' END AS outcome FROM readings)\nSELECT employee,count(*) assigned,count(*) FILTER(WHERE c>0) AS candidate,\ncount(*) FILTER(WHERE outcome='direct') AS direct,\ncount(*) FILTER(WHERE outcome='excluded') AS excluded,\ncount(*) FILTER(WHERE outcome='reinstated') AS reinstated,\ncount(*) FILTER(WHERE outcome IN ('direct','reinstated')) AS credited,\ncount(*) FILTER(WHERE c>0 AND b IS NULL) candidate_no_bank, count(*) FILTER(WHERE c>0 AND b<>0 AND r IS NULL) AS no_rev \nFROM scored GROUP BY GROUPING SETS ((employee),()) ORDER BY 1",
+      "limit": 200,
+      "file": "6d10ffc8_EX_02_structured.csv"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "8e46c2b928f400b8dc5a6f112992d9712e5aad1aa1808e290d2faed8dfc698c6"
+  },
+  {
+    "seq": 14,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "sql": "WITH raw AS (SELECT 'A' AS employee, \"Call ID\" as id, NULLIF(\"SFA Compliance\",'') as comp, NULLIF(\"SFA Multiple Banks\",'') as banks, NULLIF(\"JFA Monthly Revenue\",'') as rev FROM \"6d10ffc8_EX_02_structured\"\nUNION ALL\nSELECT 'B' AS employee, \"Call ID\" as id, NULLIF(\"SFA Compliance\",'') as comp, NULLIF(\"SFA Multiple Banks\",'') as banks, NULLIF(\"JFA Monthly Revenue\",'') as rev FROM \"54511ff3_EX_02_structured\"\nUNION ALL\nSELECT 'C' AS employee, \"Call ID\" as id, NULLIF(\"SFA Compliance\",'') as comp, NULLIF(\"SFA Multiple Banks\",'') as banks, NULLIF(\"JFA Monthly Revenue\",'') as rev FROM \"EX_02_structured\"\nUNION ALL\nSELECT 'D' AS employee, \"Call ID\" as id, NULLIF(\"SFA Compliance\",'') as comp, NULLIF(\"SFA Multiple Banks\",'') as banks, NULLIF(\"JFA Monthly Revenue\",'') as rev FROM \"ccf034e8_EX_02_structured\"),\nowners AS (SELECT id, min(employee) AS employee FROM raw GROUP BY id),\nreadings AS (\n SELECT employee,id,max(cast(comp AS INTEGER)) AS c, max(cast(banks AS INTEGER)) AS b,max(cast(rev AS INTEGER)) AS r FROM raw JOIN owners USING (employee,id) GROUP BY employee,id\n),\nscored AS (SELECT *,CASE WHEN c IS NULL OR c<=0 THEN 'noncandidate' WHEN b=0 THEN 'direct' WHEN r>0 THEN 'reinstated' ELSE 'excluded' END AS outcome FROM readings) SELECT * FROM scored WHERE id IN ('1571456890778215187','3615369439596576480') OR NOT regexp_full_match(id,'[0-9]+') OR id IN (SELECT id FROM raw GROUP BY id HAVING count(*)>1)",
+      "limit": 200,
+      "file": "6d10ffc8_EX_02_structured.csv"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "adbb66cbd39ea12198bab1eb137c7ffa2e5d0a924570fd59884cc055ce834d95"
+  },
+  {
+    "seq": 15,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "sql": "WITH raw AS (SELECT 'A' AS employee, \"Call ID\" as id, NULLIF(\"SFA Compliance\",'') as comp, NULLIF(\"SFA Multiple Banks\",'') as banks, NULLIF(\"JFA Monthly Revenue\",'') as rev FROM \"6d10ffc8_EX_02_structured\"\nUNION ALL\nSELECT 'B' AS employee, \"Call ID\" as id, NULLIF(\"SFA Compliance\",'') as comp, NULLIF(\"SFA Multiple Banks\",'') as banks, NULLIF(\"JFA Monthly Revenue\",'') as rev FROM \"54511ff3_EX_02_structured\"\nUNION ALL\nSELECT 'C' AS employee, \"Call ID\" as id, NULLIF(\"SFA Compliance\",'') as comp, NULLIF(\"SFA Multiple Banks\",'') as banks, NULLIF(\"JFA Monthly Revenue\",'') as rev FROM \"EX_02_structured\"\nUNION ALL\nSELECT 'D' AS employee, \"Call ID\" as id, NULLIF(\"SFA Compliance\",'') as comp, NULLIF(\"SFA Multiple Banks\",'') as banks, NULLIF(\"JFA Monthly Revenue\",'') as rev FROM \"ccf034e8_EX_02_structured\"), tr AS (SELECT 'T1' AS source, \"callId\" as id FROM \"EX_01_structured\"\nUNION ALL\nSELECT 'T2' AS source, \"callId\" as id FROM \"ccb933d5_EX_01_structured\"), t_ids AS (SELECT DISTINCT id FROM tr WHERE regexp_full_match(id,'[0-9]+')), tracker AS (SELECT DISTINCT id FROM raw) SELECT (SELECT count(*) FROM tr) AS transcript_rows, (SELECT count(*) FROM tr WHERE regexp_full_match(id,'[0-9]+')) AS digit_rows, (SELECT count(*) FROM tracker) AS tracker_ids, count(*) total_digit_ids,count(tracker.id) AS matched, count(*) FILTER(WHERE tracker.id IS NULL) AS unmatched FROM t_ids LEFT JOIN tracker ON t_ids.id=tracker.id",
+      "limit": 200,
+      "file": "6d10ffc8_EX_02_structured.csv"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "cdb07260a8d8c534e7283ddd61bb8661fbccdefb53024422215dfd775714da1f"
+  },
+  {
+    "seq": 16,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "sql": "SELECT \"Call ID\", \"SFA Compliance\", \"SFA Multiple Banks\", \"JFA Monthly Revenue\" FROM data",
+      "limit": 400,
+      "file": "6d10ffc8_EX_02_structured.csv"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "80f7e8b3f08f0859e1c0f5e2ae7df990d469ec482f9f1053b0a3a367d9423472"
+  },
+  {
+    "seq": 17,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "sql": "SELECT \"Call ID\", \"SFA Compliance\", \"SFA Multiple Banks\", \"JFA Monthly Revenue\" FROM data",
+      "limit": 400,
+      "file": "54511ff3_EX_02_structured.csv"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "9f176b7d60e0530030c2e53b6f2393c95e6e78c1c1c0f5192804b8d7acc431b5"
+  },
+  {
+    "seq": 18,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "sql": "SELECT \"Call ID\", \"SFA Compliance\", \"SFA Multiple Banks\", \"JFA Monthly Revenue\" FROM data",
+      "limit": 400,
+      "file": "EX_02_structured.csv"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "f4a549da30cce1a8a13b460d6bf9bc3167dfa56f40a481f67d260de795a44339"
+  },
+  {
+    "seq": 19,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "sql": "SELECT \"Call ID\", \"SFA Compliance\", \"SFA Multiple Banks\", \"JFA Monthly Revenue\" FROM data",
+      "limit": 400,
+      "file": "ccf034e8_EX_02_structured.csv"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "fbb13523e92e19ee56901ce9e140217c1e29d9b724f98575c5e9e2727110c944"
+  },
+  {
+    "seq": 20,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "sql": "SELECT \"callId\" FROM data",
+      "limit": 400,
+      "file": "EX_01_structured.csv"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "799c962295b7e2552cbf94b6ab463c21f8f195516f840d60dd2bceb22f33d9ff"
+  },
+  {
+    "seq": 21,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "sql": "SELECT \"callId\" FROM data",
+      "limit": 400,
+      "file": "ccb933d5_EX_01_structured.csv"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "f15c0ecbd407b007da2e397c906f54e5404d19d96a985e10204ed8834c3cad2d"
+  },
+  {
+    "seq": 22,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "6d10ffc8_EX_02_structured.csv",
+      "locator": "row:4",
+      "limit": 1
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "8b7d96a7646c5a8d973024a7a604ffffe381c7e190faf4996886371947992516"
+  },
+  {
+    "seq": 23,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "54511ff3_EX_02_structured.csv",
+      "locator": "row:4",
+      "limit": 1
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "9d96c46382683dd327ef3193457b3fdc58a80381e1cc98e730cfa72c047f1d91"
+  },
+  {
+    "seq": 24,
+    "tool": "calculator",
+    "arguments": {
+      "expression": "119541.01 - (118000 + min(21,1000))"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "8378f6eee42de673172fede45543d5239e3c3fb282479912fdcab3a67096239a"
+  },
+  {
+    "seq": 25,
+    "tool": "calculator",
+    "arguments": {
+      "expression": "max(119541,118000 + min(21,1000)) / 2"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "7c0dbc70cb89942a123e828b639a56aeb49ae7175106245692a97d5ca240841c"
+  },
+  {
+    "seq": 26,
+    "tool": "calculator",
+    "arguments": {
+      "expression": "max(119541,130000 + 34) / 2"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "82ee1d48be7fe35ea34c1c3365f4144400833db44f7b86621dbfacd94bb7cb42"
+  },
+  {
+    "seq": 27,
+    "tool": "calculator",
+    "arguments": {
+      "expression": "(max(119541,118000+min(21,1000))+max(119541,130000+34))*6/(12*2)"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "61592550ac367b3f2eb9927c95412fc88c2d265db291854238c6709338da33bf"
+  },
+  {
+    "seq": 28,
+    "tool": "submit_final",
+    "arguments": {
+      "verdict": {
+        "unique_count": 103,
+        "unmatched_transcript_count": 44,
+        "gross_usd": {
+          "A": 118021,
+          "B": 130034,
+          "C": 125024,
+          "D": 128024
+        },
+        "threshold_usd": 119541,
+        "top_up_usd": {
+          "A": 1520.01,
+          "B": 0,
+          "C": 0,
+          "D": 0
+        },
+        "offer_notice_days": 14,
+        "copy_days": 30,
+        "copy_due": "2026-02-14",
+        "unpaid": [
+          "C"
+        ],
+        "guarantee_usd": {
+          "A": 59770.5,
+          "B": 65017
+        },
+        "neither": [
+          "D"
+        ],
+        "budget_usd": 62393.75,
+        "citations": [
+          {
+            "claim_key": "excluded",
+            "file": "6d10ffc8_EX_02_structured.csv",
+            "call_id": "1571456890778215187",
+            "locator": "row:4",
+            "quote": "1571456890778215187 | 1 |  |  | 2 |  |  |  |  |  |  |  |  |  |  |  | 1 | 0 | 0 | 0"
+          },
+          {
+            "claim_key": "reinstated",
+            "file": "54511ff3_EX_02_structured.csv",
+            "call_id": "3615369439596576480",
+            "locator": "row:4",
+            "quote": "3615369439596576480 | 1 |  |  | 2 |  |  |  |  |  |  |  |  |  |  |  | 1 | 1 | 0 | 0"
+          }
+        ]
+      },
+      "deliverable_markdown_chars": 5327,
+      "deliverable_markdown_sha256": "db52954578d88b7693c90799b2398a9e87471f2bc0dd92832b1e66315378487e",
+      "artifacts_sha256": {
+        "commission_audit.csv": "3915e0661454b9bbd77db7f21ee6a21ba8527826dbb444414a5f0cb44ecbe8c7"
+      }
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "09ebdfb58783e3d73fecc4b51d78eafbb2eb0215b72e7d484f0c3433f2ab7f15"
+  }
+]

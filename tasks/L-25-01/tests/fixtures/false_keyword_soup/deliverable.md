@@ -1,0 +1,7 @@
+## New Jersey principal $348,894
+
+## New York reserve $125
+
+## Billing evidence $34,400
+
+approval income agreement questionnaire funding fee reserve DocuSign Xero judgment waiver caption account LLC. approval income agreement questionnaire funding fee reserve DocuSign Xero judgment waiver caption account LLC. approval income agreement questionnaire funding fee reserve DocuSign Xero judgment waiver caption account LLC. approval income agreement questionnaire funding fee reserve DocuSign Xero judgment waiver caption account LLC. approval income agreement questionnaire funding fee reserve DocuSign Xero judgment waiver caption account LLC. approval income agreement questionnaire funding fee reserve DocuSign Xero judgment waiver caption account LLC. approval income agreement questionnaire funding fee reserve DocuSign Xero judgment waiver caption account LLC. approval income agreement questionnaire funding fee reserve DocuSign Xero judgment waiver caption account LLC. approval income agreement questionnaire funding fee reserve DocuSign Xero judgment waiver caption account LLC. approval income agreement questionnaire funding fee reserve DocuSign Xero judgment waiver caption account LLC. approval income agreement questionnaire funding fee reserve DocuSign Xero judgment waiver caption account LLC. approval income agreement questionnaire funding fee reserve DocuSign Xero judgment waiver caption account LLC. 

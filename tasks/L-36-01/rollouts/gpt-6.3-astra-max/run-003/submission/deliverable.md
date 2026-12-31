@@ -1,0 +1,40 @@
+**Buyer diligence · Internal · 2025-12-30**
+
+## Licensing
+
+**Do not reaffirm Entity-03A3’s historical DFPI responses without qualification.** No exhibit directly contradicts any representation within its original scope. Limit any statement to what the two responses say. The buyer lacks independent evidence of their accuracy. A materially false application statement can support denial after notice and opportunity to be heard. [Cal. Fin. Code § 22109(a)(1)](https://leginfo.legislature.ca.gov/faces/codes_displayText.xhtml?article=3.&chapter=1.&division=9.&lawCode=FIN&part=&title=).
+
+The dates identify the letters answered. Neither response gives its own date.
+
+- **2018-07-09 · FILE-SYN-0001** — Entity-03A3 denied agreements with any California finance lenders in the preceding five years. Only that denial carries the five-year limit. It identified Party-E226 as largest owner and a director and denied Party-E226’s involvement in lending or day-to-day decisions. Board oversight is consistent with that account.
+- **2018-09-27 · 60DBO87473** — The response names Party-E226 as CEO and Party-C0D1 as another officer of Party-E226 Capital Ventures, and Party-1E10 as an officer of Entity-E6F3 Partners. It denies both organizations’ participation in lending or any applicant decisions. This denial does not extend to the officers individually.
+
+January 2019 affiliate commissions postdate both inquiries. They suggest a commercial relationship without establishing its start date or an agreement with a California finance lender during the lookback. Processor Pipeline data 2 lists 35 Citibank Rewards+ approvals under a repeated client token, with no shared action ID linking approvals to commissions. The May–July summary compares Nav and Meridian counts (3 versus 5 for one card in May) without specifying a year. Neither report disputes the stated roles or links the named subjects to lending or decisions.
+
+The 2022 bank guide allows one Citibank Rewards Plus application every 12 months. Separate testing instructions sequence applications by tier and position and call for stopping at three declines within a tier or at one position. Both warrant investigation of active placement. Nothing establishes use by Entity-03A3 on these files, and a repeated token alone cannot establish a single borrower or a breach of later guidance.
+
+**The evidence does not establish a covered loan, brokerage by Entity-03A3 or a resulting broker licensing duty under the California Financing Law (CFL).** A finance lender makes consumer or commercial loans as a business. A person who, as a business in California, negotiates or otherwise acts as broker for loans made by a finance lender needs a separate license unless exempt. Repeated paid intermediation or borrower advice can qualify without negotiating terms. California solicitation and borrower location matter even for remote operations. [Cal. Fin. Code §§ 22004, 22008–09](https://leginfo.legislature.ca.gov/faces/codes_displayText.xhtml?article=1.&chapter=1.&division=9.&lawCode=FIN&part=&title=), [§ 22100(a)](https://leginfo.legislature.ca.gov/faces/codes_displayText.xhtml?article=3.&chapter=1.&division=9.&lawCode=FIN&part=&title=) and [agency opinion OP 7408, pp. 2–6](https://dfpi.ca.gov/wp-content/uploads/sites/337/2019/03/OP-7408-4-27-16.pdf#page=2).
+
+- Open-end business credit can qualify. Approval amounts and APRs alone cannot show an operative credit agreement, a draw, borrower purpose or California nexus. If the actual issuer lent under banking law, its exempt loans ordinarily fall outside CFL brokerage. A CFL broker license authorizes placements only with CFL-licensed lenders. Other laws may still apply. Bank branding proves neither the originator’s status nor an applicant exemption. The claimant bears the burden of proving any exemption. The record lacks the written plan, application and fee evidence needed for the separate card-plan exclusion. [§ 22502](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=FIN&sectionNum=22502.), [§§ 22050(a), 22052–53, 22059](https://leginfo.legislature.ca.gov/faces/codes_displayText.xhtml?article=2.&chapter=1.&division=9.&lawCode=FIN&part=&title=) and [OP 7408, answer 11](https://dfpi.ca.gov/wp-content/uploads/sites/337/2019/03/OP-7408-4-27-16.pdf#page=6).
+- Affiliate attribution cannot distinguish advertising from advising borrowers or arranging credit. Finance companies generally cannot pay unlicensed parties to solicit or accept applications. The narrow commercial referral provision requires a qualifying introduction or contact referral, a consummated commercial loan at no more than 36% APR, documented underwriting, records and disclosures. Negotiation, advice and application preparation generally exceed it. The record does not establish payment by a licensed lender or compliance with those safeguards. [10 CCR § 1451(c)](https://www.law.cornell.edu/regulations/california/10-CCR-1451) and [Cal. Fin. Code §§ 22602–04](https://leginfo.legislature.ca.gov/faces/codes_displayText.xhtml?article=3.&chapter=3.&division=9.&lawCode=FIN&part=&title=).
+
+## Closing reserve
+
+| Item | USD |
+|---|---:|
+| Commission credit | $6,600.00 |
+| Unpaid principal | $179,800.00 |
+| Interest | $4,165.05 |
+| Closing payoff | $183,965.05 |
+
+In EX_02_workbook.xlsx, Acclaim Data 2 rows 2–23 list Entity-03A3 as affiliate and site for **22 distinct approved actions at $300 each**. The schedule sums the Commissions column by Action date over ten dates. The separate Amount column is zero throughout. IDs 234908 and 236187 remain distinct despite dashes in Flex ID. The Simplicity label in ID 234231’s Flex ID conflicts with its Rewards+ product field but leaves the approved commission intact. The processor’s $357,000 in approved amounts and the separate monthly counts add no commissions.
+
+The stipulated escrow credit on 2025-10-15 reduced the $186,400 final tax to $179,800 on the due date. New York charges interest on unpaid final corporation franchise tax from the original due date to payment. The estimated-tax exception is inapplicable. The statutory rate uses the rounded federal short-term rate plus seven percentage points, subject to a 7.5% floor. The state published **11% annually, compounded daily** for 2025-10-01 through 2025-12-31. [N.Y. Tax Law § 1084(a)–(c)](https://www.nysenate.gov/legislation/laws/TAX/1084), [§ 1096(e)(1)–(5)](https://www.nysenate.gov/legislation/laws/TAX/1096) and [corporation rate table](https://www.tax.ny.gov/pay/interest/2025/p4.htm).
+
+From 2025-10-16 through payment on 2025-12-30, 76 days elapse (16 + 30 + 30). Interest equals $179,800 × [(1 + 0.11/365)^76 − 1] = $4,165.05, rounded only at the end. The payoff assumes no further credits, penalties or fees.
+
+## Next steps
+
+1. Before signing, obtain the inquiries, signed and dated responses, items 6b and 6d, Exhibits J, K and M, filing receipts, amendments and licensing history. Reconcile the file numbers and confirm the applicant in the September file. Check whether a license was issued. If so, review ownership changes and deal structure. Licenses cannot be assigned and NMLS licensees must promptly update nonfinancial application information. [Cal. Fin. Code § 22151(b)](https://leginfo.legislature.ca.gov/faces/codes_displayText.xhtml?article=4.&chapter=1.&division=9.&lawCode=FIN&part=&title=) and [10 CCR § 1409.1](https://www.law.cornell.edu/regulations/california/10-CCR-1409.1).
+2. Verify the full lookback and later changes through executed lender, affiliate and processor contracts, payment ledgers, ownership records, officer appointments, minutes, delegations, decision logs and signed confirmations from the principals.
+3. Match commissions to applications, borrower locations, issuer charters and licenses, card terms, draws, scripts, communications and the Funding Bank Trends logs. Identify who advised, submitted, decided and paid, and test any claimed exemption or referral arrangement. Verify escrow and state posting receipts. If gaps remain, require seller disclosures and a targeted indemnity or holdback.

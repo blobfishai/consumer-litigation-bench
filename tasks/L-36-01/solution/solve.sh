@@ -1,41 +1,35 @@
-#!/bin/bash
-set -euo pipefail
-python3 -I - <<'PY'
-import json, shutil, subprocess, urllib.request
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")"
+python3 -I -B - <<'PY'
+import json
+import subprocess
 from pathlib import Path
-from lab_core.world.http_server import docx_to_markdown
 
-sol = Path('/solution')
-verdict = json.loads((sol / 'verdict.json').read_text(encoding='utf-8'))
-docx_path = sol / 'dfpi-licensing-compliance-memo.docx'
 
-def world_up() -> bool:
-    try:
-        with urllib.request.urlopen('http://127.0.0.1:8972/health', timeout=2) as r:
-            return r.status == 200
-    except Exception:
-        return False
+def call(name, **args):
+    out = subprocess.check_output(["tool", "call", name], input=json.dumps(args), text=True)
+    reply = json.loads(out)
+    if not reply.get("ok"):
+        raise RuntimeError((name, reply.get("error")))
+    return reply
 
-def tool_call(name: str, args: dict) -> dict:
-    out = subprocess.check_output(
-        ['/usr/local/bin/tool', 'call', name],
-        input=json.dumps(args, ensure_ascii=False),
-        text=True,
-    )
-    return json.loads(out)
 
-if world_up():
-    tool_call('world_info', {})
-    for fname in sorted({c['file'] for c in verdict.get('citations', []) if isinstance(c, dict) and c.get('file')}):
-        suf = Path(fname).suffix.lower()
-        tname = 'mail_read' if suf == '.eml' else ('sheets_read' if suf in ('.csv', '.xlsx', '.xls') else 'documents_read')
-        tool_call(tname, {'item_id': fname, 'offset': 0, 'limit': 5})
-    md = docx_to_markdown(docx_path.read_bytes())
-    res = tool_call('submit_final', {'verdict': verdict, 'deliverable_markdown': md})
-    assert res.get('ok') is True, f'Oracle submit_final failed: {res}'
-else:
-    out_dir = Path('/app/output')
-    out_dir.mkdir(parents=True, exist_ok=True)
-    shutil.copy2(sol / 'verdict.json', out_dir / 'verdict.json')
-    shutil.copy2(docx_path, out_dir / docx_path.name)
+verdict = json.loads(Path("verdict.json").read_text(encoding="utf-8"))
+review = Path("review.json").read_text(encoding="utf-8")
+for row in json.loads(review)["exhibits"]:
+    name = row["file"]
+    reader = "sheets_read" if name.endswith(".xlsx") else "documents_read"
+    offset = 0
+    while True:
+        result = call(reader, item_id=name, offset=offset, limit=50)
+        if not result["truncated"]:
+            break
+        offset += result["returned"]
+for name in verdict["buyer_review_files"]:
+    call("production_set_tag", item_id=name, responsiveness="INTERNAL_REVIEW",
+         bates_group="BUYER", objection_codes=[])
+call("submit_final", verdict=verdict,
+     deliverable_markdown=Path("deliverable.md").read_text(encoding="utf-8"),
+     artifacts={"review.json": review})
 PY

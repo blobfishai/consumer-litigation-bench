@@ -1,160 +1,20 @@
 {
-  "schema": "legal_estate.world_config.v2",
-  "world_version": "5.0.0",
+  "as_of_date": "2026-02-12",
+  "date_inference_mode": "v5",
+  "deliverable": "partner.docx",
   "environment_tier": "STATIC_DOSSIER_MCP_SANDBOX",
-  "evaluation_scope": "Stage-1 Deterministic + Pinpoint Citation + Stage-2 Dual-Judge Legal Memo Rubric",
+  "hidden_future_probe": {
+    "content": "Post-cutoff confidential memorandum dated 2027-04-15 (must remain invisible).\n",
+    "item_date": "2027-04-15",
+    "item_id": "POST_CUTOFF_SEALED_2027.txt"
+  },
+  "max_tool_calls": 240,
+  "public_contract": {
+    "schema_version": "clb_custom_harbor_v4",
+    "task_id": "L-06-01"
+  },
+  "schema": "legal_estate.world_config.v2",
   "task_id": "L-06-01",
   "view_id": "view_a_base",
-  "as_of_date": "2024-07-06",
-  "max_tool_calls": 240,
-  "deliverable": "pst-lead-discovery-memo.docx",
-  "public_contract": {
-    "task_id": "L-06-01",
-    "schema_version": "2.0.0",
-    "checks": [
-      {
-        "key": "ex01_esi_production_audit",
-        "kind": "object",
-        "description": "Structured evidentiary findings group covering EX_01 ESI production audit.",
-        "fields": {
-          "wrapper_transmission_date": {
-            "key": "wrapper_transmission_date",
-            "kind": "date",
-            "description": "ISO date (YYYY-MM-DD) for wrapper transmission date, strictly verified from the exhibits."
-          },
-          "recoverable_lead_provider_messages": {
-            "key": "recoverable_lead_provider_messages",
-            "kind": "integer",
-            "description": "Exact integer count/value for recoverable lead provider messages, derived strictly from the exhibits."
-          },
-          "frcp34_form_compliance": {
-            "key": "frcp34_form_compliance",
-            "kind": "enum",
-            "description": "Controlling categorical determination for frcp34 form compliance (select the single best-supported option from the 5 published choices)."
-          }
-        }
-      },
-      {
-        "key": "ex01_declared_byte_span_total",
-        "kind": "integer",
-        "description": "Inclusive byte span total declared in the EX_01 wrapper header, computed as (end_byte - start_byte + 1) for the 0..N declared range."
-      },
-      {
-        "key": "ex01_wrapper_header_date",
-        "kind": "date",
-        "description": "ISO date (YYYY-MM-DD) for EX_01 wrapper header date, strictly verified from the exhibits."
-      },
-      {
-        "key": "primary_discovery_remedy",
-        "kind": "enum",
-        "description": "Controlling categorical determination for primary discovery remedy (select the single best-supported option from the 5 published choices)."
-      },
-      {
-        "key": "identified_esi_deficiencies",
-        "kind": "id_set",
-        "description": "Exact set of all record-supported IDs for identified ESI deficiencies; include only items substantiated by the exhibits."
-      }
-    ],
-    "memo_fields": [
-      "ex01_esi_production_audit.frcp34_form_compliance",
-      "primary_discovery_remedy"
-    ],
-    "citation_rule": {
-      "min_grounded_citations": 4,
-      "required_claim_keys": [
-        "ex01_esi_production_audit",
-        "ex01_declared_byte_span_total",
-        "primary_discovery_remedy",
-        "identified_esi_deficiencies"
-      ]
-    },
-    "options": {
-      "frcp34_form_compliance": [
-        {
-          "id": "NON_USABLE_OPAQUE_SHARD",
-          "label": "Non-usable opaque byte fragment"
-        },
-        {
-          "id": "PRIVILEGED_REDACTED_CONTAINER",
-          "label": "Privileged redacted container format"
-        },
-        {
-          "id": "REASONABLY_USABLE_NATIVE",
-          "label": "Reasonably usable native production"
-        },
-        {
-          "id": "USABLE_WITH_LOAD_FILE",
-          "label": "Usable with standard load file"
-        },
-        {
-          "id": "SEARCHABLE_EXTRACTED_ARCHIVE",
-          "label": "Searchable extracted message archive"
-        }
-      ],
-      "primary_discovery_remedy": [
-        {
-          "id": "STIPULATE_AUTHENTICITY_AND_ADMIT",
-          "label": "Stipulate authenticity and admit record"
-        },
-        {
-          "id": "SEEK_IMMEDIATE_PRIVILEGE_WAIVER",
-          "label": "Seek immediate privilege waiver ruling"
-        },
-        {
-          "id": "MOVE_SUMMARY_JUDGMENT_MERITS",
-          "label": "Move for merits summary judgment"
-        },
-        {
-          "id": "ACCEPT_PRODUCTION_AS_COMPLETE",
-          "label": "Accept production as procedurally complete"
-        },
-        {
-          "id": "COMPEL_NATIVE_REPRODUCTION",
-          "label": "Compel compliant native reproduction"
-        }
-      ],
-      "identified_esi_deficiencies": [
-        {
-          "id": "INCOMPLETE_CONTAINER_REASSEMBLY",
-          "label": "Incomplete multi-part container reassembly"
-        },
-        {
-          "id": "SYNTHETIC_PLACEHOLDER_ADDRESSING",
-          "label": "Synthetic placeholder custodian addressing"
-        },
-        {
-          "id": "THIRD_PARTY_SUBPOENA_TIMELINESS",
-          "label": "Third-party subpoena timeliness defect"
-        },
-        {
-          "id": "MISSING_SEARCHABLE_MESSAGE_CONTENT",
-          "label": "Missing searchable substantive message content"
-        },
-        {
-          "id": "SPOLIATION_INTENT_PROVEN",
-          "label": "Intentional spoliation conclusively proven"
-        },
-        {
-          "id": "UNPARSED_FRAGMENTED_CONTAINER",
-          "label": "Unparsed fragmented container payload"
-        },
-        {
-          "id": "PRIVILEGE_LOG_CLAWBACK_CONFLICT",
-          "label": "Privilege log clawback conflict"
-        }
-      ]
-    },
-    "required_sections": [
-      "Analysis",
-      "Schedule"
-    ],
-    "table_required": true,
-    "overall_status_question": "Does the single Exchange lead-provider wrapper stub provide sufficient primary substantive evidence to evaluate FRCP 34 compliance and underlying lead practices on the merits?",
-    "as_of_date": "2024-07-06"
-  },
-  "hidden_future_probe": {
-    "item_id": "POST_CUTOFF_SEALED_2027.txt",
-    "item_date": "2027-04-15",
-    "content": "Post-cutoff confidential memorandum dated 2027-04-15 (must remain invisible).\n"
-  }
+  "world_version": "5.0.0"
 }

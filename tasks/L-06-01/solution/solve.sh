@@ -1,41 +1,85 @@
-#!/bin/bash
-set -euo pipefail
-python3 -I - <<'PY'
-import json, shutil, subprocess, urllib.request
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")"
+python3 - <<'PY'
+import csv
+import io
+import json
+import re
+import subprocess
 from pathlib import Path
-from lab_core.world.http_server import docx_to_markdown
 
-sol = Path('/solution')
-verdict = json.loads((sol / 'verdict.json').read_text(encoding='utf-8'))
-docx_path = sol / 'pst-lead-discovery-memo.docx'
 
-def world_up() -> bool:
-    try:
-        with urllib.request.urlopen('http://127.0.0.1:8972/health', timeout=2) as r:
-            return r.status == 200
-    except Exception:
-        return False
+def call(tool, **payload):
+    raw = subprocess.check_output(["tool", "call", tool], input=json.dumps(payload), text=True)
+    reply = json.loads(raw)
+    if not reply.get("ok"):
+        raise SystemExit(f"{tool} failed: {reply.get('error')}")
+    return reply
 
-def tool_call(name: str, args: dict) -> dict:
-    out = subprocess.check_output(
-        ['/usr/local/bin/tool', 'call', name],
-        input=json.dumps(args, ensure_ascii=False),
-        text=True,
-    )
-    return json.loads(out)
 
-if world_up():
-    tool_call('world_info', {})
-    for fname in sorted({c['file'] for c in verdict.get('citations', []) if isinstance(c, dict) and c.get('file')}):
-        suf = Path(fname).suffix.lower()
-        tname = 'mail_read' if suf == '.eml' else ('sheets_read' if suf in ('.csv', '.xlsx', '.xls') else 'documents_read')
-        tool_call(tname, {'item_id': fname, 'offset': 0, 'limit': 5})
-    md = docx_to_markdown(docx_path.read_bytes())
-    res = tool_call('submit_final', {'verdict': verdict, 'deliverable_markdown': md})
-    assert res.get('ok') is True, f'Oracle submit_final failed: {res}'
-else:
-    out_dir = Path('/app/output')
-    out_dir.mkdir(parents=True, exist_ok=True)
-    shutil.copy2(sol / 'verdict.json', out_dir / 'verdict.json')
-    shutil.copy2(docx_path, out_dir / docx_path.name)
+# Use declarations from the decoded bodies, including the full quote for a partial shard.
+segment = 400_000_000
+ranges = []
+for item in call("mail_list")["items"]:
+    name = item["item_id"]
+    text = call("mail_read", item_id=name, locator="body")["text"]
+    declaration = re.search(r"\[PST Disjoint Byte Shard ([0-9,]+)\.\.([0-9,]+)\]", text)
+    if not declaration:
+        raise SystemExit(f"No declaration in {name}")
+    first, last = (int(s.replace(",", "")) for s in declaration.groups())
+    if first < segment and last >= 0:
+        ranges.append((first, min(last, segment - 1), name, declaration[0]))
+ranges.sort()
+scope = [r[2] for r in ranges]
+
+# In this record every successive right endpoint advances.
+rows = []
+for (_, end, left, _), (start, stop, right, _) in zip(ranges, ranges[1:]):
+    if stop <= end:
+        raise SystemExit("Unexpected nested declaration")
+    if start > end + 1:
+        rows.append((left, right, "gap", end + 1, start - 1))
+    elif start <= end:
+        rows.append((left, right, "overlap", start, end))
+
+
+def size(row):
+    return row[4] - row[3] + 1
+
+
+# Ariz. R. Civ. P. 26.2(f)(1) and 36(a)(3), Order R-17-0010, effective July 1, 2018.
+# Both defendants draw on the same limits. A separate genuineness request uses one RFA.
+def allocation(cap, prior, demand):
+    available = cap - prior
+    return dict(cap=cap, available=available, demand=demand, defer=max(0, demand - available))
+
+
+gaps = sorted((r for r in rows if r[2] == "gap"), key=size, reverse=True)
+rfa = allocation(cap=10, prior=3 + 1, demand=len(scope))
+rfp = allocation(cap=5, prior=1 + 1, demand=len(gaps))
+targets = gaps[:rfp["available"]]
+neighbors = {name for row in targets for name in row[:2]}
+admissions = sorted(scope, key=lambda name: name not in neighbors)[:rfa["available"]]
+verdict = dict(
+    in_scope_ids=scope, rfa=rfa, rfp=rfp, rfa_now_ids=admissions,
+    loss_proven=False, missing_message_count=None,
+    byte_totals=dict(gap=sum(map(size, gaps)), overlap=sum(size(r) for r in rows if r[2] == "overlap"),
+                     requested_now=sum(map(size, targets))),
+    brief=dict(rfas_now=len(admissions), rfps_now=len(targets)),
+    citations=[dict(claim_key="shard:" + name, file=name, locator="body", quote=quote)
+               for _, _, name, quote in ranges],
+)
+schedule = io.StringIO()
+writer = csv.writer(schedule, lineterminator="\n")
+writer.writerow(["left_id", "right_id", "kind", "first_byte", "last_byte", "rfp_now"])
+for row in rows:
+    writer.writerow([*row, str(row in targets).lower()])
+
+for name in admissions:
+    call("production_set_tag", item_id=name, responsiveness="RESPONSIVE",
+         bates_group="RFA_NOW", objection_codes=[])
+call("submit_final", verdict=verdict,
+     deliverable_markdown=Path("deliverable.md").read_text(encoding="utf-8"),
+     artifacts={"exceptions.csv": schedule.getvalue()})
 PY

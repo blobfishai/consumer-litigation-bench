@@ -1,0 +1,726 @@
+[
+  {
+    "seq": 1,
+    "tool": "world_info",
+    "arguments": {},
+    "ok": true,
+    "error": null,
+    "output_sha256": "c1804769b415709abad31b81cf5b408054ec9b441f11dfa60d56556e75c581ba"
+  },
+  {
+    "seq": 2,
+    "tool": "documents_list",
+    "arguments": {},
+    "ok": true,
+    "error": null,
+    "output_sha256": "f17000ea5ab55e2b5a3c91858949de38c5d6869a68a545612faa645a4aeb52f0"
+  },
+  {
+    "seq": 3,
+    "tool": "sheets_list",
+    "arguments": {},
+    "ok": true,
+    "error": null,
+    "output_sha256": "abb56fb1932af586fa1ad3685c10787e31a303c1c21d62010a4bee8d5ce84755"
+  },
+  {
+    "seq": 4,
+    "tool": "documents_read",
+    "arguments": {
+      "item_id": "2d740238_EX_01_record.pdf"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "2fd240597061761538bdd5d4f3a47cbc7b1b53195ded8b1ee334e808e29ad48b"
+  },
+  {
+    "seq": 5,
+    "tool": "documents_read",
+    "arguments": {
+      "item_id": "6c3f2eb8_EX_01_record.pdf"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "cc97b3041ced0d5ada30b49cd46a9999ab29ed4f2c4cfd66060f436d819167bd"
+  },
+  {
+    "seq": 6,
+    "tool": "documents_read",
+    "arguments": {
+      "item_id": "EX_01_record.pdf"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "26c4744a645122617b0aa1a66bf26dc257d525d6a053329a9f9122b1ceaa75c9"
+  },
+  {
+    "seq": 7,
+    "tool": "documents_read",
+    "arguments": {
+      "item_id": "EX_02_record.pdf"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "99bcb6af0a8d4f0ded6de6cdc358a069811436ed85a4f7d8f86e9b10bc25c237"
+  },
+  {
+    "seq": 8,
+    "tool": "documents_read",
+    "arguments": {
+      "item_id": "cd38d767_EX_02_record.pdf"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "38447914fe9523964173e8a3516b6a8a62a22e121e0eac885d9406e20d532086"
+  },
+  {
+    "seq": 9,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_01_structured.csv",
+      "limit": 8
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "ddcb94c5f91a31201bf974a8a145e699f414b76b40b2e6362d90be45751f0d7e"
+  },
+  {
+    "seq": 10,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "file": "EX_01_structured.csv",
+      "sql": "SELECT Type, Status_1, COUNT(*) AS n, count(DateString) AS dated, count(FullyPaidOnDate) AS settled, count(Total) AS face_values, count(AmountPaid) AS cash_paid, count(AmountCredited) AS credits, count(distinct InvoiceNumber) AS distinct_numbers, count_if(TRY_CAST(AmountDue AS DECIMAL(18,2))=0) AS zero_due FROM data GROUP BY Type,Status_1 ORDER BY 3 DESC",
+      "limit": 200
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "056957dc6c2ad694294f3a2adc2ed82c58f0c76c85670e365af8a3e001958a75"
+  },
+  {
+    "seq": 11,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "file": "EX_01_structured.csv",
+      "sql": "select (left(DateString,4)='2022') AS issued_2022,(left(FullyPaidOnDate,4)='2022') as paid_2022, count(*) as n, SUM(Total::DECIMAL(18,2)) as face, sum(AmountPaid::decimal(18,2)) as paid,sum(AmountCredited::decimal(18,2)) as credited, sum(AmountDue::decimal(18,2)) as due from data group by 1,2 ORDER BY 1,2",
+      "limit": 200
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "6262dde0c814d6a2fdcfbf100887d038253b2d262267caaf1117d1cab8b2624c"
+  },
+  {
+    "seq": 12,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "file": "EX_01_structured.csv",
+      "sql": "WITH ledger AS (SELECT row_number() over () + 1 as rownum, Type, Status_1, Status, InvoiceNumber, DateString, FullyPaidOnDate, TRY_CAST(DateString AS TIMESTAMP) AS issued, TRY_CAST(FullyPaidOnDate AS TIMESTAMP) AS paid_on, CAST(Total AS DECIMAL(18,2)) AS face, CAST(AmountPaid AS DECIMAL(18,2)) AS paid, CAST(AmountCredited AS DECIMAL(18,2)) AS credited, CAST(AmountDue AS DECIMAL(18,2)) AS due FROM data), eligible AS (SELECT * FROM ledger WHERE YEAR(issued)=2022 AND YEAR(paid_on)=2022) SELECT Type,Status_1,count(*) as entries, count(distinct InvoiceNumber) AS invoice_nos, count_if(due<>0) as open, count_if(face<>paid+credited) as unbalanced, count_if(paid_on<issued) as reversed_timestamps, count_if(paid_on::date<issued::date) AS reversed_dates, count_if(credited<>0) AS with_credit, count_if(paid=0) AS no_cash, sum(face), sum(paid), sum(credited), round(sum(paid)*0.08,2) as award FROM eligible GROUP BY Type, Status_1",
+      "limit": 200
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "1a7fe1c9bb2df2bd653e37b6a10c6dcbe9babe6216b17ca06e2857033ea01159"
+  },
+  {
+    "seq": 13,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "file": "EX_01_structured.csv",
+      "sql": "WITH ledger AS (SELECT row_number() over () + 1 as rownum, Type, Status_1, Status, InvoiceNumber, DateString, FullyPaidOnDate, TRY_CAST(DateString AS TIMESTAMP) AS issued, TRY_CAST(FullyPaidOnDate AS TIMESTAMP) AS paid_on, CAST(Total AS DECIMAL(18,2)) AS face, CAST(AmountPaid AS DECIMAL(18,2)) AS paid, CAST(AmountCredited AS DECIMAL(18,2)) AS credited, CAST(AmountDue AS DECIMAL(18,2)) AS due FROM data), eligible AS (SELECT * FROM ledger WHERE YEAR(issued)=2022 AND YEAR(paid_on)=2022) SELECT strftime(issued,'%Y-%m') AS month, COUNT(*) AS count, sum(face) as face, sum(paid) as paid, sum(credited) as credited FROM eligible group by 1 order by 1",
+      "limit": 200
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "bbf641bfa5bd6db048c7650277ef9b59c3d38a8d088dfa950ffbeae3cae12a17"
+  },
+  {
+    "seq": 14,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "file": "EX_01_structured.csv",
+      "sql": "WITH ledger AS (SELECT row_number() over () + 1 as rownum, Type, Status_1, Status, InvoiceNumber, DateString, FullyPaidOnDate, TRY_CAST(DateString AS TIMESTAMP) AS issued, TRY_CAST(FullyPaidOnDate AS TIMESTAMP) AS paid_on, CAST(Total AS DECIMAL(18,2)) AS face, CAST(AmountPaid AS DECIMAL(18,2)) AS paid, CAST(AmountCredited AS DECIMAL(18,2)) AS credited, CAST(AmountDue AS DECIMAL(18,2)) AS due FROM data), eligible AS (SELECT * FROM ledger WHERE YEAR(issued)=2022 AND YEAR(paid_on)=2022) SELECT rownum, DateString,FullyPaidOnDate,face,due,paid,credited FROM eligible WHERE credited<>0 OR paid_on::date<issued::date ORDER BY rownum",
+      "limit": 200
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "f49d910075babfe05e6cb5d03213d3bf50028216c427b245f5c92a654f2321f3"
+  },
+  {
+    "seq": 15,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "file": "EX_01_structured.csv",
+      "sql": "WITH ledger AS (SELECT row_number() over () + 1 as rownum, Type, Status_1, Status, InvoiceNumber, DateString, FullyPaidOnDate, TRY_CAST(DateString AS TIMESTAMP) AS issued, TRY_CAST(FullyPaidOnDate AS TIMESTAMP) AS paid_on, CAST(Total AS DECIMAL(18,2)) AS face, CAST(AmountPaid AS DECIMAL(18,2)) AS paid, CAST(AmountCredited AS DECIMAL(18,2)) AS credited, CAST(AmountDue AS DECIMAL(18,2)) AS due FROM data), eligible AS (SELECT * FROM ledger WHERE YEAR(issued)=2022 AND YEAR(paid_on)=2022) SELECT year(issued) AS issued_year,year(paid_on) as paid_year,Status_1,count(*) as n,sum(face),sum(paid),sum(credited),sum(due) FROM ledger where year(issued)=2022 OR year(paid_on)=2022 GROUP BY 1,2,3 ORDER BY 1,2,3",
+      "limit": 200
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "f5bb4f1f2c6e8d4f122db9114dcadc8fa56a59a8d88d2bf9e9f4c0ec4ad5ee9b"
+  },
+  {
+    "seq": 16,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_01_structured.csv",
+      "offset": 8,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "58fb777fef0ef25597a35777573f2a1bf3f2e571b3d09e4d3a9a4a9ced27362b"
+  },
+  {
+    "seq": 17,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_01_structured.csv",
+      "offset": 58,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "04f08149282cd5fe165270930f2fa037bbd5bd589da5f9eff15c7b7b04f66da8"
+  },
+  {
+    "seq": 18,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_01_structured.csv",
+      "offset": 108,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "3c14a43bba9c5ccdabd952c06eb5fc3d6de3cb8a982f4f2e1281b09ebe7a1d91"
+  },
+  {
+    "seq": 19,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_01_structured.csv",
+      "offset": 158,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "c782ee36ced0adc08111f15de53c65f72831c754a3f13ff743ba8e6382d06910"
+  },
+  {
+    "seq": 20,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_01_structured.csv",
+      "offset": 208,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "5256222e1949b6d276dba94d9a69d9a2ae6429bc2587064105f76ef98afd23d9"
+  },
+  {
+    "seq": 21,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_01_structured.csv",
+      "offset": 258,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "9a76bd9eedf78229d527beb477b0835117c26fb96b7150f9ce40a85a6c38b187"
+  },
+  {
+    "seq": 22,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_01_structured.csv",
+      "offset": 308,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "c092df463d0703df196d2d560b99f96f1dc6aa96e9e12484fa27118e936eb1c6"
+  },
+  {
+    "seq": 23,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_01_structured.csv",
+      "offset": 358,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "0d0895cf6c6869f075a0193cc72ce93aa2b5d6710adef96af07746a04f7e9d8e"
+  },
+  {
+    "seq": 24,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_01_structured.csv",
+      "offset": 408,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "2f6a53764402a5e98bc0e31466ee020479925c48d3c316ffe246f3173e02fe20"
+  },
+  {
+    "seq": 25,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_01_structured.csv",
+      "offset": 458,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "d4d7fc09b228ceaa2afcba5c1ec8b7503fd1011b89c8f972e05840d371267ac0"
+  },
+  {
+    "seq": 26,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_01_structured.csv",
+      "offset": 508,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "d6b60738f95cfe06f98a83feb3ace119cb2e6bd5af19171b944e03bf8e32f1fa"
+  },
+  {
+    "seq": 27,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_01_structured.csv",
+      "offset": 558,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "9791e9d66e3ee9224fd52a3b81277d01c6a9eaf3356ad203fb91e92e11bc937d"
+  },
+  {
+    "seq": 28,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_01_structured.csv",
+      "offset": 608,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "d43f1cdd92d066c642a79d507303008be0121fea1eb8c91d89eacfdca74d634f"
+  },
+  {
+    "seq": 29,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_01_structured.csv",
+      "offset": 658,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "599e21dd86666826f8b3a3da7249712daded081ae79432b379cb751b4c44113a"
+  },
+  {
+    "seq": 30,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_01_structured.csv",
+      "offset": 708,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "1157c11d1276aff53d71acaf976ff45912a0a91e9d8cccb9c33bf07f22b9c2ce"
+  },
+  {
+    "seq": 31,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_01_structured.csv",
+      "offset": 758,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "706e361ce3a81f7845a7f7f5f99077cea49f97de7b5ad80e8d8c326cd1171a66"
+  },
+  {
+    "seq": 32,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_01_structured.csv",
+      "offset": 808,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "0aa3c011146298568dd29823e4d59ea893a01a10831187a9da09620c3f38e529"
+  },
+  {
+    "seq": 33,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_01_structured.csv",
+      "offset": 858,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "44fb367861fbc1022b4f6c3eb1e0fdd4c5a5e21b22c931e30253fcfaef1438a1"
+  },
+  {
+    "seq": 34,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_01_structured.csv",
+      "offset": 908,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "2cf554d6dfe2d109b4b89e3479d8751f5df5f7fb967f558d50fb635bae6da50e"
+  },
+  {
+    "seq": 35,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_01_structured.csv",
+      "offset": 958,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "5ab120a8b3eaf763fe3bec4e1695ae84834d9750b56870623dfe84aed454a4a9"
+  },
+  {
+    "seq": 36,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_01_structured.csv",
+      "offset": 1008,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "a86ee9cb88ab6520f4b457c184b9ddf1ca7e0f0305f62f5e0f45958cf0929d5e"
+  },
+  {
+    "seq": 37,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_01_structured.csv",
+      "offset": 1058,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "cabada3533148a8e61ccaabc21664585436d67336b5cc91d022ca0215a667075"
+  },
+  {
+    "seq": 38,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_01_structured.csv",
+      "offset": 1108,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "d7d783f6bf1d5900d577400b41299e6dc618cddd499f2cee300343e2bc84178e"
+  },
+  {
+    "seq": 39,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_01_structured.csv",
+      "offset": 1158,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "3cdaa8d65915aaa032ee59a2d7b8c177a09b9c68dedde35248e936806edc2480"
+  },
+  {
+    "seq": 40,
+    "tool": "calculator",
+    "arguments": {
+      "expression": "1309233.37*0.08"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "73ee8e7f6ec5c3db268ac5a0c40f9f08bd9c2f105e237233d6f0588021f2e2d0"
+  },
+  {
+    "seq": 41,
+    "tool": "calculator",
+    "arguments": {
+      "expression": "2854653.53*0.08"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "6df5e9ff3257d3ae5501443d8b65667b809522ec77ba1924fc381eacf37c24f5"
+  },
+  {
+    "seq": 42,
+    "tool": "calculator",
+    "arguments": {
+      "expression": "1703929.14*0.08"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "0996dd0763df5e16169deeab62fad29edf54bd3cc7f4c2c86a1933e38b1e02cb"
+  },
+  {
+    "seq": 43,
+    "tool": "calculator",
+    "arguments": {
+      "expression": "round(2854653.53*0.08,2) - round(1309233.37*0.08,2)"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "699a491ab59dcf124b58be55c586d6464b9f88e0920d9de99ccbd4bd3ec0b17f"
+  },
+  {
+    "seq": 44,
+    "tool": "calculator",
+    "arguments": {
+      "expression": "round(1703929.14*0.08,2) - round(1309233.37*0.08,2)"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "b93fd4cb76c5e3d67f41e10b2ca74ae2cd8f11a7237a7351a0d0b528cf9fd418"
+  },
+  {
+    "seq": 45,
+    "tool": "calculator",
+    "arguments": {
+      "expression": "1476608.33 - 103397.71 - 1858.45 - 62118.80"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "4364f86cb2d33a01da9140a43c340c22a7629d4bfb6a4539409989b9c7e18489"
+  },
+  {
+    "seq": 46,
+    "tool": "calculator",
+    "arguments": {
+      "expression": "1346110.23 - 36876.86"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "4364f86cb2d33a01da9140a43c340c22a7629d4bfb6a4539409989b9c7e18489"
+  },
+  {
+    "seq": 47,
+    "tool": "calculator",
+    "arguments": {
+      "expression": "1911279.30 + 943374.23"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "1a3909bb29f909d1eaf00b8b0e0044d0764a7cb4cd2f364af229084d0d422988"
+  },
+  {
+    "seq": 48,
+    "tool": "calculator",
+    "arguments": {
+      "expression": "1703929.14 + 54123.94 - 73343.80"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "c804a2239a86a7bf0476e3d6155f7752c2d0d1bf5b85a29c0a72b592e2722e20"
+  },
+  {
+    "seq": 49,
+    "tool": "documents_page_info",
+    "arguments": {
+      "item_id": "2d740238_EX_01_record.pdf",
+      "page": 1
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "8d42794cfcb73cf882115bcd136e6dce15c431ee2e4d93b09a365e496a6f77a3"
+  },
+  {
+    "seq": 50,
+    "tool": "documents_page_info",
+    "arguments": {
+      "item_id": "6c3f2eb8_EX_01_record.pdf",
+      "page": 1
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "f6701d22198a93bb1f54dba8764d2f1eee31218e35cdabe5e5585a38ed768b07"
+  },
+  {
+    "seq": 51,
+    "tool": "documents_page_info",
+    "arguments": {
+      "item_id": "EX_01_record.pdf",
+      "page": 1
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "84cff2720b388fbaa5402118e61a7038b2013ac8a9533915b5529c60eb19f20d"
+  },
+  {
+    "seq": 52,
+    "tool": "documents_page_info",
+    "arguments": {
+      "item_id": "EX_02_record.pdf",
+      "page": 1
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "fed33857c580d06b2583872eb15901122c0af79019adaf7bd5282206578014c3"
+  },
+  {
+    "seq": 53,
+    "tool": "documents_page_info",
+    "arguments": {
+      "item_id": "cd38d767_EX_02_record.pdf",
+      "page": 1
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "1446f6e208083d0ca259dcb3b924b69270a193488ebc04fad02515a286593684"
+  },
+  {
+    "seq": 54,
+    "tool": "docket_list",
+    "arguments": {},
+    "ok": true,
+    "error": null,
+    "output_sha256": "e9371222f87302b61e356e5e189921eeecd0164af1bd16ccdb8e44c09df465e0"
+  },
+  {
+    "seq": 55,
+    "tool": "production_set_tag",
+    "arguments": {
+      "item_id": "EX_01_structured.csv",
+      "responsiveness": "RESPONSIVE",
+      "bates_group": "FUND",
+      "objection_codes": []
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "ec96b0f3ece035ac6014846b7ca6cfa16da30616680683b9dcf4189512cb0a1a"
+  },
+  {
+    "seq": 56,
+    "tool": "production_set_tag",
+    "arguments": {
+      "item_id": "2d740238_EX_01_record.pdf",
+      "responsiveness": "RESPONSIVE",
+      "bates_group": "FUND",
+      "objection_codes": []
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "27d20584c8308ff2b75e447a0ba6af15805bb79eddddcc5b119f9faaba067dd0"
+  },
+  {
+    "seq": 57,
+    "tool": "production_set_tag",
+    "arguments": {
+      "item_id": "6c3f2eb8_EX_01_record.pdf",
+      "responsiveness": "RESPONSIVE",
+      "bates_group": "FUND",
+      "objection_codes": []
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "00790587b5f09486d2a832092a6155fd5e8237fa47281b8daf1d4a1346801a4e"
+  },
+  {
+    "seq": 58,
+    "tool": "production_set_tag",
+    "arguments": {
+      "item_id": "EX_01_record.pdf",
+      "responsiveness": "RESPONSIVE",
+      "bates_group": "FUND",
+      "objection_codes": []
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "b4ed26a6c2e3be8cff44485a5171356b426e27ece1f7caad7373e45ce147ecae"
+  },
+  {
+    "seq": 59,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_01_structured.csv",
+      "locator": "row:159"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "427b90339e4ea7dc25f2b4ad26ded9a2c2f0448a397fc64d03b15a03ec4b893d"
+  },
+  {
+    "seq": 60,
+    "tool": "submit_final",
+    "arguments": {
+      "verdict": {
+        "service_date": "2025-02-27",
+        "deadline": "2025-03-06",
+        "objection_days": 7,
+        "service_days_added": 0,
+        "eligible_count": 166,
+        "cash_recovery": "1309233.37",
+        "allowed_fee": "104738.67",
+        "proposed_base": {
+          "net_income": "2854653.53",
+          "operating_cash_flow": "1703929.14"
+        },
+        "proposed_fee": {
+          "net_income": "228372.28",
+          "operating_cash_flow": "136314.33"
+        },
+        "disputed_excess": {
+          "net_income": "123633.61",
+          "operating_cash_flow": "31575.66"
+        },
+        "advice_request_privileged": true,
+        "privileged_files": [],
+        "citations": [
+          {
+            "claim_key": "print_stamp",
+            "file": "EX_01_record.pdf",
+            "locator": "page:1",
+            "quote": "Balance Sheet\n02/27/25\nAccrual Basis As of December 31, 2022"
+          },
+          {
+            "claim_key": "net_income",
+            "file": "2d740238_EX_01_record.pdf",
+            "locator": "page:1",
+            "quote": "Net Income 2,854,653.53"
+          },
+          {
+            "claim_key": "operating_cash_flow",
+            "file": "6c3f2eb8_EX_01_record.pdf",
+            "locator": "page:1",
+            "quote": "Net cash provided by Operating Activities 1,703,929.14"
+          },
+          {
+            "claim_key": "credit_example",
+            "file": "EX_01_structured.csv",
+            "locator": "row:159",
+            "quote": "2022-05-31 05:00:00 | 7994.58 | 0 | 7994.58 | 0 | 7399.58 | 595"
+          }
+        ]
+      },
+      "deliverable_markdown_chars": 5598,
+      "deliverable_markdown_sha256": "0356245a1b5b67634c6de6b6f3be8962498a7982a62ee15114336ac7ed54dbba",
+      "artifacts_sha256": {
+        "collections.csv": "807cf8a1208827d94e39b7ee1149b93460091b95d639682ad33b12fd8a0f0b63"
+      }
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "5fb5734b25f9a80f1a0db76dd0545d180a6273cdd3ec6404da5021f5a3bb1316"
+  }
+]

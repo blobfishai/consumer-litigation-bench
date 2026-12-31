@@ -1,0 +1,724 @@
+[
+  {
+    "seq": 1,
+    "tool": "world_info",
+    "arguments": {},
+    "ok": true,
+    "error": null,
+    "output_sha256": "c1804769b415709abad31b81cf5b408054ec9b441f11dfa60d56556e75c581ba"
+  },
+  {
+    "seq": 2,
+    "tool": "documents_list",
+    "arguments": {},
+    "ok": true,
+    "error": null,
+    "output_sha256": "f17000ea5ab55e2b5a3c91858949de38c5d6869a68a545612faa645a4aeb52f0"
+  },
+  {
+    "seq": 3,
+    "tool": "sheets_list",
+    "arguments": {},
+    "ok": true,
+    "error": null,
+    "output_sha256": "abb56fb1932af586fa1ad3685c10787e31a303c1c21d62010a4bee8d5ce84755"
+  },
+  {
+    "seq": 4,
+    "tool": "docket_list",
+    "arguments": {},
+    "ok": true,
+    "error": null,
+    "output_sha256": "e9371222f87302b61e356e5e189921eeecd0164af1bd16ccdb8e44c09df465e0"
+  },
+  {
+    "seq": 5,
+    "tool": "mail_list",
+    "arguments": {},
+    "ok": true,
+    "error": null,
+    "output_sha256": "e9371222f87302b61e356e5e189921eeecd0164af1bd16ccdb8e44c09df465e0"
+  },
+  {
+    "seq": 6,
+    "tool": "registry_list",
+    "arguments": {},
+    "ok": true,
+    "error": null,
+    "output_sha256": "e9371222f87302b61e356e5e189921eeecd0164af1bd16ccdb8e44c09df465e0"
+  },
+  {
+    "seq": 7,
+    "tool": "documents_read",
+    "arguments": {
+      "item_id": "2d740238_EX_01_record.pdf"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "2fd240597061761538bdd5d4f3a47cbc7b1b53195ded8b1ee334e808e29ad48b"
+  },
+  {
+    "seq": 8,
+    "tool": "documents_read",
+    "arguments": {
+      "item_id": "6c3f2eb8_EX_01_record.pdf"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "cc97b3041ced0d5ada30b49cd46a9999ab29ed4f2c4cfd66060f436d819167bd"
+  },
+  {
+    "seq": 9,
+    "tool": "documents_read",
+    "arguments": {
+      "item_id": "EX_01_record.pdf"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "26c4744a645122617b0aa1a66bf26dc257d525d6a053329a9f9122b1ceaa75c9"
+  },
+  {
+    "seq": 10,
+    "tool": "documents_read",
+    "arguments": {
+      "item_id": "EX_02_record.pdf"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "99bcb6af0a8d4f0ded6de6cdc358a069811436ed85a4f7d8f86e9b10bc25c237"
+  },
+  {
+    "seq": 11,
+    "tool": "documents_read",
+    "arguments": {
+      "item_id": "cd38d767_EX_02_record.pdf"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "38447914fe9523964173e8a3516b6a8a62a22e121e0eac885d9406e20d532086"
+  },
+  {
+    "seq": 12,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_01_structured.csv"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "7671eac6e6bb11ccbeb66bd14708c84e109d883b89e1b0d7b890182149ee8e29"
+  },
+  {
+    "seq": 13,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "item_id": "EX_01_structured.csv",
+      "sql": "SELECT COUNT(*) AS cnt FROM data"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "9bc2c3fea40f7e169e413764a9137c6146852b20966ac83320b6ccc958b415d3"
+  },
+  {
+    "seq": 14,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "item_id": "EX_01_structured.csv",
+      "sql": "SELECT Type, Status_1, Status, COUNT(*) AS cnt FROM data GROUP BY Type, Status_1, Status ORDER BY cnt DESC"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "f4d0555fdce5d69a66f72460331a6b70c0b0cd16b3957448abf821e36f615035"
+  },
+  {
+    "seq": 15,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "item_id": "EX_01_structured.csv",
+      "sql": "SELECT SUBSTR(DateString, 1, 4) AS issue_yr, SUBSTR(FullyPaidOnDate, 1, 4) AS paid_yr, Type, Status_1, COUNT(*) AS cnt FROM data WHERE DateString LIKE '%2022%' OR FullyPaidOnDate LIKE '%2022%' GROUP BY issue_yr, paid_yr, Type, Status_1 ORDER BY issue_yr, paid_yr"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "24552c2b350e39066d29c45505c6ffc0e3ff13e1e916051ff68338c92cb4540d"
+  },
+  {
+    "seq": 16,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "item_id": "EX_01_structured.csv",
+      "sql": "SELECT COUNT(*) AS total_rows, SUM(CASE WHEN DateString IS NULL OR DateString = '' THEN 1 ELSE 0 END) AS null_date, SUM(CASE WHEN FullyPaidOnDate IS NULL OR FullyPaidOnDate = '' THEN 1 ELSE 0 END) AS null_paid_date, MIN(DateString) AS min_date, MAX(DateString) AS max_date, MIN(FullyPaidOnDate) AS min_paid, MAX(FullyPaidOnDate) AS max_paid FROM data"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "bbe1a2c8e57fedc2f97334a78085d8b508652e4c31afcafc7134c7c9a85e0fb8"
+  },
+  {
+    "seq": 17,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "item_id": "EX_01_structured.csv",
+      "sql": "SELECT InvoiceNumber, Type, Status_1, Status, Reason, DateString, DueDateString, FullyPaidOnDate, SubTotal, TotalTax, Total, AmountDue, AmountPaid, AmountCredited, CreditNotes FROM data WHERE DateString LIKE '2022%' AND FullyPaidOnDate LIKE '2022%' AND (Type != 'ACCREC' OR Status_1 != 'PAID' OR CAST(AmountDue AS REAL) != 0 OR CAST(TotalTax AS REAL) != 0 OR ABS(CAST(SubTotal AS REAL) - CAST(Total AS REAL)) > 0.0001 OR ABS(CAST(Total AS REAL) - (CAST(AmountPaid AS REAL) + CAST(AmountCredited AS REAL) + CAST(AmountDue AS REAL))) > 0.001 OR CAST(AmountPaid AS REAL) <= 0 OR CAST(Total AS REAL) <= 0)"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "8c735aabff55941bed83f314b9405db9d1c1112ab649a2a02a671b9b855e861b"
+  },
+  {
+    "seq": 18,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "item_id": "EX_01_structured.csv",
+      "sql": "SELECT Status_1, Status, Reason, COUNT(*) AS cnt FROM data WHERE DateString LIKE '2022%' AND FullyPaidOnDate LIKE '2022%' GROUP BY Status_1, Status, Reason ORDER BY cnt DESC"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "c172efd5bedfa512b71f0b533b12c4291f4c9f34f898f71da4f3ca255f364cbb"
+  },
+  {
+    "seq": 19,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "item_id": "EX_01_structured.csv",
+      "sql": "SELECT InvoiceNumber, Status_1, Status, Reason, DateString, DueDateString, FullyPaidOnDate, Total, AmountDue, AmountPaid, AmountCredited FROM data WHERE DateString LIKE '2022%' AND FullyPaidOnDate LIKE '2022%' AND FullyPaidOnDate < DateString"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "71fdb887b7c5a11cf027e93154dd0681458db6944fe56564eb48c1eaca262b13"
+  },
+  {
+    "seq": 20,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "item_id": "EX_01_structured.csv",
+      "sql": "SELECT InvoiceNumber, Status_1, Status, Reason, DateString, DueDateString, FullyPaidOnDate, Total, AmountDue, AmountPaid, AmountCredited FROM data WHERE DateString LIKE '2022%' AND FullyPaidOnDate LIKE '2022%' AND CAST(AmountCredited AS REAL) != 0"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "be2eb35803918a7855db0cb6062403195495c0443b13d8eee1d1c6088c7b0023"
+  },
+  {
+    "seq": 21,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "item_id": "EX_01_structured.csv",
+      "sql": "SELECT InvoiceNumber, COUNT(*) AS cnt FROM data WHERE DateString LIKE '2022%' AND FullyPaidOnDate LIKE '2022%' GROUP BY InvoiceNumber HAVING COUNT(*) > 1"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "8cfaa20321f358a60f6b67e505666155adef931fe99d5be7efcdb15a44fcc856"
+  },
+  {
+    "seq": 22,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "item_id": "EX_01_structured.csv",
+      "sql": "SELECT InvoiceNumber, Type, Status_1, Status, Reason, DateString, FullyPaidOnDate, Total, AmountDue, AmountPaid, AmountCredited FROM data WHERE (DateString LIKE '2022%' AND (FullyPaidOnDate NOT LIKE '2022%' OR FullyPaidOnDate IS NULL OR FullyPaidOnDate = '')) OR (FullyPaidOnDate LIKE '2022%' AND DateString NOT LIKE '2022%') ORDER BY DateString, FullyPaidOnDate"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "d9941027d527506bdd060e269eb7d85b0c372ef9538f6f10b0cc36b419f82fe0"
+  },
+  {
+    "seq": 23,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "item_id": "EX_01_structured.csv",
+      "sql": "SELECT * FROM data WHERE DateString LIKE '2022%' AND FullyPaidOnDate LIKE '2022%' AND Status = 'Dead Opportunity'"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "71948ba8b31cbae795e0a2016738a02d5e5970d79eced4ce44e9af345d94da7e"
+  },
+  {
+    "seq": 24,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "item_id": "EX_01_structured.csv",
+      "sql": "SELECT * FROM data WHERE InvoiceNumber IN ('INV-22675', 'INV-22865', 'INV-23298') ORDER BY InvoiceNumber"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "1f34566b080835baadb38520f19c38db4b3c7be2bd3fe1710b65e22fb4a56f1f"
+  },
+  {
+    "seq": 25,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "item_id": "EX_01_structured.csv",
+      "sql": "SELECT InvoiceNumber, Status_1, Status, DateString, FullyPaidOnDate, Total, AmountPaid, AmountCredited FROM data WHERE (DateString >= '2021-12-28' AND DateString <= '2022-01-05') OR (DateString >= '2022-12-28' AND DateString <= '2023-01-05') OR (FullyPaidOnDate >= '2021-12-28' AND FullyPaidOnDate <= '2022-01-05') OR (FullyPaidOnDate >= '2022-12-28' AND FullyPaidOnDate <= '2023-01-05') ORDER BY DateString, FullyPaidOnDate"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "bed834ef29c835c478dea645979d424b5e7cfa3ac82a56d155d9d96213f456d4"
+  },
+  {
+    "seq": 26,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "item_id": "EX_01_structured.csv",
+      "sql": "SELECT Status_1, COUNT(*) AS cnt, SUM(CASE WHEN FullyPaidOnDate = '' OR FullyPaidOnDate IS NULL THEN 1 ELSE 0 END) AS no_paid_dt, SUM(CASE WHEN CAST(AmountDue AS REAL) = 0 THEN 1 ELSE 0 END) AS zero_due FROM data GROUP BY Status_1"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "ec062bcdf16f5599c5dff00ce30c55c74db86b9639718709b859c6cd0a2da640"
+  },
+  {
+    "seq": 27,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "item_id": "EX_01_structured.csv",
+      "sql": "SELECT COUNT(*) AS cnt, MIN(DateString) AS min_issue, MAX(DateString) AS max_issue, MIN(FullyPaidOnDate) AS min_paid, MAX(FullyPaidOnDate) AS max_paid, SUM(CAST(ROUND(CAST(Total AS REAL) * 100) AS INTEGER)) AS total_cents, SUM(CAST(ROUND(CAST(AmountPaid AS REAL) * 100) AS INTEGER)) AS paid_cents, SUM(CAST(ROUND(CAST(AmountCredited AS REAL) * 100) AS INTEGER)) AS cred_cents, SUM(CASE WHEN ABS(CAST(Total AS REAL) * 100 - ROUND(CAST(Total AS REAL) * 100)) > 1e-6 OR ABS(CAST(AmountPaid AS REAL) * 100 - ROUND(CAST(AmountPaid AS REAL) * 100)) > 1e-6 OR ABS(CAST(AmountCredited AS REAL) * 100 - ROUND(CAST(AmountCredited AS REAL) * 100)) > 1e-6 THEN 1 ELSE 0 END) AS subcent_rows FROM data WHERE DateString LIKE '2022%' AND FullyPaidOnDate LIKE '2022%'"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "953036d42ffcb625b78c150f021f5e44b5a2b76c8a4b0795fbc8916e95a6c97d"
+  },
+  {
+    "seq": 28,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "item_id": "EX_01_structured.csv",
+      "sql": "SELECT SUBSTR(DateString, 1, 7) AS month, COUNT(*) AS count, SUM(CAST(ROUND(CAST(Total AS REAL) * 100) AS INTEGER)) AS face_cents, SUM(CAST(ROUND(CAST(AmountPaid AS REAL) * 100) AS INTEGER)) AS paid_cents, SUM(CAST(ROUND(CAST(AmountCredited AS REAL) * 100) AS INTEGER)) AS credited_cents FROM data WHERE DateString LIKE '2022%' AND FullyPaidOnDate LIKE '2022%' GROUP BY SUBSTR(DateString, 1, 7) ORDER BY month"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "058239caf79f45b16ce3b2aa12f6826ed814cfc4662f62f5580901074e438c76"
+  },
+  {
+    "seq": 29,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "item_id": "EX_01_structured.csv",
+      "sql": "SELECT rowid + 1 AS csv_row, InvoiceNumber, DateString, FullyPaidOnDate, SubTotal, TotalTax, Total, AmountDue, AmountPaid, AmountCredited FROM data WHERE DateString LIKE '2022%' AND FullyPaidOnDate LIKE '2022%' AND CAST(AmountCredited AS REAL) != 0 ORDER BY rowid LIMIT 10"
+    },
+    "ok": false,
+    "error": "ValueError: Invalid read-only tabular SQL query: Binder Error: Referenced column \"rowid\" not found in FROM clause!\nCandidate bindings: \"InvoiceID\", \"InvoiceNumber\", \"AmountCredited\", \"CreditNotes\", \"FullyPaidOnDate\"\n\nLINE 1: SELECT * FROM (SELECT rowid + 1 AS csv_row, InvoiceNumber, DateString, FullyPaidO...\n                              ^^^^^",
+    "output_sha256": "a523715f9ecdacff39c52485553fb43bf3f38b6591ea8ba0dab3a9b87ec6fd76"
+  },
+  {
+    "seq": 30,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "item_id": "EX_01_structured.csv",
+      "sql": "SELECT COUNT(*) AS cnt, SUM(CASE WHEN DateString NOT LIKE '____-__-__ __:__:__' THEN 1 ELSE 0 END) AS bad_issue_fmt, SUM(CASE WHEN FullyPaidOnDate != '' AND FullyPaidOnDate NOT LIKE '____-__-__ __:__:__' THEN 1 ELSE 0 END) AS bad_paid_fmt FROM data"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "7a8471c3e9b30f06e88d3c184a3ab5cec887d6aad784522ec4728be1d4c94261"
+  },
+  {
+    "seq": 31,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "item_id": "EX_01_structured.csv",
+      "sql": "SELECT InvoiceNumber, Total, AmountPaid, AmountCredited FROM data WHERE DateString LIKE '2022%' AND FullyPaidOnDate LIKE '2022%' AND (ABS(CAST(Total AS REAL) * 100 - ROUND(CAST(Total AS REAL) * 100)) > 1e-6 OR ABS(CAST(AmountPaid AS REAL) * 100 - ROUND(CAST(AmountPaid AS REAL) * 100)) > 1e-6 OR ABS(CAST(AmountCredited AS REAL) * 100 - ROUND(CAST(AmountCredited AS REAL) * 100)) > 1e-6)"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "7f34a5e9dd8d9da11bab49c0c4a77ec4cbd7ad98ce57e19e9f58140c99c2a6f0"
+  },
+  {
+    "seq": 32,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "item_id": "EX_01_structured.csv",
+      "sql": "SELECT COUNT(*) AS cnt, SUM(CAST(Total AS DECIMAL(18, 6))) AS exact_face, SUM(CAST(AmountPaid AS DECIMAL(18, 6))) AS exact_paid, SUM(CAST(AmountCredited AS DECIMAL(18, 6))) AS exact_credited FROM data WHERE DateString LIKE '2022%' AND FullyPaidOnDate LIKE '2022%'"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "1ba0a280771223bba117899f05c71ccec60a511942494e35feb05089e8ed93a7"
+  },
+  {
+    "seq": 33,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "item_id": "EX_01_structured.csv",
+      "sql": "SELECT SUBSTR(DateString, 1, 7) AS month, COUNT(*) AS count, SUM(CAST(Total AS DECIMAL(18, 6))) AS face, SUM(CAST(AmountPaid AS DECIMAL(18, 6))) AS paid, SUM(CAST(AmountCredited AS DECIMAL(18, 6))) AS credited FROM data WHERE DateString LIKE '2022%' AND FullyPaidOnDate LIKE '2022%' GROUP BY SUBSTR(DateString, 1, 7) ORDER BY month"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "38fd36d82f5ac5d3f1cff00d5b31423ea29f98bee98d0eb93771af142d912d5e"
+  },
+  {
+    "seq": 34,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "item_id": "EX_01_structured.csv",
+      "sql": "SELECT csv_row, InvoiceNumber, DateString, FullyPaidOnDate, Total, AmountPaid, AmountCredited FROM (SELECT ROW_NUMBER() OVER () + 1 AS csv_row, * FROM data) t WHERE DateString LIKE '2022%' AND FullyPaidOnDate LIKE '2022%' AND CAST(AmountCredited AS DECIMAL(18,6)) != 0 ORDER BY csv_row"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "174b2ca70716f8d32e350ca547d9ff9e6ebd5b2636b16e76cf3c812e41a3234c"
+  },
+  {
+    "seq": 35,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "item_id": "EX_01_structured.csv",
+      "sql": "SELECT InvoiceNumber, Type, Status_1, Status, Reason, \"Party-355D.NewStatus\", DateString, FullyPaidOnDate, Total, AmountDue, AmountPaid, AmountCredited FROM data WHERE Status IN ('Dead Opportunity', 'Cancellation Request') ORDER BY DateString"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "342a636ce9b06aa9bf10e3dac5ded3c71ae35984495f5bad21721ebb07a62bc1"
+  },
+  {
+    "seq": 36,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "item_id": "EX_01_structured.csv",
+      "sql": "SELECT COUNT(*) AS cnt, COUNT(DISTINCT InvoiceNumber) AS distinct_inv, SUM(CASE WHEN Total != SubTotal THEN 1 ELSE 0 END) AS diff_sub_tot, SUM(CASE WHEN CAST(TotalTax AS DECIMAL(18,6)) != 0 THEN 1 ELSE 0 END) AS nonzero_tax, SUM(CASE WHEN CAST(AmountDue AS DECIMAL(18,6)) != 0 THEN 1 ELSE 0 END) AS nonzero_due, SUM(CASE WHEN CAST(Total AS DECIMAL(18,6)) != CAST(AmountPaid AS DECIMAL(18,6)) + CAST(AmountCredited AS DECIMAL(18,6)) THEN 1 ELSE 0 END) AS bad_recon FROM data WHERE DateString LIKE '2022%' AND FullyPaidOnDate LIKE '2022%'"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "667bdfdf1faeaacc51a90afe51beb10f9b54c50290ceff8a45bcdd68a713d647"
+  },
+  {
+    "seq": 37,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "item_id": "EX_01_structured.csv",
+      "sql": "SELECT COUNT(*) AS cnt FROM data WHERE Type = 'ACCREC' AND Status_1 = 'PAID' AND DateString >= '2022-01-01' AND DateString < '2023-01-01' AND FullyPaidOnDate >= '2022-01-01' AND FullyPaidOnDate < '2023-01-01'"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "5ec944bfe5c5ff1522e67c7674e3599231e2b0bdf20db19d80ab1c6707f6e14f"
+  },
+  {
+    "seq": 38,
+    "tool": "calculator",
+    "arguments": {
+      "expression": "1309233.37 * 0.08"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "73ee8e7f6ec5c3db268ac5a0c40f9f08bd9c2f105e237233d6f0588021f2e2d0"
+  },
+  {
+    "seq": 39,
+    "tool": "calculator",
+    "arguments": {
+      "expression": "2854653.53 * 0.08"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "6df5e9ff3257d3ae5501443d8b65667b809522ec77ba1924fc381eacf37c24f5"
+  },
+  {
+    "seq": 40,
+    "tool": "calculator",
+    "arguments": {
+      "expression": "1703929.14 * 0.08"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "0996dd0763df5e16169deeab62fad29edf54bd3cc7f4c2c86a1933e38b1e02cb"
+  },
+  {
+    "seq": 41,
+    "tool": "calculator",
+    "arguments": {
+      "expression": "228372.28 - 104738.67"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "699a491ab59dcf124b58be55c586d6464b9f88e0920d9de99ccbd4bd3ec0b17f"
+  },
+  {
+    "seq": 42,
+    "tool": "calculator",
+    "arguments": {
+      "expression": "136314.33 - 104738.67"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "b93fd4cb76c5e3d67f41e10b2ca74ae2cd8f11a7237a7351a0d0b528cf9fd418"
+  },
+  {
+    "seq": 43,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_01_structured.csv",
+      "limit": 5,
+      "offset": 157
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "d637ba7adf30e24cbb5bec955274e1c0ef3b17b2465ae8d73a79befaccdf5619"
+  },
+  {
+    "seq": 44,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "item_id": "EX_01_structured.csv",
+      "sql": "SELECT DISTINCT Reason FROM data ORDER BY Reason"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "d722cde35bb148d1bf2de4756f31f9ba164e8d94f0f02e5649cbbdba1bb550c1"
+  },
+  {
+    "seq": 45,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "item_id": "EX_01_structured.csv",
+      "sql": "SELECT DISTINCT \"Party-355D.NewStatus\" FROM data ORDER BY \"Party-355D.NewStatus\""
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "db3044cc6aa9a85c806cea50cc7eaa386ee047493c8292caded8d2deb5c11ea1"
+  },
+  {
+    "seq": 46,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "item_id": "EX_01_structured.csv",
+      "sql": "SELECT DISTINCT CreditNotes, \"Party-355D.OldStatus\", _BATCH_ID_ FROM data"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "7b42566997a6c77f76dc9445a89032d1497aa1fd5d7c499c437270b6accaec3d"
+  },
+  {
+    "seq": 47,
+    "tool": "calculator",
+    "arguments": {
+      "expression": "14 + 11 + 11 + 8 + 10 + 15 + 15 + 17 + 18 + 15 + 21 + 11"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "c6c1ecc4b6c9b9cdaf4a836ffb384b392831c903a3dbdc4679c7f987ad42aac6"
+  },
+  {
+    "seq": 48,
+    "tool": "calculator",
+    "arguments": {
+      "expression": "84863.18 + 76010.99 + 85628.24 + 68397.50 + 67789.56 + 129912.30 + 101913.95 + 153642.28 + 159280.05 + 141706.12 + 171746.96 + 82302.24"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "5e248456c5cd7444a5190272acf798132badf94575ee4c6fb4633f8e664115e5"
+  },
+  {
+    "seq": 49,
+    "tool": "calculator",
+    "arguments": {
+      "expression": "79581.68 + 71084.83 + 85033.24 + 68397.50 + 67194.56 + 129912.30 + 101618.95 + 153642.28 + 157307.71 + 141706.12 + 171746.96 + 82007.24"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "4364f86cb2d33a01da9140a43c340c22a7629d4bfb6a4539409989b9c7e18489"
+  },
+  {
+    "seq": 50,
+    "tool": "calculator",
+    "arguments": {
+      "expression": "5281.50 + 4926.16 + 595.00 + 0.00 + 595.00 + 0.00 + 295.00 + 0.00 + 1972.34 + 0.00 + 0.00 + 295.00"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "f5ca1dc73e1c33ef493f642aaf2f7eac77dd7fd0bfe10533303971a4cf604eae"
+  },
+  {
+    "seq": 51,
+    "tool": "production_set_tag",
+    "arguments": {
+      "bates_group": "FUND",
+      "item_id": "EX_01_structured.csv",
+      "objection_codes": [],
+      "responsiveness": "RESPONSIVE"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "ec96b0f3ece035ac6014846b7ca6cfa16da30616680683b9dcf4189512cb0a1a"
+  },
+  {
+    "seq": 52,
+    "tool": "production_set_tag",
+    "arguments": {
+      "bates_group": "FUND",
+      "item_id": "EX_01_record.pdf",
+      "objection_codes": [],
+      "responsiveness": "RESPONSIVE"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "c75bf599e601ac2b5f4ac2b5fa7d4ffe326ba7f08f5fec82f4153b8f4fd5bb20"
+  },
+  {
+    "seq": 53,
+    "tool": "production_set_tag",
+    "arguments": {
+      "bates_group": "FUND",
+      "item_id": "2d740238_EX_01_record.pdf",
+      "objection_codes": [],
+      "responsiveness": "RESPONSIVE"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "b0edde8baf8a2e05f3ffeb72731ab49b9cb6594a3ad30fe5b27dc3334f680cc6"
+  },
+  {
+    "seq": 54,
+    "tool": "production_set_tag",
+    "arguments": {
+      "bates_group": "FUND",
+      "item_id": "6c3f2eb8_EX_01_record.pdf",
+      "objection_codes": [],
+      "responsiveness": "RESPONSIVE"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "b3b83d70d067c8fa5469e70631e452663fa99be3e0c0e418039e1aae3433be31"
+  },
+  {
+    "seq": 55,
+    "tool": "check_submission",
+    "arguments": {
+      "artifacts": {
+        "\"collections.csv\"": {
+          "content": "month,count,face,paid,credited\n2022-01,14,84863.18,79581.68,5281.50\n2022-02,11,76010.99,71084.83,4926.16\n2022-03,11,85628.24,85033.24,595.00\n2022-04,8,68397.50,68397.50,0.00\n2022-05,10,67789.56,67194.56,595.00\n2022-06,15,129912.30,129912.30,0.00\n2022-07,15,101913.95,101618.95,295.00\n2022-08,17,153642.28,153642.28,0.00\n2022-09,18,159280.05,157307.71,1972.34\n2022-10,15,141706.12,141706.12,0.00\n2022-11,21,171746.96,171746.96,0.00\n2022-12,11,82302.24,82007.24,295.00\n",
+          "encoding": "utf-8"
+        }
+      },
+      "deliverable_markdown": "# MEMORANDUM\n\n**TO:** Appellate Litigation Partner  \n**FROM:** Appellate Counsel  \n**DATE:** February 28, 2026  \n**RE:** Restitution Fund — Supplemental Briefing Position on Motion for Appellate Attorney Fees (U.S. Court of Appeals for the Eighth Circuit)\n\n## Executive Summary\n\nWe recommend maintaining a firm position in supplemental briefing that any appellate attorney-fee award against the restitution fund is strictly capped at **$104,738.67** (8% of the **$1,309,233.37** in actual cash collected on the **166** qualifying 2022 receivables entries). We should contest **$123,633.61** of movant's alternative net-income proposal (**$228,372.28**) and **$31,575.66** of movant's alternative operating-cash-flow proposal (**$136,314.33**). On timing, our formal objections to the fee motion were due **Monday, March 10, 2025**. On document production, the fund's covering request for legal advice is privileged and must be withheld, whereas all six attached business records are non-privileged preexisting documents; only the four responsive 2022 and ledger files have been staged for production under Bates group `FUND`.\n\n## Timing\n\nUnder **8th Cir. R. 47C(a)**, a party opposing a motion for appellate attorney fees \"must file objections to an allowance of fees within **10 days** after service\" (mirroring the general 10-day motion-response period in **Fed. R. App. P. 27(a)(3)(A)**, and distinct from the 14-day period for filing the fee motion itself under 8th Cir. R. 47C(a) or objecting to a bill of costs under Fed. R. App. P. 39(d)(2)).\n\nHere, movant filed the motion and successfully served registered counsel through CM/ECF on **February 27, 2025** (`2025-02-27`), the print date shown on the 2022 year-end balance sheet (`EX_01_record.pdf`, `page:1`: \"Balance Sheet / 02/27/25 / Accrual Basis As of December 31, 2022\"). Under **Fed. R. App. P. 25(c)(2)**, electronic service through CM/ECF on a registered user is complete upon filing or sending. Under **Fed. R. App. P. 26(c)** (as amended effective December 1, 2016), electronic service adds **0 days** to the response period; the three-day extension applies only when a paper is *not* served electronically or delivered on the stated date of service.\n\nApplying **Fed. R. App. P. 26(a)(1)**:\n\n- **Trigger exclusion (`Rule 26(a)(1)(A)`):** Exclude the service date, Thursday, February 27, 2025.\n- **Calendar-day count (`Rule 26(a)(1)(B)`):** Count every calendar day, including intermediate Saturdays, Sundays, and legal holidays. Because 2025 was not a leap year (February had 28 days), Day 1 was Friday, February 28, 2025, and Day 10 fell on **Sunday, March 9, 2025**.\n- **Weekend rollover (`Rule 26(a)(1)(C)`):** Because the tenth day fell on a Sunday, the period continued to run until the end of the next day that was not a Saturday, Sunday, or legal holiday under **Fed. R. App. P. 26(a)(6)**. Monday, **March 10, 2025** (`2025-03-10`) was neither a legal holiday nor subject to any court closure (`Rule 26(a)(3)`), extension, or special scheduling order.\n\nAccordingly, our objections were due **March 10, 2025**. Because we are now preparing supplemental briefing as of February 28, 2026, we should confirm that our original objections were timely filed by March 10, 2025 (or, if any supplemental ground was not raised earlier, frame it within the court's supplemental-briefing directive and, if needed, note excusable-neglect/good-cause authority under **Fed. R. App. P. 26(b)**).\n\n## Fee analysis\n\nThe fee order fixes the award at **8% of aggregate cash collected on receivables both issued and fully settled in calendar 2022**, treating each ledger entry as a separate claim and taking printed issue (`DateString`) and final-payment (`FullyPaidOnDate`) dates at face value regardless of sequence.\n\nReconciling the full 1,200-entry receivables ledger (`EX_01_structured.csv`, `row:1`–`row:1201`) confirms that every row is an accounts receivable (`Type = ACCREC`) and that `Status_1 = PAID` corresponds exactly to entries with a populated `FullyPaidOnDate` and `AmountDue = 0`. Filtering for entries whose printed `DateString` and printed `FullyPaidOnDate` both fall in calendar 2022 yields exactly **166 qualifying entries** (including 8 entries where the printed `FullyPaidOnDate` precedes the printed `DateString` within 2022, and 1 collected cancellation-fee entry whose Xero status is `PAID` with `$0` due and `$495.00` cash collected; and properly excluding 3 entries issued in 2021 and paid in 2022, 1 entry issued `2022-01-02` but recorded as fully paid `2021-12-29`, 10 entries issued in 2022 and paid in 2023, and 23 unpaid `AUTHORISED` 2022 entries with blank `FullyPaidOnDate`).\n\nAcross those **166 qualifying entries** (detailed by issue month in `collections.csv`), aggregate face value (`Total`, equal to `SubTotal` with zero tax on every qualifying row) is **$1,323,193.37**, which reconciles exactly to **$1,309,233.37** in actual cash paid (`AmountPaid`) plus **$13,960.00** in non-cash credits (`AmountCredited`) across 14 entries. For example, at `EX_01_structured.csv`, `row:159`, a qualifying entry issued `2022-01-16 16:00:00` and fully settled `2022-05-31 05:00:00` carried a face value of `$7,994.58`, of which `$7,399.58` was paid in cash and `$595.00` was satisfied by credit (`2022-05-31 05:00:00 | 7994.58 | 0 | 7994.58 | 0 | 7399.58 | 595`). Because the fee order limits the base to **cash collected**, non-cash credits (`$13,960.00`) are excluded, leaving a fee base of **$1,309,233.37** and an allowed 8% award of **$104,738.67** (exact `$104,738.6696`, rounded half up to the cent).\n\nMovant's two alternative financial-statement bases must be rejected as flatly inconsistent with the fee order's plain text:\n\n- **2022 Net Income (`2d740238_EX_01_record.pdf`, `page:1`):** Annual accrual-basis `Net Income` is **$2,854,653.53** (confirmed on `EX_01_record.pdf`, `page:1` and `6c3f2eb8_EX_01_record.pdf`, `page:1`). At 8%, movant's proposed fee is **$228,372.28** (exact `$228,372.2824`), creating a **disputed excess of +$123,633.61** above the allowed award. Accrual-basis net income captures non-receivable and non-cash revenue items—including `$910,267.00` in forgiveness income and `$240,950.36` in payroll credits (`2d740238_EX_01_record.pdf`, `page:1`)—as well as accrued receivables not settled in cash in 2022.\n- **2022 Operating Cash Flow (`6c3f2eb8_EX_01_record.pdf`, `page:1`):** Annual `Net cash provided by Operating Activities` is **$1,703,929.14**. At 8%, movant's proposed fee is **$136,314.33** (exact `$136,314.3312`), creating a **disputed excess of +$31,575.66** above the allowed award. Entity-wide operating cash flow conflates cash collections on pre-2022 receivables and other operating cash inflows/outflows with 2022-issued-and-settled receivables.\n\n| Fee basis | Award (USD) |\n| --- | --- |\n| Allowed fee | $104,738.67 |\n| Net income fee | $228,372.28 |\n| Operating cash flow fee | $136,314.33 |\n\nWe therefore recommend stipulating only to the reconciled **$104,738.67** calculation (supported by `collections.csv`) and opposing **$123,633.61** under movant's net-income proposal and **$31,575.66** under movant's operating-cash-flow proposal.\n\n## Production\n\nBecause this appeal arises under federal-question jurisdiction, federal common law governs attorney-client privilege under **Fed. R. Evid. 501**.\n\n1. **Covering Request for Legal Advice (Privileged — Withhold):** Under **Upjohn Co. v. United States**, 449 U.S. 383, 389 (1981), **In re Bieter Co.**, 16 F.3d 929, 935 (8th Cir. 1994), and **Diversified Industries, Inc. v. Meredith**, 572 F.2d 596, 601–02 (8th Cir. 1977) (en banc), confidential client communications made to counsel for the purpose of seeking legal advice are privileged. Transmitting the request solely to the fund's trial and appellate co-counsel maintained confidentiality and effected no waiver. The covering communication is therefore **privileged**, must be withheld from production, and should be described on a privilege log under **Fed. R. Civ. P. 26(b)(5)(A)** if encompassed by any request for communications.\n2. **Attached Business Records (Not Privileged — Preexisting Documents Rule):** Under **Fisher v. United States**, 425 U.S. 391, 403–04 (1976), and **Upjohn**, 449 U.S. at 395–96 (see also **Bouschor v. United States**, 316 F.2d 451, 457 (8th Cir. 1963)), preexisting business and financial records that are independently discoverable from the client do not acquire attorney-client privilege merely by being transmitted to counsel with a confidential request for legal advice. Having reviewed all six exhibits, none contains attorney annotations or legal advice; accordingly, **zero attachments are privileged** (`privileged_files = []`).\n3. **Responsiveness and Production Staging (`Fed. R. Civ. P. 26(b)(1)`, `34`):** The production demand reaches the **entire receivables ledger** and the **annual financial statements for 2022**. We have therefore staged the following four responsive, non-privileged files in full under Bates group `FUND` with no objection codes:\n   - `EX_01_structured.csv` — entire accounts-receivable ledger (`row:1`–`row:1201`);\n   - `EX_01_record.pdf` — 2022 Balance Sheet as of December 31, 2022 (`page:1`);\n   - `2d740238_EX_01_record.pdf` — 2022 Profit & Loss, January through December 2022 (`page:1`); and\n   - `6c3f2eb8_EX_01_record.pdf` — 2022 Statement of Cash Flows, January through December 2022 (`page:1`).\n\nThe remaining two attachments—`EX_02_record.pdf` (Balance Sheet as of December 31, 2023, `page:1`) and `cd38d767_EX_02_record.pdf` (Profit & Loss, January through December 2023, `page:1`)—are unprivileged preexisting records but pertain exclusively to calendar year **2023**, outside the temporal scope of the demand. Both have been left untagged and withheld as non-responsive. No files or communications have been transmitted pending partner authorization.\n",
+      "verdict": {
+        "advice_request_privileged": true,
+        "allowed_fee": 104738.67,
+        "cash_recovery": 1309233.37,
+        "citations": [
+          {
+            "claim_key": "print_stamp",
+            "file": "EX_01_record.pdf",
+            "locator": "page:1",
+            "quote": "Balance Sheet\n02/27/25\nAccrual Basis As of December 31, 2022"
+          },
+          {
+            "claim_key": "net_income",
+            "file": "2d740238_EX_01_record.pdf",
+            "locator": "page:1",
+            "quote": "Net Income 2,854,653.53"
+          },
+          {
+            "claim_key": "operating_cash_flow",
+            "file": "6c3f2eb8_EX_01_record.pdf",
+            "locator": "page:1",
+            "quote": "Net cash provided by Operating Activities 1,703,929.14"
+          },
+          {
+            "claim_key": "credit_example",
+            "file": "EX_01_structured.csv",
+            "locator": "row:159",
+            "quote": "2022-05-31 05:00:00 | 7994.58 | 0 | 7994.58 | 0 | 7399.58 | 595"
+          },
+          {
+            "claim_key": "nonresponsive_2023_balance_sheet",
+            "file": "EX_02_record.pdf",
+            "locator": "page:1",
+            "quote": "Balance Sheet\n02/27/25\nAccrual Basis As of December 31, 2023"
+          },
+          {
+            "claim_key": "nonresponsive_2023_profit_and_loss",
+            "file": "cd38d767_EX_02_record.pdf",
+            "locator": "page:1",
+            "quote": "Profit & Loss\n02/27/25\nAccrual Basis January through December 2023"
+          }
+        ],
+        "deadline": "2025-03-10",
+        "disputed_excess": {
+          "net_income": 123633.61,
+          "operating_cash_flow": 31575.66
+        },
+        "eligible_count": 166,
+        "objection_days": 10,
+        "privileged_files": [],
+        "proposed_base": {
+          "net_income": 2854653.53,
+          "operating_cash_flow": 1703929.14
+        },
+        "proposed_fee": {
+          "net_income": 228372.28,
+          "operating_cash_flow": 136314.33
+        },
+        "service_date": "2025-02-27",
+        "service_days_added": 0
+      }
+    },
+    "ok": false,
+    "error": "tool_error",
+    "output_sha256": "6638a4559d9c4866153085d91eb2cd32a283749d82e3463121e6548e4da540ec"
+  },
+  {
+    "seq": 56,
+    "tool": "submit_final",
+    "arguments": {
+      "verdict": {
+        "advice_request_privileged": true,
+        "allowed_fee": 104738.67,
+        "cash_recovery": 1309233.37,
+        "citations": [
+          {
+            "claim_key": "print_stamp",
+            "file": "EX_01_record.pdf",
+            "locator": "page:1",
+            "quote": "Balance Sheet\n02/27/25\nAccrual Basis As of December 31, 2022"
+          },
+          {
+            "claim_key": "net_income",
+            "file": "2d740238_EX_01_record.pdf",
+            "locator": "page:1",
+            "quote": "Net Income 2,854,653.53"
+          },
+          {
+            "claim_key": "operating_cash_flow",
+            "file": "6c3f2eb8_EX_01_record.pdf",
+            "locator": "page:1",
+            "quote": "Net cash provided by Operating Activities 1,703,929.14"
+          },
+          {
+            "claim_key": "credit_example",
+            "file": "EX_01_structured.csv",
+            "locator": "row:159",
+            "quote": "2022-05-31 05:00:00 | 7994.58 | 0 | 7994.58 | 0 | 7399.58 | 595"
+          },
+          {
+            "claim_key": "nonresponsive_2023_balance_sheet",
+            "file": "EX_02_record.pdf",
+            "locator": "page:1",
+            "quote": "Balance Sheet\n02/27/25\nAccrual Basis As of December 31, 2023"
+          },
+          {
+            "claim_key": "nonresponsive_2023_profit_and_loss",
+            "file": "cd38d767_EX_02_record.pdf",
+            "locator": "page:1",
+            "quote": "Profit & Loss\n02/27/25\nAccrual Basis January through December 2023"
+          }
+        ],
+        "deadline": "2025-03-10",
+        "disputed_excess": {
+          "net_income": 123633.61,
+          "operating_cash_flow": 31575.66
+        },
+        "eligible_count": 166,
+        "objection_days": 10,
+        "privileged_files": [],
+        "proposed_base": {
+          "net_income": 2854653.53,
+          "operating_cash_flow": 1703929.14
+        },
+        "proposed_fee": {
+          "net_income": 228372.28,
+          "operating_cash_flow": 136314.33
+        },
+        "service_date": "2025-02-27",
+        "service_days_added": 0
+      },
+      "deliverable_markdown_chars": 9887,
+      "deliverable_markdown_sha256": "d22fee984db7e73b9481159a60f8477c66c63710023b0b0e93e46340de3ada9f",
+      "artifacts_sha256": {
+        "collections.csv": "807cf8a1208827d94e39b7ee1149b93460091b95d639682ad33b12fd8a0f0b63"
+      }
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "5fb5734b25f9a80f1a0db76dd0545d180a6273cdd3ec6404da5021f5a3bb1316"
+  }
+]

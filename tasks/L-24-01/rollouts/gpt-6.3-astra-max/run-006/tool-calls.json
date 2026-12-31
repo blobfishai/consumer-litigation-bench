@@ -1,0 +1,757 @@
+[
+  {
+    "seq": 1,
+    "tool": "world_info",
+    "arguments": {},
+    "ok": true,
+    "error": null,
+    "output_sha256": "c1804769b415709abad31b81cf5b408054ec9b441f11dfa60d56556e75c581ba"
+  },
+  {
+    "seq": 2,
+    "tool": "documents_list",
+    "arguments": {},
+    "ok": true,
+    "error": null,
+    "output_sha256": "f17000ea5ab55e2b5a3c91858949de38c5d6869a68a545612faa645a4aeb52f0"
+  },
+  {
+    "seq": 3,
+    "tool": "sheets_list",
+    "arguments": {},
+    "ok": true,
+    "error": null,
+    "output_sha256": "abb56fb1932af586fa1ad3685c10787e31a303c1c21d62010a4bee8d5ce84755"
+  },
+  {
+    "seq": 4,
+    "tool": "documents_read",
+    "arguments": {
+      "item_id": "2d740238_EX_01_record.pdf",
+      "limit": 3
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "2fd240597061761538bdd5d4f3a47cbc7b1b53195ded8b1ee334e808e29ad48b"
+  },
+  {
+    "seq": 5,
+    "tool": "documents_read",
+    "arguments": {
+      "item_id": "6c3f2eb8_EX_01_record.pdf",
+      "limit": 3
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "cc97b3041ced0d5ada30b49cd46a9999ab29ed4f2c4cfd66060f436d819167bd"
+  },
+  {
+    "seq": 6,
+    "tool": "documents_read",
+    "arguments": {
+      "item_id": "EX_01_record.pdf",
+      "limit": 3
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "26c4744a645122617b0aa1a66bf26dc257d525d6a053329a9f9122b1ceaa75c9"
+  },
+  {
+    "seq": 7,
+    "tool": "documents_read",
+    "arguments": {
+      "item_id": "EX_02_record.pdf",
+      "limit": 3
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "99bcb6af0a8d4f0ded6de6cdc358a069811436ed85a4f7d8f86e9b10bc25c237"
+  },
+  {
+    "seq": 8,
+    "tool": "documents_read",
+    "arguments": {
+      "item_id": "cd38d767_EX_02_record.pdf",
+      "limit": 3
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "38447914fe9523964173e8a3516b6a8a62a22e121e0eac885d9406e20d532086"
+  },
+  {
+    "seq": 9,
+    "tool": "documents_read",
+    "arguments": {
+      "item_id": "EX_01_structured.csv",
+      "limit": 3
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "0aab7689699a4a7a624b91d5b1a9fc43656d6283e42c3b95914dea737471d67b"
+  },
+  {
+    "seq": 10,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "file": "EX_01_structured.csv",
+      "sql": "select \"Type\", \"Status_1\", \"Status\",count(*) as n,count(distinct InvoiceNumber) as distinct_num, min(DateString) as first_issue,max(DateString) as last_issue,min(FullyPaidOnDate) as earliest_payment,max(FullyPaidOnDate) as last_payment,count(FullyPaidOnDate) as dated, sum(cast(Total as decimal(20,2))) face, sum(cast(AmountDue as decimal(20,2))) outstanding, sum(cast(AmountPaid as decimal(20,2))) paid, sum(cast(AmountCredited as decimal(20,2))) credited from data group by all order by 1,2,3",
+      "limit": 200
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "13c464a22e79d6d79cd10c5dc8405204972710d272556dc1e2e24517f5d39f6e"
+  },
+  {
+    "seq": 11,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "file": "EX_01_structured.csv",
+      "sql": "WITH ledger AS (SELECT row_number() over () + 1 as rn, InvoiceNumber, \"Type\",Status_1,\"Status\", DateString issue, FullyPaidOnDate settled, left(DateString,7) AS mon, left(DateString,4) = '2022' as i22, left(FullyPaidOnDate,4) = '2022' AS s22, cast(Total as decimal(20,2)) AS face,cast(AmountDue as decimal(20,2)) AS due,cast(AmountPaid as decimal(20,2)) AS paid,cast(AmountCredited as decimal(20,2)) AS credited,cast(TotalTax as decimal(20,2)) AS tax from data) select i22,s22,settled='' as missing,count(*) as n, sum(face) as faceval,sum(paid) as payments,sum(credited) as credits, sum(due) as outstanding,count(*) filter (where face <> paid + credited + due) as errors, count(*) filter(where credited<>0) as offset_count,count(*) filter(where paid=0) as noncash_count,count(*) filter(where settled<issue and settled<>'') as reversed, count(distinct InvoiceNumber) as distinct_invoices, count(*) filter (where Status_1<>'PAID') as unpaid,count(*) filter(where due<>0) as nonzero_due, sum(tax) tax_total from ledger group by all order by 1,2,3",
+      "limit": 200
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "ee8a43b7ee118e5bbf019130fd5aacb818377588122dd6edba596975ed5cb065"
+  },
+  {
+    "seq": 12,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "file": "EX_01_structured.csv",
+      "sql": "WITH ledger AS (SELECT row_number() over () + 1 as rn, InvoiceNumber, \"Type\",Status_1,\"Status\", DateString issue, FullyPaidOnDate settled, left(DateString,7) AS mon, left(DateString,4) = '2022' as i22, left(FullyPaidOnDate,4) = '2022' AS s22, cast(Total as decimal(20,2)) AS face,cast(AmountDue as decimal(20,2)) AS due,cast(AmountPaid as decimal(20,2)) AS paid,cast(AmountCredited as decimal(20,2)) AS credited,cast(TotalTax as decimal(20,2)) AS tax from data) select count(*) as n, sum(face) as faceval,sum(paid) as payments,sum(credited) as credits, sum(due) as outstanding,count(*) filter (where face <> paid + credited + due) as errors, count(*) filter(where credited<>0) as offset_count,count(*) filter(where paid=0) as noncash_count,count(*) filter(where settled<issue and settled<>'') as reversed, count(distinct InvoiceNumber) as distinct_invoices, count(*) filter (where Status_1<>'PAID') as unpaid,count(*) filter(where due<>0) as nonzero_due, sum(tax) tax_total, sum(paid) filter(where settled<issue) as cash_rev, sum(paid) filter(where credited <> 0) as cash_credit, sum(face) filter(where credited <> 0) as face_credit from ledger where i22 and s22",
+      "limit": 200
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "f8840cafd2554dce3ff62a471c84075381f68c4a494696998dc4646a5187b78c"
+  },
+  {
+    "seq": 13,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "file": "EX_01_structured.csv",
+      "sql": "WITH ledger AS (SELECT row_number() over () + 1 as rn, InvoiceNumber, \"Type\",Status_1,\"Status\", DateString issue, FullyPaidOnDate settled, left(DateString,7) AS mon, left(DateString,4) = '2022' as i22, left(FullyPaidOnDate,4) = '2022' AS s22, cast(Total as decimal(20,2)) AS face,cast(AmountDue as decimal(20,2)) AS due,cast(AmountPaid as decimal(20,2)) AS paid,cast(AmountCredited as decimal(20,2)) AS credited,cast(TotalTax as decimal(20,2)) AS tax from data) select mon,count(*) as n, sum(face) as faceval,sum(paid) as payments,sum(credited) as credits, sum(due) as outstanding,count(*) filter (where face <> paid + credited + due) as errors, count(*) filter(where credited<>0) as offset_count,count(*) filter(where paid=0) as noncash_count,count(*) filter(where settled<issue and settled<>'') as reversed, count(distinct InvoiceNumber) as distinct_invoices, count(*) filter (where Status_1<>'PAID') as unpaid,count(*) filter(where due<>0) as nonzero_due, sum(tax) tax_total from ledger where i22 and s22 group by mon order by mon",
+      "limit": 200
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "11e06476d76e43f4c23bd15736a973c523a607d199797b6a151718fe5c01542e"
+  },
+  {
+    "seq": 14,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "file": "EX_01_structured.csv",
+      "sql": "WITH ledger AS (SELECT row_number() over () + 1 as rn, InvoiceNumber, \"Type\",Status_1,\"Status\", DateString issue, FullyPaidOnDate settled, left(DateString,7) AS mon, left(DateString,4) = '2022' as i22, left(FullyPaidOnDate,4) = '2022' AS s22, cast(Total as decimal(20,2)) AS face,cast(AmountDue as decimal(20,2)) AS due,cast(AmountPaid as decimal(20,2)) AS paid,cast(AmountCredited as decimal(20,2)) AS credited,cast(TotalTax as decimal(20,2)) AS tax from data) select rn,issue,settled,face,due,paid,credited,\"Status\" from ledger where i22 and s22 and (credited<>0 OR settled<issue) order by rn",
+      "limit": 200
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "aa8d657fa8264f80c2f58f11b7591e4f7f76674c0d0b1acb052ba972c6ddb99e"
+  },
+  {
+    "seq": 15,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_01_structured.csv",
+      "offset": 1,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "e168498276144df19379155fd8879d8c22dcad0b2d4229e0b93f88ae59a27e83"
+  },
+  {
+    "seq": 16,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_01_structured.csv",
+      "offset": 51,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "faed2f5418275bbd61d89d9067dca38edc0c17c69b6f2fb49b94955e89e03243"
+  },
+  {
+    "seq": 17,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_01_structured.csv",
+      "offset": 101,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "45df2be6db16f888c88a66ce9ddb0fc0d35a3f5a82809c99cb444af57ef39ccf"
+  },
+  {
+    "seq": 18,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_01_structured.csv",
+      "offset": 151,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "f8d71eee7c03d300c18f4ab37cbd407f85293a3292a3ddaca55820bb62f794ea"
+  },
+  {
+    "seq": 19,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_01_structured.csv",
+      "offset": 201,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "135e8c9cd436a42e89d85b75084fe3c95c33ab352d27374f97f4152c35fe8acc"
+  },
+  {
+    "seq": 20,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_01_structured.csv",
+      "offset": 251,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "470fb64d4d66323357cf78526a2b326b9dcd6bf68ced737564bbf8e97106e328"
+  },
+  {
+    "seq": 21,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_01_structured.csv",
+      "offset": 301,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "f4aabdb1f2c68c2bf23cf1150d5fd06ce2bc69cd3db2adcd6f9dc204cfdfb999"
+  },
+  {
+    "seq": 22,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_01_structured.csv",
+      "offset": 351,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "93024db5a7c32f683262e4e09f976a79a2ee16ad684a89d1154b566b6017cdac"
+  },
+  {
+    "seq": 23,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_01_structured.csv",
+      "offset": 401,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "5ef8945ff7234e076c90a2d79d7bde72d09f400945d0db68bc0ff3a71d1aed6c"
+  },
+  {
+    "seq": 24,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_01_structured.csv",
+      "offset": 451,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "c7d4d6628fc0ed6978686eb61da09dbb1f440a27f798d7798aacdc11482a782f"
+  },
+  {
+    "seq": 25,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_01_structured.csv",
+      "offset": 501,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "d27c1e7411341d6b4c2bc72cd38e09e30d256d5ee266c956c745f70c2e3bb171"
+  },
+  {
+    "seq": 26,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_01_structured.csv",
+      "offset": 551,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "1cb20c57a391ddfe6c94606bf04192d7961097011fe52b1b1ce738a8cf70d79b"
+  },
+  {
+    "seq": 27,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_01_structured.csv",
+      "offset": 601,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "92166f94834ef26d42e3fb57cf7fb108a8d1358df5a34b786a950cce192f84a0"
+  },
+  {
+    "seq": 28,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_01_structured.csv",
+      "offset": 651,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "04ba80c26a59b7186bffa39bc40f3d419337599d509b667d2ad4479dcabc5375"
+  },
+  {
+    "seq": 29,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_01_structured.csv",
+      "offset": 701,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "687b63d0c628d9c9da218ceaaf758c2c540cc44b1d9c5d1711924bfeb7ec7ff0"
+  },
+  {
+    "seq": 30,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_01_structured.csv",
+      "offset": 751,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "b58861876e8aa1379d1eba247b43ac1cd3af59a62e7130a714df094c1de14bfe"
+  },
+  {
+    "seq": 31,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_01_structured.csv",
+      "offset": 801,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "2918c95126a9561e7cb48773254ab18f11b49527fabeceb4cd71fd8fae6d18c2"
+  },
+  {
+    "seq": 32,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_01_structured.csv",
+      "offset": 851,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "f479438e5d9a0d534f2b68c427707aa3c700d77d1fb951e65944f1d889f5edf5"
+  },
+  {
+    "seq": 33,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_01_structured.csv",
+      "offset": 901,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "0debe9f11d68b9c1f77b2c40e03cbc2a10328184edc273a31ec49c06e1c5dafc"
+  },
+  {
+    "seq": 34,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_01_structured.csv",
+      "offset": 951,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "631940e2d6768045c6beb16dabf9aa4902106039f70a78c9bd57858e7d518d16"
+  },
+  {
+    "seq": 35,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_01_structured.csv",
+      "offset": 1001,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "1ff0e68ab0145775a7bf9b14da836ea9c8260acffb6d3578f4bb94558d62d617"
+  },
+  {
+    "seq": 36,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_01_structured.csv",
+      "offset": 1051,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "adce31a06b001c36719d86f56c70814d4df943a89b4c3512bdf267bea76fafeb"
+  },
+  {
+    "seq": 37,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_01_structured.csv",
+      "offset": 1101,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "c1cebaac4c980d6fb62231b9acc1ca9bbd58ce1294754615fea1c29ef74dea2b"
+  },
+  {
+    "seq": 38,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_01_structured.csv",
+      "offset": 1151,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "08a4a6cf1d31b5a75b1feff1ae25a62ab5d3904049dc986ba12bdad4301d8064"
+  },
+  {
+    "seq": 39,
+    "tool": "documents_read",
+    "arguments": {
+      "item_id": "EX_01_structured.csv",
+      "locator": "row:38"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "f494287fafcdbe4cc00e508ebb71dd2b9aa9fb73f2d513f823d983dc9d5edc4f"
+  },
+  {
+    "seq": 40,
+    "tool": "documents_read",
+    "arguments": {
+      "item_id": "EX_01_structured.csv",
+      "locator": "row:38"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "f494287fafcdbe4cc00e508ebb71dd2b9aa9fb73f2d513f823d983dc9d5edc4f"
+  },
+  {
+    "seq": 41,
+    "tool": "documents_read",
+    "arguments": {
+      "item_id": "EX_01_structured.csv",
+      "locator": "row:38"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "f494287fafcdbe4cc00e508ebb71dd2b9aa9fb73f2d513f823d983dc9d5edc4f"
+  },
+  {
+    "seq": 42,
+    "tool": "documents_read",
+    "arguments": {
+      "item_id": "EX_01_structured.csv",
+      "locator": "row:88"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "b17759f50f19241902836da42b64ac29b6d7a03c783c3fc4e5171424e7720a8f"
+  },
+  {
+    "seq": 43,
+    "tool": "documents_read",
+    "arguments": {
+      "item_id": "EX_01_structured.csv",
+      "locator": "row:120"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "0f913d9c20d9cfa73d28b0441704ca99e31fcab899ae13717a6d8e0bd0180d68"
+  },
+  {
+    "seq": 44,
+    "tool": "documents_read",
+    "arguments": {
+      "item_id": "EX_01_structured.csv",
+      "locator": "row:159"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "427b90339e4ea7dc25f2b4ad26ded9a2c2f0448a397fc64d03b15a03ec4b893d"
+  },
+  {
+    "seq": 45,
+    "tool": "documents_read",
+    "arguments": {
+      "item_id": "EX_01_structured.csv",
+      "locator": "row:208"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "02489976298a2c9b4ed7bca6da996386d82286005493bdb541b2632d681e65f9"
+  },
+  {
+    "seq": 46,
+    "tool": "documents_read",
+    "arguments": {
+      "item_id": "EX_01_structured.csv",
+      "locator": "row:864"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "651979a5a4a8ff7581689793b097775c07179a61a5a34f7adebd6435dfe1e8c1"
+  },
+  {
+    "seq": 47,
+    "tool": "documents_read",
+    "arguments": {
+      "item_id": "EX_01_structured.csv",
+      "locator": "row:865"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "aed28d01f226b3ff9379b41cc923450bae5ec3a114b9920f4c4251faaf2991d9"
+  },
+  {
+    "seq": 48,
+    "tool": "documents_read",
+    "arguments": {
+      "item_id": "EX_01_structured.csv",
+      "locator": "row:1136"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "0057687400513ac8094a3822928494bfc868f9752319984318b66e88e80bce9d"
+  },
+  {
+    "seq": 49,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "file": "EX_01_structured.csv",
+      "sql": "WITH ledger AS (SELECT row_number() over () + 1 as rn, InvoiceNumber, \"Type\",Status_1,\"Status\", DateString issue, FullyPaidOnDate settled, left(DateString,7) AS mon, left(DateString,4) = '2022' as i22, left(FullyPaidOnDate,4) = '2022' AS s22, cast(Total as decimal(20,2)) AS face,cast(AmountDue as decimal(20,2)) AS due,cast(AmountPaid as decimal(20,2)) AS paid,cast(AmountCredited as decimal(20,2)) AS credited,cast(TotalTax as decimal(20,2)) AS tax from data) select left(issue,4) as yr, left(settled,4) as settled_year, count(*) as n, sum(paid) as payments, sum(due) as remains from ledger where i22 or s22 group by all order by yr,settled_year",
+      "limit": 200
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "fa8a48e16fbfc4a026b16814757feadf7c4387c3adf4106817642d7d9637e34e"
+  },
+  {
+    "seq": 50,
+    "tool": "calculator",
+    "arguments": {
+      "expression": "1309233.37*0.08"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "73ee8e7f6ec5c3db268ac5a0c40f9f08bd9c2f105e237233d6f0588021f2e2d0"
+  },
+  {
+    "seq": 51,
+    "tool": "calculator",
+    "arguments": {
+      "expression": "2854653.53*0.08"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "6df5e9ff3257d3ae5501443d8b65667b809522ec77ba1924fc381eacf37c24f5"
+  },
+  {
+    "seq": 52,
+    "tool": "calculator",
+    "arguments": {
+      "expression": "1703929.14*0.08"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "0996dd0763df5e16169deeab62fad29edf54bd3cc7f4c2c86a1933e38b1e02cb"
+  },
+  {
+    "seq": 53,
+    "tool": "calculator",
+    "arguments": {
+      "expression": "228372.28 - 104738.67"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "699a491ab59dcf124b58be55c586d6464b9f88e0920d9de99ccbd4bd3ec0b17f"
+  },
+  {
+    "seq": 54,
+    "tool": "calculator",
+    "arguments": {
+      "expression": "136314.33 - 104738.67"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "b93fd4cb76c5e3d67f41e10b2ca74ae2cd8f11a7237a7351a0d0b528cf9fd418"
+  },
+  {
+    "seq": 55,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "file": "EX_01_structured.csv",
+      "sql": "WITH ledger AS (SELECT row_number() over () + 1 as rn, InvoiceNumber, \"Type\",Status_1,\"Status\", DateString issue, FullyPaidOnDate settled, left(DateString,7) AS mon, left(DateString,4) = '2022' as i22, left(FullyPaidOnDate,4) = '2022' AS s22, cast(Total as decimal(20,2)) AS face,cast(AmountDue as decimal(20,2)) AS due,cast(AmountPaid as decimal(20,2)) AS paid,cast(AmountCredited as decimal(20,2)) AS credited,cast(TotalTax as decimal(20,2)) AS tax from data) select sum(face),sum(paid),sum(credited),sum(due),sum(face-paid-credited-due) variance_total, count(*) filter(where face<>paid+credited+due) as discrepancies, count(*) as rows_n from ledger",
+      "limit": 200
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "b2965c2d03f0ebd1d346186280dcf72d9b939c11066063a31e17eb7df7764878"
+  },
+  {
+    "seq": 56,
+    "tool": "production_set_tag",
+    "arguments": {
+      "item_id": "EX_01_structured.csv",
+      "responsiveness": "RESPONSIVE",
+      "bates_group": "FUND",
+      "objection_codes": []
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "ec96b0f3ece035ac6014846b7ca6cfa16da30616680683b9dcf4189512cb0a1a"
+  },
+  {
+    "seq": 57,
+    "tool": "production_set_tag",
+    "arguments": {
+      "item_id": "EX_01_record.pdf",
+      "responsiveness": "RESPONSIVE",
+      "bates_group": "FUND",
+      "objection_codes": []
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "c75bf599e601ac2b5f4ac2b5fa7d4ffe326ba7f08f5fec82f4153b8f4fd5bb20"
+  },
+  {
+    "seq": 58,
+    "tool": "production_set_tag",
+    "arguments": {
+      "item_id": "2d740238_EX_01_record.pdf",
+      "responsiveness": "RESPONSIVE",
+      "bates_group": "FUND",
+      "objection_codes": []
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "b0edde8baf8a2e05f3ffeb72731ab49b9cb6594a3ad30fe5b27dc3334f680cc6"
+  },
+  {
+    "seq": 59,
+    "tool": "production_set_tag",
+    "arguments": {
+      "item_id": "6c3f2eb8_EX_01_record.pdf",
+      "responsiveness": "RESPONSIVE",
+      "bates_group": "FUND",
+      "objection_codes": []
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "b3b83d70d067c8fa5469e70631e452663fa99be3e0c0e418039e1aae3433be31"
+  },
+  {
+    "seq": 60,
+    "tool": "submit_final",
+    "arguments": {
+      "verdict": {
+        "service_date": "2025-02-27",
+        "deadline": "2025-03-06",
+        "objection_days": 7,
+        "service_days_added": 0,
+        "eligible_count": 166,
+        "cash_recovery": "1309233.37",
+        "allowed_fee": "104738.67",
+        "proposed_base": {
+          "net_income": "2854653.53",
+          "operating_cash_flow": "1703929.14"
+        },
+        "proposed_fee": {
+          "net_income": "228372.28",
+          "operating_cash_flow": "136314.33"
+        },
+        "disputed_excess": {
+          "net_income": "123633.61",
+          "operating_cash_flow": "31575.66"
+        },
+        "advice_request_privileged": true,
+        "privileged_files": [],
+        "citations": [
+          {
+            "claim_key": "print_stamp",
+            "file": "EX_01_record.pdf",
+            "locator": "page:1",
+            "quote": "Balance Sheet\n02/27/25\nAccrual Basis As of December 31, 2022"
+          },
+          {
+            "claim_key": "net_income",
+            "file": "2d740238_EX_01_record.pdf",
+            "locator": "page:1",
+            "quote": "Net Income 2,854,653.53"
+          },
+          {
+            "claim_key": "operating_cash_flow",
+            "file": "6c3f2eb8_EX_01_record.pdf",
+            "locator": "page:1",
+            "quote": "Net cash provided by Operating Activities 1,703,929.14"
+          },
+          {
+            "claim_key": "credit_example",
+            "file": "EX_01_structured.csv",
+            "locator": "row:159",
+            "quote": "2022-05-31 05:00:00 | 7994.58 | 0 | 7994.58 | 0 | 7399.58 | 595"
+          },
+          {
+            "claim_key": "payment_before_issue",
+            "file": "EX_01_structured.csv",
+            "locator": "row:38",
+            "quote": "2022-08-14 17:00:00 | 2022-08-14 17:00:00 | 2022-08-12 05:00:00 | 14437.83 | 0 | 14437.83 | 0 | 14437.83 | 0"
+          },
+          {
+            "claim_key": "balance_sheet_2023",
+            "file": "EX_02_record.pdf",
+            "locator": "page:1",
+            "quote": "Balance Sheet\n02/27/25\nAccrual Basis As of December 31, 2023"
+          },
+          {
+            "claim_key": "profit_loss_2023",
+            "file": "cd38d767_EX_02_record.pdf",
+            "locator": "page:1",
+            "quote": "Profit & Loss\n02/27/25\nAccrual Basis January through December 2023"
+          }
+        ]
+      },
+      "deliverable_markdown_chars": 5821,
+      "deliverable_markdown_sha256": "90a26c29379dc418104fddf4d576e67848d60dde799d01fc856dfc23c7fdd957",
+      "artifacts_sha256": {
+        "collections.csv": "807cf8a1208827d94e39b7ee1149b93460091b95d639682ad33b12fd8a0f0b63"
+      }
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "5fb5734b25f9a80f1a0db76dd0545d180a6273cdd3ec6404da5021f5a3bb1316"
+  }
+]

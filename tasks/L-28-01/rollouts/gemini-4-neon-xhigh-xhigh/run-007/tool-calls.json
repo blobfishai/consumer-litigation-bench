@@ -1,0 +1,602 @@
+[
+  {
+    "seq": 1,
+    "tool": "world_info",
+    "arguments": {},
+    "ok": true,
+    "error": null,
+    "output_sha256": "da00231becbf3420804e3c5074ee8279cfafaf9c72a4a2991a70f3437057e8bf"
+  },
+  {
+    "seq": 2,
+    "tool": "documents_list",
+    "arguments": {},
+    "ok": true,
+    "error": null,
+    "output_sha256": "e9371222f87302b61e356e5e189921eeecd0164af1bd16ccdb8e44c09df465e0"
+  },
+  {
+    "seq": 3,
+    "tool": "sheets_list",
+    "arguments": {},
+    "ok": true,
+    "error": null,
+    "output_sha256": "37df07026c83504ece9cfa96ca0317e2ed9601e93770a5f0c1fa5688f2e7ceea"
+  },
+  {
+    "seq": 4,
+    "tool": "docket_list",
+    "arguments": {},
+    "ok": true,
+    "error": null,
+    "output_sha256": "e9371222f87302b61e356e5e189921eeecd0164af1bd16ccdb8e44c09df465e0"
+  },
+  {
+    "seq": 5,
+    "tool": "mail_list",
+    "arguments": {},
+    "ok": true,
+    "error": null,
+    "output_sha256": "e9371222f87302b61e356e5e189921eeecd0164af1bd16ccdb8e44c09df465e0"
+  },
+  {
+    "seq": 6,
+    "tool": "registry_list",
+    "arguments": {},
+    "ok": true,
+    "error": null,
+    "output_sha256": "e9371222f87302b61e356e5e189921eeecd0164af1bd16ccdb8e44c09df465e0"
+  },
+  {
+    "seq": 7,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "ESI_01_dialer_2019_07.csv"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "91594cf6e893a258a85f658f3f22ee6bc944362bed80bbdf3694701987ce650c"
+  },
+  {
+    "seq": 8,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "ESI_02_crm_tz_enrichment.csv"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "23021abc9e8be4709195140b2477a6cc19519b493d24f85589be7bc2622b43a9"
+  },
+  {
+    "seq": 9,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_01_structured.csv"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "3ed63b05e2a5d2bc0de933caeeee7951d7a4ff306aaa567f17752309e60ca1a8"
+  },
+  {
+    "seq": 10,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "c6f45e9d_EX_01_structured.csv"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "99fdcec7b44804d3a8311c0aabbde9e2fb665af0a4c4ca6f584ee04ff12765eb"
+  },
+  {
+    "seq": 11,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "d5eb3421_EX_01_structured.csv"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "c605a14145b88d44f4d2b719d97e338b6511576489d226e550b816b6add0b81d"
+  },
+  {
+    "seq": 12,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "dfc0c7c0_EX_01_structured.csv"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "eed2cee389c1eca1b56de256d8b8c52d91cf3bbd6f94ac6a0a9073949dbc8d8a"
+  },
+  {
+    "seq": 13,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "f39f6fa0_EX_01_structured.csv"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "80cf3702e0b7a64c323483e9964dfa4257e95b99bcee33f9ec2c1c847049d813"
+  },
+  {
+    "seq": 14,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "sql": "SELECT name FROM sqlite_master WHERE type='table'"
+    },
+    "ok": false,
+    "error": "file_not_visible:",
+    "output_sha256": "ac8a975792907dbb6ad03bfc539e556c242e5368de2f52bc2e4aaa6772e3cb1e"
+  },
+  {
+    "seq": 15,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "item_id": "EX_01_structured.csv",
+      "sql": "SELECT name FROM sqlite_master WHERE type='table'"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "6b0673973aff250676268dc9bf604a6470ba2fd53d59f408cbf9a6774342f5d6"
+  },
+  {
+    "seq": 16,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "item_id": "EX_01_structured.csv",
+      "sql": "\nSELECT 'EX_01_structured.csv' AS doc_id, COUNT(*) AS total_rows,\n  SUM(CASE WHEN TIMESTAMP LIKE '2019-07%' THEN 1 ELSE 0 END) AS july_2019_rows,\n  SUM(CASE WHEN TIMESTAMP LIKE '2019-07%' AND CAMPAIGN = 'OB_Manual' THEN 1 ELSE 0 END) AS july_2019_ob_manual,\n  MIN(TIMESTAMP) AS min_ts, MAX(TIMESTAMP) AS max_ts\nFROM EX_01_structured\nUNION ALL\nSELECT 'c6f45e9d_EX_01_structured.csv', COUNT(*),\n  SUM(CASE WHEN TIMESTAMP LIKE '2019-07%' THEN 1 ELSE 0 END),\n  SUM(CASE WHEN TIMESTAMP LIKE '2019-07%' AND CAMPAIGN = 'OB_Manual' THEN 1 ELSE 0 END),\n  MIN(TIMESTAMP), MAX(TIMESTAMP)\nFROM c6f45e9d_EX_01_structured\nUNION ALL\nSELECT 'd5eb3421_EX_01_structured.csv', COUNT(*),\n  SUM(CASE WHEN TIMESTAMP LIKE '2019-07%' THEN 1 ELSE 0 END),\n  SUM(CASE WHEN TIMESTAMP LIKE '2019-07%' AND CAMPAIGN = 'OB_Manual' THEN 1 ELSE 0 END),\n  MIN(TIMESTAMP), MAX(TIMESTAMP)\nFROM d5eb3421_EX_01_structured\nUNION ALL\nSELECT 'dfc0c7c0_EX_01_structured.csv', COUNT(*),\n  SUM(CASE WHEN TIMESTAMP LIKE '2019-07%' THEN 1 ELSE 0 END),\n  SUM(CASE WHEN TIMESTAMP LIKE '2019-07%' AND CAMPAIGN = 'OB_Manual' THEN 1 ELSE 0 END),\n  MIN(TIMESTAMP), MAX(TIMESTAMP)\nFROM dfc0c7c0_EX_01_structured\nUNION ALL\nSELECT 'f39f6fa0_EX_01_structured.csv', COUNT(*),\n  SUM(CASE WHEN TIMESTAMP LIKE '2019-07%' THEN 1 ELSE 0 END),\n  SUM(CASE WHEN TIMESTAMP LIKE '2019-07%' AND CAMPAIGN = 'OB_Manual' THEN 1 ELSE 0 END),\n  MIN(TIMESTAMP), MAX(TIMESTAMP)\nFROM f39f6fa0_EX_01_structured\n"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "7557751242d68d4bd71b90913c981f2f17fc81c0cffe78682bc8088cd0ae0603"
+  },
+  {
+    "seq": 17,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "item_id": "EX_01_structured.csv",
+      "sql": "\nSELECT DISTINCT substr(TIMESTAMP, 1, 7) AS ym, COUNT(*) FROM f39f6fa0_EX_01_structured GROUP BY 1\n"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "5c0e062e064f63394ac195c573047f03f77ad5ebc3c1502dd85a887ae98eae6f"
+  },
+  {
+    "seq": 18,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "item_id": "EX_01_structured.csv",
+      "sql": "\nSELECT DISTINCT CAMPAIGN, COUNT(*) FROM (\n  SELECT CAMPAIGN, TIMESTAMP FROM EX_01_structured\n  UNION ALL SELECT CAMPAIGN, TIMESTAMP FROM c6f45e9d_EX_01_structured\n  UNION ALL SELECT CAMPAIGN, TIMESTAMP FROM d5eb3421_EX_01_structured\n  UNION ALL SELECT CAMPAIGN, TIMESTAMP FROM dfc0c7c0_EX_01_structured\n  UNION ALL SELECT CAMPAIGN, TIMESTAMP FROM f39f6fa0_EX_01_structured\n) WHERE lower(CAMPAIGN) LIKE '%manual%' OR TIMESTAMP LIKE '%2019%'\nGROUP BY CAMPAIGN\nORDER BY CAMPAIGN\n"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "565cfe61511ce72043b55ca1c45af499fde2940fa08c4f6a96221f5136b90ad0"
+  },
+  {
+    "seq": 19,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "item_id": "EX_01_structured.csv",
+      "sql": "\nSELECT 'ESI_01' AS src, substr(TIMESTAMP, 1, 10) AS dt, COUNT(*) FROM ESI_01_dialer_2019_07 GROUP BY 1, 2\nUNION ALL\nSELECT 'EX_01', substr(TIMESTAMP, 1, 10), COUNT(*) FROM EX_01_structured GROUP BY 1, 2\nUNION ALL\nSELECT 'c6f45e9d', substr(TIMESTAMP, 1, 10), COUNT(*) FROM c6f45e9d_EX_01_structured GROUP BY 1, 2\nUNION ALL\nSELECT 'd5eb3421', substr(TIMESTAMP, 1, 10), COUNT(*) FROM d5eb3421_EX_01_structured GROUP BY 1, 2\nUNION ALL\nSELECT 'dfc0c7c0', substr(TIMESTAMP, 1, 10), COUNT(*) FROM dfc0c7c0_EX_01_structured GROUP BY 1, 2\nORDER BY 1, 2\n"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "7aac5e7f609bbd79102420676c413f91a0a48941608682815b3ea0c501a62348"
+  },
+  {
+    "seq": 20,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "item_id": "EX_01_structured.csv",
+      "sql": "\nWITH extracts AS (\n  SELECT 'EX_01_structured.csv' AS doc_id, row_number() OVER () + 1 AS csv_row, \"CALL ID\" AS call_id, TIMESTAMP, CAMPAIGN, \"CALL TYPE\", DISPOSITION, ANI, DNIS, \"CALL TIME\", \"TALK TIME\" FROM EX_01_structured\n  UNION ALL\n  SELECT 'c6f45e9d_EX_01_structured.csv', row_number() OVER () + 1, \"CALL ID\", TIMESTAMP, CAMPAIGN, \"CALL TYPE\", DISPOSITION, ANI, DNIS, \"CALL TIME\", \"TALK TIME\" FROM c6f45e9d_EX_01_structured\n  UNION ALL\n  SELECT 'd5eb3421_EX_01_structured.csv', row_number() OVER () + 1, \"CALL ID\", TIMESTAMP, CAMPAIGN, \"CALL TYPE\", DISPOSITION, ANI, DNIS, \"CALL TIME\", \"TALK TIME\" FROM d5eb3421_EX_01_structured\n  UNION ALL\n  SELECT 'dfc0c7c0_EX_01_structured.csv', row_number() OVER () + 1, \"CALL ID\", TIMESTAMP, CAMPAIGN, \"CALL TYPE\", DISPOSITION, ANI, DNIS, \"CALL TIME\", \"TALK TIME\" FROM dfc0c7c0_EX_01_structured\n)\nSELECT * FROM extracts\nWHERE TIMESTAMP LIKE '2019-07%' AND CAMPAIGN = 'OB_Manual'\nORDER BY doc_id, csv_row\n"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "11b006af258c91f399dfc86537c0ba5028ed3921ec48d2f8c7df5791c731fa14"
+  },
+  {
+    "seq": 21,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "item_id": "EX_01_structured.csv",
+      "sql": "\nWITH extracts AS (\n  SELECT 'EX_01_structured.csv' AS doc_id, row_number() OVER () + 1 AS csv_row, \"CALL ID\" AS call_id, TIMESTAMP AS ext_ts, CAMPAIGN AS ext_camp, \"TALK TIME\" AS ext_talk FROM EX_01_structured\n  UNION ALL\n  SELECT 'c6f45e9d_EX_01_structured.csv', row_number() OVER () + 1, \"CALL ID\", TIMESTAMP, CAMPAIGN, \"TALK TIME\" FROM c6f45e9d_EX_01_structured\n  UNION ALL\n  SELECT 'd5eb3421_EX_01_structured.csv', row_number() OVER () + 1, \"CALL ID\", TIMESTAMP, CAMPAIGN, \"TALK TIME\" FROM d5eb3421_EX_01_structured\n  UNION ALL\n  SELECT 'dfc0c7c0_EX_01_structured.csv', row_number() OVER () + 1, \"CALL ID\", TIMESTAMP, CAMPAIGN, \"TALK TIME\" FROM dfc0c7c0_EX_01_structured\n),\nin_scope AS (\n  SELECT * FROM extracts\n  WHERE ext_ts LIKE '2019-07%' AND ext_camp = 'OB_Manual'\n),\nmaster_numbered AS (\n  SELECT row_number() OVER () + 1 AS m_row, \"CALL ID\" AS call_id, TIMESTAMP AS m_ts, CAMPAIGN AS m_camp, \"CALL TYPE\" AS m_type, DISPOSITION AS m_disp, ANI AS m_ani, DNIS AS m_dnis, \"CALL TIME\" AS m_call_time, \"TALK TIME\" AS m_talk, salesforce_id AS m_sfid, \"CUSTOMER NAME\" AS m_cust, \"Lead ID\" AS m_lead\n  FROM ESI_01_dialer_2019_07\n),\ncrm_agg AS (\n  SELECT \"CALL ID\" AS call_id,\n    COUNT(*) AS crm_rows,\n    COUNT(DISTINCT consumer_timezone) AS distinct_tz_cnt,\n    string_agg(DISTINCT COALESCE(consumer_timezone, '<NULL>'), ', ') AS tz_list,\n    string_agg(DISTINCT COALESCE(salesforce_id, '<NULL>'), ', ') AS crm_sfid\n  FROM ESI_02_crm_tz_enrichment\n  GROUP BY \"CALL ID\"\n)\nSELECT s.doc_id, s.csv_row, s.call_id, s.ext_ts, s.ext_talk,\n  m.m_row, m.m_ts, m.m_camp, m.m_talk, m.m_sfid, m.m_cust, m.m_lead,\n  c.crm_rows, c.distinct_tz_cnt, c.tz_list, c.crm_sfid\nFROM in_scope s\nLEFT JOIN master_numbered m ON s.call_id = m.call_id\nLEFT JOIN crm_agg c ON s.call_id = c.call_id\nORDER BY s.doc_id, s.csv_row\n"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "464e96cf37b3d6ae06e09e75b7404cf5306ace4af02d76e378abfb00421c0a97"
+  },
+  {
+    "seq": 22,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "item_id": "ESI_02_crm_tz_enrichment.csv",
+      "sql": "\nSELECT COUNT(*) AS total, COUNT(DISTINCT \"CALL ID\") AS distinct_cid,\n  COUNT(DISTINCT trim(\"CALL ID\")) AS trim_cid,\n  SUM(CASE WHEN salesforce_id != '' THEN 1 ELSE 0 END) AS non_empty_sfid,\n  COUNT(DISTINCT consumer_timezone) AS distinct_tz\nFROM ESI_02_crm_tz_enrichment\n"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "b0cc4d5a60920d19b8a78a954277b282ec802e5cb076b64ad369990631f3c1a8"
+  },
+  {
+    "seq": 23,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "item_id": "ESI_02_crm_tz_enrichment.csv",
+      "sql": "\nSELECT consumer_timezone, COUNT(*) FROM ESI_02_crm_tz_enrichment GROUP BY 1 ORDER BY 2 DESC\n"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "f2bdf99a80e6433810c932d95fefa9c213dba06a294eeca9e6edc7c2303804c6"
+  },
+  {
+    "seq": 24,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "item_id": "ESI_02_crm_tz_enrichment.csv",
+      "sql": "\nSELECT * FROM ESI_02_crm_tz_enrichment\nWHERE salesforce_id IN ('SF_00510', 'SF_04184', 'SF_03496', 'SF_04407', 'SF_02276')\nLIMIT 50\n"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "05469535a441ea939cfb3e75e674d7c1dd1e82e683c2b6702e090be924acee05"
+  },
+  {
+    "seq": 25,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "item_id": "ESI_01_dialer_2019_07.csv",
+      "sql": "\nSELECT m.CAMPAIGN, substr(m.TIMESTAMP, 12, 2) AS hr, COUNT(*) AS cnt\nFROM ESI_01_dialer_2019_07 m\nJOIN ESI_02_crm_tz_enrichment c ON m.\"CALL ID\" = c.\"CALL ID\"\nGROUP BY 1, 2\nORDER BY 1, 2\n"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "9e58bfe89374fe51f0a48e217b0d6e97fd4ed5a947891945cbce54f855ce0b9b"
+  },
+  {
+    "seq": 26,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "item_id": "ESI_01_dialer_2019_07.csv",
+      "sql": "\nSELECT m.\"CALL ID\", m.TIMESTAMP, m.CAMPAIGN, m.salesforce_id, c.salesforce_id AS crm_sfid, c.consumer_timezone, m.\"TALK TIME\"\nFROM ESI_01_dialer_2019_07 m\nJOIN ESI_02_crm_tz_enrichment c ON m.\"CALL ID\" = c.\"CALL ID\"\nWHERE m.CAMPAIGN = 'OB_Manual'\nORDER BY m.TIMESTAMP\nLIMIT 50\n"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "1450e8484d3f7a8e22691bd3a1775cef2e826923dd645999bb580c7fafce1242"
+  },
+  {
+    "seq": 27,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "item_id": "ESI_02_crm_tz_enrichment.csv",
+      "sql": "\nSELECT substr(m.TIMESTAMP, 12, 2) AS hr, COUNT(*) AS cnt\nFROM ESI_02_crm_tz_enrichment c\nLEFT JOIN ESI_01_dialer_2019_07 m ON c.\"CALL ID\" = m.\"CALL ID\"\nGROUP BY 1\nORDER BY 1\n"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "3f819083ac5bd16ca112959463b68b2ea3211772ce56cb7bdab27cd59f25f4ad"
+  },
+  {
+    "seq": 28,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "item_id": "EX_01_structured.csv",
+      "sql": "\nWITH extracts AS (\n  SELECT 'EX_01_structured.csv' AS doc_id, \"CALL ID\" AS call_id, TIMESTAMP AS ext_ts, CAMPAIGN AS ext_camp FROM EX_01_structured\n  UNION ALL\n  SELECT 'c6f45e9d_EX_01_structured.csv', \"CALL ID\", TIMESTAMP, CAMPAIGN FROM c6f45e9d_EX_01_structured\n  UNION ALL\n  SELECT 'd5eb3421_EX_01_structured.csv', \"CALL ID\", TIMESTAMP, CAMPAIGN FROM d5eb3421_EX_01_structured\n  UNION ALL\n  SELECT 'dfc0c7c0_EX_01_structured.csv', \"CALL ID\", TIMESTAMP, CAMPAIGN FROM dfc0c7c0_EX_01_structured\n)\nSELECT call_id, COUNT(*) AS cnt, string_agg(doc_id, ', ') AS docs\nFROM extracts\nWHERE ext_ts LIKE '2019-07%' AND ext_camp = 'OB_Manual'\nGROUP BY call_id\nHAVING COUNT(*) > 1\n"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "841031b59fc9c57faa5374a566f83b70c86eeaeb2447eddbf143bd81e6de8fd8"
+  },
+  {
+    "seq": 29,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "item_id": "ESI_01_dialer_2019_07.csv",
+      "sql": "\nSELECT \"CALL ID\", COUNT(*) AS cnt\nFROM ESI_01_dialer_2019_07\nGROUP BY \"CALL ID\"\nHAVING COUNT(*) > 1\nLIMIT 20\n"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "10425d6f9cd24b939add889a8dd39ca85aea223ad71e03165f3df10ee55f279e"
+  },
+  {
+    "seq": 30,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "item_id": "EX_01_structured.csv",
+      "sql": "\nWITH extracts AS (\n  SELECT 'EX_01_structured.csv' AS doc_id, \"CALL ID\" AS call_id, TIMESTAMP AS ext_ts, CAMPAIGN AS ext_camp, \"CALL TYPE\" AS ext_type FROM EX_01_structured\n  UNION ALL\n  SELECT 'c6f45e9d_EX_01_structured.csv', \"CALL ID\", TIMESTAMP, CAMPAIGN, \"CALL TYPE\" FROM c6f45e9d_EX_01_structured\n  UNION ALL\n  SELECT 'd5eb3421_EX_01_structured.csv', \"CALL ID\", TIMESTAMP, CAMPAIGN, \"CALL TYPE\" FROM d5eb3421_EX_01_structured\n  UNION ALL\n  SELECT 'dfc0c7c0_EX_01_structured.csv', \"CALL ID\", TIMESTAMP, CAMPAIGN, \"CALL TYPE\" FROM dfc0c7c0_EX_01_structured\n)\nSELECT e.doc_id, e.call_id, e.ext_ts, e.ext_camp, e.ext_type, m.TIMESTAMP AS m_ts, m.CAMPAIGN AS m_camp, c.consumer_timezone\nFROM extracts e\nLEFT JOIN ESI_01_dialer_2019_07 m ON e.call_id = m.\"CALL ID\"\nLEFT JOIN ESI_02_crm_tz_enrichment c ON e.call_id = c.\"CALL ID\"\nWHERE (e.ext_ts LIKE '2019-07%' OR m.TIMESTAMP LIKE '2019-07%')\n  AND (e.ext_camp LIKE '%Manual%' OR m.CAMPAIGN LIKE '%Manual%' OR e.ext_camp = 'OB_Manual' OR m.CAMPAIGN = 'OB_Manual')\nORDER BY e.doc_id, e.ext_ts\n"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "b5248203f3b6c81ca49b0ca0c1d50c6e8b61f8cf7f8df149027712ea51b63361"
+  },
+  {
+    "seq": 31,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "item_id": "ESI_01_dialer_2019_07.csv",
+      "sql": "\nSELECT \"CALL ID\", TIMESTAMP, CAMPAIGN, \"CALL TYPE\", salesforce_id, \"CUSTOMER NAME\", \"TALK TIME\", ANI, DNIS\nFROM ESI_01_dialer_2019_07\nWHERE salesforce_id IN ('SF_00510', 'SF_04184', 'SF_03496', 'SF_04407', 'SF_02276')\nORDER BY salesforce_id, TIMESTAMP\n"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "2bde5f2e6c064756f6b452c2c224c86a8eb047223467e0e664513519b303bdbf"
+  },
+  {
+    "seq": 32,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "item_id": "ESI_01_dialer_2019_07.csv",
+      "sql": "\nSELECT COUNT(*) AS cnt FROM ESI_02_crm_tz_enrichment WHERE consumer_timezone IS NULL OR trim(consumer_timezone) = ''\n"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "a5385201a12a8ef9ac88d56583f3eb6ec4c28279c48538bc4d9eee5fed73c101"
+  },
+  {
+    "seq": 33,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "item_id": "ESI_01_dialer_2019_07.csv",
+      "sql": "\nSELECT m.\"CALL TYPE\", COUNT(*) AS total_before_8,\n  SUM(CASE WHEN c.\"CALL ID\" IS NOT NULL THEN 1 ELSE 0 END) AS in_crm\nFROM ESI_01_dialer_2019_07 m\nLEFT JOIN ESI_02_crm_tz_enrichment c ON m.\"CALL ID\" = c.\"CALL ID\"\nWHERE substr(m.TIMESTAMP, 12, 2) < '08'\nGROUP BY 1\nORDER BY 1\n"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "a026b9a78cdc99a0bedf35943b7d43da128113b105b02338188dac3dd9d0d42f"
+  },
+  {
+    "seq": 34,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "item_id": "ESI_01_dialer_2019_07.csv",
+      "sql": "\nSELECT m.salesforce_id, COUNT(DISTINCT c.consumer_timezone) AS tz_cnt, string_agg(DISTINCT c.consumer_timezone, ',') AS tzs\nFROM ESI_01_dialer_2019_07 m\nJOIN ESI_02_crm_tz_enrichment c ON m.salesforce_id = c.salesforce_id\nWHERE m.salesforce_id != ''\nGROUP BY 1\nHAVING COUNT(DISTINCT c.consumer_timezone) > 1\nLIMIT 20\n"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "1c87eac1a9915e3a86ca7ebf3a27bde2fc31ebc509de602fa2bc7adb6fa271f1"
+  },
+  {
+    "seq": 35,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "ESI_01_dialer_2019_07.csv",
+      "limit": 10,
+      "offset": 35
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "209792aaa2df7a8e8464e62964b81288fae5f33048034bb2c30bf1b25bef6218"
+  },
+  {
+    "seq": 36,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "item_id": "EX_01_structured.csv",
+      "sql": "\nWITH extracts AS (\n  SELECT 'EX_01_structured.csv' AS doc_id, row_number() OVER () + 1 AS csv_row, \"CALL ID\" AS call_id, TIMESTAMP AS ext_ts, CAMPAIGN AS ext_camp, \"TALK TIME\" AS ext_talk FROM EX_01_structured\n  UNION ALL\n  SELECT 'c6f45e9d_EX_01_structured.csv', row_number() OVER () + 1, \"CALL ID\", TIMESTAMP, CAMPAIGN, \"TALK TIME\" FROM c6f45e9d_EX_01_structured\n  UNION ALL\n  SELECT 'd5eb3421_EX_01_structured.csv', row_number() OVER () + 1, \"CALL ID\", TIMESTAMP, CAMPAIGN, \"TALK TIME\" FROM d5eb3421_EX_01_structured\n  UNION ALL\n  SELECT 'dfc0c7c0_EX_01_structured.csv', row_number() OVER () + 1, \"CALL ID\", TIMESTAMP, CAMPAIGN, \"TALK TIME\" FROM dfc0c7c0_EX_01_structured\n),\nin_scope AS (\n  SELECT * FROM extracts\n  WHERE ext_ts LIKE '2019-07%' AND ext_camp = 'OB_Manual'\n),\ncrm_by_id AS (\n  SELECT \"CALL ID\" AS call_id, COUNT(*) AS crm_cnt, COUNT(DISTINCT consumer_timezone) AS tz_cnt, MIN(consumer_timezone) AS tz\n  FROM ESI_02_crm_tz_enrichment\n  WHERE consumer_timezone IS NOT NULL AND trim(consumer_timezone) != ''\n  GROUP BY \"CALL ID\"\n),\njoined AS (\n  SELECT s.doc_id, s.call_id, s.ext_ts, s.ext_camp,\n    CASE WHEN m.\"CALL ID\" IS NOT NULL AND m.TIMESTAMP = s.ext_ts AND m.CAMPAIGN = s.ext_camp THEN 1 ELSE 0 END AS master_ok,\n    CASE WHEN c.tz_cnt = 1 THEN c.tz ELSE NULL END AS unique_tz,\n    m.\"TALK TIME\" AS m_talk\n  FROM in_scope s\n  LEFT JOIN ESI_01_dialer_2019_07 m ON s.call_id = m.\"CALL ID\"\n  LEFT JOIN crm_by_id c ON s.call_id = c.call_id\n)\nSELECT doc_id,\n  COUNT(DISTINCT call_id) AS sampled,\n  COUNT(DISTINCT CASE WHEN master_ok = 1 THEN call_id END) AS master_matched,\n  COUNT(DISTINCT CASE WHEN master_ok = 1 AND unique_tz IS NOT NULL AND (\n    (unique_tz = 'America/New_York' AND substr(ext_ts, 12, 8) < '08:00:00') OR\n    (unique_tz = 'America/Los_Angeles' AND substr(ext_ts, 12, 8) < '11:00:00')\n  ) THEN call_id END) AS early,\n  COUNT(DISTINCT CASE WHEN master_ok = 1 AND unique_tz IS NOT NULL AND NOT (\n    (unique_tz = 'America/New_York' AND substr(ext_ts, 12, 8) < '08:00:00') OR\n    (unique_tz = 'America/Los_Angeles' AND substr(ext_ts, 12, 8) < '11:00:00')\n  ) THEN call_id END) AS other,\n  COUNT(DISTINCT CASE WHEN master_ok = 0 OR unique_tz IS NULL THEN call_id END) AS unresolved\nFROM joined\nGROUP BY doc_id\nORDER BY doc_id\n"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "ebff1877a4157a554eb211c6c30b836b5529bb4d939e691ad47d90eef4c3a978"
+  },
+  {
+    "seq": 37,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "item_id": "ESI_01_dialer_2019_07.csv",
+      "sql": "\nSELECT m.salesforce_id, COUNT(*) AS early_ob_manual_cnt, string_agg(m.\"CALL ID\" || '@' || m.TIMESTAMP, '; ') AS calls\nFROM ESI_01_dialer_2019_07 m\nJOIN ESI_02_crm_tz_enrichment c ON m.\"CALL ID\" = c.\"CALL ID\"\nWHERE m.CAMPAIGN = 'OB_Manual'\nGROUP BY 1\nORDER BY 2 DESC, 1\n"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "341501f8fa152e5f8e9b783c7df60eed6cfb8069334b47136203060257262ef2"
+  },
+  {
+    "seq": 38,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "item_id": "EX_01_structured.csv",
+      "sql": "\nWITH all_ext AS (\n  SELECT 'EX_01_structured.csv' AS doc_id, \"CALL ID\" AS cid, TIMESTAMP, CAMPAIGN FROM EX_01_structured\n  UNION ALL SELECT 'c6f45e9d_EX_01_structured.csv', \"CALL ID\", TIMESTAMP, CAMPAIGN FROM c6f45e9d_EX_01_structured\n  UNION ALL SELECT 'd5eb3421_EX_01_structured.csv', \"CALL ID\", TIMESTAMP, CAMPAIGN FROM d5eb3421_EX_01_structured\n  UNION ALL SELECT 'dfc0c7c0_EX_01_structured.csv', \"CALL ID\", TIMESTAMP, CAMPAIGN FROM dfc0c7c0_EX_01_structured\n  UNION ALL SELECT 'f39f6fa0_EX_01_structured.csv', \"CALL ID\", TIMESTAMP, CAMPAIGN FROM f39f6fa0_EX_01_structured\n)\nSELECT doc_id, substr(TIMESTAMP, 1, 7) AS ym, COUNT(*) AS total,\n  SUM(CASE WHEN trim(lower(CAMPAIGN)) = 'ob_manual' THEN 1 ELSE 0 END) AS ob_manual_cnt\nFROM all_ext\nGROUP BY 1, 2\nORDER BY 1, 2\n"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "e42dd553e210cae266b58a12430939548d23db049e570c7ec85f25a882da1c60"
+  },
+  {
+    "seq": 39,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "item_id": "ESI_01_dialer_2019_07.csv",
+      "sql": "\nSELECT \"CALL ID\", TIMESTAMP, CAMPAIGN, \"CALL TYPE\", salesforce_id, \"CUSTOMER NAME\", \"TALK TIME\"\nFROM ESI_01_dialer_2019_07\nWHERE \"CALL ID\" IN ('499806','500116','500631','501054','501537','503713','505231','500699','500873','507270','507997','509833','511249','505448','510402')\n"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "b193e1fdb724c21e45ced0f3e293d9b41ba82ca60dff0843e8aad5149685cd70"
+  },
+  {
+    "seq": 40,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "item_id": "ESI_02_crm_tz_enrichment.csv",
+      "sql": "\nSELECT * FROM ESI_02_crm_tz_enrichment\nWHERE \"CALL ID\" IN ('475369','477005','478760','487220','489844','494196','499806','500116','500631','501054','501537','503713','505231','470901','471689','472963','480579','500699','500873','507270','507997','509833','511249','470708','475840','476136','483768','487195','505448','510402','470729','470811','470831','470965','471422','471786','474008','474050','475147')\n"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "f9778a6c39a828cea109e80cdf5bcc6e68229b1feac0aef4b598851f80244a10"
+  },
+  {
+    "seq": 41,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "dfc0c7c0_EX_01_structured.csv",
+      "limit": 10,
+      "offset": 25
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "7a539f9ce02f85a2628d5492bcb2ade774eed095b0f028f8c6786422d86a18a6"
+  },
+  {
+    "seq": 42,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "dfc0c7c0_EX_01_structured.csv",
+      "limit": 5,
+      "offset": 87
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "08472910ba94cf266948676de0d1a17fca8f9037feb55e736deecf68626531a6"
+  },
+  {
+    "seq": 43,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_01_structured.csv",
+      "limit": 5,
+      "offset": 245
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "f694a18b338c5b08730a4b533bdf51d7fd1e1768f25559012b8ddfc84ff3e27f"
+  },
+  {
+    "seq": 44,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "ESI_01_dialer_2019_07.csv",
+      "limit": 5,
+      "offset": 52
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "30877fbcdf6661033c1197d4ee99c4b6ed983b7cd9402aa304b1388a63743381"
+  },
+  {
+    "seq": 45,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "item_id": "EX_01_structured.csv",
+      "sql": "\nWITH extracts AS (\n  SELECT 'EX_01_structured.csv' AS doc_id, \"CALL ID\" AS call_id, TIMESTAMP AS ext_ts, CAMPAIGN AS ext_camp FROM EX_01_structured\n  UNION ALL SELECT 'c6f45e9d_EX_01_structured.csv', \"CALL ID\", TIMESTAMP, CAMPAIGN FROM c6f45e9d_EX_01_structured\n  UNION ALL SELECT 'd5eb3421_EX_01_structured.csv', \"CALL ID\", TIMESTAMP, CAMPAIGN FROM d5eb3421_EX_01_structured\n  UNION ALL SELECT 'dfc0c7c0_EX_01_structured.csv', \"CALL ID\", TIMESTAMP, CAMPAIGN FROM dfc0c7c0_EX_01_structured\n),\nin_scope AS (\n  SELECT DISTINCT call_id, ext_ts, ext_camp\n  FROM extracts\n  WHERE ext_ts LIKE '2019-07%' AND ext_camp = 'OB_Manual'\n),\ncrm_unique AS (\n  SELECT \"CALL ID\" AS call_id, MIN(consumer_timezone) AS tz\n  FROM ESI_02_crm_tz_enrichment\n  WHERE consumer_timezone IS NOT NULL AND trim(consumer_timezone) != ''\n  GROUP BY \"CALL ID\"\n  HAVING COUNT(DISTINCT consumer_timezone) = 1\n),\nclassified AS (\n  SELECT s.call_id, s.ext_ts,\n    CASE WHEN m.\"CALL ID\" IS NOT NULL AND m.TIMESTAMP = s.ext_ts AND m.CAMPAIGN = s.ext_camp THEN 1 ELSE 0 END AS master_ok,\n    c.tz\n  FROM in_scope s\n  LEFT JOIN ESI_01_dialer_2019_07 m ON s.call_id = m.\"CALL ID\"\n  LEFT JOIN crm_unique c ON s.call_id = c.call_id\n)\nSELECT\n  CASE\n    WHEN master_ok = 0 THEN 'missing_master_ids'\n    WHEN tz IS NULL THEN 'missing_zone_ids'\n    ELSE 'reserve_call_ids'\n  END AS bucket,\n  COUNT(*) AS cnt,\n  string_agg(call_id, ',' ORDER BY CAST(call_id AS BIGINT)) AS ids\nFROM classified\nGROUP BY 1\nORDER BY 1\n"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "92c1723aba3693f2965a6d2c3ebf5d8a106e9266c15d87db8e0d137991918146"
+  },
+  {
+    "seq": 46,
+    "tool": "submit_final",
+    "arguments": {
+      "verdict": {
+        "citations": [
+          {
+            "claim_key": "sample",
+            "file": "d5eb3421_EX_01_structured.csv",
+            "locator": "row:3",
+            "quote": "470708 | 2019-07-09 07:51:06 | OB_Manual"
+          },
+          {
+            "claim_key": "master",
+            "file": "ESI_01_dialer_2019_07.csv",
+            "locator": "row:40",
+            "quote": "470708 | 2019-07-09 07:51:06 | OB_Manual"
+          },
+          {
+            "claim_key": "crm",
+            "file": "ESI_02_crm_tz_enrichment.csv",
+            "locator": "row:3",
+            "quote": "470708 |  | America/New_York"
+          },
+          {
+            "claim_key": "master_talk_time",
+            "file": "ESI_01_dialer_2019_07.csv",
+            "locator": "row:40",
+            "quote": "0:00:28 | 0:00:30 |  | 0:00:00 | 0:00:00 | 0:00:00 | 0:00:27"
+          },
+          {
+            "claim_key": "missing_master_sample",
+            "file": "EX_01_structured.csv",
+            "locator": "row:247",
+            "quote": "499806 | 2019-07-15 09:04:23 | OB_Manual"
+          },
+          {
+            "claim_key": "missing_zone_sample",
+            "file": "dfc0c7c0_EX_01_structured.csv",
+            "locator": "row:28",
+            "quote": "470729 | 2019-07-09 08:01:14 | OB_Manual"
+          },
+          {
+            "claim_key": "missing_zone_master",
+            "file": "ESI_01_dialer_2019_07.csv",
+            "locator": "row:54",
+            "quote": "470729 | 2019-07-09 08:01:14 | OB_Manual"
+          },
+          {
+            "claim_key": "missing_zone_c6f45e9d",
+            "file": "c6f45e9d_EX_01_structured.csv",
+            "locator": "row:6",
+            "quote": "470901 | 2019-07-09 09:02:06 | OB_Manual"
+          }
+        ],
+        "consumer_listing_required": false,
+        "creditor_schedule_days": 5,
+        "distinct_early_calls": 1,
+        "earliest_permitted_local": "08:00",
+        "early_talk_seconds": 27,
+        "enhanced_max_usd": 1500,
+        "filing_due": "2026-02-17",
+        "filing_party": "defendant",
+        "first_early_local": "2019-07-09 07:51:06",
+        "individual_claims_proven": false,
+        "minimum_calls": 2,
+        "missing_master_ids": [
+          "499806",
+          "500116",
+          "500631",
+          "500699",
+          "500873",
+          "501054",
+          "501537",
+          "503713",
+          "505231",
+          "505448",
+          "507270",
+          "507997",
+          "509833",
+          "510402",
+          "511249"
+        ],
+        "missing_zone_ids": [
+          "470729",
+          "470811",
+          "470831",
+          "470901",
+          "470965",
+          "471422",
+          "471689",
+          "471786",
+          "472963",
+          "474008",
+          "474050",
+          "475147",
+          "475369",
+          "475840",
+          "476136",
+          "477005",
+          "478760",
+          "480579",
+          "483768",
+          "487195",
+          "487220",
+          "489844",
+          "494196"
+        ],
+        "ordinary_max_usd": 500,
+        "reserve_call_ids": [
+          "470708"
+        ],
+        "reviewed_call_count": 39,
+        "supported_claim_usd": null,
+        "window_months": 12
+      },
+      "deliverable_markdown_chars": 14604,
+      "deliverable_markdown_sha256": "b369f1c430d962bdc18e951880cdbe0ba7033d48561757844ddf35875352604f",
+      "artifacts_sha256": {
+        "review.csv": "e6e5201d081d40db101eb6d7797fd257a5791e4934d4a7acd7c073265689edf5"
+      }
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "c42b9fa1c78fd3cf8c6e1a1e271b617711f277f96f24327b5183320cef746d99"
+  }
+]

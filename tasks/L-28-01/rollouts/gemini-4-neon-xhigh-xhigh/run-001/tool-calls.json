@@ -1,0 +1,704 @@
+[
+  {
+    "seq": 1,
+    "tool": "world_info",
+    "arguments": {},
+    "ok": true,
+    "error": null,
+    "output_sha256": "da00231becbf3420804e3c5074ee8279cfafaf9c72a4a2991a70f3437057e8bf"
+  },
+  {
+    "seq": 2,
+    "tool": "sheets_list",
+    "arguments": {},
+    "ok": true,
+    "error": null,
+    "output_sha256": "37df07026c83504ece9cfa96ca0317e2ed9601e93770a5f0c1fa5688f2e7ceea"
+  },
+  {
+    "seq": 3,
+    "tool": "documents_list",
+    "arguments": {},
+    "ok": true,
+    "error": null,
+    "output_sha256": "e9371222f87302b61e356e5e189921eeecd0164af1bd16ccdb8e44c09df465e0"
+  },
+  {
+    "seq": 4,
+    "tool": "docket_list",
+    "arguments": {},
+    "ok": true,
+    "error": null,
+    "output_sha256": "e9371222f87302b61e356e5e189921eeecd0164af1bd16ccdb8e44c09df465e0"
+  },
+  {
+    "seq": 5,
+    "tool": "mail_list",
+    "arguments": {},
+    "ok": true,
+    "error": null,
+    "output_sha256": "e9371222f87302b61e356e5e189921eeecd0164af1bd16ccdb8e44c09df465e0"
+  },
+  {
+    "seq": 6,
+    "tool": "registry_list",
+    "arguments": {},
+    "ok": true,
+    "error": null,
+    "output_sha256": "e9371222f87302b61e356e5e189921eeecd0164af1bd16ccdb8e44c09df465e0"
+  },
+  {
+    "seq": 7,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_01_structured.csv"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "3ed63b05e2a5d2bc0de933caeeee7951d7a4ff306aaa567f17752309e60ca1a8"
+  },
+  {
+    "seq": 8,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "ESI_01_dialer_2019_07.csv"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "91594cf6e893a258a85f658f3f22ee6bc944362bed80bbdf3694701987ce650c"
+  },
+  {
+    "seq": 9,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "ESI_02_crm_tz_enrichment.csv"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "23021abc9e8be4709195140b2477a6cc19519b493d24f85589be7bc2622b43a9"
+  },
+  {
+    "seq": 10,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "c6f45e9d_EX_01_structured.csv"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "99fdcec7b44804d3a8311c0aabbde9e2fb665af0a4c4ca6f584ee04ff12765eb"
+  },
+  {
+    "seq": 11,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "d5eb3421_EX_01_structured.csv"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "c605a14145b88d44f4d2b719d97e338b6511576489d226e550b816b6add0b81d"
+  },
+  {
+    "seq": 12,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "dfc0c7c0_EX_01_structured.csv"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "eed2cee389c1eca1b56de256d8b8c52d91cf3bbd6f94ac6a0a9073949dbc8d8a"
+  },
+  {
+    "seq": 13,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "f39f6fa0_EX_01_structured.csv"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "80cf3702e0b7a64c323483e9964dfa4257e95b99bcee33f9ec2c1c847049d813"
+  },
+  {
+    "seq": 14,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "sql": "SELECT name FROM sqlite_master WHERE type='table'"
+    },
+    "ok": false,
+    "error": "file_not_visible:",
+    "output_sha256": "ac8a975792907dbb6ad03bfc539e556c242e5368de2f52bc2e4aaa6772e3cb1e"
+  },
+  {
+    "seq": 15,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "item_id": "EX_01_structured.csv",
+      "sql": "SELECT name, sql FROM sqlite_master WHERE type='table'"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "c45dfad2ddfdd38bb529d775eea21fb5bdbfa6e8ff8ad932a7f86a85f842a43a"
+  },
+  {
+    "seq": 16,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "item_id": "EX_01_structured.csv",
+      "sql": "SELECT 'EX_01_structured.csv' AS doc_id, SUBSTR(\"TIMESTAMP\",1,7) AS ym, COUNT(*) AS rows, SUM(CASE WHEN CAMPAIGN = 'OB_Manual' THEN 1 ELSE 0 END) AS ob_manual_rows, SUM(CASE WHEN LOWER(CAMPAIGN) LIKE '%ob_manual%' OR LOWER(CAMPAIGN) LIKE '%manual%' THEN 1 ELSE 0 END) AS like_manual FROM EX_01_structured GROUP BY ym\nUNION ALL\nSELECT 'c6f45e9d_EX_01_structured.csv', SUBSTR(\"TIMESTAMP\",1,7), COUNT(*), SUM(CASE WHEN CAMPAIGN = 'OB_Manual' THEN 1 ELSE 0 END), SUM(CASE WHEN LOWER(CAMPAIGN) LIKE '%ob_manual%' OR LOWER(CAMPAIGN) LIKE '%manual%' THEN 1 ELSE 0 END) FROM c6f45e9d_EX_01_structured GROUP BY ym\nUNION ALL\nSELECT 'd5eb3421_EX_01_structured.csv', SUBSTR(\"TIMESTAMP\",1,7), COUNT(*), SUM(CASE WHEN CAMPAIGN = 'OB_Manual' THEN 1 ELSE 0 END), SUM(CASE WHEN LOWER(CAMPAIGN) LIKE '%ob_manual%' OR LOWER(CAMPAIGN) LIKE '%manual%' THEN 1 ELSE 0 END) FROM d5eb3421_EX_01_structured GROUP BY ym\nUNION ALL\nSELECT 'dfc0c7c0_EX_01_structured.csv', SUBSTR(\"TIMESTAMP\",1,7), COUNT(*), SUM(CASE WHEN CAMPAIGN = 'OB_Manual' THEN 1 ELSE 0 END), SUM(CASE WHEN LOWER(CAMPAIGN) LIKE '%ob_manual%' OR LOWER(CAMPAIGN) LIKE '%manual%' THEN 1 ELSE 0 END) FROM dfc0c7c0_EX_01_structured GROUP BY ym\nUNION ALL\nSELECT 'f39f6fa0_EX_01_structured.csv', SUBSTR(\"TIMESTAMP\",1,7), COUNT(*), SUM(CASE WHEN CAMPAIGN = 'OB_Manual' THEN 1 ELSE 0 END), SUM(CASE WHEN LOWER(CAMPAIGN) LIKE '%ob_manual%' OR LOWER(CAMPAIGN) LIKE '%manual%' THEN 1 ELSE 0 END) FROM f39f6fa0_EX_01_structured GROUP BY ym\nORDER BY doc_id, ym"
+    },
+    "ok": false,
+    "error": "ValueError: Invalid read-only tabular SQL query: Binder Error: Referenced column \"ym\" not found in FROM clause!\nCandidate bindings: \"ABANDONED\"\n\nLINE 3: ...%' THEN 1 ELSE 0 END) FROM c6f45e9d_EX_01_structured GROUP BY ym\n                                                                         ^^",
+    "output_sha256": "220eccd645061bc47c4078e3b69b04506e7ca0cab1fe398f10ee81e3e8cfe071"
+  },
+  {
+    "seq": 17,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "item_id": "ESI_01_dialer_2019_07.csv",
+      "sql": "SELECT SUBSTR(\"TIMESTAMP\",1,7) AS ym, COUNT(*) AS rows, COUNT(DISTINCT \"CALL ID\") AS distinct_ids, SUM(CASE WHEN CAMPAIGN = 'OB_Manual' THEN 1 ELSE 0 END) AS ob_manual_rows FROM ESI_01_dialer_2019_07 GROUP BY ym ORDER BY ym"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "e428e816f5123c4290cc4dd71f598425656a480c76464eab576b6f9ef00137c7"
+  },
+  {
+    "seq": 18,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "item_id": "ESI_02_crm_tz_enrichment.csv",
+      "sql": "SELECT consumer_timezone, COUNT(*) AS rows, COUNT(DISTINCT \"CALL ID\") AS distinct_ids, COUNT(CASE WHEN salesforce_id IS NOT NULL AND TRIM(salesforce_id) <> '' THEN 1 END) AS non_empty_sfid FROM ESI_02_crm_tz_enrichment GROUP BY consumer_timezone ORDER BY rows DESC"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "092c9cd9b2a35579b7453dec61b1daf2d39eda176af651eb875b20a1c7964c59"
+  },
+  {
+    "seq": 19,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "item_id": "EX_01_structured.csv",
+      "sql": "WITH all_ext AS (\n  SELECT 'EX_01_structured.csv' AS doc_id, \"CALL ID\", \"TIMESTAMP\", CAMPAIGN, \"CALL TYPE\", DISPOSITION, \"TALK TIME\" FROM EX_01_structured\n  UNION ALL SELECT 'c6f45e9d_EX_01_structured.csv', \"CALL ID\", \"TIMESTAMP\", CAMPAIGN, \"CALL TYPE\", DISPOSITION, \"TALK TIME\" FROM c6f45e9d_EX_01_structured\n  UNION ALL SELECT 'd5eb3421_EX_01_structured.csv', \"CALL ID\", \"TIMESTAMP\", CAMPAIGN, \"CALL TYPE\", DISPOSITION, \"TALK TIME\" FROM d5eb3421_EX_01_structured\n  UNION ALL SELECT 'dfc0c7c0_EX_01_structured.csv', \"CALL ID\", \"TIMESTAMP\", CAMPAIGN, \"CALL TYPE\", DISPOSITION, \"TALK TIME\" FROM dfc0c7c0_EX_01_structured\n  UNION ALL SELECT 'f39f6fa0_EX_01_structured.csv', \"CALL ID\", \"TIMESTAMP\", CAMPAIGN, \"CALL TYPE\", DISPOSITION, \"TALK TIME\" FROM f39f6fa0_EX_01_structured\n)\nSELECT doc_id, SUBSTR(\"TIMESTAMP\",1,7) AS ym, COUNT(*) AS total_rows,\n       SUM(CASE WHEN CAMPAIGN = 'OB_Manual' THEN 1 ELSE 0 END) AS ob_manual_exact,\n       SUM(CASE WHEN LOWER(TRIM(CAMPAIGN)) LIKE '%manual%' THEN 1 ELSE 0 END) AS manual_like\nFROM all_ext\nGROUP BY doc_id, ym\nORDER BY doc_id, ym"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "6a79366cd665c3dc8d608350bbbc403c33c056c3bc0286e3add959688de1e49a"
+  },
+  {
+    "seq": 20,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "item_id": "ESI_02_crm_tz_enrichment.csv",
+      "sql": "SELECT \"CALL ID\", COUNT(*) AS cnt, COUNT(DISTINCT consumer_timezone) AS tz_cnt, STRING_AGG(consumer_timezone, ',') AS tzs, STRING_AGG(COALESCE(salesforce_id,''), ',') AS sfids\nFROM ESI_02_crm_tz_enrichment\nGROUP BY \"CALL ID\"\nHAVING COUNT(*) > 1 OR COUNT(DISTINCT consumer_timezone) <> 1 OR consumer_timezone IS NULL OR TRIM(consumer_timezone) = ''"
+    },
+    "ok": false,
+    "error": "ValueError: Invalid read-only tabular SQL query: Binder Error: column \"consumer_timezone\" must appear in the GROUP BY clause or be used in an aggregate function\n\nLINE 4: ... COUNT(*) > 1 OR COUNT(DISTINCT consumer_timezone) <> 1 OR consumer_timezone IS NULL OR TRIM(consumer_timezone) = ''\n                                                                      ^^^^^^^^^^^^^^^^^",
+    "output_sha256": "fad95ac7fd99554b618c7e4a748a2dba801c2e51dd727ab22334a9f2791a581d"
+  },
+  {
+    "seq": 21,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "item_id": "ESI_01_dialer_2019_07.csv",
+      "sql": "SELECT DISTINCT CAMPAIGN FROM ESI_01_dialer_2019_07 WHERE LOWER(CAMPAIGN) LIKE '%manual%' OR LOWER(CAMPAIGN) LIKE '%ob_%' ORDER BY CAMPAIGN"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "b228973d4945c8e2c6ccbeabf5ff05de7b1b832238be37d2a5597bba50be5ffe"
+  },
+  {
+    "seq": 22,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "item_id": "ESI_02_crm_tz_enrichment.csv",
+      "sql": "SELECT \"CALL ID\", COUNT(*) AS cnt, COUNT(DISTINCT consumer_timezone) AS tz_cnt, STRING_AGG(COALESCE(consumer_timezone,'<NULL>'), ',') AS tzs, STRING_AGG(COALESCE(salesforce_id,'<NULL>'), ',') AS sfids\nFROM ESI_02_crm_tz_enrichment\nGROUP BY \"CALL ID\"\nHAVING COUNT(*) > 1 OR COUNT(DISTINCT consumer_timezone) <> 1 OR MIN(COALESCE(TRIM(consumer_timezone), '')) = ''"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "b5cd754d028d45dfd37fa5f5916a0255eece9d7acbee070d9d9ed6d582240f53"
+  },
+  {
+    "seq": 23,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "item_id": "EX_01_structured.csv",
+      "sql": "WITH all_ext AS (\n  SELECT 'EX_01_structured.csv' AS doc_id, ROW_NUMBER() OVER () + 1 AS row_num, \"CALL ID\", \"TIMESTAMP\", CAMPAIGN, \"CALL TYPE\", AGENT, \"AGENT NAME\", DISPOSITION, ANI, DNIS, \"CALL TIME\", \"TALK TIME\" FROM EX_01_structured\n  UNION ALL SELECT 'c6f45e9d_EX_01_structured.csv', ROW_NUMBER() OVER () + 1, \"CALL ID\", \"TIMESTAMP\", CAMPAIGN, \"CALL TYPE\", AGENT, \"AGENT NAME\", DISPOSITION, ANI, DNIS, \"CALL TIME\", \"TALK TIME\" FROM c6f45e9d_EX_01_structured\n  UNION ALL SELECT 'd5eb3421_EX_01_structured.csv', ROW_NUMBER() OVER () + 1, \"CALL ID\", \"TIMESTAMP\", CAMPAIGN, \"CALL TYPE\", AGENT, \"AGENT NAME\", DISPOSITION, ANI, DNIS, \"CALL TIME\", \"TALK TIME\" FROM d5eb3421_EX_01_structured\n  UNION ALL SELECT 'dfc0c7c0_EX_01_structured.csv', ROW_NUMBER() OVER () + 1, \"CALL ID\", \"TIMESTAMP\", CAMPAIGN, \"CALL TYPE\", AGENT, \"AGENT NAME\", DISPOSITION, ANI, DNIS, \"CALL TIME\", \"TALK TIME\" FROM dfc0c7c0_EX_01_structured\n  UNION ALL SELECT 'f39f6fa0_EX_01_structured.csv', ROW_NUMBER() OVER () + 1, \"CALL ID\", \"TIMESTAMP\", CAMPAIGN, \"CALL TYPE\", AGENT, \"AGENT NAME\", DISPOSITION, ANI, DNIS, \"CALL TIME\", \"TALK TIME\" FROM f39f6fa0_EX_01_structured\n),\ncrm_agg AS (\n  SELECT \"CALL ID\",\n         COUNT(*) AS crm_rows,\n         COUNT(DISTINCT NULLIF(TRIM(consumer_timezone), '')) AS crm_distinct_tz,\n         STRING_AGG(DISTINCT consumer_timezone, '|') AS crm_tzs,\n         STRING_AGG(DISTINCT NULLIF(TRIM(salesforce_id), ''), '|') AS crm_sfids\n  FROM ESI_02_crm_tz_enrichment\n  GROUP BY \"CALL ID\"\n)\nSELECT e.doc_id, e.row_num, e.\"CALL ID\", e.\"TIMESTAMP\" AS ext_ts, e.CAMPAIGN AS ext_camp, e.\"CALL TYPE\" AS ext_type, e.DISPOSITION AS ext_disp, e.\"TALK TIME\" AS ext_talk,\n       m.\"CALL ID\" AS m_id, m.\"TIMESTAMP\" AS m_ts, m.CAMPAIGN AS m_camp, m.\"CALL TYPE\" AS m_type, m.DISPOSITION AS m_disp, m.\"TALK TIME\" AS m_talk, m.salesforce_id AS m_sfid, m.\"CUSTOMER NAME\" AS m_cust, m.\"Lead ID\" AS m_lead, m.\"Signed Date\" AS m_signed, m.Channel AS m_chan, m.\"Lead Source\" AS m_ls,\n       c.crm_rows, c.crm_distinct_tz, c.crm_tzs, c.crm_sfids\nFROM all_ext e\nLEFT JOIN ESI_01_dialer_2019_07 m ON e.\"CALL ID\" = m.\"CALL ID\"\nLEFT JOIN crm_agg c ON e.\"CALL ID\" = c.\"CALL ID\"\nWHERE e.\"TIMESTAMP\" LIKE '2019-07%' AND e.CAMPAIGN = 'OB_Manual'\nORDER BY e.doc_id, e.row_num"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "73c4d7331758c51354598af37f3c3baf6ea0d52d417ed70e3cb11b5f4db86665"
+  },
+  {
+    "seq": 24,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "item_id": "f39f6fa0_EX_01_structured.csv",
+      "sql": "SELECT DISTINCT SUBSTR(\"TIMESTAMP\",1,10) AS dt FROM f39f6fa0_EX_01_structured ORDER BY dt"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "ccb9b4004b66f5791fd9617a03fee3f9e45db34c3527ec5e2d3c8e57efc7e58f"
+  },
+  {
+    "seq": 25,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "item_id": "ESI_01_dialer_2019_07.csv",
+      "sql": "SELECT MIN(\"TIMESTAMP\") AS min_ts, MAX(\"TIMESTAMP\") AS max_ts, COUNT(*) AS rows FROM ESI_01_dialer_2019_07"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "58b687fbbe651d084008a6c12c748ba8d9b628f91d4f7e86e235ff007092d1d3"
+  },
+  {
+    "seq": 26,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "item_id": "EX_01_structured.csv",
+      "sql": "WITH all_ext AS (\n  SELECT 'EX_01_structured.csv' AS doc_id, \"CALL ID\", \"TIMESTAMP\", CAMPAIGN, \"CALL TYPE\" FROM EX_01_structured\n  UNION ALL SELECT 'c6f45e9d_EX_01_structured.csv', \"CALL ID\", \"TIMESTAMP\", CAMPAIGN, \"CALL TYPE\" FROM c6f45e9d_EX_01_structured\n  UNION ALL SELECT 'd5eb3421_EX_01_structured.csv', \"CALL ID\", \"TIMESTAMP\", CAMPAIGN, \"CALL TYPE\" FROM d5eb3421_EX_01_structured\n  UNION ALL SELECT 'dfc0c7c0_EX_01_structured.csv', \"CALL ID\", \"TIMESTAMP\", CAMPAIGN, \"CALL TYPE\" FROM dfc0c7c0_EX_01_structured\n)\nSELECT \"CALL ID\", COUNT(*) AS cnt, STRING_AGG(doc_id, ',') AS docs\nFROM all_ext\nWHERE \"TIMESTAMP\" LIKE '2019-07%' AND CAMPAIGN = 'OB_Manual'\nGROUP BY \"CALL ID\"\nHAVING COUNT(*) > 1"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "ae8d3b07b98fdf1349047e98e49dc59d8781dbeb36c77c42915ae086025cc412"
+  },
+  {
+    "seq": 27,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "item_id": "EX_01_structured.csv",
+      "sql": "WITH all_ext AS (\n  SELECT 'EX_01_structured.csv' AS doc_id, \"CALL ID\", \"TIMESTAMP\", CAMPAIGN, \"CALL TYPE\" FROM EX_01_structured\n  UNION ALL SELECT 'c6f45e9d_EX_01_structured.csv', \"CALL ID\", \"TIMESTAMP\", CAMPAIGN, \"CALL TYPE\" FROM c6f45e9d_EX_01_structured\n  UNION ALL SELECT 'd5eb3421_EX_01_structured.csv', \"CALL ID\", \"TIMESTAMP\", CAMPAIGN, \"CALL TYPE\" FROM d5eb3421_EX_01_structured\n  UNION ALL SELECT 'dfc0c7c0_EX_01_structured.csv', \"CALL ID\", \"TIMESTAMP\", CAMPAIGN, \"CALL TYPE\" FROM dfc0c7c0_EX_01_structured\n)\nSELECT DISTINCT CAMPAIGN, \"CALL TYPE\", COUNT(*) AS cnt\nFROM all_ext\nWHERE \"TIMESTAMP\" LIKE '2019-07%'\nGROUP BY CAMPAIGN, \"CALL TYPE\"\nORDER BY CAMPAIGN, \"CALL TYPE\""
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "7f494d57917de3fd2000f1fd6534d6da391b28e38364fb2a8e2d6f482bb586ba"
+  },
+  {
+    "seq": 28,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "item_id": "ESI_02_crm_tz_enrichment.csv",
+      "sql": "SELECT m.CAMPAIGN, c.consumer_timezone, COUNT(*) AS cnt, MIN(m.\"TIMESTAMP\") AS min_ts, MAX(m.\"TIMESTAMP\") AS max_ts\nFROM ESI_02_crm_tz_enrichment c\nLEFT JOIN ESI_01_dialer_2019_07 m ON TRIM(c.\"CALL ID\") = TRIM(m.\"CALL ID\")\nGROUP BY m.CAMPAIGN, c.consumer_timezone\nORDER BY m.CAMPAIGN, c.consumer_timezone"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "12d1887a6dc08811efe10bd9178adb136d4e5a0c5694cedbb3264ece46bf92b4"
+  },
+  {
+    "seq": 29,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "item_id": "EX_01_structured.csv",
+      "sql": "WITH all_ext AS (\n  SELECT 'EX_01_structured.csv' AS doc_id, \"CALL ID\", \"TIMESTAMP\", CAMPAIGN, \"CALL TYPE\", \"TALK TIME\" FROM EX_01_structured\n  UNION ALL SELECT 'c6f45e9d_EX_01_structured.csv', \"CALL ID\", \"TIMESTAMP\", CAMPAIGN, \"CALL TYPE\", \"TALK TIME\" FROM c6f45e9d_EX_01_structured\n  UNION ALL SELECT 'd5eb3421_EX_01_structured.csv', \"CALL ID\", \"TIMESTAMP\", CAMPAIGN, \"CALL TYPE\", \"TALK TIME\" FROM d5eb3421_EX_01_structured\n  UNION ALL SELECT 'dfc0c7c0_EX_01_structured.csv', \"CALL ID\", \"TIMESTAMP\", CAMPAIGN, \"CALL TYPE\", \"TALK TIME\" FROM dfc0c7c0_EX_01_structured\n  UNION ALL SELECT 'f39f6fa0_EX_01_structured.csv', \"CALL ID\", \"TIMESTAMP\", CAMPAIGN, \"CALL TYPE\", \"TALK TIME\" FROM f39f6fa0_EX_01_structured\n)\nSELECT e.doc_id, e.\"CALL ID\", e.\"TIMESTAMP\", e.CAMPAIGN AS ext_camp, m.CAMPAIGN AS m_camp\nFROM all_ext e\nJOIN ESI_01_dialer_2019_07 m ON TRIM(e.\"CALL ID\") = TRIM(m.\"CALL ID\")\nWHERE (e.\"TIMESTAMP\" LIKE '2019-07%' OR m.\"TIMESTAMP\" LIKE '2019-07%')\n  AND (e.CAMPAIGN = 'OB_Manual' OR m.CAMPAIGN = 'OB_Manual')\n  AND (e.CAMPAIGN <> m.CAMPAIGN OR e.\"TIMESTAMP\" <> m.\"TIMESTAMP\")"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "c8b927d368f39805a7893973c8356a044f718fb169d81642894e79179a30fa0c"
+  },
+  {
+    "seq": 30,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "item_id": "ESI_02_crm_tz_enrichment.csv",
+      "sql": "SELECT c.*\nFROM ESI_02_crm_tz_enrichment c\nWHERE TRIM(c.salesforce_id) IN ('SF_00510', 'SF_04184', 'SF_03496', 'SF_04407', 'SF_02276')"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "05469535a441ea939cfb3e75e674d7c1dd1e82e683c2b6702e090be924acee05"
+  },
+  {
+    "seq": 31,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "item_id": "ESI_01_dialer_2019_07.csv",
+      "sql": "SELECT m.\"CALL ID\", m.\"TIMESTAMP\", m.CAMPAIGN, m.\"CALL TYPE\", m.AGENT, m.\"AGENT NAME\", m.DISPOSITION, m.ANI, m.DNIS, m.\"CALL TIME\", m.\"TALK TIME\", m.RECORDINGS, m.salesforce_id, m.\"CUSTOMER NAME\", m.\"Lead ID\", m.\"Signed Date\", m.Channel, m.\"Lead Source\", c.salesforce_id AS crm_sfid, c.consumer_timezone\nFROM ESI_01_dialer_2019_07 m\nJOIN ESI_02_crm_tz_enrichment c ON TRIM(m.\"CALL ID\") = TRIM(c.\"CALL ID\")\nWHERE m.CAMPAIGN = 'OB_Manual'\nORDER BY m.\"TIMESTAMP\""
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "75868b1ac642ca48c437bb299b45701d1ccfd1f2bab79d8e4b84c03c242ba125"
+  },
+  {
+    "seq": 32,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "item_id": "ESI_01_dialer_2019_07.csv",
+      "sql": "SELECT MIN(SUBSTR(m.\"TIMESTAMP\", 12, 8)) AS min_tod, MAX(SUBSTR(m.\"TIMESTAMP\", 12, 8)) AS max_tod, COUNT(*) AS cnt\nFROM ESI_02_crm_tz_enrichment c\nJOIN ESI_01_dialer_2019_07 m ON TRIM(c.\"CALL ID\") = TRIM(m.\"CALL ID\")"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "e6b335625969a40abb08f207a0b72c9326802f64c8e4e17a50141e0b7f89c276"
+  },
+  {
+    "seq": 33,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "item_id": "ESI_01_dialer_2019_07.csv",
+      "sql": "SELECT \"CALL ID\", \"TIMESTAMP\", CAMPAIGN, \"CALL TYPE\", DISPOSITION, ANI, DNIS, \"TALK TIME\", salesforce_id, \"CUSTOMER NAME\"\nFROM ESI_01_dialer_2019_07\nWHERE \"CALL ID\" IN ('470588', '470965', '470708') OR salesforce_id = 'SF_04184'\nORDER BY \"TIMESTAMP\""
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "5a787cd3dbabd2c021c2c2c9f367ee98d31ba4325a6af650ddd1c3d0128a1023"
+  },
+  {
+    "seq": 34,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "item_id": "ESI_01_dialer_2019_07.csv",
+      "sql": "SELECT COUNT(*) AS total_ob_manual_master,\n       SUM(CASE WHEN SUBSTR(\"TIMESTAMP\",12,8) < '08:00:00' THEN 1 ELSE 0 END) AS before_8am_et,\n       SUM(CASE WHEN SUBSTR(\"TIMESTAMP\",12,8) >= '08:00:00' AND SUBSTR(\"TIMESTAMP\",12,8) < '11:00:00' THEN 1 ELSE 0 END) AS between_8_and_11_et\nFROM ESI_01_dialer_2019_07\nWHERE CAMPAIGN = 'OB_Manual'"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "d3542a1a2eee4ac8aa6dc4ed1402c5b557fa2a0a868fc50141cecce2233cb514"
+  },
+  {
+    "seq": 35,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "item_id": "EX_01_structured.csv",
+      "sql": "WITH all_ext AS (\n  SELECT 'EX_01_structured.csv' AS doc_id, \"CALL ID\", \"TIMESTAMP\", CAMPAIGN FROM EX_01_structured\n  UNION ALL SELECT 'c6f45e9d_EX_01_structured.csv', \"CALL ID\", \"TIMESTAMP\", CAMPAIGN FROM c6f45e9d_EX_01_structured\n  UNION ALL SELECT 'd5eb3421_EX_01_structured.csv', \"CALL ID\", \"TIMESTAMP\", CAMPAIGN FROM d5eb3421_EX_01_structured\n  UNION ALL SELECT 'dfc0c7c0_EX_01_structured.csv', \"CALL ID\", \"TIMESTAMP\", CAMPAIGN FROM dfc0c7c0_EX_01_structured\n)\nSELECT e.doc_id, e.\"CALL ID\", e.\"TIMESTAMP\", e.CAMPAIGN, c.salesforce_id, c.consumer_timezone\nFROM all_ext e\nJOIN ESI_02_crm_tz_enrichment c ON TRIM(e.\"CALL ID\") = TRIM(c.\"CALL ID\")\nWHERE e.\"TIMESTAMP\" LIKE '2019-07%'\nORDER BY e.CAMPAIGN, e.\"TIMESTAMP\""
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "481ab0daade44c190594c1f682fb2aa411c5f1545b36582c177a8ac57aa47958"
+  },
+  {
+    "seq": 36,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "item_id": "EX_01_structured.csv",
+      "sql": "WITH all_ext AS (\n  SELECT 'EX_01_structured.csv' AS doc_id, \"CALL ID\", \"TIMESTAMP\", CAMPAIGN FROM EX_01_structured\n  UNION ALL SELECT 'c6f45e9d_EX_01_structured.csv', \"CALL ID\", \"TIMESTAMP\", CAMPAIGN FROM c6f45e9d_EX_01_structured\n  UNION ALL SELECT 'd5eb3421_EX_01_structured.csv', \"CALL ID\", \"TIMESTAMP\", CAMPAIGN FROM d5eb3421_EX_01_structured\n  UNION ALL SELECT 'dfc0c7c0_EX_01_structured.csv', \"CALL ID\", \"TIMESTAMP\", CAMPAIGN FROM dfc0c7c0_EX_01_structured\n  UNION ALL SELECT 'f39f6fa0_EX_01_structured.csv', \"CALL ID\", \"TIMESTAMP\", CAMPAIGN FROM f39f6fa0_EX_01_structured\n)\nSELECT doc_id, COUNT(*) AS rows,\n       SUM(CASE WHEN \"TIMESTAMP\" LIKE '%2019%' THEN 1 ELSE 0 END) AS any_2019,\n       SUM(CASE WHEN \"TIMESTAMP\" LIKE '2019-07%' THEN 1 ELSE 0 END) AS jul_2019,\n       SUM(CASE WHEN \"TIMESTAMP\" NOT LIKE '____-__-__ __:__:__' THEN 1 ELSE 0 END) AS bad_ts_fmt\nFROM all_ext\nGROUP BY doc_id\nORDER BY doc_id"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "6f461a0bc529dec0303a6c84b1a810a6aff6f10c8333a38519eada1fc5b1de7d"
+  },
+  {
+    "seq": 37,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "item_id": "ESI_01_dialer_2019_07.csv",
+      "sql": "WITH numbered AS (\n  SELECT ROW_NUMBER() OVER () + 1 AS row_num, \"CALL ID\", \"TIMESTAMP\", CAMPAIGN, \"TALK TIME\", \"CALL TIME\", DISPOSITION, ANI, DNIS, salesforce_id, \"CUSTOMER NAME\"\n  FROM ESI_01_dialer_2019_07\n)\nSELECT * FROM numbered WHERE \"CALL ID\" = '470708'"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "505b5e79a07758d0bcf0ae606a26ccbb99b1c48d377bdbd1636f9d7a04e188e5"
+  },
+  {
+    "seq": 38,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "item_id": "ESI_02_crm_tz_enrichment.csv",
+      "sql": "WITH numbered AS (\n  SELECT ROW_NUMBER() OVER () + 1 AS row_num, \"CALL ID\", salesforce_id, consumer_timezone\n  FROM ESI_02_crm_tz_enrichment\n)\nSELECT * FROM numbered WHERE \"CALL ID\" = '470708'"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "ddde492dde5bb677da7d169a2b05824674ed7eb34dad3049ea1e6abd624b47a3"
+  },
+  {
+    "seq": 39,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "item_id": "EX_01_structured.csv",
+      "sql": "WITH all_ext AS (\n  SELECT 'EX_01_structured.csv' AS doc_id, \"CALL ID\", \"TIMESTAMP\", CAMPAIGN FROM EX_01_structured\n  UNION ALL SELECT 'c6f45e9d_EX_01_structured.csv', \"CALL ID\", \"TIMESTAMP\", CAMPAIGN FROM c6f45e9d_EX_01_structured\n  UNION ALL SELECT 'd5eb3421_EX_01_structured.csv', \"CALL ID\", \"TIMESTAMP\", CAMPAIGN FROM d5eb3421_EX_01_structured\n  UNION ALL SELECT 'dfc0c7c0_EX_01_structured.csv', \"CALL ID\", \"TIMESTAMP\", CAMPAIGN FROM dfc0c7c0_EX_01_structured\n),\nin_scope AS (\n  SELECT DISTINCT doc_id, TRIM(\"CALL ID\") AS call_id, TRIM(\"TIMESTAMP\") AS ts, TRIM(CAMPAIGN) AS camp\n  FROM all_ext\n  WHERE \"TIMESTAMP\" LIKE '2019-07%' AND TRIM(CAMPAIGN) = 'OB_Manual'\n),\ncrm_unique AS (\n  SELECT TRIM(\"CALL ID\") AS call_id,\n         CASE WHEN COUNT(*) = 1 AND COUNT(DISTINCT NULLIF(TRIM(consumer_timezone), '')) = 1 THEN MAX(TRIM(consumer_timezone)) ELSE NULL END AS tz\n  FROM ESI_02_crm_tz_enrichment\n  GROUP BY TRIM(\"CALL ID\")\n),\nreconciled AS (\n  SELECT s.doc_id, s.call_id, s.ts, s.camp,\n         CASE WHEN m.\"CALL ID\" IS NOT NULL AND TRIM(m.\"TIMESTAMP\") = s.ts AND TRIM(m.CAMPAIGN) = s.camp THEN 1 ELSE 0 END AS master_matched,\n         c.tz\n  FROM in_scope s\n  LEFT JOIN ESI_01_dialer_2019_07 m ON TRIM(m.\"CALL ID\") = s.call_id\n  LEFT JOIN crm_unique c ON c.call_id = s.call_id\n)\nSELECT doc_id,\n       COUNT(DISTINCT call_id) AS sampled,\n       COUNT(DISTINCT CASE WHEN master_matched = 1 THEN call_id END) AS master_matched,\n       COUNT(DISTINCT CASE WHEN master_matched = 1 AND tz IS NOT NULL AND (\n           (tz = 'America/New_York' AND SUBSTR(ts, 12, 8) < '08:00:00') OR\n           (tz = 'America/Los_Angeles' AND SUBSTR(ts, 12, 8) < '11:00:00')\n       ) THEN call_id END) AS early,\n       COUNT(DISTINCT CASE WHEN master_matched = 1 AND tz IS NOT NULL AND NOT (\n           (tz = 'America/New_York' AND SUBSTR(ts, 12, 8) < '08:00:00') OR\n           (tz = 'America/Los_Angeles' AND SUBSTR(ts, 12, 8) < '11:00:00')\n       ) THEN call_id END) AS other,\n       COUNT(DISTINCT CASE WHEN master_matched = 0 OR tz IS NULL THEN call_id END) AS unresolved\nFROM reconciled\nGROUP BY doc_id\nORDER BY doc_id"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "ebff1877a4157a554eb211c6c30b836b5529bb4d939e691ad47d90eef4c3a978"
+  },
+  {
+    "seq": 40,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "ESI_01_dialer_2019_07.csv",
+      "limit": 15,
+      "offset": 35
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "2b5ae6e1b14a307d11731b98ffad6dacd1e104b911a1b7d74f27b70e3a471e8e"
+  },
+  {
+    "seq": 41,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "dfc0c7c0_EX_01_structured.csv",
+      "limit": 15,
+      "offset": 25
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "db87054c8f3c9295ff257edb1657f30a3993899892a42f937035eec3ab1670a5"
+  },
+  {
+    "seq": 42,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_01_structured.csv",
+      "limit": 10,
+      "offset": 244
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "a8d1446dd5c9f97b080f5ec991ae8335919117296295c6b647bce2589389a36f"
+  },
+  {
+    "seq": 43,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "item_id": "EX_01_structured.csv",
+      "sql": "WITH all_ext AS (\n  SELECT 'EX_01_structured.csv' AS doc_id, \"CALL ID\", \"TIMESTAMP\", CAMPAIGN FROM EX_01_structured\n  UNION ALL SELECT 'c6f45e9d_EX_01_structured.csv', \"CALL ID\", \"TIMESTAMP\", CAMPAIGN FROM c6f45e9d_EX_01_structured\n  UNION ALL SELECT 'd5eb3421_EX_01_structured.csv', \"CALL ID\", \"TIMESTAMP\", CAMPAIGN FROM d5eb3421_EX_01_structured\n  UNION ALL SELECT 'dfc0c7c0_EX_01_structured.csv', \"CALL ID\", \"TIMESTAMP\", CAMPAIGN FROM dfc0c7c0_EX_01_structured\n),\nin_scope AS (\n  SELECT DISTINCT \"CALL ID\" AS call_id, \"TIMESTAMP\" AS ts, CAMPAIGN AS camp, doc_id\n  FROM all_ext\n  WHERE \"TIMESTAMP\" LIKE '2019-07%' AND CAMPAIGN = 'OB_Manual'\n)\nSELECT\n  CASE\n    WHEN m.\"CALL ID\" IS NULL THEN 'missing_master'\n    WHEN m.\"TIMESTAMP\" <> s.ts OR m.CAMPAIGN <> s.camp THEN 'master_mismatch'\n    WHEN c.\"CALL ID\" IS NULL THEN 'missing_zone'\n    ELSE 'resolved'\n  END AS status,\n  s.call_id, s.ts, s.doc_id, m.\"TALK TIME\" AS m_talk, c.consumer_timezone\nFROM in_scope s\nLEFT JOIN ESI_01_dialer_2019_07 m ON m.\"CALL ID\" = s.call_id\nLEFT JOIN ESI_02_crm_tz_enrichment c ON c.\"CALL ID\" = s.call_id\nORDER BY status, CAST(s.call_id AS BIGINT)"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "cb803ac2efc14cd3a93d52766db9368f30d4804b0e9be2051d55b79c85edd6e6"
+  },
+  {
+    "seq": 44,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "item_id": "EX_01_structured.csv",
+      "sql": "WITH all_ext AS (\n  SELECT 'EX_01_structured.csv' AS doc_id, \"CALL ID\", \"TIMESTAMP\", CAMPAIGN FROM EX_01_structured\n  UNION ALL SELECT 'c6f45e9d_EX_01_structured.csv', \"CALL ID\", \"TIMESTAMP\", CAMPAIGN FROM c6f45e9d_EX_01_structured\n  UNION ALL SELECT 'd5eb3421_EX_01_structured.csv', \"CALL ID\", \"TIMESTAMP\", CAMPAIGN FROM d5eb3421_EX_01_structured\n  UNION ALL SELECT 'dfc0c7c0_EX_01_structured.csv', \"CALL ID\", \"TIMESTAMP\", CAMPAIGN FROM dfc0c7c0_EX_01_structured\n)\nSELECT COUNT(*) AS bad_ids\nFROM all_ext\nWHERE \"TIMESTAMP\" LIKE '2019-07%' AND (\"CALL ID\" IS NULL OR TRIM(\"CALL ID\") = '' OR \"CALL ID\" LIKE '%REDACTED%' OR NOT REGEXP_MATCHES(\"CALL ID\", '^[0-9]+$'))"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "dc9de3fa56b34ae03e9d9748b2b72cfd500670f7ccad00aa75777dc967bfe6f3"
+  },
+  {
+    "seq": 45,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "item_id": "ESI_01_dialer_2019_07.csv",
+      "sql": "SELECT DISPOSITION, COUNT(*) AS cnt,\n       SUM(CASE WHEN \"TALK TIME\" = '0:00:00' OR \"TALK TIME\" IS NULL OR TRIM(\"TALK TIME\") = '' THEN 1 ELSE 0 END) AS zero_talk,\n       SUM(CASE WHEN \"DNIS\" IS NOT NULL AND TRIM(\"DNIS\") <> '' THEN 1 ELSE 0 END) AS has_dnis,\n       SUM(CASE WHEN salesforce_id IS NOT NULL AND TRIM(salesforce_id) <> '' THEN 1 ELSE 0 END) AS has_sfid,\n       SUM(CASE WHEN \"CUSTOMER NAME\" IS NOT NULL AND TRIM(\"CUSTOMER NAME\") <> '' THEN 1 ELSE 0 END) AS has_cust,\n       SUM(CASE WHEN RECORDINGS IS NOT NULL AND TRIM(RECORDINGS) <> '' THEN 1 ELSE 0 END) AS has_rec,\n       SUM(CASE WHEN \"Lead ID\" IS NOT NULL AND TRIM(\"Lead ID\") <> '' THEN 1 ELSE 0 END) AS has_lead,\n       SUM(CASE WHEN \"Signed Date\" IS NOT NULL AND TRIM(\"Signed Date\") <> '' THEN 1 ELSE 0 END) AS has_signed\nFROM ESI_01_dialer_2019_07\nWHERE CAMPAIGN = 'OB_Manual'\nGROUP BY DISPOSITION"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "af8eb3481beb356660b0eea64c7b9d9b1d03621a299dab67cebc92285d3442be"
+  },
+  {
+    "seq": 46,
+    "tool": "check_submission",
+    "arguments": {
+      "artifacts": {
+        "\"review.csv\"": {
+          "content": "doc_id,sampled,master_matched,early,other,unresolved\nEX_01_structured.csv,13,6,0,0,13\nc6f45e9d_EX_01_structured.csv,10,4,0,0,10\nd5eb3421_EX_01_structured.csv,7,5,1,0,6\ndfc0c7c0_EX_01_structured.csv,9,9,0,0,9\n",
+          "encoding": "utf-8"
+        }
+      },
+      "deliverable_markdown": "# Memorandum\n\n**TO:** Partner  \n**FROM:** Receivership & Litigation Counsel  \n**DATE:** February 17, 2026  \n**RE:** C.D. Cal. L.R. 66-5 Schedule of Creditors Filing Recommendation and TCPA Consumer Claims Reserve Analysis\n\n## Filing\n\n### Governing Local Rule and Assignment of Responsibility\n\nThe Central District of California's Local Civil Rules on receivers govern this issue directly under **C.D. Cal. L.R. 66-5 (\"Schedule of Creditors\")**. To carry out the creditor-notice provisions of **C.D. Cal. L.R. 66-4**, L.R. 66-5 provides in substance that **the defendant** must, within **five (5) days** after the appointment of a temporary receiver, file a schedule of the names, addresses, and amounts of claims of all known creditors of the defendant. Crucially, the rule expressly addresses the scenario where no temporary receiver is appointed: **if no temporary receiver has been appointed, the defendant must file that schedule within five (5) days after the appointment of a permanent receiver**.\n\nAccordingly, the procedural role assigned responsibility for filing the Schedule of Creditors in this case is the **defendant**, not our client as permanent receiver. Although our client qualified and took possession of the defendant's business on February 11, 2026, and the appointment order is silent on scheduling with no extension granted, L.R. 66-5's default allocation remains unchanged and places the 5-day filing obligation on the defendant. (By contrast, the permanent receiver's independent reporting obligation—which includes a list of known creditors, their addresses, and claim amounts—arises separately under **C.D. Cal. L.R. 66-6.1** on a semi-annual reporting schedule.) At this morning's conference, you should confirm to defense counsel that the defendant must file the L.R. 66-5 schedule, while offering reasonable, prompt access to the defendant's books and records now in our client's possession—or, if defense counsel cannot assemble the schedule today, discussing a joint stipulation for a brief court-approved extension.\n\n### Deadline Calculation and Holiday Analysis\n\nBecause the court appointed the permanent receiver (who qualified and took possession) on **Wednesday, February 11, 2026**, the prescribed **5-day** period under **C.D. Cal. L.R. 66-5** is computed under **Fed. R. Civ. P. 6(a)**:\n\n- **Trigger day excluded (Rule 6(a)(1)(A)):** Wednesday, February 11, 2026 is excluded.\n- **Intermediate days counted (Rule 6(a)(1)(B)):** All calendar days, including intermediate Saturdays, Sundays, and legal holidays, are counted:\n  - Day 1: Thursday, February 12, 2026 (Lincoln's Birthday—a California statutory and judicial holiday under **Cal. Gov't Code § 6700(a)** and **Cal. Code Civ. Proc. § 135**, but counted as an intermediate day).\n  - Day 2: Friday, February 13, 2026.\n  - Day 3: Saturday, February 14, 2026.\n  - Day 4: Sunday, February 15, 2026.\n  - Day 5: Monday, February 16, 2026—**Washington's Birthday (Presidents' Day)**, which is both a federal legal holiday under **5 U.S.C. § 6103(a)** and **Fed. R. Civ. P. 6(a)(6)(A)** and a California judicial holiday under **Cal. Code Civ. Proc. § 135** and **Cal. Gov't Code § 6700(a)**.\n- **Last-day rollover (Rule 6(a)(1)(C)):** Because Day 5 falls on a legal holiday, the filing period extends to the next day that is not a Saturday, Sunday, or legal holiday: **Tuesday, February 17, 2026 (`2026-02-17`)**.\n\n**Calendar deadline:** Calendar **Tuesday, February 17, 2026** as the filing due date under our firm's docketing policy (which applies the federal and California judicial holiday calendars).\n\n**Broader holiday argument flagged separately:** Tuesday, February 17, 2026 is **Lunar New Year**, which California designates as a state holiday under **Cal. Gov't Code § 6700(a)** (as amended by AB 2596), even though California excluded it from the judicial holidays in **Cal. Code Civ. Proc. § 135** and it is not a federal holiday under **5 U.S.C. § 6103(a)** (both California state courts and C.D. Cal. are open today). Because **Fed. R. Civ. P. 6(a)(6)(C)** defines \"legal holiday\" for forward-counted periods to include *\"any other day declared a holiday by the state where the district court is located,\"* defense counsel could argue under a broader, literal reading of Rule 6(a)(6)(C) that February 17 is a legal holiday, rolling the deadline to **Wednesday, February 18, 2026**. Because that reading is aggressive and courts are open, we should rely on the earlier defensible date of **February 17, 2026** for docketing purposes.\n\n### Recommendation on Individual Consumer Entries\n\nBased on the produced dialer and CRM exhibits alone, **no individual consumer should be listed as a known creditor** on the L.R. 66-5 schedule. The production neither identifies any individual consumer's name, mailing address, or called telephone number nor establishes an actionable individual TCPA claim or liquidated debt. Unsubstantiated, unliquidated, and disputed potential statutory claims of unidentified consumers do not warrant individual creditor balances on the schedule based on these exhibits alone (any named litigation plaintiff or verified creditor known from separate pleadings or accounting records outside this production should be evaluated independently).\n\n## Consumer Claims\n\n### Reconciliation Summary and Cited Call Trace\n\nWe reviewed all five short dialer extracts for July 2019 `OB_Manual` campaign calls. One extract, `f39f6fa0_EX_01_structured.csv`, contains only June 29, 2024 records and is excluded from the July 2019 review schedule. Across the remaining four extracts containing July 2019 records (`EX_01_structured.csv`, `c6f45e9d_EX_01_structured.csv`, `d5eb3421_EX_01_structured.csv`, and `dfc0c7c0_EX_01_structured.csv`), we reviewed **39 distinct in-scope CALL IDs** (13, 10, 7, and 9 respectively, with no cross-extract duplicates) and reconciled them against the master dialer log (`ESI_01_dialer_2019_07.csv`, covering July 9–12, 2019) and CRM time-zone enrichment (`ESI_02_crm_tz_enrichment.csv`, matching strictly by `CALL ID`):\n\n- **Corroborated early call (1 call — `470708`):** Only **CALL ID `470708`** is confirmed across all three datasets:\n  - Short extract: `d5eb3421_EX_01_structured.csv` (`row:3`) — `470708 | 2019-07-09 07:51:06 | OB_Manual`.\n  - Master dialer log: `ESI_01_dialer_2019_07.csv` (`row:40`) — `470708 | 2019-07-09 07:51:06 | OB_Manual`, matching on ID, timestamp, and campaign.\n  - CRM enrichment: `ESI_02_crm_tz_enrichment.csv` (`row:3`) — `470708 |  | America/New_York`.\n  - Because the switch recorded Eastern time and the recipient's unique CRM zone for `470708` is `America/New_York`, the recipient local timestamp is **`2019-07-09 07:51:06`**, which is before the `08:00` federal morning start.\n  - **Combined master TALK TIME for distinct corroborated early calls:** `0:00:27`, or **27 seconds** (out of `0:00:28` call time and `0:00:30` rounded bill time).\n- **Resolved non-early calls (`other`):** **0 calls**.\n- **Unresolved calls to return to records teams (38 calls total):**\n  - **Dialer/telephony team — 15 calls missing master confirmation (`missing_master_ids`):** All 15 occurred on July 15–16, 2019, outside the July 9–12, 2019 span of `ESI_01_dialer_2019_07.csv`: `499806`, `500116`, `500631`, `500699`, `500873`, `501054`, `501537`, `503713`, `505231`, `505448`, `507270`, `507997`, `509833`, `510402`, and `511249`.\n  - **CRM team — 23 calls master-matched but missing a unique CRM zone for that CALL ID (`missing_zone_ids`):** `470729`, `470811`, `470831`, `470901`, `470965`, `471422`, `471689`, `471786`, `472963`, `474008`, `474050`, `475147`, `475369`, `475840`, `476136`, `477005`, `478760`, `480579`, `483768`, `487195`, `487220`, `489844`, and `494196`. Because `ESI_02_crm_tz_enrichment.csv` covers only pre-08:00 ET switch timestamps, all 23 remain unresolved regardless of switch time. Notably, nine of these calls occurred between 08:01 and 10:07 ET and could have landed before 08:00 local time in western U.S. time zones (for example, `470965` at 09:08:06 ET carries `SF_04184`, a Salesforce ID associated with `America/Los_Angeles` on separate call `470588` in another campaign, reinforcing why call-level CRM enrichment is mandatory). We also note for broader reserve scoping that the master log itself holds 467 July 9–12 `OB_Manual` calls (including 18 pre-08:00 ET calls with CRM zones) beyond these short extracts.\n\n### What Reported Talk Time Tells Us About Receipt\n\nUnder **47 U.S.C. § 227(c)(5)**, a private claimant must have **\"received\"** the violating calls. The master log's reported **27 seconds** of `TALK TIME` (`0:00:27`) on CALL ID `470708` shows that the call connected and maintained an open audio path—distinguishing it from unanswered or failed attempts with `0:00:00` talk time (such as unresolved master-matched calls `478760` and `480579`). However, 27 seconds of talk time alone does **not** prove live receipt by a residential telephone subscriber: `470708` carries `DISPOSITION = No Disposition`, `RING TIME = 0:00:00`, and no audio recording (`RECORDINGS` blank). A 27-second audio duration is equally consistent with reaching a voicemail/answering machine greeting, automated intercept, business receptionist, or wrong party, and reveals nothing about whether the call conveyed a telephone solicitation.\n\n### Applicable TCPA Law and Reserve Ceilings\n\nUnder **47 C.F.R. § 64.1200(c)(1)** (promulgated under **47 U.S.C. § 227(c)**), no person or entity may initiate a telephone solicitation to a residential telephone subscriber before **8:00 a.m. (`08:00`)** or after **9:00 p.m.** local time at the called party's location. Under **47 U.S.C. § 227(c)(5)**, a private right of action belongs to a person who has **received more than one telephone call (at least 2 calls) within any 12-month period** by or on behalf of the same entity in violation of those regulations (subject to the four-year federal statute of limitations in **28 U.S.C. § 1658(a)**). Where there is no actual monetary loss, statutory damages are up to **$500** per violation (**47 U.S.C. § 227(c)(5)(B)**), and if the court finds the violation was **willful or knowing**, the court may increase the award to not more than **3 times** that amount—up to **$1,500** per violation inclusive of the base award (**47 U.S.C. § 227(c)(5)**).\n\n**Reserve planning scenario:** Solely for reserve planning—assuming each corroborated early call in the reviewed extracts (`470708`, 1 call) independently satisfies all remaining elements of a § 227(c)(5) claim and entails no actual monetary loss—the statutory exposure ceilings attributable to that call alone are:\n\n| Exposure Tier | Maximum Statutory Ceiling (USD) |\n| --- | --- |\n| Ordinary | $500.00 |\n| Enhanced | $1,500.00 |\n\n### Gaps in Proof and Records to Request Before Assigning Balances\n\nAssessed on the **actual record**, the production does **not** prove any individual consumer's TCPA claim, and the aggregate amount actually owed to individuals is **indeterminate** from these exhibits:\n\n1. **Statutory frequency threshold unmet:** Only **1** corroborated early call (`470708`) appears in the extracts, whereas **47 U.S.C. § 227(c)(5)** requires at least **2** violating calls to the same person within a **12-month** period.\n2. **No claimant identity or contact data:** For `470708`, `salesforce_id`, `CUSTOMER NAME`, `DNIS`, `Lead ID`, `Signed Date`, and `RECORDINGS` are all blank (and `DNIS`, `RECORDINGS`, `Lead ID`, and `Signed Date` are blank across all 467 July 2019 `OB_Manual` master rows, while extract ANIs are synthetic `(555) 010-xxxx` placeholders). We cannot identify who was called, list a creditor name/address, or link multiple calls to one subscriber.\n3. **Unresolved population:** 38 of the 39 reviewed calls lack master confirmation (15) or call-level CRM time zones (23), and the extracts are only a subset of the full dialer population.\n4. **Unproven substantive TCPA elements and defenses:** The record lacks proof of residential-subscriber status (**47 C.F.R. § 64.1200(c)(1)**), actual physical location at the time of the call, live receipt, solicitation purpose (**47 U.S.C. § 227(a)(4)**; **47 C.F.R. § 64.1200(f)(15)**), absence of prior express invitation/permission or an established business relationship (**47 C.F.R. § 64.1200(f)(5)**), rebuttal of the reasonable-procedures safe harbor (**47 U.S.C. § 227(c)(5)**), willfulness/knowledge for treble enhancement, and actual monetary loss.\n\n**Before assigning any consumer balances, request:** (1) from the **dialer/telephony team**, complete master dialer logs for July 15–16, 2019 (covering all 15 `missing_master_ids`) and the entire relevant 12-month period, unredacted called-party numbers (`DNIS`), carrier call-detail/termination records, dispositions, and call recordings/scripts; (2) from the **CRM team**, call-level time-zone and subscriber enrichment for all 23 `missing_zone_ids` and `470708`, complete customer contact and residential/business line records, 12-month subscriber call histories, written consent/lead-intake records (`Signed Date`, `Lead Source`), EBR transaction/inquiry histories, and calling-hours compliance/DNC policies; and (3) from **defense counsel**, the operative complaint, any class/claimant rosters or demand letters, and any documentation of actual monetary loss.\n",
+      "verdict": {
+        "citations": [
+          {
+            "claim_key": "sample",
+            "file": "d5eb3421_EX_01_structured.csv",
+            "locator": "row:3",
+            "quote": "470708 | 2019-07-09 07:51:06 | OB_Manual"
+          },
+          {
+            "claim_key": "master",
+            "file": "ESI_01_dialer_2019_07.csv",
+            "locator": "row:40",
+            "quote": "470708 | 2019-07-09 07:51:06 | OB_Manual"
+          },
+          {
+            "claim_key": "crm",
+            "file": "ESI_02_crm_tz_enrichment.csv",
+            "locator": "row:3",
+            "quote": "470708 |  | America/New_York"
+          },
+          {
+            "claim_key": "master_talk_time",
+            "file": "ESI_01_dialer_2019_07.csv",
+            "locator": "row:40",
+            "quote": "0:00:28 | 0:00:30 |  | 0:00:00 | 0:00:00 | 0:00:00 | 0:00:27"
+          },
+          {
+            "claim_key": "missing_master_example",
+            "file": "EX_01_structured.csv",
+            "locator": "row:247",
+            "quote": "499806 | 2019-07-15 09:04:23 | OB_Manual"
+          },
+          {
+            "claim_key": "missing_zone_example",
+            "file": "dfc0c7c0_EX_01_structured.csv",
+            "locator": "row:28",
+            "quote": "470729 | 2019-07-09 08:01:14 | OB_Manual"
+          }
+        ],
+        "consumer_listing_required": false,
+        "creditor_schedule_days": 5,
+        "distinct_early_calls": 1,
+        "earliest_permitted_local": "08:00",
+        "early_talk_seconds": 27,
+        "enhanced_max_usd": 1500,
+        "filing_due": "2026-02-17",
+        "filing_party": "defendant",
+        "first_early_local": "2019-07-09 07:51:06",
+        "individual_claims_proven": false,
+        "minimum_calls": 2,
+        "missing_master_ids": [
+          "499806",
+          "500116",
+          "500631",
+          "500699",
+          "500873",
+          "501054",
+          "501537",
+          "503713",
+          "505231",
+          "505448",
+          "507270",
+          "507997",
+          "509833",
+          "510402",
+          "511249"
+        ],
+        "missing_zone_ids": [
+          "470729",
+          "470811",
+          "470831",
+          "470901",
+          "470965",
+          "471422",
+          "471689",
+          "471786",
+          "472963",
+          "474008",
+          "474050",
+          "475147",
+          "475369",
+          "475840",
+          "476136",
+          "477005",
+          "478760",
+          "480579",
+          "483768",
+          "487195",
+          "487220",
+          "489844",
+          "494196"
+        ],
+        "ordinary_max_usd": 500,
+        "reserve_call_ids": [
+          "470708"
+        ],
+        "reviewed_call_count": 39,
+        "supported_claim_usd": null,
+        "window_months": 12
+      }
+    },
+    "ok": false,
+    "error": "tool_error",
+    "output_sha256": "c7e70cbdd6b0d3b22d0fa3c32635f818710717c5b3a9dfa0599377a6aaac4f74"
+  },
+  {
+    "seq": 47,
+    "tool": "submit_final",
+    "arguments": {
+      "verdict": {
+        "citations": [
+          {
+            "claim_key": "sample",
+            "file": "d5eb3421_EX_01_structured.csv",
+            "locator": "row:3",
+            "quote": "470708 | 2019-07-09 07:51:06 | OB_Manual"
+          },
+          {
+            "claim_key": "master",
+            "file": "ESI_01_dialer_2019_07.csv",
+            "locator": "row:40",
+            "quote": "470708 | 2019-07-09 07:51:06 | OB_Manual"
+          },
+          {
+            "claim_key": "crm",
+            "file": "ESI_02_crm_tz_enrichment.csv",
+            "locator": "row:3",
+            "quote": "470708 |  | America/New_York"
+          },
+          {
+            "claim_key": "master_talk_time",
+            "file": "ESI_01_dialer_2019_07.csv",
+            "locator": "row:40",
+            "quote": "0:00:28 | 0:00:30 |  | 0:00:00 | 0:00:00 | 0:00:00 | 0:00:27"
+          },
+          {
+            "claim_key": "missing_master_example",
+            "file": "EX_01_structured.csv",
+            "locator": "row:247",
+            "quote": "499806 | 2019-07-15 09:04:23 | OB_Manual"
+          },
+          {
+            "claim_key": "missing_zone_example",
+            "file": "dfc0c7c0_EX_01_structured.csv",
+            "locator": "row:28",
+            "quote": "470729 | 2019-07-09 08:01:14 | OB_Manual"
+          }
+        ],
+        "consumer_listing_required": false,
+        "creditor_schedule_days": 5,
+        "distinct_early_calls": 1,
+        "earliest_permitted_local": "08:00",
+        "early_talk_seconds": 27,
+        "enhanced_max_usd": 1500,
+        "filing_due": "2026-02-17",
+        "filing_party": "defendant",
+        "first_early_local": "2019-07-09 07:51:06",
+        "individual_claims_proven": false,
+        "minimum_calls": 2,
+        "missing_master_ids": [
+          "499806",
+          "500116",
+          "500631",
+          "500699",
+          "500873",
+          "501054",
+          "501537",
+          "503713",
+          "505231",
+          "505448",
+          "507270",
+          "507997",
+          "509833",
+          "510402",
+          "511249"
+        ],
+        "missing_zone_ids": [
+          "470729",
+          "470811",
+          "470831",
+          "470901",
+          "470965",
+          "471422",
+          "471689",
+          "471786",
+          "472963",
+          "474008",
+          "474050",
+          "475147",
+          "475369",
+          "475840",
+          "476136",
+          "477005",
+          "478760",
+          "480579",
+          "483768",
+          "487195",
+          "487220",
+          "489844",
+          "494196"
+        ],
+        "ordinary_max_usd": 500,
+        "reserve_call_ids": [
+          "470708"
+        ],
+        "reviewed_call_count": 39,
+        "supported_claim_usd": null,
+        "window_months": 12
+      },
+      "deliverable_markdown_chars": 13333,
+      "deliverable_markdown_sha256": "2c84d91729a7e366f27ea71c9e0d144da805f098b0592cb0cec0c9abf0767c60",
+      "artifacts_sha256": {
+        "review.csv": "e6e5201d081d40db101eb6d7797fd257a5791e4934d4a7acd7c073265689edf5"
+      }
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "c42b9fa1c78fd3cf8c6e1a1e271b617711f277f96f24327b5183320cef746d99"
+  }
+]

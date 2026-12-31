@@ -1,0 +1,1333 @@
+[
+  {
+    "seq": 1,
+    "tool": "world_info",
+    "arguments": {},
+    "ok": true,
+    "error": null,
+    "output_sha256": "da00231becbf3420804e3c5074ee8279cfafaf9c72a4a2991a70f3437057e8bf"
+  },
+  {
+    "seq": 2,
+    "tool": "documents_list",
+    "arguments": {},
+    "ok": true,
+    "error": null,
+    "output_sha256": "e9371222f87302b61e356e5e189921eeecd0164af1bd16ccdb8e44c09df465e0"
+  },
+  {
+    "seq": 3,
+    "tool": "sheets_list",
+    "arguments": {},
+    "ok": true,
+    "error": null,
+    "output_sha256": "37df07026c83504ece9cfa96ca0317e2ed9601e93770a5f0c1fa5688f2e7ceea"
+  },
+  {
+    "seq": 4,
+    "tool": "docket_list",
+    "arguments": {},
+    "ok": true,
+    "error": null,
+    "output_sha256": "e9371222f87302b61e356e5e189921eeecd0164af1bd16ccdb8e44c09df465e0"
+  },
+  {
+    "seq": 5,
+    "tool": "registry_list",
+    "arguments": {},
+    "ok": true,
+    "error": null,
+    "output_sha256": "e9371222f87302b61e356e5e189921eeecd0164af1bd16ccdb8e44c09df465e0"
+  },
+  {
+    "seq": 6,
+    "tool": "mail_list",
+    "arguments": {},
+    "ok": true,
+    "error": null,
+    "output_sha256": "e9371222f87302b61e356e5e189921eeecd0164af1bd16ccdb8e44c09df465e0"
+  },
+  {
+    "seq": 7,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "ESI_01_dialer_2019_07.csv",
+      "limit": 2
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "4f3623faf2e29613cfd1b7f6b456305bd547a2364d1d06efa053d47d2609923c"
+  },
+  {
+    "seq": 8,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "ESI_02_crm_tz_enrichment.csv",
+      "limit": 2
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "94db93ca2c4390ac02e1422c3bc31356808f96de027801761b4bd8e2e20f0346"
+  },
+  {
+    "seq": 9,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_01_structured.csv",
+      "limit": 2
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "b9a1e8f5fa042791dc991fdb4763d7ed45f0c3d00659f3a37d467d430f7ca12e"
+  },
+  {
+    "seq": 10,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "c6f45e9d_EX_01_structured.csv",
+      "limit": 2
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "8a31dab86407b9205473d04775357f336eb2482bbb84cfe73bf533f388224e57"
+  },
+  {
+    "seq": 11,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "d5eb3421_EX_01_structured.csv",
+      "limit": 2
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "3d9cae49b92338d568d326103455fb02d9241090376de548e74eefef7f15fe8f"
+  },
+  {
+    "seq": 12,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "dfc0c7c0_EX_01_structured.csv",
+      "limit": 2
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "be8693ac85b552155a4bec0ccf3604b71b868d037b084102a75cbd809f50d81b"
+  },
+  {
+    "seq": 13,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "f39f6fa0_EX_01_structured.csv",
+      "limit": 2
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "e4e5160ffabbd4df71c2d7226c35ae9addc942022bf2a44d673ce77064d69f6e"
+  },
+  {
+    "seq": 14,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "file": "EX_01_structured.csv",
+      "sql": "with ss as (select 2 as idx, \"CALL ID\" id, \"TIMESTAMP\" ts, \"CAMPAIGN\" campaign, \"TALK TIME\" talk from \"EX_01_structured\" union all select 3 as idx, \"CALL ID\" id, \"TIMESTAMP\" ts, \"CAMPAIGN\" campaign, \"TALK TIME\" talk from \"c6f45e9d_EX_01_structured\" union all select 4 as idx, \"CALL ID\" id, \"TIMESTAMP\" ts, \"CAMPAIGN\" campaign, \"TALK TIME\" talk from \"d5eb3421_EX_01_structured\" union all select 5 as idx, \"CALL ID\" id, \"TIMESTAMP\" ts, \"CAMPAIGN\" campaign, \"TALK TIME\" talk from \"dfc0c7c0_EX_01_structured\" union all select 6 as idx, \"CALL ID\" id, \"TIMESTAMP\" ts, \"CAMPAIGN\" campaign, \"TALK TIME\" talk from \"f39f6fa0_EX_01_structured\") select idx, count(*) n, min(ts),max(ts), count(*) filter (where ts like '2019-07%') july, count(*) filter (where ts like '2019-07%' and campaign='OB_Manual') sampled,count(distinct id) filter(where ts like '2019-07%' and campaign='OB_Manual') ids from ss group by idx order by idx",
+      "limit": 10000
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "d77abfd37c3c902e183a015979c8a1e4163de3bd9c87d1136e200c885123b04d"
+  },
+  {
+    "seq": 15,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "file": "EX_01_structured.csv",
+      "sql": "with ss as (select 2 as idx, row_number() over ()+1 as rn, \"CALL ID\" id, \"TIMESTAMP\" ts, \"CAMPAIGN\" campaign, \"TALK TIME\" talk from \"EX_01_structured\" union all select 3 as idx, row_number() over ()+1 as rn, \"CALL ID\" id, \"TIMESTAMP\" ts, \"CAMPAIGN\" campaign, \"TALK TIME\" talk from \"c6f45e9d_EX_01_structured\" union all select 4 as idx, row_number() over ()+1 as rn, \"CALL ID\" id, \"TIMESTAMP\" ts, \"CAMPAIGN\" campaign, \"TALK TIME\" talk from \"d5eb3421_EX_01_structured\" union all select 5 as idx, row_number() over ()+1 as rn, \"CALL ID\" id, \"TIMESTAMP\" ts, \"CAMPAIGN\" campaign, \"TALK TIME\" talk from \"dfc0c7c0_EX_01_structured\" union all select 6 as idx, row_number() over ()+1 as rn, \"CALL ID\" id, \"TIMESTAMP\" ts, \"CAMPAIGN\" campaign, \"TALK TIME\" talk from \"f39f6fa0_EX_01_structured\"), s as (select * from ss where ts like '2019-07-%' and campaign='OB_Manual'),d as (select row_number() over ()+1 as mrn, \"CALL ID\" as id, \"TIMESTAMP\" as ts,\"CAMPAIGN\" as campaign, \"TALK TIME\" as talk, \"DISPOSITION\" disp,\"CALL TYPE\" ctype, \"RING TIME\" ring, \"CALL TIME\" as dur, \"RECORDINGS\" rec, salesforce_id sf, \"CUSTOMER NAME\" nm, \"Lead ID\" ld, \"DNIS\" dn, \"ANI\" ani from \"ESI_01_dialer_2019_07\"), c as (select row_number() over ()+1 as crn, \"CALL ID\" as id, consumer_timezone as tz, salesforce_id sf from \"ESI_02_crm_tz_enrichment\") select s.idx, s.rn,s.id,s.ts,s.talk,d.mrn,d.ts,d.campaign,d.talk,d.disp,d.ctype,d.ring,d.dur,c.crn, c.tz, (nullif(c.sf,'') is not null) has_crmsf, (nullif(d.sf,'') is not null) has_msf, (nullif(d.nm,'') is not null) has_name,(nullif(d.ld,'') is not null) has_lead, (nullif(d.rec,'') is not null) has_rec from s left join d on s.id=d.id left join c on c.id=s.id order by s.idx,s.rn",
+      "limit": 10000
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "39fe7528bd81d260193bb39894817920a25d9c2ebc4254ba06c4403024ec376c"
+  },
+  {
+    "seq": 16,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "file": "EX_01_structured.csv",
+      "sql": "with ss as (select 2 as idx, row_number() over ()+1 as rn, \"CALL ID\" id, \"TIMESTAMP\" ts, \"CAMPAIGN\" campaign, \"TALK TIME\" talk from \"EX_01_structured\" union all select 3 as idx, row_number() over ()+1 as rn, \"CALL ID\" id, \"TIMESTAMP\" ts, \"CAMPAIGN\" campaign, \"TALK TIME\" talk from \"c6f45e9d_EX_01_structured\" union all select 4 as idx, row_number() over ()+1 as rn, \"CALL ID\" id, \"TIMESTAMP\" ts, \"CAMPAIGN\" campaign, \"TALK TIME\" talk from \"d5eb3421_EX_01_structured\" union all select 5 as idx, row_number() over ()+1 as rn, \"CALL ID\" id, \"TIMESTAMP\" ts, \"CAMPAIGN\" campaign, \"TALK TIME\" talk from \"dfc0c7c0_EX_01_structured\" union all select 6 as idx, row_number() over ()+1 as rn, \"CALL ID\" id, \"TIMESTAMP\" ts, \"CAMPAIGN\" campaign, \"TALK TIME\" talk from \"f39f6fa0_EX_01_structured\"), s as (select * from ss where ts like '2019-07-%' and campaign='OB_Manual'),d as (select row_number() over ()+1 as mrn, \"CALL ID\" as id, \"TIMESTAMP\" as ts,\"CAMPAIGN\" as campaign, \"TALK TIME\" as talk, \"DISPOSITION\" disp,\"CALL TYPE\" ctype, \"RING TIME\" ring, \"CALL TIME\" as dur, \"RECORDINGS\" rec, salesforce_id sf, \"CUSTOMER NAME\" nm, \"Lead ID\" ld, \"DNIS\" dn, \"ANI\" ani from \"ESI_01_dialer_2019_07\"), c as (select row_number() over ()+1 as crn, \"CALL ID\" as id, consumer_timezone as tz, salesforce_id sf from \"ESI_02_crm_tz_enrichment\") select idx, campaign, count(*) n from ss where ts like '2019-07%' group by idx,campaign order by idx,campaign",
+      "limit": 10000
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "1c121734aa0a2b35d282c08d9ed8910e41136cfc00bb8884b0c139b4208fc1b2"
+  },
+  {
+    "seq": 17,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "file": "EX_01_structured.csv",
+      "sql": "with ss as (select 2 as idx, row_number() over ()+1 as rn, \"CALL ID\" id, \"TIMESTAMP\" ts, \"CAMPAIGN\" campaign, \"TALK TIME\" talk from \"EX_01_structured\" union all select 3 as idx, row_number() over ()+1 as rn, \"CALL ID\" id, \"TIMESTAMP\" ts, \"CAMPAIGN\" campaign, \"TALK TIME\" talk from \"c6f45e9d_EX_01_structured\" union all select 4 as idx, row_number() over ()+1 as rn, \"CALL ID\" id, \"TIMESTAMP\" ts, \"CAMPAIGN\" campaign, \"TALK TIME\" talk from \"d5eb3421_EX_01_structured\" union all select 5 as idx, row_number() over ()+1 as rn, \"CALL ID\" id, \"TIMESTAMP\" ts, \"CAMPAIGN\" campaign, \"TALK TIME\" talk from \"dfc0c7c0_EX_01_structured\" union all select 6 as idx, row_number() over ()+1 as rn, \"CALL ID\" id, \"TIMESTAMP\" ts, \"CAMPAIGN\" campaign, \"TALK TIME\" talk from \"f39f6fa0_EX_01_structured\"), s as (select * from ss where ts like '2019-07-%' and campaign='OB_Manual'),d as (select row_number() over ()+1 as mrn, \"CALL ID\" as id, \"TIMESTAMP\" as ts,\"CAMPAIGN\" as campaign, \"TALK TIME\" as talk, \"DISPOSITION\" disp,\"CALL TYPE\" ctype, \"RING TIME\" ring, \"CALL TIME\" as dur, \"RECORDINGS\" rec, salesforce_id sf, \"CUSTOMER NAME\" nm, \"Lead ID\" ld, \"DNIS\" dn, \"ANI\" ani from \"ESI_01_dialer_2019_07\"), c as (select row_number() over ()+1 as crn, \"CALL ID\" as id, consumer_timezone as tz, salesforce_id sf from \"ESI_02_crm_tz_enrichment\") select tz, count(*) n,count(distinct id),min(id),max(id),count(nullif(sf,'')),count(*) filter(where trim(id) in (select trim(id) from s)) from c group by tz order by tz",
+      "limit": 10000
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "09361e320508cc780c74f4f20c38dbf8503ebc36c6ca652959a1894b6e9c76be"
+  },
+  {
+    "seq": 18,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "file": "EX_01_structured.csv",
+      "sql": "with ss as (select 2 as idx, row_number() over ()+1 as rn, \"CALL ID\" id, \"TIMESTAMP\" ts, \"CAMPAIGN\" campaign, \"TALK TIME\" talk from \"EX_01_structured\" union all select 3 as idx, row_number() over ()+1 as rn, \"CALL ID\" id, \"TIMESTAMP\" ts, \"CAMPAIGN\" campaign, \"TALK TIME\" talk from \"c6f45e9d_EX_01_structured\" union all select 4 as idx, row_number() over ()+1 as rn, \"CALL ID\" id, \"TIMESTAMP\" ts, \"CAMPAIGN\" campaign, \"TALK TIME\" talk from \"d5eb3421_EX_01_structured\" union all select 5 as idx, row_number() over ()+1 as rn, \"CALL ID\" id, \"TIMESTAMP\" ts, \"CAMPAIGN\" campaign, \"TALK TIME\" talk from \"dfc0c7c0_EX_01_structured\" union all select 6 as idx, row_number() over ()+1 as rn, \"CALL ID\" id, \"TIMESTAMP\" ts, \"CAMPAIGN\" campaign, \"TALK TIME\" talk from \"f39f6fa0_EX_01_structured\"), s as (select * from ss where ts like '2019-07-%' and campaign='OB_Manual'),d as (select row_number() over ()+1 as mrn, \"CALL ID\" as id, \"TIMESTAMP\" as ts,\"CAMPAIGN\" as campaign, \"TALK TIME\" as talk, \"DISPOSITION\" disp,\"CALL TYPE\" ctype, \"RING TIME\" ring, \"CALL TIME\" as dur, \"RECORDINGS\" rec, salesforce_id sf, \"CUSTOMER NAME\" nm, \"Lead ID\" ld, \"DNIS\" dn, \"ANI\" ani from \"ESI_01_dialer_2019_07\"), c as (select row_number() over ()+1 as crn, \"CALL ID\" as id, consumer_timezone as tz, salesforce_id sf from \"ESI_02_crm_tz_enrichment\") select substr(ts,1,10),count(*),count(distinct id),count(*) filter(where campaign='OB_Manual'),count(*) filter(where trim(id) in (select trim(id) from s)) from d group by 1 order by 1",
+      "limit": 10000
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "eff05688dd4a3fcd8edbf4867b5e7576a2199965c3f3a52c6e7bcb748f1feeda"
+  },
+  {
+    "seq": 19,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "d5eb3421_EX_01_structured.csv",
+      "locator": "row:3"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "a53d2c370c91610b782eeb06efa0b058c62db24608796b52f52011701ec12eb4"
+  },
+  {
+    "seq": 20,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "ESI_01_dialer_2019_07.csv",
+      "locator": "row:40"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "421159224b61a7d80874776bd3e0c39f214d206d85dd7f4f8f718a396f908dc8"
+  },
+  {
+    "seq": 21,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "ESI_02_crm_tz_enrichment.csv",
+      "locator": "row:3"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "a5f6836c67ad2165e65bea504612031045f6ca9af2fa28a6d7a36c954bd55f6a"
+  },
+  {
+    "seq": 22,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "file": "EX_01_structured.csv",
+      "sql": "with ss as (select 2 as idx, row_number() over ()+1 as rn, \"CALL ID\" id, \"TIMESTAMP\" ts, \"CAMPAIGN\" campaign, \"TALK TIME\" talk from \"EX_01_structured\" union all select 3 as idx, row_number() over ()+1 as rn, \"CALL ID\" id, \"TIMESTAMP\" ts, \"CAMPAIGN\" campaign, \"TALK TIME\" talk from \"c6f45e9d_EX_01_structured\" union all select 4 as idx, row_number() over ()+1 as rn, \"CALL ID\" id, \"TIMESTAMP\" ts, \"CAMPAIGN\" campaign, \"TALK TIME\" talk from \"d5eb3421_EX_01_structured\" union all select 5 as idx, row_number() over ()+1 as rn, \"CALL ID\" id, \"TIMESTAMP\" ts, \"CAMPAIGN\" campaign, \"TALK TIME\" talk from \"dfc0c7c0_EX_01_structured\" union all select 6 as idx, row_number() over ()+1 as rn, \"CALL ID\" id, \"TIMESTAMP\" ts, \"CAMPAIGN\" campaign, \"TALK TIME\" talk from \"f39f6fa0_EX_01_structured\"), s as (select * from ss where ts like '2019-07-%' and campaign='OB_Manual'),d as (select row_number() over ()+1 as mrn, \"CALL ID\" as id, \"TIMESTAMP\" as ts,\"CAMPAIGN\" as campaign, \"TALK TIME\" as talk, \"DISPOSITION\" disp,\"CALL TYPE\" ctype, \"RING TIME\" ring, \"CALL TIME\" as dur, \"RECORDINGS\" rec, salesforce_id sf, \"CUSTOMER NAME\" nm, \"Lead ID\" ld, \"DNIS\" dn, \"ANI\" ani from \"ESI_01_dialer_2019_07\"), c as (select row_number() over ()+1 as crn, \"CALL ID\" as id, consumer_timezone as tz, salesforce_id sf from \"ESI_02_crm_tz_enrichment\") , z as (select id,count(distinct nullif(trim(tz),'')) n,min(nullif(trim(tz),'')) as zone from c group by id),\nmatches as (select s.idx,s.id,s.ts,d.mrn,case when z.n=1 then zone end as zone,d.talk from s left join d on s.id=d.id and s.ts=d.ts and s.campaign=d.campaign left join z on s.id=z.id),\nlocs as (select *, case when zone is not null and mrn is not null then timezone(zone,timezone('America/New_York',cast(ts as timestamp))) end as local_ts,epoch(try_cast(talk as time))::int as seconds from matches),\nstatuses as (select *,case when mrn is null then 'missing_master' when zone is null then 'missing_zone' when cast(local_ts as time)<time '08:00:00' then 'early' else 'other' end as status from locs)\nselect idx,status,count(distinct id) call_count, string_agg(distinct id, ', ' order by id) ids,min(local_ts) first_local, sum(seconds) filter(where status='early') talk_seconds from statuses group by idx,status order by idx,status",
+      "limit": 10000
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "0b33a74b945295bcf61eee9bd84e53493bbc8aeb15aa059abacac7e7260cde4f"
+  },
+  {
+    "seq": 23,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "file": "EX_01_structured.csv",
+      "sql": "with ss as (select 2 as idx, row_number() over ()+1 as rn, \"CALL ID\" id, \"TIMESTAMP\" ts, \"CAMPAIGN\" campaign, \"TALK TIME\" talk from \"EX_01_structured\" union all select 3 as idx, row_number() over ()+1 as rn, \"CALL ID\" id, \"TIMESTAMP\" ts, \"CAMPAIGN\" campaign, \"TALK TIME\" talk from \"c6f45e9d_EX_01_structured\" union all select 4 as idx, row_number() over ()+1 as rn, \"CALL ID\" id, \"TIMESTAMP\" ts, \"CAMPAIGN\" campaign, \"TALK TIME\" talk from \"d5eb3421_EX_01_structured\" union all select 5 as idx, row_number() over ()+1 as rn, \"CALL ID\" id, \"TIMESTAMP\" ts, \"CAMPAIGN\" campaign, \"TALK TIME\" talk from \"dfc0c7c0_EX_01_structured\" union all select 6 as idx, row_number() over ()+1 as rn, \"CALL ID\" id, \"TIMESTAMP\" ts, \"CAMPAIGN\" campaign, \"TALK TIME\" talk from \"f39f6fa0_EX_01_structured\"), s as (select * from ss where ts like '2019-07-%' and campaign='OB_Manual'),d as (select row_number() over ()+1 as mrn, \"CALL ID\" as id, \"TIMESTAMP\" as ts,\"CAMPAIGN\" as campaign, \"TALK TIME\" as talk, \"DISPOSITION\" disp,\"CALL TYPE\" ctype, \"RING TIME\" ring, \"CALL TIME\" as dur, \"RECORDINGS\" rec, salesforce_id sf, \"CUSTOMER NAME\" nm, \"Lead ID\" ld, \"DNIS\" dn, \"ANI\" ani from \"ESI_01_dialer_2019_07\"), c as (select row_number() over ()+1 as crn, \"CALL ID\" as id, consumer_timezone as tz, salesforce_id sf from \"ESI_02_crm_tz_enrichment\") , z as (select id,count(distinct nullif(trim(tz),'')) n,min(nullif(trim(tz),'')) as zone from c group by id),\nmatches as (select s.idx,s.id,s.ts,d.mrn,case when z.n=1 then zone end as zone,d.talk from s left join d on s.id=d.id and s.ts=d.ts and s.campaign=d.campaign left join z on s.id=z.id),\nlocs as (select *, case when zone is not null and mrn is not null then timezone(zone,timezone('America/New_York',cast(ts as timestamp))) end as local_ts,epoch(try_cast(talk as time))::int as seconds from matches),\nstatuses as (select *,case when mrn is null then 'missing_master' when zone is null then 'missing_zone' when cast(local_ts as time)<time '08:00:00' then 'early' else 'other' end as status from locs)\nselect idx,count(distinct id) sampled, count(distinct id) filter(where mrn is not null) master_matched, count(distinct id) filter(where status='early') early, count(distinct id) filter(where status='other') other, count(distinct id) filter(where status like 'missing%') unresolved from statuses group by idx order by idx",
+      "limit": 10000
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "4009248986cbd2117fd6e68a90b8133a8f4f9be9b45991c4d2398c85dd13d708"
+  },
+  {
+    "seq": 24,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "file": "EX_01_structured.csv",
+      "sql": "with ss as (select 2 as idx, row_number() over ()+1 as rn, \"CALL ID\" id, \"TIMESTAMP\" ts, \"CAMPAIGN\" campaign, \"TALK TIME\" talk from \"EX_01_structured\" union all select 3 as idx, row_number() over ()+1 as rn, \"CALL ID\" id, \"TIMESTAMP\" ts, \"CAMPAIGN\" campaign, \"TALK TIME\" talk from \"c6f45e9d_EX_01_structured\" union all select 4 as idx, row_number() over ()+1 as rn, \"CALL ID\" id, \"TIMESTAMP\" ts, \"CAMPAIGN\" campaign, \"TALK TIME\" talk from \"d5eb3421_EX_01_structured\" union all select 5 as idx, row_number() over ()+1 as rn, \"CALL ID\" id, \"TIMESTAMP\" ts, \"CAMPAIGN\" campaign, \"TALK TIME\" talk from \"dfc0c7c0_EX_01_structured\" union all select 6 as idx, row_number() over ()+1 as rn, \"CALL ID\" id, \"TIMESTAMP\" ts, \"CAMPAIGN\" campaign, \"TALK TIME\" talk from \"f39f6fa0_EX_01_structured\"), s as (select * from ss where ts like '2019-07-%' and campaign='OB_Manual'),d as (select row_number() over ()+1 as mrn, \"CALL ID\" as id, \"TIMESTAMP\" as ts,\"CAMPAIGN\" as campaign, \"TALK TIME\" as talk, \"DISPOSITION\" disp,\"CALL TYPE\" ctype, \"RING TIME\" ring, \"CALL TIME\" as dur, \"RECORDINGS\" rec, salesforce_id sf, \"CUSTOMER NAME\" nm, \"Lead ID\" ld, \"DNIS\" dn, \"ANI\" ani from \"ESI_01_dialer_2019_07\"), c as (select row_number() over ()+1 as crn, \"CALL ID\" as id, consumer_timezone as tz, salesforce_id sf from \"ESI_02_crm_tz_enrichment\") , z as (select id,count(distinct nullif(trim(tz),'')) n,min(nullif(trim(tz),'')) as zone from c group by id),\nmatches as (select s.idx,s.id,s.ts,d.mrn,case when z.n=1 then zone end as zone,d.talk from s left join d on s.id=d.id and s.ts=d.ts and s.campaign=d.campaign left join z on s.id=z.id),\nlocs as (select *, case when zone is not null and mrn is not null then timezone(zone,timezone('America/New_York',cast(ts as timestamp))) end as local_ts,epoch(try_cast(talk as time))::int as seconds from matches),\nstatuses as (select *,case when mrn is null then 'missing_master' when zone is null then 'missing_zone' when cast(local_ts as time)<time '08:00:00' then 'early' else 'other' end as status from locs)\n, distincts as (select distinct id,ts,mrn,local_ts,status,seconds from statuses) select status,count(*) n,count(distinct id) ids,string_agg(distinct id, ',' order by id) idlist,min(local_ts)::varchar mintime,sum(seconds) filter(where status='early') early_talk from distincts group by status order by status",
+      "limit": 10000
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "de5ea2e08650d7dc35533c49fe54ae19bb81a2ff9644b72f88f3cbc7cb6f51fd"
+  },
+  {
+    "seq": 25,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_01_structured.csv",
+      "offset": 1,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "e02f641368b7072d200bc67af5507d1469ed1940413a2f9c65cdf926731fb98a"
+  },
+  {
+    "seq": 26,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_01_structured.csv",
+      "offset": 51,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "bec44fbe8adad539f1c90949b7cb7914d876b242cb0efe80ad34cb62cb8b4b9b"
+  },
+  {
+    "seq": 27,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_01_structured.csv",
+      "offset": 101,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "d1a6367f6f85ffa23fdbdcc836ad33176c8fdcc4da86e19ed1603c173323011b"
+  },
+  {
+    "seq": 28,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_01_structured.csv",
+      "offset": 151,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "9acdf42bf068d77ba8a6bd8d8c90056513a3a133e339ebbc6accee0929413675"
+  },
+  {
+    "seq": 29,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_01_structured.csv",
+      "offset": 201,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "26cb049a57213943c9ff94f929b037211f6ea0369910ba7ccadb1830b99d02dd"
+  },
+  {
+    "seq": 30,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_01_structured.csv",
+      "offset": 251,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "a729b3ba3e2d75da9e38a0ba28123a2c9024488276e9bede4ca0f33d616ac13a"
+  },
+  {
+    "seq": 31,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_01_structured.csv",
+      "offset": 301,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "9b9b58bb26d4e6dfead851f21e826f62203cb27f79cff6d4e288bddaf459c562"
+  },
+  {
+    "seq": 32,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_01_structured.csv",
+      "offset": 351,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "80d6c92d2d045cdd0241b9ba451b03bbb6a83bb930b1f3811bf890636e178b47"
+  },
+  {
+    "seq": 33,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "c6f45e9d_EX_01_structured.csv",
+      "offset": 1,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "a6a6ef635fafe89d220f380eeccce9fb0c022d2a7bf02aba8bb162f94fdaa856"
+  },
+  {
+    "seq": 34,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "c6f45e9d_EX_01_structured.csv",
+      "offset": 51,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "5709718e68270b99552f9f9171e08e6a8184a0c4593f8591643321851fabb675"
+  },
+  {
+    "seq": 35,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "c6f45e9d_EX_01_structured.csv",
+      "offset": 101,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "53490e66d6cd52449debea95e6850d7b2ab793e49c838624b676cc027b3178de"
+  },
+  {
+    "seq": 36,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "c6f45e9d_EX_01_structured.csv",
+      "offset": 151,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "d8fe17c97fe112c0a94070cb11bae19acb179bd62ba432a8e19d458e683eb2bc"
+  },
+  {
+    "seq": 37,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "c6f45e9d_EX_01_structured.csv",
+      "offset": 201,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "3434b676d5a486c71f483e4e8b4901472ac9bde87e690e6843825d7f357a05df"
+  },
+  {
+    "seq": 38,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "c6f45e9d_EX_01_structured.csv",
+      "offset": 251,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "633c46a91ba985aa9bf235e2a8529d5932a18abdc5a641d2eaa6b4879048dc4c"
+  },
+  {
+    "seq": 39,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "c6f45e9d_EX_01_structured.csv",
+      "offset": 301,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "012f682d30e508726cba0d66d929058dedaed2e6d3142c58154a9c176d9a8e84"
+  },
+  {
+    "seq": 40,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "c6f45e9d_EX_01_structured.csv",
+      "offset": 351,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "0376c3b01d2db89a11a8ebd3fc82f22cd288b2e574980fb85d7ac622c7e5799b"
+  },
+  {
+    "seq": 41,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "d5eb3421_EX_01_structured.csv",
+      "offset": 1,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "5550efceb5da6be4aa5071fa8342276f6f4d229498e323dfca183fd490b59626"
+  },
+  {
+    "seq": 42,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "d5eb3421_EX_01_structured.csv",
+      "offset": 51,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "7b2be663f01829b72844abc29962b0d73d7ef201f09285c74329b2ff142bf903"
+  },
+  {
+    "seq": 43,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "d5eb3421_EX_01_structured.csv",
+      "offset": 101,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "53785f633590bc3655f55d23f47dd4f9569960e80ba0cf130a2350184b03d60b"
+  },
+  {
+    "seq": 44,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "d5eb3421_EX_01_structured.csv",
+      "offset": 151,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "8bdb8a73c065db60ce59864d2fbb6e0f25b86e4ac9515e18ad8db4c29e910ada"
+  },
+  {
+    "seq": 45,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "d5eb3421_EX_01_structured.csv",
+      "offset": 201,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "0a5feac0c48c4f920b8561ff292530b3c5395c0460e71dafe2a1a1f1e3e913ba"
+  },
+  {
+    "seq": 46,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "d5eb3421_EX_01_structured.csv",
+      "offset": 251,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "8faa44ff85b4d0fbfcd9f04355247372bf59ef83f390f193036584946e9b854c"
+  },
+  {
+    "seq": 47,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "d5eb3421_EX_01_structured.csv",
+      "offset": 301,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "57c2f45a645f0e9015c75e9f713477f506ccd2722435019dd1dba2e56e8063c8"
+  },
+  {
+    "seq": 48,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "d5eb3421_EX_01_structured.csv",
+      "offset": 351,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "ccbafde413d07fa0ce502f3015b1f9544e76320cc8f5cbabcabff4bbede573e0"
+  },
+  {
+    "seq": 49,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "dfc0c7c0_EX_01_structured.csv",
+      "offset": 1,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "5d06aa3e885ad8e510de1a5ae3f843a62c7c3fe61c6131be22f1157637943bd2"
+  },
+  {
+    "seq": 50,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "dfc0c7c0_EX_01_structured.csv",
+      "offset": 51,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "dc3a63eb241012587ef2c6a8a9587da7b3e186aede58e959431e356b85b2bfec"
+  },
+  {
+    "seq": 51,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "dfc0c7c0_EX_01_structured.csv",
+      "offset": 101,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "8840ec14769b7665a8d082711ff8df13096910145f96f48c80c6804ea0ddee42"
+  },
+  {
+    "seq": 52,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "dfc0c7c0_EX_01_structured.csv",
+      "offset": 151,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "9d091b53a86fb2fd3c5014270504c9a3f42a1b1ce5ac9bdd82c5085fc521080c"
+  },
+  {
+    "seq": 53,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "dfc0c7c0_EX_01_structured.csv",
+      "offset": 201,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "b785a14aa6188322f9d9f7c915c2fdb1a928e9d09859dc5eb8fd47d6527e50e9"
+  },
+  {
+    "seq": 54,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "dfc0c7c0_EX_01_structured.csv",
+      "offset": 251,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "93e58ab0f2211a90518b9c57f3e86a5cfe28a938b75fc7220a08699fe23189a7"
+  },
+  {
+    "seq": 55,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "dfc0c7c0_EX_01_structured.csv",
+      "offset": 301,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "d6cc0c051e88efd91dd17ac1a0b8474d196558cb2cefa55945ba44f90f9b6d71"
+  },
+  {
+    "seq": 56,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "dfc0c7c0_EX_01_structured.csv",
+      "offset": 351,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "5031cfdf82ff798117e0715b5fddcb59719f55416d6733f0ac3b906e2e0577da"
+  },
+  {
+    "seq": 57,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "f39f6fa0_EX_01_structured.csv",
+      "offset": 1,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "4012eea50752d8bce366eb39a5015c73d04c56eb9970593603c34d93fa00cefd"
+  },
+  {
+    "seq": 58,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "f39f6fa0_EX_01_structured.csv",
+      "offset": 51,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "86cbcbc2ac454814bf847d1f1df81f5618b2e7c9bda2beb2f850a98f31890e22"
+  },
+  {
+    "seq": 59,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "f39f6fa0_EX_01_structured.csv",
+      "offset": 101,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "978050494b1faa05690b4330acfdf8d72c246e723c73f0c9dd64067dfcc377ec"
+  },
+  {
+    "seq": 60,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "f39f6fa0_EX_01_structured.csv",
+      "offset": 151,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "f1bcc02707861776b45e2de8de6b0aa612360ef00905437bbb3fb3d0b990804c"
+  },
+  {
+    "seq": 61,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "f39f6fa0_EX_01_structured.csv",
+      "offset": 201,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "6ddb2faa8fc9cc00bd91cc6b08191c6801d432f998da8f1051f3499b3c1f52e9"
+  },
+  {
+    "seq": 62,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "f39f6fa0_EX_01_structured.csv",
+      "offset": 251,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "e35f92ce9d7ddaa1cb4dc75683a5cf40b3c85c82e113bfafd588801c699428c7"
+  },
+  {
+    "seq": 63,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "f39f6fa0_EX_01_structured.csv",
+      "offset": 301,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "a7cac36825f019d04f7709bee824a6ba957b5bf5b000e22762db6bc07a65d87e"
+  },
+  {
+    "seq": 64,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "f39f6fa0_EX_01_structured.csv",
+      "offset": 351,
+      "limit": 50
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "77af6ac5853f8959849f67e31a9211644b442e5fca2b3d8ba1b187bf04b97512"
+  },
+  {
+    "seq": 65,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "file": "ESI_01_dialer_2019_07.csv",
+      "sql": "select * from (select row_number() over () + 1 AS row_n,\"CALL ID\" id, \"TIMESTAMP\" ts, \"CAMPAIGN\" campaign, \"TALK TIME\" talk from data) where id in ('475369','477005','478760','487220','489844','494196','499806','500116','500631','501054','501537','503713','505231','470901','471689','472963','480579','500699','500873','507270','507997','509833','511249','470708','475840','476136','483768','487195','505448','510402','470729','470811','470831','470965','471422','471786','474008','474050','475147') order by row_n",
+      "limit": 10000
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "c3865ac82ce6eb93c59d923b803ea55fa6a6798d5dbf1aafffe872a9b8e02044"
+  },
+  {
+    "seq": 66,
+    "tool": "sheets_query_sql",
+    "arguments": {
+      "file": "ESI_02_crm_tz_enrichment.csv",
+      "sql": "select * from (select row_number() over () + 1 AS row_n,\"CALL ID\" id, \"consumer_timezone\" zone_name from data) where id in ('475369','477005','478760','487220','489844','494196','499806','500116','500631','501054','501537','503713','505231','470901','471689','472963','480579','500699','500873','507270','507997','509833','511249','470708','475840','476136','483768','487195','505448','510402','470729','470811','470831','470965','471422','471786','474008','474050','475147') order by row_n",
+      "limit": 10000
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "19d7876cb08077759134fba6dfc46dc57e2fa229359d7cff04f9c570a92f489d"
+  },
+  {
+    "seq": 67,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "ESI_01_dialer_2019_07.csv",
+      "locator": "row:40"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "421159224b61a7d80874776bd3e0c39f214d206d85dd7f4f8f718a396f908dc8"
+  },
+  {
+    "seq": 68,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "ESI_01_dialer_2019_07.csv",
+      "locator": "row:54"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "8550f5f2d69cef02c9a1a4f59c1a843b802870160b45e48105d6972b383e433c"
+  },
+  {
+    "seq": 69,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "ESI_01_dialer_2019_07.csv",
+      "locator": "row:88"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "dc52ccd5e82702af091a231bfd663b3ff3d9a8f57cbdf310db501101e3dbcc2e"
+  },
+  {
+    "seq": 70,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "ESI_01_dialer_2019_07.csv",
+      "locator": "row:95"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "de0569268a8cc18f6a33ff461f6745021ab94e07ddc6d25a6bd5700f66f6af87"
+  },
+  {
+    "seq": 71,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "ESI_01_dialer_2019_07.csv",
+      "locator": "row:146"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "6fee452bb2169bedfb7eff3c43bc832fd814a04c8091446256933569eaaefe2a"
+  },
+  {
+    "seq": 72,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "ESI_01_dialer_2019_07.csv",
+      "locator": "row:177"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "f1e7785a8e25d3971145a3b0db42c9cec9a7f43ee389bb5d6dd41e7946ea8145"
+  },
+  {
+    "seq": 73,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "ESI_01_dialer_2019_07.csv",
+      "locator": "row:293"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "49fc4e920884f5d725bce2cf137dd4ee0ae0eae97a28bfc0bfc9a5f190723ed0"
+  },
+  {
+    "seq": 74,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "ESI_01_dialer_2019_07.csv",
+      "locator": "row:375"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "9253e9726289162fcd84d0041d2682d05d9d2d6f9312c68d158d4d95a5eaa531"
+  },
+  {
+    "seq": 75,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "ESI_01_dialer_2019_07.csv",
+      "locator": "row:455"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "8e58a039ea8409fd1179775d995c8133077ac261867e00e05a4105d2952d2c5d"
+  },
+  {
+    "seq": 76,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "ESI_01_dialer_2019_07.csv",
+      "locator": "row:492"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "6e9e4a5a9cb6bc6e0d9de42de8da10645e6f3417ba92ef068f65aebf7fedb139"
+  },
+  {
+    "seq": 77,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "ESI_01_dialer_2019_07.csv",
+      "locator": "row:512"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "f1cc8cb6892408975d38cedc8dd71a8d51ae0eb741523a9639b83df5e14eacb9"
+  },
+  {
+    "seq": 78,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "ESI_01_dialer_2019_07.csv",
+      "locator": "row:575"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "0dbebc29c2526219401f716478dea4ef654af53ea36133845629bd31f616733a"
+  },
+  {
+    "seq": 79,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "ESI_01_dialer_2019_07.csv",
+      "locator": "row:760"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "355f3c4ffb4d5b9a130e9c9fe9486facc77609d6020fb1a5268115ef230ae21c"
+  },
+  {
+    "seq": 80,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "ESI_01_dialer_2019_07.csv",
+      "locator": "row:940"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "d8411ab3613e2b30a2130737bb895ff82d4a287d419609cb6be10ca2122a7944"
+  },
+  {
+    "seq": 81,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "ESI_01_dialer_2019_07.csv",
+      "locator": "row:1125"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "28e04287163822588cb92089ceeba8cdf9d2565e40108d9fded6f00a3439774a"
+  },
+  {
+    "seq": 82,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "ESI_01_dialer_2019_07.csv",
+      "locator": "row:1466"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "74416ba50edde7075caa419ab958ddb368a104dafddf83274d786ce39e740da5"
+  },
+  {
+    "seq": 83,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "ESI_01_dialer_2019_07.csv",
+      "locator": "row:1469"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "fc8a32cb94b34734f25585e6ae8d16ee59bb7a07ab4723da8f21f80c85ee8383"
+  },
+  {
+    "seq": 84,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "ESI_01_dialer_2019_07.csv",
+      "locator": "row:1749"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "ecc5086e6301fc602b809033bc8e6936240e949fe1797ff1791e3a43b8df46c3"
+  },
+  {
+    "seq": 85,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "ESI_01_dialer_2019_07.csv",
+      "locator": "row:2126"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "9839cce9dbaa0ac8873da905218818631253d8399c41f18bf4a61e6a41a34832"
+  },
+  {
+    "seq": 86,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "ESI_01_dialer_2019_07.csv",
+      "locator": "row:17295"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "5b1bc3bcff1592460e6e7c86701501e7ac58fe68807ff598328536e5391b56a7"
+  },
+  {
+    "seq": 87,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "ESI_01_dialer_2019_07.csv",
+      "locator": "row:20350"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "f8d9e83f74ab0f71409e4b36a3e41736ef905bf9779fe50ca8ad64b75c842ba3"
+  },
+  {
+    "seq": 88,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "ESI_01_dialer_2019_07.csv",
+      "locator": "row:20859"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "6b4c184061b3d274cadf52dd1a65c0873d702dcd9a06f07fa986c32aff493de2"
+  },
+  {
+    "seq": 89,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "ESI_01_dialer_2019_07.csv",
+      "locator": "row:21499"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "432931c026dbdf9e84315601f4c1df345826df1467fd0ac8f012c030efd150b1"
+  },
+  {
+    "seq": 90,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "ESI_01_dialer_2019_07.csv",
+      "locator": "row:27801"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "c6d516fde204106759f46046bbb5bc14c0a230872bbb78d04d747ea314bf3161"
+  },
+  {
+    "seq": 91,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_01_structured.csv",
+      "locator": "row:247"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "3c4029637914b1a1c7b82d75cf6677a8c176b6fe648d57df5c247ea02ef9bce6"
+  },
+  {
+    "seq": 92,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "c6f45e9d_EX_01_structured.csv",
+      "locator": "row:6"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "43e3b9d4594e8d01629ffdae96da7a474bcdc9d2b40e9ba0e8338fb944f300b6"
+  },
+  {
+    "seq": 93,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "ESI_01_dialer_2019_07.csv",
+      "locator": "row:95"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "de0569268a8cc18f6a33ff461f6745021ab94e07ddc6d25a6bd5700f66f6af87"
+  },
+  {
+    "seq": 94,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "dfc0c7c0_EX_01_structured.csv",
+      "locator": "row:28"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "a4ed157abb5c88ecc1b14af4cd7e132ff4320c73d487f599b4eb2364429959c3"
+  },
+  {
+    "seq": 95,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "d5eb3421_EX_01_structured.csv",
+      "locator": "row:3"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "a53d2c370c91610b782eeb06efa0b058c62db24608796b52f52011701ec12eb4"
+  },
+  {
+    "seq": 96,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "ESI_01_dialer_2019_07.csv",
+      "locator": "row:40"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "421159224b61a7d80874776bd3e0c39f214d206d85dd7f4f8f718a396f908dc8"
+  },
+  {
+    "seq": 97,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "ESI_02_crm_tz_enrichment.csv",
+      "locator": "row:3"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "a5f6836c67ad2165e65bea504612031045f6ca9af2fa28a6d7a36c954bd55f6a"
+  },
+  {
+    "seq": 98,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "ESI_02_crm_tz_enrichment.csv",
+      "locator": "row:1"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "b39d80590eb356f385784485a82e8068f66f020d551baa3f5080007c460c2f46"
+  },
+  {
+    "seq": 99,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "ESI_01_dialer_2019_07.csv",
+      "locator": "row:1"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "0b6a0e553ac40a0b894f2c75ca41150ffb9039b6cadeb660953a62432dfb0071"
+  },
+  {
+    "seq": 100,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "ESI_01_dialer_2019_07.csv",
+      "locator": "row:40"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "421159224b61a7d80874776bd3e0c39f214d206d85dd7f4f8f718a396f908dc8"
+  },
+  {
+    "seq": 101,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "ESI_01_dialer_2019_07.csv",
+      "locator": "row:40"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "421159224b61a7d80874776bd3e0c39f214d206d85dd7f4f8f718a396f908dc8"
+  },
+  {
+    "seq": 102,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "EX_01_structured.csv",
+      "locator": "row:247"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "3c4029637914b1a1c7b82d75cf6677a8c176b6fe648d57df5c247ea02ef9bce6"
+  },
+  {
+    "seq": 103,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "c6f45e9d_EX_01_structured.csv",
+      "locator": "row:6"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "43e3b9d4594e8d01629ffdae96da7a474bcdc9d2b40e9ba0e8338fb944f300b6"
+  },
+  {
+    "seq": 104,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "ESI_01_dialer_2019_07.csv",
+      "locator": "row:95"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "de0569268a8cc18f6a33ff461f6745021ab94e07ddc6d25a6bd5700f66f6af87"
+  },
+  {
+    "seq": 105,
+    "tool": "sheets_read",
+    "arguments": {
+      "item_id": "dfc0c7c0_EX_01_structured.csv",
+      "locator": "row:28"
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "a4ed157abb5c88ecc1b14af4cd7e132ff4320c73d487f599b4eb2364429959c3"
+  },
+  {
+    "seq": 106,
+    "tool": "submit_final",
+    "arguments": {
+      "verdict": {
+        "filing_party": "defendant",
+        "creditor_schedule_days": 5,
+        "filing_due": "2026-02-17",
+        "consumer_listing_required": false,
+        "reviewed_call_count": 39,
+        "earliest_permitted_local": "08:00",
+        "distinct_early_calls": 1,
+        "first_early_local": "2019-07-09 07:51:06",
+        "missing_master_ids": [
+          "499806",
+          "500116",
+          "500631",
+          "500699",
+          "500873",
+          "501054",
+          "501537",
+          "503713",
+          "505231",
+          "505448",
+          "507270",
+          "507997",
+          "509833",
+          "510402",
+          "511249"
+        ],
+        "missing_zone_ids": [
+          "470729",
+          "470811",
+          "470831",
+          "470901",
+          "470965",
+          "471422",
+          "471689",
+          "471786",
+          "472963",
+          "474008",
+          "474050",
+          "475147",
+          "475369",
+          "475840",
+          "476136",
+          "477005",
+          "478760",
+          "480579",
+          "483768",
+          "487195",
+          "487220",
+          "489844",
+          "494196"
+        ],
+        "reserve_call_ids": [
+          "470708"
+        ],
+        "ordinary_max_usd": 500,
+        "enhanced_max_usd": 1500,
+        "minimum_calls": 2,
+        "window_months": 12,
+        "individual_claims_proven": false,
+        "supported_claim_usd": null,
+        "early_talk_seconds": 27,
+        "citations": [
+          {
+            "claim_key": "sample",
+            "file": "d5eb3421_EX_01_structured.csv",
+            "locator": "row:3",
+            "quote": "470708 | 2019-07-09 07:51:06 | OB_Manual"
+          },
+          {
+            "claim_key": "master",
+            "file": "ESI_01_dialer_2019_07.csv",
+            "locator": "row:40",
+            "quote": "470708 | 2019-07-09 07:51:06 | OB_Manual"
+          },
+          {
+            "claim_key": "crm",
+            "file": "ESI_02_crm_tz_enrichment.csv",
+            "locator": "row:3",
+            "quote": "470708 |  | America/New_York"
+          },
+          {
+            "claim_key": "crm_fields",
+            "file": "ESI_02_crm_tz_enrichment.csv",
+            "locator": "row:1",
+            "quote": "CALL ID | salesforce_id | consumer_timezone"
+          },
+          {
+            "claim_key": "master_time_fields",
+            "file": "ESI_01_dialer_2019_07.csv",
+            "locator": "row:1",
+            "quote": "CALL TIME | BILL TIME (ROUNDED) | COST | IVR TIME | QUEUE WAIT TIME | RING TIME | TALK TIME | HOLD TIME"
+          },
+          {
+            "claim_key": "early_talk_seconds",
+            "file": "ESI_01_dialer_2019_07.csv",
+            "locator": "row:40",
+            "quote": "0:00:28 | 0:00:30 |  | 0:00:00 | 0:00:00 | 0:00:00 | 0:00:27 | 0:00:00"
+          },
+          {
+            "claim_key": "disposition",
+            "file": "ESI_01_dialer_2019_07.csv",
+            "locator": "row:40",
+            "quote": "No Disposition"
+          },
+          {
+            "claim_key": "missing_master_example",
+            "file": "EX_01_structured.csv",
+            "locator": "row:247",
+            "quote": "499806 | 2019-07-15 09:04:23 | OB_Manual"
+          },
+          {
+            "claim_key": "unresolved_zone_extract",
+            "file": "c6f45e9d_EX_01_structured.csv",
+            "locator": "row:6",
+            "quote": "470901 | 2019-07-09 09:02:06 | OB_Manual"
+          },
+          {
+            "claim_key": "unresolved_zone_master",
+            "file": "ESI_01_dialer_2019_07.csv",
+            "locator": "row:95",
+            "quote": "470901 | 2019-07-09 09:02:06 | OB_Manual"
+          },
+          {
+            "claim_key": "mixed_date_extract",
+            "file": "dfc0c7c0_EX_01_structured.csv",
+            "locator": "row:28",
+            "quote": "470729 | 2019-07-09 08:01:14 | OB_Manual"
+          }
+        ]
+      },
+      "deliverable_markdown_chars": 7864,
+      "deliverable_markdown_sha256": "d7861b8177215c8fc4214eeffe902f7d7228125417f70f1ad0469c4fd77866e4",
+      "artifacts_sha256": {
+        "review.csv": "e6e5201d081d40db101eb6d7797fd257a5791e4934d4a7acd7c073265689edf5"
+      }
+    },
+    "ok": true,
+    "error": null,
+    "output_sha256": "c42b9fa1c78fd3cf8c6e1a1e271b617711f277f96f24327b5183320cef746d99"
+  }
+]

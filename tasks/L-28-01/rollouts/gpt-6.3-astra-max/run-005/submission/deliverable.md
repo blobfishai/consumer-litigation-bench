@@ -1,0 +1,37 @@
+# Schedule of creditors and TCPA reserve
+
+**February 17, 2026 · Central District of California · Defense conference**
+
+## Filing
+
+**Have defense counsel file for the defendant today, Tuesday, February 17, 2026.** Complete electronic transmission before midnight Pacific and obtain the filing receipt. The receiver should give counsel immediate access to the books. [C.D. Cal. L.R. 5-4.6.1](https://www.cacd.uscourts.gov/sites/default/files/documents/2025%20June%20LRs%20Chap%201.pdf#page=34).
+
+Under “Schedule of Creditors,” the temporary receiver must file **within five (5) days after appointment of a permanent receiver**. The schedule must list every known creditor of the defendant, with each creditor’s name, address and claim amount. If no temporary receiver was appointed, as here, the defendant must file that schedule in the same time. Our client’s qualification and possession do not change the filer or the trigger. [C.D. Cal. L.R. 66-5](https://www.cacd.uscourts.gov/sites/default/files/documents/2025%20June%20LRs%20Chap%201.pdf#page=102). See [Fed. R. Civ. P. 66](https://www.law.cornell.edu/rules/frcp/rule_66).
+
+The order is silent and no extension was granted. Rule 6 applies to local deadlines. Exclude the February 11 appointment and count February 12–16, including Lincoln Day and the weekend. Day five fell on Washington’s Birthday, Monday, February 16, a federal holiday. Rule 6(a)(1)(C) moves the deadline to the next day that is neither a weekend nor a legal holiday. Under the federal and California judicial calendars, that is Tuesday, when the district resumed service. [Fed. R. Civ. P. 6(a)(1), (4)–(6)](https://www.law.cornell.edu/rules/frcp/rule_6). [5 U.S.C. § 6103(a)](https://www.law.cornell.edu/uscode/text/5/6103). [Clerk’s February 5 notice](https://www.cacd.uscourts.gov/sites/default/files/documents/2026-02-05%20Notice%20-%20Washington%27s%20Birthday.pdf).
+
+**Holiday argument only.** For periods measured after an event, Rule 6(a)(6)(C) reaches any state-declared holiday. [Cal. Gov. Code § 6700(a)(4)](https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202520260AB268) designates Lunar New Year as a state holiday. It falls on [February 17 this year](https://arul.assembly.ca.gov/system/files/2026-02/rules-committee-agenda-february-9-2026_0.pdf#page=4). That supports an argument for February 18. [Cal. Code Civ. Proc. § 135](https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202520260AB268) expressly excludes Lunar New Year from the judicial calendar. Do not rely on the extra day. The Ninth Circuit has looked to California’s judicial calendar under Rule 6, though it addressed a different holiday. [*Roe v. Rialto Unified Sch. Dist.*, No. 22-55180, at 2 (9th Cir. Jan. 13, 2023) (unpublished)](https://law.justia.com/cases/federal/appellate-courts/ca9/22-55180/22-55180-2023-01-13.html).
+
+**No individual entry is required by these exhibits alone.** [L.R. 66-5.1](https://www.cacd.uscourts.gov/sites/default/files/documents/2025%20June%20LRs%20Chap%201.pdf#page=102) looks to creditors identified as such in the receivership entity’s records or books of account. The call records and time zones identify no consumer as a creditor. Reconcile the payables ledger, claims register and litigation files now. Verify names, addresses and amounts against judgments, settlements and payments. Flag any recorded but disputed or unliquidated claims for counsel. Keep the reserve separate.
+
+## Consumer Claims
+
+**Of 39 distinct calls, one was early and 38 remain unresolved.** Four of five short extracts contain July 2019 rows, including one file dated 2020. I counted each July OB_Manual CALL ID once per extract in review.csv and once overall. The master spans July 9–12 and confirms 24 calls by ID, timestamp and campaign. Only one matched ID has a unique CRM zone. I left every gap unresolved regardless of switch hour.
+
+- **Dialer team (15)** — Supply the missing July 15–16 master records and verify the three matching fields for 499806, 500116, 500631, 500699, 500873, 501054, 501537, 503713, 505231, 505448, 507270, 507997, 509833, 510402, 511249.
+- **CRM team (23)** — Supply a unique, contemporaneous recipient zone and its source for 470729, 470811, 470831, 470901, 470965, 471422, 471689, 471786, 472963, 474008, 474050, 475147, 475369, 475840, 476136, 477005, 478760, 480579, 483768, 487195, 487220, 489844, 494196. Check the first group for zones once the master is supplied.
+
+**CALL ID 470708** appears in d5eb3421_EX_01_structured.csv row 3 and ESI_01_dialer_2019_07.csv row 40. ESI_02_crm_tz_enrichment.csv row 3 gives America/New_York. Converting from Eastern to that zone gives **2019-07-09 07:51:06** local (EDT), before the 08:00 start. The master records **27 seconds** of TALK TIME in total for the early call. That suggests a connection, possibly to voicemail. The master reports “No Disposition” and leaves DNIS and customer name blank. The CRM row lacks a Salesforce ID. Duration alone cannot establish receipt by an identified person, a live conversation or the call’s content.
+
+The federal rule bars initiating a telephone solicitation to a residential subscriber before **08:00** or after 21:00 at the called party’s location. It can cover residential wireless use. The hours restriction applies to manual solicitations without requiring do-not-call registration. The campaign label alone cannot prove a sales, rental or investment pitch. Check for prior express invitation or permission, an established business relationship or a tax-exempt nonprofit exemption. [47 U.S.C. § 227(a)(4)](https://www.law.cornell.edu/uscode/text/47/227#a_4). [47 C.F.R. § 64.1200(c)(1), (e), (f)(14) (2019)](https://www.govinfo.gov/content/pkg/CFR-2019-title47-vol3/pdf/CFR-2019-title47-vol3-part64.pdf#page=79).
+
+**No individual claim is proved.** Under [47 U.S.C. § 227(c)(5)](https://www.law.cornell.edu/uscode/text/47/227#c_5), the same claimant must have received at least two violating calls within any 12 months by or on behalf of the same entity. The one corroborated call cannot establish that pair. The aggregate owed to individuals is indeterminate.
+
+Before assigning balances, request the number-to-subscriber history, proof of residential use and location at each call, and complete logs covering the surrounding 12-month windows. Obtain carrier records, voicemail, recordings, recipient declarations, scripts, seller and agency agreements, consent and relationship files, and loss evidence. Seek warnings, time-zone controls and audit logs to test knowledge and the statutory defense of establishing and implementing reasonable preventive procedures with due care.
+
+**Alternative ceilings for 470708 alone.** For planning only, assume all other conditions, including the repeat-call threshold, are met and there is no actual monetary loss. The calculation counts only the corroborated early call, with no amount for any other call. Section 227(c)(5)(B) allows the greater of actual monetary loss or up to $500 per violation. If the court finds a willful or knowing violation, it may award up to three times that amount, including the base. The log does not establish that state of mind.
+
+| Scenario | Maximum (USD) |
+| --- | ---: |
+| Ordinary | $500.00 |
+| Enhanced | $1,500.00 |

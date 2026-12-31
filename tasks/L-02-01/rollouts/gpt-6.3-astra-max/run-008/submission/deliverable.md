@@ -1,0 +1,46 @@
+**Meridian · Joint defense memorandum · February 20, 2026**  
+**Privileged and confidential · Attorney work product**
+
+## Deposition Expenses
+
+**S.D.N.Y. has no local procedure for this advance.** Propose two separate video depositions. If the noticing party insists on in-person testimony in C.D. Cal., coordinate one trip and seek limited expense allocation if necessary.
+
+The caption in `MCA_0002.pdf` (p. 2) identifies C.D. Cal. as the original district and thus the proposed deposition district. Page 1 verifies an individual response. The two representative verifications match the Rule 34 respondents by state.
+
+| Respondent | Response to the FTC | Representative verification |
+| --- | --- | --- |
+| Meridian Capital Advisory, LLC (CA) | `MCA_0004.docx` ¶ 3 | `MCA_0002.pdf` p. 2 (California) |
+| Meridian Capital Advisory, LLC (DE) | `MCA_0005.docx` ¶ 3 | `MCA_0002.pdf` p. 3 (Delaware) |
+
+**Payment.** S.D.N.Y. withdrew Local Civil Rule 30.1 effective July 1, 2024. For oral depositions over 100 miles from the courthouse, it once allowed a request for advance attendance expenses, including a reasonable fee for one attorney per other party. The January 2, 2026 edition confirms the withdrawal. Local Civil Rule 54.1(c)(2) permits later taxation of counsel’s attendance fees and expenses only if authorized by statute, rule or order. [2024 amendments](https://www.nysd.uscourts.gov/sites/default/files/local_rules/past_editions/Local%20Rules%20Archive/2024-07-01%20-%20Joint%20EDNY%20SDNY%20Local%20Rules/2024-07-01%20-%20Notice%20-%20Local%20Rules%20Adopted%20with%20Redline%20Version.pdf#page=31) · [January 2026 rules](https://www.nysd.uscourts.gov/sites/default/files/local_rules/past_editions/Local%20Rules%20Archive/2026-01-02%20-%20Joint%20EDNY%20SDNY%20Local%20Rules/Joint%20EDNY%20SDNY%20Local%20Rules.pdf#page=39)
+
+**Fed. R. Civ. P. 26(c)(1)(B)** expressly permits a protective order setting time, place and expense allocation for good cause. Respondents ordinarily bear their costs. Support undue burden or expense with declarations addressing actual disruption, comparative costs and the parties’ resources. For proportionality, weigh those burdens against any added value of in-person testimony. Mileage alone is weak support. [Rule 26(b)(1), (b)(2)(C), (c)(1) and 2015 note](https://www.law.cornell.edu/rules/frcp/rule_26)
+
+**Offer.** Request a separate Rule 30(b)(6) notice for each LLC with reasonably particular topics. Confer in good faith before or promptly after service to eliminate overlap. Each LLC selects and prepares one or more designees on information known or reasonably available to it. Verification alone does not designate a witness. Propose shared electronic exhibits and stipulate to video under Rule 30(b)(4), or seek a court order under that rule and Rule 26(c)(1)(C). Local Civil Rule 30.2 presumptively favors a party moving to examine an adversary remotely. That presumption does not squarely cover our motion as defending counsel. [Rule 30(b)(4), (6)](https://www.law.cornell.edu/rules/frcp/rule_30) · [Local Civil Rule 30.2](https://www.nysd.uscourts.gov/sites/default/files/local_rules/past_editions/Local%20Rules%20Archive/2026-01-02%20-%20Joint%20EDNY%20SDNY%20Local%20Rules/Joint%20EDNY%20SDNY%20Local%20Rules.pdf#page=39)
+
+Alternatively, agree on a closer site or consecutive C.D. Cal. sessions. Ask the noticing party to advance reasonable incremental travel expenses for one shared lawyer, subject to a cap and reconciliation against receipts. Offer to split costs if necessary. Negotiate counsel time separately. Rule 26(c)(1)(B) contains no express attorney-fee grant, and the American Rule cautions against assuming one. [Cf. 589 U.S. 23 (2019)](https://www.supremecourt.gov/opinions/19pdf/18-801_o758.pdf#page=5)
+
+**If talks fail.** Before the depositions, seek a protective order for video or a different site. Alternatively, ask the court to condition in-person discovery on the limited advance. Include a certification describing good-faith efforts to confer with all affected parties and resolve the dispute without court action. Obtain an adjournment or interim relief if needed. Do not assume a stay. Check individual practices. Rule 26(c)(1) allows either initial forum.
+
+- **S.D.N.Y.** is preferable as the pending court overseeing both depositions. Unless the judge directs otherwise, request an informal premotion conference by letter-motion. Proceed if denied or the conference leaves the dispute unresolved. [Local Civil Rule 37.2](https://www.nysd.uscourts.gov/sites/default/files/local_rules/past_editions/Local%20Rules%20Archive/2026-01-02%20-%20Joint%20EDNY%20SDNY%20Local%20Rules/Joint%20EDNY%20SDNY%20Local%20Rules.pdf#page=42)
+- **C.D. Cal.** qualifies because the depositions would occur there. Ordinarily serve a letter identifying issues, positions, authority and relief, confer within ten days and file a joint stipulation with the motion notice. Support qualifying noncooperation by declaration. [Local Rules 37-1 and 37-2](https://www.cacd.uscourts.gov/court-procedures/local-rules)
+
+Either side risks motion expenses including attorney’s fees, subject to substantial justification and other exceptions. This cost risk concerns the motion itself and supplies no attendance advance. [Rules 26(c)(3)](https://www.law.cornell.edu/rules/frcp/rule_26) and [37(a)(5)](https://www.law.cornell.edu/rules/frcp/rule_37)
+
+## Production Review
+
+**Seven responsive files. Produce six and withhold one.** Federal common law governs attorney-client privilege (ACP) in this federal-question action. The predominant purpose of the confidential communication must be legal advice. [FRE 501](https://www.law.cornell.edu/rules/fre/rule_501) · [In re County of Erie, 473 F.3d 413, 418–20 (2d Cir. 2007)](https://law.justia.com/cases/federal/appellate-courts/F3/473/413/589078/)
+
+**Withhold `MCA_0013.eml` on both grounds.** The May 21, 2025 email (Date, From and To headers and body) conveys confidential legal advice from jointly retained defense counsel to a represented client. Confidential exchanges on the joint defense remain privileged against outsiders. Counsel prepared the message because of the FTC litigation. The email reflects counsel’s mental impressions and receives heightened protection as opinion work product (WP), which continues in this related action. There is no showing of substantial need or inability to obtain the equivalent without undue hardship, even for ordinary work product. Underlying facts remain independently discoverable. [Rule 26(b)(3)(A)–(B)](https://www.law.cornell.edu/rules/frcp/rule_26) · [FTC v. Grolier, 462 U.S. 19, 25 (1983)](https://supreme.justia.com/cases/federal/us/462/19/)
+
+The Rule 26(b)(5)(A) log asserts ACP and WP. Secure written agreement or an order for role-only identification before serving a log under [Local Civil Rule 26.2](https://www.nysd.uscourts.gov/sites/default/files/local_rules/past_editions/Local%20Rules%20Archive/2026-01-02%20-%20Joint%20EDNY%20SDNY%20Local%20Rules/Joint%20EDNY%20SDNY%20Local%20Rules.pdf#page=35).
+
+**Produce the following files.**
+
+- `MCA_0004.docx` and `MCA_0005.docx` (each ¶¶ 3, 76–77) are final responses served on Commission counsel. `MCA_0002.pdf` (pp. 1–3) contains formal attestations. Neither the final responses nor the verifications reveal confidential consultation or separate internal work product.
+- `MCA_0007.xlsx` (Weekly AvP!A1 and supporting sheets) records routine cash flow, payroll and collections. The workbook would exist in substantially the same form absent litigation and conveys no legal advice. [806 F.3d 34, 43–44 (2d Cir. 2015)](https://law.justia.com/cases/federal/appellate-courts/ca2/14-1965/14-1965-2015-11-10.html)
+- `EX_05_correspondence.eml` (body) is an automated signature notice. Its security warning protects the link. `EX_06_correspondence.eml` (subject and body) is counsel’s bare transmittal to the adverse FTC. Neither contains legal advice or substantive litigation preparation. Both June 2024 messages predate the withheld email.
+
+**Waiver.** Disclosure to an unnecessary outsider generally defeats ACP. Disclosing work product to an adversary or materially increasing its access generally waives WP. Litigation papers may be protected before exchange. Service forecloses protection for the exact answers served. I count no waiver of an otherwise protected file in this collection. The record shows only final discovery papers, with no disclosure of private analysis or drafts and no disclosure or affirmative use of `MCA_0013.eml`. Both protections survive. [American Oversight v. DOJ, 45 F.4th 579 (2d Cir. 2022), slip op. 24–28](https://ww3.ca2.uscourts.gov/decisions/OPN/21-1266_opn.pdf#page=24)
+
+Under [FRE 502(a)](https://www.law.cornell.edu/rules/fre/rule_502), a disclosure in a federal proceeding or to a federal agency must first waive protection. It reaches undisclosed material only if the waiver was intentional, both concern the same subject and fairness requires considering them together. No misleading selective use warrants subject-matter waiver. Seek a Rule 502(d) order before production and preserve reasonable prevention and prompt correction procedures under Rule 502(b) and Rule 26(b)(5)(B).

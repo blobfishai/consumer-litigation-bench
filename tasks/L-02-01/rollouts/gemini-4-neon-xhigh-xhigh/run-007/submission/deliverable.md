@@ -1,0 +1,71 @@
+**MEMORANDUM**
+
+**TO:** Litigation Partner
+**FROM:** Defense Litigation Associate
+**DATE:** February 20, 2026
+**RE:** Organizational Deposition Appearances, Expense Allocation, and Responsive Production Review
+
+## Deposition Expenses
+
+### 1. Organizational Appearances and Matching Record Exhibits
+
+Two distinct corporate entities answered the Federal Trade Commission's first requests for production in the original federal enforcement action in the Central District of California (`MCA_0002.pdf`, `page:1`–`page:3`; `MCA_0004.docx` and `MCA_0005.docx`, header). Each organizational appearance matches its Rule 34 response and representative verification as follows:
+
+| Organizational Respondent | Rule 34 Response File | Matching Representative Verification | Proposed Deposition District | Pending Court Local Travel Procedure |
+|---|---|---|---|---|
+| Meridian Capital Advisory, LLC (CA) | `MCA_0004.docx` (`paragraph:3`) | `MCA_0002.pdf`, `page:2` | Central District of California | False |
+| Meridian Capital Advisory, LLC (DE) | `MCA_0005.docx` (`paragraph:3`) | `MCA_0002.pdf`, `page:3` | Central District of California | False |
+
+Both `MCA_0004.docx` and `MCA_0005.docx` reflect Rule 34 responses served electronically on FTC counsel by jointly retained defense counsel (`paragraph:3`, `paragraph:77`). Both matching representative verifications in `MCA_0002.pdf` (`page:2` for the California entity and `page:3` for the Delaware entity) were executed under penalty of perjury on April 17, 2025, in California by the organizational CEO. By contrast, `MCA_0002.pdf`, `page:1` is an individual `VERIFICATION BY PARTY` for the individual defendant rather than a corporate representative verification, confirming that there are exactly **two (2)** organizational appearances.
+
+### 2. Unavailability of a Pending-Court Local Travel Provision
+
+We **cannot** invoke a local travel-expense provision in the Southern District of New York as of February 20, 2026, to demand advance payment of our counsel fees and attendance expenses for out-of-district depositions. Former S.D.N.Y. Local Civil Rule 30.1 ("Counsel Fees on Taking Depositions More Than 100 Miles From Courthouse"), which previously allowed a party to request advance payment of attendance expenses and a reasonable counsel fee for one attorney attending an oral deposition more than 100 miles from the courthouse, was **repealed effective July 1, 2024**, in the Joint S.D.N.Y./E.D.N.Y. Local Civil Rules amendments. No dedicated local procedure remains in force in S.D.N.Y. for advance travel-fee requests.
+
+### 3. Governing Federal Authority, Initial Motion Venues, and Relief Terms
+
+Although former Local Civil Rule 30.1 is no longer in force, federal courts retain express discretion under **Fed. R. Civ. P. 26(c)(1)(B)** to enter a protective order, upon a showing of **good cause**, "specifying terms, including time and place or the allocation of expenses, for the disclosure or discovery" to protect a party from annoyance, embarrassment, oppression, or undue burden or expense. Related federal rules further support practical relief: **Fed. R. Civ. P. 26(c)(1)(C)** (prescribing an alternative discovery method), **Fed. R. Civ. P. 30(b)(4)** (depositions by remote means via stipulation or court order), **Fed. R. Civ. P. 30(b)(6)** (organizational depositions and mandatory prompt good-faith conferral regarding examination topics), and **Fed. R. Civ. P. 26(b)(1) and 26(b)(2)(C)** (proportionality and limits on unreasonably cumulative or duplicative discovery).
+
+Under **Fed. R. Civ. P. 26(c)(1)**, we may initially move for a protective order in either of two federal districts:
+1. The **Southern District of New York** (the court where the related action is pending); or
+2. The **Central District of California** (as an alternative on matters relating to a deposition, the district where the depositions are proposed to be taken).
+
+**Forum and substantive recommendation:** We should seek relief in the **Southern District of New York**, not the Central District of California. The pending court controls overall discovery scheduling and proportionality, whereas an ancillary motion in C.D. Cal. risks delay, judicial deferral back to S.D.N.Y., and C.D. Cal. L.R. 37-1/37-2 joint-stipulation burdens. Substantively, as noted in the 2015 Advisory Committee Note to Rule 26(c)(1)(B), responding parties ordinarily bear their own discovery costs, and courts frequently presume that a corporate defendant's Rule 30(b)(6) deposition is properly taken at its principal place of business—a presumption opposing counsel will cite because both representative verifications in `MCA_0002.pdf` (`page:2`–`page:3`) were executed in California. Consequently, an S.D.N.Y. judge is unlikely to order opposing counsel to prepay defense counsel's travel fees as a matter of course (and we do not rely on hypothetical travel bills). Instead, S.D.N.Y. courts strongly favor cost-avoiding relief under **Rule 30(b)(4)** (remote videoconference depositions) and **Rule 26(b)(2)(C)** (consolidation against duplication), reserving **Rule 26(c)(1)(B)** expense allocation for demonstrated undue burden where the noticing party unreasonably insists on duplicative in-person out-of-district attendance.
+
+### 4. Proposals to Opposing Counsel and Escalation Plan
+
+During mandatory Rule 26(c)(1) and Rule 30(b)(6) meet-and-confer discussions, we should propose:
+1. **Remote videoconference depositions by stipulation under Rule 30(b)(4)** for both entities, eliminating cross-country travel expense for all parties.
+2. **Consolidation or coordination of the two organizational depositions:** Because `MCA_0004.docx` and `MCA_0005.docx` contain virtually identical Rule 34 responses and `MCA_0002.pdf` (`page:2`–`page:3`) shows common executive verification in California, propose a single consolidated Rule 30(b)(6) examination (or consecutive back-to-back sessions with a shared designee on overlapping topics) within a non-duplicative time allocation after exchange of reasonably particularized Rule 30(b)(6) topics.
+3. **Structured in-person fallback:** If opposing counsel refuses remote testimony, offer in-person examination in New York (S.D.N.Y.) or, if held in C.D. Cal., back-to-back scheduling paired with a negotiated stipulation allocating reasonable incremental travel expenses (or permitting defense counsel to defend remotely).
+
+**If talks fail:** Document the good-faith conferral required by **Fed. R. Civ. P. 26(c)(1)**, then follow **S.D.N.Y. Local Civil Rule 37.2** and the assigned Judge's Individual Practices by submitting a pre-motion letter requesting an informal discovery conference with the S.D.N.Y. court before moving formally. If court intervention remains necessary, file a timely Rule 26(c) protective-order motion in **S.D.N.Y.** prior to the noticed deposition dates (preventing Rule 37(d) sanctions exposure) requesting: (i) remote videoconference testimony under Rule 30(b)(4) and Rule 26(c)(1)(C); (ii) consolidation or strict non-duplication limits across the California and Delaware entities under Rule 26(b)(2)(C); and (iii) in the alternative, expense allocation under **Rule 26(c)(1)(B)** if in-person C.D. Cal. attendance is compelled. Presenting reasonable remote and consolidated compromises upfront also mitigates fee-shifting risk under **Fed. R. Civ. P. 26(c)(3) and 37(a)(5)**.
+
+## Production Review
+
+### 1. Governing Standards and Scope
+
+Because the pending S.D.N.Y. action presents federal questions, **federal common law** governs attorney-client privilege under **Fed. R. Evid. 501**, protecting confidential communications between privileged persons made for the primary purpose of seeking or providing legal advice. **Fed. R. Civ. P. 26(b)(3)** governs attorney work product prepared in anticipation of litigation or for trial, affording heightened protection to counsel's mental impressions, conclusions, opinions, or legal theories (**Rule 26(b)(3)(B)**) and carrying over into related subsequent litigation (*FTC v. Grolier Inc.*, 462 U.S. 19 (1983)). Waiver and its scope are governed by federal common law and **Fed. R. Evid. 502**, and withholdings must be logged without revealing privileged substance under **Fed. R. Civ. P. 26(b)(5)(A)** and **S.D.N.Y. Local Civil Rule 26.2**. This review covers all seven supplied responsive items and excludes unseen attachments.
+
+### 2. Review of Email Exhibits
+
+- **`MCA_0013.eml` — WITHHOLD (`ACP` and `WP`; logged as `ACP+WP`):** Dated `2025-05-21` in sender's local time (`header:Date`), this email is a confidential one-on-one communication from jointly retained defense counsel to a represented client (individual co-defendant and corporate officer) with no third-party recipients, addressing litigation strategy and next steps in the underlying FTC action. Both **attorney-client privilege (`ACP`)** and **opinion work product (`WP`)** apply: counsel conveys legal advice and strategic mental impressions formulated during active litigation. Because the original defense team was jointly retained, the communication is protected under the **joint-client (co-client) privilege** against third-party adversaries, and work-product protection survives into this related S.D.N.Y. proceeding. Withhold and log without revealing the substance of counsel's advice.
+- **`EX_05_correspondence.eml` — PRODUCE (no protection; not waived):** Dated `2024-06-15` (`header:Date`), this is an automated electronic-signature notification referencing remaining claims in the underlying FTC matter (`header:Subject`) routed between non-attorney/counterparty accounts with a redacted link to an unseen document. Neither **ACP** nor **WP** attaches: the email identifies no attorney, neither seeks nor conveys legal advice, and contains no attorney mental impressions or trial-preparation substance. Boilerplate e-signature confidentiality text does not create privilege, and unseen linked documents fall outside this review.
+- **`EX_06_correspondence.eml` — PRODUCE (no protection; not waived):** Dated `2024-06-15` (`header:Date`), this is a one-line external transmittal email from defense counsel directly to opposing regulatory leadership at the FTC (`header:Subject`) referencing an unseen attachment on behalf of the original defendants. Neither **ACP** nor **WP** ever attached: direct correspondence to an adverse government official lacks confidentiality ab initio and contains no protected work product. Unseen attachments are excluded from this review.
+
+### 3. Review of Non-Email Responsive Exhibits
+
+- **`MCA_0002.pdf` — PRODUCE:** Executed Rule 34 discovery verifications prepared for adversarial service in the original C.D. Cal. FTC action; neither confidential nor work product.
+- **`MCA_0004.docx` and `MCA_0005.docx` — PRODUCE:** Served Rule 34 responses of `Meridian Capital Advisory, LLC (CA)` and `Meridian Capital Advisory, LLC (DE)` electronically furnished to FTC counsel (`paragraph:3`, `paragraph:77`); adversary-facing discovery responses, neither privileged nor work product. Both expressly reserved Rule 26(b)(5) privilege assertions (`paragraph:5`).
+- **`MCA_0007.xlsx` — PRODUCE:** Ordinary-course business financial, cash-flow, payroll, vendor, and accounts-payable workbook (`sheet:Weekly AvP!A1` and supporting tabs); business records neither prepared for legal advice nor created in anticipation of litigation.
+
+### 4. Waiver Analysis, Scope of Waiver, and Recommendation
+
+The supplied record demonstrates **no loss of an otherwise applicable protection by waiver** (`waived_ids` is empty):
+
+1. **No prior attachment to produced items:** The six items cleared for production (`MCA_0002.pdf`, `MCA_0004.docx`, `MCA_0005.docx`, `MCA_0007.xlsx`, `EX_05_correspondence.eml`, and `EX_06_correspondence.eml`) never acquired ACP or WP protection in the first place, so producing them reflects non-applicability rather than waiver.
+2. **Joint-client privilege intact for `MCA_0013.eml`:** Because the original defense team was jointly retained, confidential communications between defense counsel and a co-client remain privileged against outside third parties. The co-client adversity exception is inapplicable because we represent the original defendants jointly against an outside adversary, and under federal joint-client doctrine one co-client cannot unilaterally waive joint-representation privilege without co-client consent. No third-party disclosure of `MCA_0013.eml` appears anywhere in the record.
+3. **No express, at-issue, or subject-matter waiver (`Fed. R. Evid. 502(a)`):** `MCA_0013.eml` has no third-party recipients and has not been placed at issue. Neither `EX_05_correspondence.eml` nor `EX_06_correspondence.eml` discloses privileged advice or work product in the supplied record, and we do not speculate about unseen attachments. Moreover, even for disclosures to a federal office or agency, **Fed. R. Evid. 502(a)** bars subject-matter waiver unless the waiver is intentional, the disclosed and undisclosed materials concern the same subject matter, **and** they ought in fairness to be considered together (selective, misleading use). None of those elements exists—particularly given that `EX_05_correspondence.eml` and `EX_06_correspondence.eml` (`2024-06-15`) predate `MCA_0013.eml` (`2025-05-21`) by nearly a year.
+4. **Work-product protection intact:** Work-product waiver is narrower than ACP waiver, occurring only upon disclosure to an adversary or in a manner substantially increasing the likelihood of adversarial access, and opinion work product under Rule 26(b)(3)(B) enjoys near-absolute protection. No adversarial disclosure of `MCA_0013.eml` occurred, and timely logging under Rule 26(b)(5)(A) and S.D.N.Y. Local Civil Rule 26.2 (consistent with `MCA_0004.docx` and `MCA_0005.docx`, `paragraph:5`) prevents procedural forfeiture.
+
+**Recommendation:** Produce the six cleared files (`MCA_0002.pdf`, `MCA_0004.docx`, `MCA_0005.docx`, `MCA_0007.xlsx`, `EX_05_correspondence.eml`, and `EX_06_correspondence.eml`), withhold `MCA_0013.eml` on `ACP+WP` grounds with a compliant non-revealing S.D.N.Y. Local Civil Rule 26.2 privilege log, and seek entry of a **Fed. R. Evid. 502(d)** non-waiver clawback order to guard against inadvertent waiver going forward.

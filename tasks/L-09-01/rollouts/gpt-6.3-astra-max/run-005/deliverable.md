@@ -1,0 +1,52 @@
+**Memorandum to the litigation partner**  
+Buyer’s claim to funding receipts · Supreme Court, New York County · February 28, 2026
+
+# Assignment
+
+**Seek Commercial Division assignment only for 41001 (consulting) or 41002 (application).** New York County’s general threshold is **$500,000.00**, excluding punitive damages, interest, costs, disbursements and counsel fees. Each complaint alleges breach of the business asset sale agreement, within subdivision (b)(1). Buyer and Seller dispute title to the receipts. No customer is being sued for fees, so the professional-fee collection exclusion in (c)(1) is inapplicable. None of the exceptions in (b)(4), (5), (11) or (12) fits. [22 NYCRR § 202.70(a)–(c)](https://www.nycourts.gov/rules/rule/section-20270-rules-commercial-division-supreme-court).
+
+**A declaration alone carries no exemption.** Effective March 31, 2025, § 202.70(b) displaced the broader exception still described in the [county instructions](https://www.nycourts.gov/commercial-division-new-york-county-manhattan/assignment-cases-commercial-division). At assignment, the court uses the operative pleadings and Commercial Division addendum to value the object of the action. It takes the greatest of the benefit sought, the right protected and the injury avoided. Here each measure equals the gross booked revenue of the one contested account. [Administrative Order AO/38/25](https://www.nycourts.gov/LegacyPDFS/RULES/trialcourts/AO.038.25.pdf).
+
+| Fee account | Gross revenue | Margin | Eligible |
+| --- | ---: | ---: | :---: |
+| 41001 Consulting | $8,228,392.35 | +$7,728,392.35 | Yes |
+| 41002 Application | $1,178,415.00 | +$678,415.00 | Yes |
+| 41003 Conditions Handling | $372,394.00 | −$127,606.00 | No |
+| 41006 Early Termination | $112,860.00 | −$387,140.00 | No |
+| 41008 Same Day Funding | $55,630.00 | −$444,370.00 | No |
+
+Each alternative stands alone. Sum the eleven months from November 2021 through September 2022 across H–R for the relevant non-ERC ULOC row (EX_01_workbook.xlsx, Sheet1, row 1 and rows 7–9, 11–12). Exclude other accounts and subtotals. Subtract only $500,000.00 to compute the margin, leaving credits, refunds and disputes in rows 24–25 unapplied.
+
+**Use general assignment for the three shortfalls.** In any complaint, plead the present dispute, transfer provision, account, period and value. A declaration remains discretionary. [CPLR 3001](https://www.nysenate.gov/legislation/laws/CVP/3001).
+
+For a qualifying complaint, request assignment promptly after service. Select Contract under Commercial on the [Request for Judicial Intervention (UCS-840)](https://www.nycourts.gov/LegacyPDFS/forms/rji/UCS-840-fillable.pdf) and attach a completed, signed [Commercial Division RJI Addendum (UCS-840C)](https://www.nycourts.gov/LegacyPDFS/forms/rji/UCS-840C-fillable.pdf). Check item 1 on the addendum. In the declaratory relief field on page 2, identify and value the right consistently with the complaint. Certify compliance with § 202.70(a)–(c). Serve the papers on Seller and file through NYSCEF with proof of service and the $95.00 RJI fee. Ensure the docket shows when the complaint was served. [22 NYCRR § 202.6](https://www.nycourts.gov/rules/rule/section-2026-request-judicial-intervention) and [New York County filing instructions](https://www.nycourts.gov/courts/new-york-county-supreme-court-civil-term/commencement-cases).
+
+**File by Monday, June 1, 2026.** Under § 202.70(d)(1), either party has 90 calendar days after complaint service. Exclude March 2, the day of personal service. Counting starts March 3. Day 90 falls on Sunday, May 31, so the next business day controls. Target Friday, May 29 or earlier. [General Construction Law § 20](https://www.nysenate.gov/legislation/laws/GCN/20) and [§ 25-a(1)](https://www.nysenate.gov/legislation/laws/GCN/25-A).
+
+With no intervening RJI, the ten-day procedure for challenging another party’s noncommercial designation is inapplicable. A missed deadline generally forecloses ordinary assignment. A late transfer request requires a letter to the Administrative Judge, copied to all parties, showing good cause for delay. [22 NYCRR § 202.70(d)(1), (e)](https://www.nycourts.gov/rules/rule/section-20270-rules-commercial-division-supreme-court).
+
+# Witness Examination
+
+**Offer the reply for its truth against Seller. The hearsay objection should fail.** CPLR 4549 provides alternative grounds for overcoming hearsay. One is authorization to speak. The other applies here because the employee wrote the authenticated reply during employment about fee timing within assigned duties. Independent speaking authority is unnecessary. Establish employment and scope by testimony apart from the reply. An inconsistency also bears on credibility. Section 4549 permits substantive use without the subscription or oath specified in CPLR 4514’s additional impeachment route. Seller can dispute weight. [CPLR 4549](https://www.nysenate.gov/legislation/laws/CVP/4549), [BL Doe 5 v Fleming, 229 AD3d 1076, 1077–78 (4th Dept 2024)](https://www.nycourts.gov/reporter/3dseries/2024/2024_03608.htm), [Guide to NY Evidence 8.04(2) and Note](https://www.nycourts.gov/judges/evidence/8-HEARSAY/8.04_ADMISSION_BY_PARTY.pdf) and [CPLR 4514](https://www.nysenate.gov/legislation/laws/CVP/4514).
+
+**1. Pin down the recollection before showing any exhibits.** “Which fee could arise if no lender approved anything? Identify a file. What work had begun? When you say ‘charged,’ do you mean earned, invoiced, due, booked or paid?” Separate a declined application, a partial approval, cancellation and a completed add-on. Identify the witness’s source for each answer.
+
+**2. Confront the witness with the reply.** Show EX_03_record.pdf, p. 1. Confirm authorship, duties, date, recipient, question and relevant period. Read the denial of charging before work and then “Our fee is a success based fee, only due after all work is successfully completed.” Did “our fee” mean only the matching commission? Did success mean approval, disbursement or completion of a service? Invite correction or explanation and ask whether policies changed. A commission-only description could fit today’s recollection. A blanket success requirement conflicts with the cancellation terms.
+
+**3. Test that explanation against the exemplars.** Mark the Funding Estimate Agreement (EX_06_record.pdf, pp. 1–4) and the Verification & Compliance Questionnaire (EX_04_record.pdf, pp. 3–5). Verify which versions each customer signed.
+
+**Early termination (41006)** is the clearest test. Agreement §§ 11–12 (p. 3) require written or emailed client notice. Client cancellation costs $495.00 “within 48” of execution and $995.00 “after 48.” Consultant-initiated cancellation also costs $995.00. Payment is due “within 48” of invoice receipt. Questionnaire ¶ 7 (p. 3) repeats the $995.00 charge after 48 from execution and the same invoice deadline. Its silence on the earlier tier establishes no waiver. The copies omit the unit. Ask whether “48” means 48 hours and obtain the originals. Identify pre-cancellation submissions and any consulting fees preserved on approvals.
+
+**Consulting (41001)** uses 11.99% or 9.99% of approved funding. The separate **application and underwriting fee (41002)** is $795.00. The agreement disclaims upfront fees. Section 4 contemplates invoicing on funding, payment on receipt and a deadline for applicable fees at the earlier of consultant-determined completion or 30 days from signing. A due date alone does not establish that a commission was earned. Pre-funding cancellation makes fees due “within 48” of invoice receipt. Questionnaire ¶¶ 2–3 and 18 allow invoicing after individual approval, require consulting payment within ten days of approval and generally specify completion or day 30, or invoice receipt on pre-funding cancellation. Ask how staff reconciled these deadlines with ¶ 7.
+
+For **conditions handling (41003)**, agreement § 2 lists $595.00 for one to three lines and $795.00 for three or more. Clarify the overlap at three. The specimen itself lists no conditions. Where applicable, payment falls due by the earlier of five days from approval or 30 days from execution. For cancellation or a hold, the form calls for payment “within 48 of cancellation.” Ask how staff timed a hold.
+
+**Same-day funding (41008)** costs $595.00 for expedited processing and submission. The bank controls when funds arrive. The specimens mark this option “No” and the separate bank service “Yes.” Obtain each actual election. The agreement and questionnaire add-on pages disclaim upfront fees and point to § 4. Ask which text staff used, since the questionnaire labels its payment terms ¶ 3 and discounts ¶ 4.
+
+**Where both govern one transaction, the addendum expressly supersedes conflicting Funding Estimate Agreement terms.** The remaining terms stand unless expressly changed (1659b61d_EX_03_record.pdf, p. 1). This priority clause does not resolve differences with the questionnaire.
+
+**The representative speaks for the customer.** The business and its principal authorize the representative to speak for both on all aspects of their account as they sanction, for 90 days from signature (EX_05_record.pdf, p. 1). The representative also undertakes liability on payment default. The form confers no authority to speak for Seller.
+
+**4. Trace bookings to cash.** All five accounts show distinct revenue in all eleven months. A fee can arise after work begins even if funding fails. That fits a no-upfront policy. **The books cannot prove actual collection before any work began.** Monthly totals lack customer-level payment and performance dates. Ask what explains the fractional dollars in August and September termination revenue ($11,312.50 and $8,827.50) and why May’s same-day revenue of $3,865.00 is not a multiple of $595.00 (Sheet1, Q11, R11 and N12). Test discounts, partial payments and reallocations.
+
+Obtain the complete reply chain, signed customer packets, fee policies, general ledger detail and revenue recognition rules. For each customer and invoice ID, chart the first work performed, submissions, approvals, completion, funding, holds, cancellation notices, invoice issuance and receipt. Compare those timestamps with processor authorizations, captures, settlements, bank deposits, credits, refunds and chargebacks. Authorization alone cannot show collection. Obtain the missing asset sale agreement, schedules, closing cutoff and remittances to determine what passed to Buyer and what Seller retained.

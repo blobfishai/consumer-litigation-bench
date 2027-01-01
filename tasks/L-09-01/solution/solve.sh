@@ -1,41 +1,80 @@
-#!/bin/bash
-set -euo pipefail
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")"
 python3 -I - <<'PY'
-import json, shutil, subprocess, urllib.request
+import csv
+import json
+import subprocess
+from collections import defaultdict
+from datetime import date, timedelta
+from decimal import Decimal
 from pathlib import Path
-from lab_core.world.http_server import docx_to_markdown
 
-sol = Path('/solution')
-verdict = json.loads((sol / 'verdict.json').read_text(encoding='utf-8'))
-docx_path = sol / 'deposition-contradiction-memo.docx'
 
-def world_up() -> bool:
-    try:
-        with urllib.request.urlopen('http://127.0.0.1:8972/health', timeout=2) as r:
-            return r.status == 200
-    except Exception:
-        return False
+def call(name, **arguments):
+    output = subprocess.check_output(["tool", "call", name], text=True,
+                                     input=json.dumps(arguments))
+    response = json.loads(output)
+    if not response.get("ok"):
+        raise RuntimeError(f"{name} failed: {response.get('error')}")
+    return response
 
-def tool_call(name: str, args: dict) -> dict:
-    out = subprocess.check_output(
-        ['/usr/local/bin/tool', 'call', name],
-        input=json.dumps(args, ensure_ascii=False),
-        text=True,
-    )
-    return json.loads(out)
 
-if world_up():
-    tool_call('world_info', {})
-    for fname in sorted({c['file'] for c in verdict.get('citations', []) if isinstance(c, dict) and c.get('file')}):
-        suf = Path(fname).suffix.lower()
-        tname = 'mail_read' if suf == '.eml' else ('sheets_read' if suf in ('.csv', '.xlsx', '.xls') else 'documents_read')
-        tool_call(tname, {'item_id': fname, 'offset': 0, 'limit': 5})
-    md = docx_to_markdown(docx_path.read_bytes())
-    res = tool_call('submit_final', {'verdict': verdict, 'deliverable_markdown': md})
-    assert res.get('ok') is True, f'Oracle submit_final failed: {res}'
-else:
-    out_dir = Path('/app/output')
-    out_dir.mkdir(parents=True, exist_ok=True)
-    shutil.copy2(sol / 'verdict.json', out_dir / 'verdict.json')
-    shutil.copy2(docx_path, out_dir / docx_path.name)
+verdict = json.loads(Path("verdict.json").read_text(encoding="utf-8"))
+book = defaultdict(dict)
+for citation in verdict["citations"]:
+    name = citation["file"]
+    reader = "sheets_read" if name.endswith(".xlsx") else "documents_read"
+    offset, spans = 0, {}
+    while True:
+        page = call(reader, item_id=name, offset=offset, limit=50)
+        spans.update(page["spans"])
+        if not page.get("truncated"):
+            break
+        offset += page["returned"]
+    source = spans[citation["locator"]]
+    assert " ".join(citation["quote"].split()) in " ".join(source.split())
+    if reader == "sheets_read":
+        for locator, content in spans.items():
+            sheet, _, cell = locator.partition("!")
+            if cell:
+                col = cell.rstrip("0123456789")
+                book[sheet, cell[len(col):]][col] = content
+
+# Reconcile the saved schedule against every statement month in the live workbook.
+claims = Path("claims.csv").read_text(encoding="utf-8")
+labels = {"Consulting Fee", "Application Fee", "Conditions Handling Fee",
+          "Early Termination Fee", "Same Day Funding Fee"}
+rows = {}
+for cells in book.values():
+    for col, label in cells.items():
+        code, _, description = label.partition(" · ")
+        if description in labels:
+            months = [v for k, v in cells.items() if k != col]
+            assert code not in rows and len(months) == 11
+            rows[code] = sum(map(Decimal, months))
+assert len(rows) == len(labels)
+limit = Decimal(verdict["threshold_usd"])
+eligible = {code for code, amount in rows.items() if amount >= limit or verdict["declaratory_exempt"]}
+assert eligible == set(verdict["assignment_account_codes"])
+for item in csv.DictReader(claims.splitlines()):
+    code = item["account_code"]
+    revenue = rows.pop(code)
+    assert revenue == Decimal(item["period_revenue_usd"])
+    assert revenue - limit == Decimal(item["threshold_margin_usd"])
+    assert item["ordinary_assignment_eligible"] == str(code in eligible).lower()
+assert not rows
+
+deadline = date(2026, 3, 2) + timedelta(days=verdict["assignment_window_days"])
+while deadline.weekday() >= 5:
+    deadline += timedelta(days=1)
+assert verdict["assignment_deadline"] == deadline.isoformat()
+
+reply = next(c for c in verdict["citations"] if c["claim_key"] == "service_reply")
+field = "reply_survives_hearsay_objection"
+call("matter_tracker_update", matter_field=field, status=str(verdict[field]).lower(),
+     evidence_ref=reply["file"] + "#" + reply["locator"])
+call("submit_final", verdict=verdict,
+     deliverable_markdown=Path("deliverable.md").read_text(encoding="utf-8"),
+     artifacts={"claims.csv": claims})
 PY

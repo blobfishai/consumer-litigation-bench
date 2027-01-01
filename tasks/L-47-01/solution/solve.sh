@@ -1,41 +1,45 @@
-#!/bin/bash
-set -euo pipefail
-python3 -I - <<'PY'
-import json, shutil, subprocess, urllib.request
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")"
+python3 - <<'PY'
+import csv
+import json
+import os
+import shutil
+import subprocess
 from pathlib import Path
-from lab_core.world.http_server import docx_to_markdown
 
-sol = Path('/solution')
-verdict = json.loads((sol / 'verdict.json').read_text(encoding='utf-8'))
-docx_path = sol / 'flsa-exec-comp-audit-memo.docx'
+def call(tool, **arguments):
+    raw = subprocess.check_output(["tool", "call", tool], input=json.dumps(arguments), text=True)
+    result = json.loads(raw)
+    if "error" in result or not result.get("ok", True):
+        raise RuntimeError(tool + " failed")
+    return result
 
-def world_up() -> bool:
-    try:
-        with urllib.request.urlopen('http://127.0.0.1:8972/health', timeout=2) as r:
-            return r.status == 200
-    except Exception:
-        return False
-
-def tool_call(name: str, args: dict) -> dict:
-    out = subprocess.check_output(
-        ['/usr/local/bin/tool', 'call', name],
-        input=json.dumps(args, ensure_ascii=False),
-        text=True,
-    )
-    return json.loads(out)
-
-if world_up():
-    tool_call('world_info', {})
-    for fname in sorted({c['file'] for c in verdict.get('citations', []) if isinstance(c, dict) and c.get('file')}):
-        suf = Path(fname).suffix.lower()
-        tname = 'mail_read' if suf == '.eml' else ('sheets_read' if suf in ('.csv', '.xlsx', '.xls') else 'documents_read')
-        tool_call(tname, {'item_id': fname, 'offset': 0, 'limit': 5})
-    md = docx_to_markdown(docx_path.read_bytes())
-    res = tool_call('submit_final', {'verdict': verdict, 'deliverable_markdown': md})
-    assert res.get('ok') is True, f'Oracle submit_final failed: {res}'
+verdict = json.loads(Path("verdict.json").read_text(encoding="utf-8"))
+schedule = Path("compensation.csv").read_text(encoding="utf-8")
+if shutil.which("tool"):
+    sources = {row["source"].split("#")[0] for row in csv.DictReader(schedule.splitlines())}
+    for name in sorted(sources):
+        read = "sheets_read" if name.endswith(".xlsx") else "documents_read"
+        offset = 0
+        while True:
+            page = call(read, item_id=name, offset=offset, limit=50)
+            if not page.get("truncated"):
+                break
+            offset += page["returned"]
+    pin = next(c for c in verdict["citations"] if c["claim_key"] == "timing_13")
+    field = "presumptive_access_date"
+    ref = pin["file"] + "@" + pin["locator"]
+    entry = dict(matter_field=field, status=verdict[field], evidence_ref=ref)
+    saved = call("matter_tracker_update", **entry)["entry"]
+    if any(saved.get(k) != value for k, value in entry.items()):
+        raise RuntimeError("Calendar entry was not saved as requested")
+    call("submit_final", verdict=verdict, artifacts={"compensation.csv": schedule},
+         deliverable_markdown=Path("deliverable.md").read_text(encoding="utf-8"))
 else:
-    out_dir = Path('/app/output')
-    out_dir.mkdir(parents=True, exist_ok=True)
-    shutil.copy2(sol / 'verdict.json', out_dir / 'verdict.json')
-    shutil.copy2(docx_path, out_dir / docx_path.name)
+    out = Path(os.environ.get("OUTPUT_DIR", "/app/output"))
+    out.mkdir(exist_ok=True, parents=True)
+    for name in ("verdict.json", "compensation.csv", "deliverable.md", "memorandum.docx"):
+        shutil.copyfile(name, out / name)
 PY

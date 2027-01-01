@@ -1,0 +1,44 @@
+## Confidentiality
+
+**Do not promise confidentiality through December 31, 2030.** The employer can promise to safeguard its copies and seek targeted protection if challenged. The court’s grant keeps the compensation exhibits sealed until further court order. The seal can continue beyond 2030 without renewal, but the court can lift it earlier. Neither closure nor elapsed time automatically releases anything. [Northern District of California Civil Local Rule 79-5(g)(1)](https://cand.uscourts.gov/sites/default/files/local-rules/CAND_Civil_Local_Rules.pdf#page=78)
+
+Parties and nonparties may move to unseal at any time. “If a motion to unseal is filed more than 3 years after the case is closed,” the rule creates a “strong presumption that the document will be unsealed.” The filing date controls even if the hearing comes later. [Civil Local Rule 79-5(g)(3), page 70, effective August 19, 2025](https://cand.uscourts.gov/sites/default/files/local-rules/CAND_Civil_Local_Rules.pdf#page=78)
+
+EX_13_record.pdf (Fulfillment Trainer, page 1) and EX_14_record.pdf (Head of Business Funding, page 1) measure performance through September 30, 2024. Both require monthly performance payments on the last day of the following month. The final payment therefore fell due Thursday, October 31, 2024. The next business day, Friday, November 1, 2024, is the modeled closure date.
+
+A motion filed now or any time through **November 1, 2027** can succeed under ordinary access standards, without this added presumption. The anniversary itself marks exactly three years, so it falls outside the rule’s strict timing condition. **November 2, 2027 (2027-11-02)** is the first filing date with the strong presumption favoring unsealing. The employer can rebut the presumption and the court must still rule.
+
+**Prepare now.** Confirm the docket dates and order, monitor for a motion and check each exhibit’s use. For exhibits supporting motions more than tangentially related to the merits, show compelling reasons to overcome the public right of access. Good cause may suffice for unrelated discovery materials. [Ninth Circuit access standard](https://cdn.ca9.uscourts.gov/datastore/opinions/2016/01/11/15-55084.pdf#page=17)
+
+Document employee privacy risks and any competitive injury from disclosing pay formulas that remain in use. Respond promptly with declarations and a proposed order identifying each passage, the likely harm and why narrower measures fail. If the court favors access, seek narrow redactions of identifying details while preserving the figures needed to understand the dispute. A protective order or confidentiality label alone is insufficient. [Civil Local Rule 79-5(a) and (c)(1)–(3)](https://cand.uscourts.gov/sites/default/files/local-rules/CAND_Civil_Local_Rules.pdf#page=77)
+
+## Exemption — $75,000.00
+
+**The employer cannot substantiate the standard FLSA executive exemption.** It must prove each element by a preponderance of the evidence. Neither the title nor the exempt designation establishes actual pay or duties. [29 USC 213(a)(1)](https://www.law.cornell.edu/uscode/text/29/213), [29 CFR 541.100(a)(1)–(4)](https://www.govinfo.gov/content/pkg/CFR-2023-title29-vol3/pdf/CFR-2023-title29-vol3-part541.pdf#page=4), [29 CFR 541.2](https://www.govinfo.gov/content/pkg/CFR-2023-title29-vol3/pdf/CFR-2023-title29-vol3-part541.pdf#page=2), [Supreme Court proof standard](https://www.supremecourt.gov/opinions/24pdf/23-217_9o6b.pdf#page=10)
+
+Only EX_01_document.docx (paragraphs 2, 9 and 12–14) offers the Customer Success Team Lead **$6,250.00 monthly or $75,000.00 annually**, payable semimonthly, plus commission eligibility. That base clears the federal salary level on paper. Commissions may supplement a qualifying guarantee. **Actual salary-basis payment remains unproved.** Compare pay statements and registers with time, leave, deduction and reimbursement records. Verify that the employer regularly paid the full predetermined salary for every week with any work, regardless of hours or work quality or quantity, subject only to permitted deductions. [29 CFR 541.602(a)–(b), 541.603 and 541.604(a)](https://www.govinfo.gov/content/pkg/CFR-2023-title29-vol3/pdf/CFR-2023-title29-vol3-part541.pdf#page=19)
+
+EX_01_document.docx (paragraphs 9 and 51–56) describes anticipated duties the employer could change. Coaching and live listening suggest training or evaluation. Pipeline work and client de-escalation could be frontline service. Client work can coexist with management, but the record establishes none of the three required elements of actual executive work.
+
+- Interview the Team Lead, supervisor and staff to determine whether the **primary duty** was managing the enterprise or a customarily recognized department or subdivision with permanent status and a continuing function. Weigh relative importance, time spent, autonomy and comparative pay. [29 CFR 541.102, 541.103 and 541.106](https://www.govinfo.gov/content/pkg/CFR-2023-title29-vol3/pdf/CFR-2023-title29-vol3-part541.pdf#page=4), [29 CFR 541.700](https://www.govinfo.gov/content/pkg/CFR-2023-title29-vol3/pdf/CFR-2023-title29-vol3-part541.pdf#page=23)
+- Use reporting charts, shift rosters and assignments to verify whether the Team Lead **customarily and regularly directed** at least two other full-time employees or their equivalent. Occasional relief coverage is insufficient. [29 CFR 541.104 and 541.701](https://www.govinfo.gov/content/pkg/CFR-2023-title29-vol3/pdf/CFR-2023-title29-vol3-part541.pdf#page=5)
+- Examine personnel files for **authority to hire or fire** or evidence that recommendations on hiring, firing, promotion or other status changes carried particular weight. Determine how often managers requested and relied on the Team Lead’s views. [29 CFR 541.105](https://www.govinfo.gov/content/pkg/CFR-2023-title29-vol3/pdf/CFR-2023-title29-vol3-part541.pdf#page=5)
+
+**Treat the position as nonexempt pending review.** Track all hours, pay at least 1.5 times the regular rate for hours over 40 each workweek and audit past shortfalls. Include commissions and nondiscretionary bonuses in that rate unless a statutory exclusion applies. Recalculate overtime when deferred commissions become known. [29 USC 207(a)(1) and (e)](https://www.law.cornell.edu/uscode/text/29/207), [29 CFR 516.2(a)(7)](https://www.law.cornell.edu/cfr/text/29/516.2), [29 CFR 778.117](https://www.law.cornell.edu/cfr/text/29/778.117), [778.119](https://www.law.cornell.edu/cfr/text/29/778.119) and [778.208](https://www.law.cornell.edu/cfr/text/29/778.208)
+
+## Compensation — $15,168.00
+
+A federal court vacated the 2024 overtime rule. As of February 28, 2026, the 2019 salary floor applies at **$684.00 per week**, equivalent to $2,964.00 per month or $35,568.00 for 52 weeks. Each minimum raise covers the shortfall, if any, between $35,568.00 and annual base alone. [29 CFR 541.600(a)–(b)](https://www.govinfo.gov/content/pkg/CFR-2023-title29-vol3/pdf/CFR-2023-title29-vol3-part541.pdf#page=17), [Department of Labor enforcement notice](https://beta.dol.gov/policy-regulations/pay-benefits/wages-hours/flsa/overtime/rulemaking)
+
+EX_11_workbook.xlsx (SFA, D1:I11) models SFA 1. Holding each monthly base constant for 12 months yields these amounts in USD.
+
+| Structure | Monthly base | Annual base | Minimum annual raise | Adjusted annual base |
+| --- | ---: | ---: | ---: | ---: |
+| CURRENT | $1,700.00 | $20,400.00 | $15,168.00 | $35,568.00 |
+| RECOMMENDED | $6,910.00 | $82,920.00 | $0.00 | $82,920.00 |
+
+**Choose RECOMMENDED to meet the salary level without increasing the stated total.** Both structures total $82,920.00 annually before adjustments. RECOMMENDED shifts CURRENT’s monthly guaranteed commission of $2,210.00 and guaranteed performance pay of $3,000.00 into base, increasing annual base by **$62,520.00**. Each required raise fits independently within $20,000.00 above that structure’s own base. Neither choice resolves the missing salary-basis or duties evidence.
+
+The separate SFA 1 projections in compensation.csv sum the twelve monthly entries for each component. The baseline shows $22,740.00 base, including $4,040.00 in December, and $169,420.00 total (rows 17–24). Scenario 1 has $82,920.00 base and $170,920.00 total (rows 29–36). Scenario 2 has $75,000.00 base and $169,420.00 total (rows 42–49).
+
+The Scenario 2 base and both Q3 amendments’ annual salaries match the $75,000.00 offer. Neither the SFA 1 workbook nor those other roles’ amendments establish Team Lead terms or payments. The earlier Fulfillment Trainer offer, fda8c479_EX_01_document.docx (paragraphs 4, 8 and 13), quotes $75,000.00 without a pay period. The undated Financial Controller/ VP of Finance posting, b622eeae_EX_01_document.docx (paragraphs 2 and 23–29), gives no salary.

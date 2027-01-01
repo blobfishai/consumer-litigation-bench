@@ -1,0 +1,47 @@
+# District credit-lead launch
+
+**Advice to Bank Management and Payroll · February 28, 2026**
+
+## Compensation
+
+**Only the leads hire meets the pay test as offered.** Omit the competitor restriction from the contacts and applications offers unless the bank first guarantees the increases below. I reserve a final opinion on enforceability, including for leads.
+
+The District’s Ban on Non-Compete Agreements Amendment Act reaches restrictions on paid work for competitors after separation. The private bank expects all work in the District, so each hire satisfies the location test of more than 50% of working time. These are ordinary commercial credit jobs outside broadcasting and medicine. Count salary and guaranteed commissions reasonably expected from this employer over 12 consecutive months. Meeting the minimum exactly suffices. The alternative test looks to earnings from the bank in the 12 months immediately before the restriction begins. [D.C. Code § 32-581.01(3), (6)–(8), (10), (12)–(15)](https://code.dccouncil.gov/us/dc/council/code/sections/32-581.01)
+
+Effective January 1, 2026, the **general annual minimum of $162,164.00** governs all three offers. The **medical specialist minimum is $270,274.00**. Each January the District adjusts the prior amounts for any increase in annual average Washington-area CPI-U and rounds to whole dollars. [D.C. Department of Employment Services, 2026 notice](https://does.dc.gov/sites/default/files/dc/sites/does/publication/attachments/2026%20Ban%20on%20Non-Compete%20Clauses_0.pdf#page=1)
+
+**Lender 1’s first active month was April 2023.** Repeat the April 25 counts for all 12 months without extrapolating to month-end. The Lender 1 worksheet records leads received in B2, contacts in C2 and applications received in I2. Exclude the 32 applications sent in G2. First-year cash equals $100,000.00 + ($75.00 × monthly files × 12). Closing both gaps would cost $45,128.00 annually.
+
+| Desk | Files/month | Annual commission | First-year cash | Extra annual cash | Meets test |
+| --- | ---: | ---: | ---: | ---: | --- |
+| Leads | 128 | $115,200.00 | $215,200.00 | $0.00 | Yes |
+| Contacts | 66 | $59,400.00 | $159,400.00 | $2,764.00 | No |
+| Applications | 22 | $19,800.00 | $119,800.00 | $42,364.00 | No |
+
+The bank may neither request a non-compete nor impose one by policy below the floor. For qualifying hires, give the statutory notice with each proposal and written terms at least 14 days before employment starts. Specify functions and geography, tailor both to the bank’s interests and limit the term to 365 calendar days after separation. Document delivery, avoid retaliation and recheck pay and thresholds before relying on a clause. [D.C. Code §§ 32-581.02, .03 and .03a](https://code.dccouncil.gov/us/dc/council/code/titles/32/chapters/5B/index.full.html)
+
+## Data provenance
+
+**Withhold both assertions.** The bank can say the export records a score band and a separate reporting roster exists.
+
+**Experian Consumer Services (ECS) as source — unproven.** Among 360 Lead Date values, only CSV row 88 has the earliest timestamp, March 27, 2024 at 04:04 as recorded. Campaign 1614 shows **680 - 719 (Great)**. The export lacks a provider, report reference and scoring method. A self-reported range, vendor estimate or bureau input could each explain the label.
+
+The contributor form and test name the same company. The Test Agreement gives an effective date of August 4, 2022, with blank signature fields. Even assuming execution, its six-month term would have ended in February 2023 absent renewal. It offers limited access to anonymized profiles under a nontransferable evaluation license. The addendum identifies ECS as Experian Information Solutions’ limited agent for coded services. The company’s consent warranty does not document this lead’s authorization. No test performance, extension, production license or transfer of rights to the bank is shown. (Test Agreement ¶¶ 2, 6–7, 12, 15–26.)
+
+**Consumer-report status also remains open.** Under the Fair Credit Reporting Act (FCRA), look for a communication by a consumer reporting agency bearing on an individual’s creditworthiness or other covered traits. Subject to exclusions, the information must be used, expected to be used or collected at least partly to assess eligibility for personal credit, insurance, employment or another authorized purpose. The export identifies neither a reporting agency nor such a purpose. Business-only history can fall outside the Act. An owner’s or guarantor’s personal credit report can remain covered even in commercial lending. [15 U.S.C. § 1681a(c), (d), (f)](https://www.law.cornell.edu/uscode/text/15/1681a) · [FTC staff analysis of business credit](https://www.ftc.gov/sites/default/files/documents/reports/40-years-experience-fair-credit-reporting-act-ftc-staff-report-summary-interpretations/110720fcrareport.pdf#page=27)
+
+**Delivery to Experian Business — unproven.** The April 14, 2020 Experian Business Information Solutions contributor form lists options including direct submission by STS portal or SFTP, consumer-system routing and a processor. The agreement selection, subscriber code, first-file timing and owner or guarantor load permissions are unresolved. Despite the roster tab’s 2021–2022 title, Date Open/Funded in column N includes 2020 (1), 2021 (52) and 2022 (157), excluding 30 N/A entries. The earliest is December 28, 2020 at midnight in N166. These are account dates. Neither exhibit records dispatch, receipt or loading. (Contributor form ¶¶ 4, 17–24, 46–48.)
+
+**Correspondence.** The June 15, 2024 email announces Origin replacing EWACS for user administration. Existing report channels continue through BusinessIQ for commercial reports and Access for consumer reports. It describes multifactor authentication options and entitlement review. It establishes no actual user permission, control activation, report request or file transfer.
+
+## Next steps
+
+1. **Trace the score.** Obtain campaign 1614’s intake form, field mapping, production contract and provider logs tying a dated request and response to the exported band. Verify whose credit was assessed, personal liability, who initiated the transaction and how the information was used. Before obtaining or using a consumer report, document and certify a permissible purpose, such as written consumer instructions or a qualifying credit transaction involving that individual. Marketing alone is insufficient. Check firm-offer and opt-out rules for prescreening and adverse-action notices where triggered. [15 U.S.C. §§ 1681b](https://www.law.cornell.edu/uscode/text/15/1681b), [1681e(a)](https://www.law.cornell.edu/uscode/text/15/1681e) and [1681m(a), (d)](https://www.law.cornell.edu/uscode/text/15/1681m)
+
+2. **Verify delivery.** Obtain the signed contribution agreement, approved fields, destination, subscriber code and transmission logs. Match a dated file manifest, digest and row count to an Experian Business acknowledgment. Reconcile acceptance and rejection reports. If furnishing consumer data for inclusion in consumer reports, establish written accuracy and integrity procedures, prompt corrections and timely investigations of direct and bureau disputes. [15 U.S.C. § 1681s-2](https://www.law.cornell.edu/uscode/text/15/1681s-2) · [Regulation V §§ 1022.41](https://www.law.cornell.edu/cfr/text/12/1022.41), [.42](https://www.law.cornell.edu/cfr/text/12/1022.42) and [.43](https://www.law.cornell.edu/cfr/text/12/1022.43)
+
+3. **Isolate test data.** Hold production use and transfers pending verification of rights. Prohibit reidentification, linkage to individuals, resale, commercial reuse and outside disclosure of test results. Require the signed undertaking from every permitted processor and written compliance certification when it receives record identifiers. Reconcile retention limits and post-term ECS destruction requests with preservation duties. (Test Agreement ¶¶ 7–8, 24–27.)
+
+4. **Restrict access.** Minimize retained fields and give payroll only aggregate counts. Require individual accounts, least privilege, multifactor authentication, access reviews, encryption in transit and at rest, logged exports, prompt offboarding and incident escalation. Apply the bank regulator’s Gramm-Leach-Bliley Act safeguards, vendor oversight and secure disposal standards. Regulation P excludes purely business-purpose information. For covered nonpublic personal information, verify required notices and opt-out rights or a documented exception before nonaffiliate sharing. [Interagency security guidance](https://www.federalreserve.gov/frrs/guidance/small-entity-compliance-guide-to-the-interagency-guidelines-establishing-information-security-standards.htm) · [Regulation P §§ 1016.1](https://www.law.cornell.edu/cfr/text/12/1016.1), [.10](https://www.law.cornell.edu/cfr/text/12/1016.10) and [.15](https://www.law.cornell.edu/cfr/text/12/1016.15)
+
+5. **Protect confidential information at every desk.** Use narrow, lawful restrictions on access, use and disclosure that leave employees free to work elsewhere. Provide written copies of qualifying workplace policy provisions within 30 days after acceptance and whenever they change. [D.C. Code §§ 32-581.01(15)(B)(i), .03a(a)](https://code.dccouncil.gov/us/dc/council/code/titles/32/chapters/5B/index.full.html)

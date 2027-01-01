@@ -1,0 +1,41 @@
+**District credit-lead launch | Advice to the bank**  
+Bank Regulatory and Employment · February 28, 2026
+
+## Compensation
+
+**Only the leads hire clears the pay test.** Omit the competitor restriction from the contacts and applications offers unless the bank first guarantees the additional cash below. We reserve a final opinion on enforceability.
+
+The proposed restriction on paid work for competitors is a non-compete. The private bank expects each hire to work entirely in D.C., satisfying the requirement that more than half of working time be in the District. The bank may count salary and guaranteed cash commissions reasonably expected over 12 consecutive months. Reaching the minimum suffices. The statute also recognizes actual earnings from the bank in the 12 months immediately before the restriction begins. [D.C. Code § 32-581.01(3), (6)–(10), (15)](https://code.dccouncil.gov/us/dc/council/code/sections/32-581.01).
+
+The District adjusts the thresholds annually for increases in Washington-area CPI-U. Effective January 1, 2026, the minimums are **$162,164.00 for general employees** and **$270,274.00 for medical specialists**. All three banking jobs use the general floor because none involves delivering medical care. [D.C. Code § 32-581.01(12)–(13)](https://code.dccouncil.gov/us/dc/council/code/sections/32-581.01) and [D.C. Department of Employment Services 2026 notice](https://does.dc.gov/sites/default/files/dc/sites/does/publication/attachments/2026%20Ban%20on%20Non-Compete%20Clauses_0.pdf).
+
+**Lender 1’s first active month was April 2023.** Repeat the counts reported as of April 25 each month. Use 22 applications received (I2). Cell G2 tracks the 32 applications sent. First-year cash equals $100,000.00 + ($75.00 × monthly files × 12). See Lender 1, A2–C2, G2, I2 and B11.
+
+| Desk | Files per month | Annual commission | First-year cash | Extra annual cash needed | Qualifies now |
+|---|---:|---:|---:|---:|---|
+| Leads received | 128 | $115,200.00 | $215,200.00 | $0.00 | Yes |
+| Contacts made | 66 | $59,400.00 | $159,400.00 | $2,764.00 | No |
+| Applications received | 22 | $19,800.00 | $119,800.00 | $42,364.00 | No |
+
+The District bars asking employees below the floor to sign a non-compete or comply with one in a workplace policy. For a qualifying hire, give the statutory notice whenever proposing the covenant and deliver the written provision at least 14 days before work starts. Specify restricted functions and geography and cap the term at 365 calendar days after separation. Keep proof of delivery, prevent retaliation and recheck the indexed floor and the covenant’s reasonableness before relying on it. [D.C. Code §§ 32-581.02–.03a](https://code.dccouncil.gov/us/dc/council/code/titles/32/chapters/5B/index.full.html).
+
+## Data provenance
+
+**Withhold both assertions.** The evidence establishes neither that ECS supplied the earliest lead’s score as a consumer report nor that Experian Business received the roster.
+
+**Experian Consumer Services (ECS).** Of 360 exported leads, only row 88 carries the earliest Lead Date timestamp, March 27, 2024 at 04:04 as recorded. Campaign 1614 shows the band **680 - 719 (Great)**. The CSV identifies no supplier, report number or inquiry. Self-reporting remains possible.
+
+The Test Agreement gives August 4, 2022 as its effective date. The visible signature lines are blank. Even if executed, the nontransferable license covered only a six-month evaluation of anonymized profiles. The term would have ended in February 2023 absent an extension. The addendum designates ECS as Experian Information Solutions’ limited agent for coded data. Nothing shows a production license for the bank or a response tied to this lead (Test Agreement ¶¶ 2, 6–7, 12, 15–19, 22–24).
+
+**Experian Business.** The Business Information Solutions Contributor Data Form dated April 14, 2020 documents onboarding options, including secure portal, SFTP and processor routes. It shows no clear routing or owner/guarantor selection, executed contribution agreement, subscriber code or receipt (¶¶ 2–4, 17–29, 46–47). On the 2021–2022 Reporting sheet, 210 valid Date Open/Funded entries span 2020, 2021 and 2022, starting December 28, 2020 (N166). Thirty entries read N/A. These dates describe accounts and cannot establish a transfer.
+
+**Correspondence.** The June 15, 2024 email announces the switch from EWACS to Origin for user administration and describes multifactor authentication options. Report channels stayed unchanged, with BusinessIQ for commercial reports and Access for consumer reports. The email confirms no specific entitlement, login, report pull, upload or acceptance.
+
+## Next steps
+
+1. **Block operational use pending verification.** Trace the band through the intake form, vendor contracts, data dictionary, timestamped inquiry, original response and import logs. Under the Fair Credit Reporting Act (FCRA), ask whether a consumer reporting agency communicated an individual’s credit information and whether it was used, expected to be used or collected at least partly to decide eligibility for consumer credit or another covered purpose. Company-only data falls outside that test. Examine any owner or guarantor report separately. [15 U.S.C. § 1681a(c), (d), (f)](https://www.law.cornell.edu/uscode/text/15/1681a).
+2. **Document the purpose.** Before obtaining or using a consumer report, verify and certify a permissible purpose. Look for the individual’s written instructions or a qualifying credit transaction involving [personal liability](https://www.ftc.gov/legal-library/browse/advisory-opinions/advisory-opinion-tatelbaum-06-22-01). Marketing alone is insufficient. Review any prescreening for authorization or applicable firm-offer, opt-out and solicitation requirements, and provide adverse-action notices when triggered. [15 U.S.C. §§ 1681b(a), (c), (f)](https://www.law.cornell.edu/uscode/text/15/1681b) and [1681m(a), (d)](https://www.law.cornell.edu/uscode/text/15/1681m).
+3. **Verify any transfer and authority to furnish.** Request the signed contribution agreement, approved fields and subscriber code. Match the roster version, checksum and row count to dated transfer logs and an Experian Business acknowledgment. Reconcile load and rejection reports separately. Withhold owner and guarantor data pending authorization. If furnishing consumer data to a consumer reporting agency, implement written accuracy, correction and dispute procedures. [15 U.S.C. § 1681s-2](https://www.law.cornell.edu/uscode/text/15/1681s-2), [Regulation V § 1022.42](https://www.law.cornell.edu/cfr/text/12/1022.42) and [§ 1022.43](https://www.law.cornell.edu/cfr/text/12/1022.43).
+4. **Isolate any test material.** Bar lending or marketing use, resale, re-identification and third-party disclosure of data or results. Require a signed undertaking for any permitted processor and written certification if it receives record identifiers. Confirm input rights, continuing confidentiality, retention limited to the term and destruction on ECS request after termination or expiry, subject to legal holds (Test Agreement ¶¶ 7–8, 24–27).
+5. **Limit disclosure.** Give payroll only counts. Separate business records from information about personal, family or household financial services. For covered nonpublic personal information, verify notices and opt-out compliance or a specific exception before sharing with nonaffiliates. See [Regulation P §§ 1016.1](https://www.law.cornell.edu/cfr/text/12/1016.1), [1016.10](https://www.law.cornell.edu/cfr/text/12/1016.10) and [1016.15](https://www.law.cornell.edu/cfr/text/12/1016.15).
+6. **Control access from hire through departure.** Apply the bank’s [Gramm-Leach-Bliley safeguards](https://www.federalreserve.gov/supervisionreg/interagencyguidelines.htm). Minimize fields, restrict access by role, require multifactor authentication, encrypt stored and transmitted files, log exports, supervise vendors, escalate incidents and securely dispose of expired records. Revoke access at departure. Use narrow confidentiality terms that leave staff free to change jobs. Give employees any such policy provisions in writing within 30 days of acceptance and whenever changed. [D.C. Code § 32-581.03a(a)](https://code.dccouncil.gov/us/dc/council/code/sections/32-581.03a).

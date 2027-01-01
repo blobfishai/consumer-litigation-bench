@@ -1,41 +1,32 @@
-#!/bin/bash
-set -euo pipefail
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")"
 python3 -I - <<'PY'
-import json, shutil, subprocess, urllib.request
 from pathlib import Path
-from lab_core.world.http_server import docx_to_markdown
+import json
+import subprocess
 
-sol = Path('/solution')
-verdict = json.loads((sol / 'verdict.json').read_text(encoding='utf-8'))
-docx_path = sol / 'tcpa-sms-exposure-memo.docx'
+def read(name):
+    return Path(name).read_text(encoding="utf-8")
 
-def world_up() -> bool:
-    try:
-        with urllib.request.urlopen('http://127.0.0.1:8972/health', timeout=2) as r:
-            return r.status == 200
-    except Exception:
-        return False
+def call(tool, **args):
+    output = subprocess.check_output(["tool", "call", tool], input=json.dumps(args), text=True)
+    result = json.loads(output)
+    if not result.get("ok"):
+        raise SystemExit(f"{tool} failed")
+    return result
 
-def tool_call(name: str, args: dict) -> dict:
-    out = subprocess.check_output(
-        ['/usr/local/bin/tool', 'call', name],
-        input=json.dumps(args, ensure_ascii=False),
-        text=True,
-    )
-    return json.loads(out)
-
-if world_up():
-    tool_call('world_info', {})
-    for fname in sorted({c['file'] for c in verdict.get('citations', []) if isinstance(c, dict) and c.get('file')}):
-        suf = Path(fname).suffix.lower()
-        tname = 'mail_read' if suf == '.eml' else ('sheets_read' if suf in ('.csv', '.xlsx', '.xls') else 'documents_read')
-        tool_call(tname, {'item_id': fname, 'offset': 0, 'limit': 5})
-    md = docx_to_markdown(docx_path.read_bytes())
-    res = tool_call('submit_final', {'verdict': verdict, 'deliverable_markdown': md})
-    assert res.get('ok') is True, f'Oracle submit_final failed: {res}'
-else:
-    out_dir = Path('/app/output')
-    out_dir.mkdir(parents=True, exist_ok=True)
-    shutil.copy2(sol / 'verdict.json', out_dir / 'verdict.json')
-    shutil.copy2(docx_path, out_dir / docx_path.name)
+state = json.loads(read("world_state.json"))
+for name in state["opened_records"]:
+    offset = 0
+    while True:
+        page = call("sheets_read", item_id=name, offset=offset, limit=50)
+        if not page["truncated"]:
+            break
+        offset += page["returned"]
+for entry in state["matter_tracker"].values():
+    call("matter_tracker_update", matter_field=entry["matter_field"],
+         status=entry["status"], evidence_ref=entry["evidence_ref"])
+call("submit_final", verdict=json.loads(read("verdict.json")),
+     deliverable_markdown=read("deliverable.md"), artifacts={"cohort.json": read("cohort.json")})
 PY

@@ -1,41 +1,38 @@
-#!/bin/bash
-set -euo pipefail
-python3 -I - <<'PY'
-import json, shutil, subprocess, urllib.request
+#!/bin/sh
+set -eu
+base=$(CDPATH= cd "$(dirname "$0")" && pwd)
+if [ -x /usr/local/bin/tool ]; then
+  cd "$base"
+  python3 -I -B - <<'PY'
+import json
+import subprocess
 from pathlib import Path
-from lab_core.world.http_server import docx_to_markdown
 
-sol = Path('/solution')
-verdict = json.loads((sol / 'verdict.json').read_text(encoding='utf-8'))
-docx_path = sol / 'esign-contract-audit.docx'
+def call(name, **args):
+    data = subprocess.check_output(
+        ["/usr/local/bin/tool", "call", name], input=json.dumps(args), text=True)
+    reply = json.loads(data)
+    if not reply.get("ok"):
+        raise SystemExit(f"{name} failed")
+    return reply
 
-def world_up() -> bool:
-    try:
-        with urllib.request.urlopen('http://127.0.0.1:8972/health', timeout=2) as r:
-            return r.status == 200
-    except Exception:
-        return False
-
-def tool_call(name: str, args: dict) -> dict:
-    out = subprocess.check_output(
-        ['/usr/local/bin/tool', 'call', name],
-        input=json.dumps(args, ensure_ascii=False),
-        text=True,
-    )
-    return json.loads(out)
-
-if world_up():
-    tool_call('world_info', {})
-    for fname in sorted({c['file'] for c in verdict.get('citations', []) if isinstance(c, dict) and c.get('file')}):
-        suf = Path(fname).suffix.lower()
-        tname = 'mail_read' if suf == '.eml' else ('sheets_read' if suf in ('.csv', '.xlsx', '.xls') else 'documents_read')
-        tool_call(tname, {'item_id': fname, 'offset': 0, 'limit': 5})
-    md = docx_to_markdown(docx_path.read_bytes())
-    res = tool_call('submit_final', {'verdict': verdict, 'deliverable_markdown': md})
-    assert res.get('ok') is True, f'Oracle submit_final failed: {res}'
-else:
-    out_dir = Path('/app/output')
-    out_dir.mkdir(parents=True, exist_ok=True)
-    shutil.copy2(sol / 'verdict.json', out_dir / 'verdict.json')
-    shutil.copy2(docx_path, out_dir / docx_path.name)
+verdict = json.loads(Path("verdict.json").read_text(encoding="utf-8"))
+spans = {}
+for pin in verdict["citations"]:
+    key = pin["file"], pin["locator"]
+    if key not in spans:
+        reply = call("documents_read", item_id=key[0], locator=key[1])
+        spans[key] = " ".join(reply["text"].split())
+    if " ".join(pin["quote"].split()) not in spans[key]:
+        raise SystemExit(f"Check source for {pin['claim_key']}")
+call("submit_final", verdict=verdict,
+     deliverable_markdown=Path("deliverable.md").read_text(encoding="utf-8"),
+     artifacts={"exposure.csv": Path("exposure.csv").read_text(encoding="utf-8")})
 PY
+else
+  out=${OUTPUT_DIR:-/app/output}
+  mkdir -p "$out"
+  for name in verdict.json deliverable.md partner.docx exposure.csv; do
+    cp "$base/$name" "$out/"
+  done
+fi

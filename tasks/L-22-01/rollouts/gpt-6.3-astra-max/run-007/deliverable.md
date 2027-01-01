@@ -1,0 +1,54 @@
+**Settlement recommendation | Private plaintiffs’ counsel | February 28, 2026**  
+Attorney work product · U.S. District Court for the Central District of California
+
+# Expert Evidence
+
+**Do not offer the economist’s paid-client opinion.** The FTC record shows **347 qualifying recipient entries and 244 pooled agreement proxies**. Neither count establishes how many distinct clients paid. Use the sales discrepancies in negotiations and reserve the damages calculation for proven losses.
+
+Under Federal Rules of Evidence 104(a) and 702, the proponent (here, plaintiffs) must show the judge it is **more likely than not** that a qualified expert’s specialized knowledge will help the factfinder, the facts or data suffice, the principles and methods are reliable, and the opinion reflects their reliable application here. Data sufficiency and application are admissibility questions before they become matters of weight. [Fed. R. Evid. 104(a)](https://www.law.cornell.edu/rules/fre/rule_104), [702(a)–(d) and 2023 note](https://www.law.cornell.edu/rules/fre/rule_702).
+
+The Ninth Circuit confirms there is no presumption of admission. *Daubert* gatekeeping extends to economists. The court may exclude an opinion when the data cannot support the inference. [*Engilis v. Monsanto Co.*, No. 23-4201, slip op. 10–16 (9th Cir. Aug. 12, 2025)](https://cdn.ca9.uscourts.gov/datastore/opinions/2025/08/12/23-4201.pdf#page=10) (discussing *Kumho Tire* and *Joiner*).
+
+**Reconciliation through December 31, 2025.** Of 960 entries across four exports, 597 concerned the base Funding Estimate Agreement, excluding addenda and other forms. Removing 242 voided and 8 declined entries left 347 marked Completed, sent and completed by the cutoff. I included every recipient type, assigned all 11 cross-year completions to the send year and grouped on the displayed sender name, redactions intact, plus the full sent date and time including zone.
+
+| Sent | Entries | Extra within files | Extra across files | Pooled proxies | With signer |
+|---|---:|---:|---:|---:|---:|
+| 2023 | 146 | 73 | 30 | 43 | 43 |
+| 2024 | 26 | 0 | 0 | 26 | 0 |
+| 2025 | 175 | 0 | 0 | 175 | 0 |
+| **Total** | **347** | **73** | **30** | **244** | **43** |
+
+The exports contain 73 Signer entries and 274 Carbon Copy entries. All 103 excess entries arose in 2023. Collapsing each signer and team carbon copy within each file left 42 and 31 sends in the overlapping exports. They shared 30, so 42 + 31 − 30 = 43. For example, the December 30 send at 11:12:54 PST appears twice in each file, yielding four rows for one proxy. The 201 entries in 2024–25 were all team copies without signature dates. The last qualifying send was February 6, 2025. These extracts cannot establish full-year coverage.
+
+**What the prospect heard.** The representative ruled out a traditional loan and offered unsecured cards with line-of-credit capability, cash transfers at 0% for 12–18 months and multiple banking partners (call pp. 17–20). The script also describes cards with line-of-credit capability, offers vendor checks and wires and promises to handle applications. The written policy expressly disclaims line-of-credit capability and bank partnerships. It describes a matching service where clients submit applications, cards offer check and wire access, and liquidation requires vendor documentation and costs 2.90–5.00% (script ¶¶ 22, 47–55, 87, policy ¶¶ 4–7, 21–29, 33–36).
+
+The script and policy both describe introductory 0% rates, but the script quotes 9–22% afterward compared with 15–28% in the policy (script ¶ 27, policy ¶ 23). The defense expert explains why a revolving card can be called a line of credit while distinguishing how funds are drawn (report ¶¶ 32–36). Focus on promised access to cash. Seek issuer terms, transfer records and dated calls to test actual access and the prevalence of the pitch.
+
+**Fees.** The script discounts a $995 application fee to $795 for a preferred referral. Policy lists $895 for underwriting and application and another $895 for conditions handling. The script uses $50,000 as the dividing line for 11.99% and 9.99% consulting fees. Policy specifies 11.99% through $70,000 and 9.99% from $70,001. Both defer fees until after funding. Policy also abolishes early termination fees and requires informed consent to the billed amount before payment (script ¶¶ 83–97, policy ¶¶ 9–11, 38–43). The call excerpt establishes no actual fee quote, consent or payment. A script and policy alone cannot establish compliance.
+
+**Proof that would change the demand.** Rules 702(b) and (d) are decisive. The count is reproducible, but treating each row as a new payer fails both. Redactions may merge sends, a client can sign repeatedly, and even a signature proves neither funding nor payment. Do not multiply either count by a quoted fee. Obtain the consumer and bank records identified in the FTC disclosures (pp. 7–8). Reconcile native envelope IDs and audit trails to unique client and payer IDs, then trace each agreement to funding, invoices, consent and settled processor payments. Check duplicates, unmatched records and false matches. Base our demand on verified payments caused by the challenged conduct, net of refunds and chargebacks, tied to our plaintiffs.
+
+# Collection Exposure
+
+**Accept $3,200 at closing for the officer’s personal release alone.** Condition release on cleared payment and preserve claims against both LLCs. With the debit held fixed, only the peak balance at the earlier mediation would have beaten cash.
+
+**Law at service.** [Fed. R. Civ. P. 69(a)(1)](https://www.law.cornell.edu/rules/frcp/rule_69) directs execution by writ using California procedure in this district absent a controlling federal statute or contrary court direction. Personal service of the writ and levy notice on the bank creates a lien on funds then on deposit. A debit cleared before service reduces the available balance. Later deposits escape that levy. With no earlier lien, each assumed levy independently fixes the applicable exemption. [Cal. Code Civ. Proc. § 700.140(a)–(b)](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CCP&sectionNum=700.140.), [§§ 703.050(a), 703.100(a)](https://leginfo.legislature.ca.gov/faces/codes_displayText.xhtml?article=1.&chapter=4.&division=2.&lawCode=CCP&part=2.&title=9.).
+
+California automatically protects **$2,244** today without a claim. The officer is a natural person and personal checking is a deposit account. This ordinary private judgment falls outside the wage, support and specified governmental exceptions. The cap follows the Region 1 minimum basic standard of adequate care for a family of four, adjusted annually by the state Department of Social Services under Welfare and Institutions Code §§ 11452–11453. [Cal. Code Civ. Proc. § 703.020(a)](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CCP&sectionNum=703.020.), [§ 704.220(a)–(e)](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CCP&sectionNum=704.220.), [Welf. & Inst. Code § 11453(a)](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=WIC&sectionNum=11453.).
+
+The Judicial Council’s EJ-156 materials show **$2,170 effective July 1, 2024** and **$2,244 effective July 1, 2025**. That $74 increase alone reverses the result. [2024 adjustment](https://courts.ca.gov/system/files/file/rules-20240610-materialspdf.pdf#page=6), [2025 adjustment](https://courts.ca.gov/system/files/file/executiveandplanning-20250630-mm.pdf#page=5).
+
+**One checking account.** The schedule in `review.json` models each of the 21 numeric annual nets in `c734e4c8_EX_01_workbook.xlsx` separately, including three losses and five zeros. Divide by 12, floor at zero and round half up to cents. Protect the lesser of balance and cap. Collect only the excess, recomputing after subtracting $700 with a zero floor. The judgment exceeds all funds, with no competing liens, costs or other exemptions. Block 6’s 2023 net of $73,180 gives the peak balance of $6,098.33, falling to $5,398.33 at both mediations.
+
+| Effective levy | Protection | Levy before debit | Levy after debit | Offer | Post-debit spread |
+|---|---:|---:|---:|---:|---:|
+| Feb. 28, 2025 | $2,170 | $3,928.33 | $3,228.33 | $3,200 | +$28.33 |
+| Feb. 28, 2026 | $2,244 | $3,854.33 | $3,154.33 | $3,200 | −$45.67 |
+
+Today’s **$3,854.33** peak exceeds cash by $654.33 before the debit. Afterward, even the best levy of **$3,154.33** falls $45.67 short, and 16 of 21 scenarios yield nothing. In 2025, equally certain execution at the peak would have paid **$3,228.33**. Just $28.33 less in the account would have erased the advantage. Without proof of that balance, I would have taken certain cash then too.
+
+**Asset proof.** The FTC sued two LLCs formed in California and Delaware respectively, and a natural person individually and as an officer (FTC disclosure p. 1, defense report ¶ 4). The writ reaches the debtor’s property. Officer status alone gives the debtor no title to LLC funds. [Cal. Code Civ. Proc. § 695.010(a)](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CCP&sectionNum=695.010.).
+
+The workbook reports historical entity income. Blocks 5 and 7, the latter for the named LLC, contain no numeric nets. Block 8 is the final unheaded year, gross and net series. The prospect reported combined personal and business cash on the call (p. 16). That disclosure tells us nothing about the officer’s account. No exhibit establishes the officer’s distributions, personal deposits, actual balance or other realizable assets. Use [Rule 69(a)(2)](https://www.law.cornell.edu/rules/frcp/rule_69) to verify account title, current statements, pending items and distributions. Seek more than $3,200 if reliable evidence shows more than $5,444 in checking at service today or other collectible property.
+
+**Separate California superior court alternative.** One exemption follows the debtor across banks. The **judgment creditor must** apply ex parte in the superior court that entered judgment for a hearing allocating the exemption. The debtor may also apply. For multiple accounts at one bank, either party’s application would be optional. [Cal. Code Civ. Proc. § 704.220(e)(1)–(3)](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CCP&sectionNum=704.220.), [Judicial Council EJ-157-INFO](https://courts.ca.gov/sites/default/files/courts/default/2024-11/ej157info.pdf). With the orders served and savings first, the single $2,244 allowance protects all $2,200 in savings and the remaining $44 in checking. Collect **$0 from savings** and **$5,354.33 from checking** ($5,398.33 less $44). This scenario is excluded from the mediation comparison and income schedule.

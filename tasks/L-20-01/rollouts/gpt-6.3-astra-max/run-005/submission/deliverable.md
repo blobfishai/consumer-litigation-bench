@@ -1,0 +1,28 @@
+## Fee decision
+
+Demand USD 3600.00  
+Release USD 0.00
+
+**Withhold the entire fee as of February 5, 2026.** The Underwriting Department created the “8 percent fee” transaction on November 25, 2015 (EX_01_record.pdf, p. 1). Only EX_02_record.pdf matches both the rate and the timing. Its November 24, 2015 offer, valid through December 1, 2015, estimated USD 30,000.00 to USD 45,000.00. The business card ceiling of USD 30,000.00 and credit-line card ceiling of USD 15,000.00 sum to that maximum. The Consultant calculated **USD 45,000.00 × 8% = USD 3,600.00**. The USD 249.00 application and underwriting charge is separate (pp. 1, 5).
+
+The file shows **no timely Client assent**. The acknowledgment lacks a dated signature. Neither creation nor the unexplained 2019 automated entry records acceptance by December 1 (EX_02_record.pdf, p. 3 and EX_01_record.pdf, p. 1).
+
+The file also shows **no qualifying lender approval**. Each successful approval on a line the Consultant initiated, submitted, referred or recommended triggers the fee. The estimate lists conditions and disclaims any funding guarantee. The October 28 date near “Approved by” establishes no lender commitment or amount (EX_02_record.pdf, pp. 1–3, 5).
+
+Obtain dated proof of timely assent, such as a completed e-signature record, and lender confirmations linking each approved amount to the Consultant. Then reconcile the invoice at 8% of verified “Total Funding Approved,” subject to § 5 limits even if funding falls below the range. Section 4 provides for payment on invoice receipt.
+
+**The later forms leave the recommendation unchanged.** The April 26, 2016 addendum quotes USD 60,000.00 to USD 70,000.00 for additional lines. Its 9.9% and 11.99% tiers match the September quote’s first page. It expressly excludes an additional fee. Its signature block is blank. A generic reference to a signed agreement fails to link it to this offer, establish timely assent or prove any approval (EX_05_record.pdf, p. 1 and EX_03_record.pdf, p. 1). The separate 4% form gives no dated quote. Nothing shows that this Client agreed to replace the 8% terms despite the form’s supersession clause (0d3d0103_EX_01_record.pdf, pp. 1, 3).
+
+## Cost objections
+
+**File and serve written objections by Tuesday, February 17, 2026.** The docket team confirms completed CM/ECF service of the Consultant’s Application to the Clerk to Tax Costs on February 2, 2026, in the Client’s 8% action. January 29 belongs to the 4% case. We have **14 days after service** to object. The Clerk has yet to tax costs, so the separate seven-day review period has not begun. [C.D. Cal. L.R. 54-2.2, 54-2.5](https://www.cacd.uscourts.gov/sites/default/files/documents/2025%20June%20LRs%20Chap%201.pdf#page=85) and [Fed. R. Civ. P. 54(d)(1)](https://www.uscourts.gov/sites/default/files/document/federal-rules-of-civil-procedure.pdf#page=99).
+
+Exclude February 2. Count every day from February 3, including weekends and Lincoln’s Birthday. Rule 6(d)’s three extra days do not apply to CM/ECF service under Rule 5(b)(2)(E). Day 14 falls on February 16, Washington’s Birthday. Rule 6 moves the deadline forward. Under firm policy we use February 17, the next day open on both judicial calendars. [Fed. R. Civ. P. 5(b)(2)(E)](https://www.uscourts.gov/sites/default/files/document/federal-rules-of-civil-procedure.pdf#page=28), [6(a)(1), (5), (6)(A), (d)](https://www.uscourts.gov/sites/default/files/document/federal-rules-of-civil-procedure.pdf#page=31), [district closure notice](https://www.cacd.uscourts.gov/sites/default/files/documents/2026-02-05%20Notice%20-%20Washington%27s%20Birthday.pdf) and [California court calendar](https://courts.ca.gov/about/court-holidays).
+
+Review the court’s Bill of Costs Handbook and check each item against 28 U.S.C. § 1920, L.R. 54-3 and the supporting records. Meet and confer promptly. State specific grounds for each disputed charge and represent that counsel conferred or made a good-faith effort to arrange a conference. The Clerk may tax unopposed allowable items as claimed. Complete CM/ECF filing before midnight Pacific, verify electronic service and separately serve anyone outside CM/ECF with proof. [C.D. Cal. L.R. 54-2 through 54-3](https://www.cacd.uscourts.gov/sites/default/files/documents/2025%20June%20LRs%20Chap%201.pdf#page=84), [5-3.2.1](https://www.cacd.uscourts.gov/sites/default/files/documents/2025%20June%20LRs%20Chap%201.pdf#page=24) and [5-4.6.1](https://www.cacd.uscourts.gov/sites/default/files/documents/2025%20June%20LRs%20Chap%201.pdf#page=34).
+
+**Legal uncertainty**
+
+Fed. R. Civ. P. 6(a)(6)(C) covers state-declared holidays when counting forward. California designates February 17, Lunar New Year, a state holiday but expressly excludes it from judicial holidays. Reading the federal rule to include all state holidays could extend the legal deadline to **February 18**. [Cal. Gov. Code § 6700(a)(4) and Cal. Code Civ. Proc. § 135](https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202520260AB268), [2026 state holiday dates](https://edd.ca.gov/en/Payroll_Taxes/State_Holidays).
+
+The Ninth Circuit emphasized state judicial calendars in [*In re Dwyer*](https://cdn.ca9.uscourts.gov/datastore/opinions/2005/10/12/0455044.pdf#page=4), 426 F.3d 1041, 1043–44 (9th Cir. 2005) (bankruptcy). [*Roe v. Rialto Unified School District*](https://law.justia.com/cases/federal/appellate-courts/ca9/22-55180/22-55180-2023-01-13.html), No. 22-55180, at 2 (9th Cir. Jan. 13, 2023) (unpublished), applied that reasoning under Rule 6. Both concerned a recognized judicial holiday. Neither resolves whether a holiday expressly excluded from that calendar counts. **File and serve by February 17 to avoid a timeliness dispute.**

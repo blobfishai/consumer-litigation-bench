@@ -30,18 +30,19 @@ from lab_core.tools.filesystem import evidence
 WORLD_VERSION = "5.0.0"
 ENVIRONMENT_TIER = "STATIC_DOSSIER_MCP_SANDBOX"
 
-ISO_DATE_RE = re.compile(r"\b(20(?:0\d|1\d|2[0-6]))-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])\b")
-LEGACY_ISO_DATE_RE = re.compile(r"\b(20(?:1[4-9]|2[0-6]))-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])\b")
-COMPACT_DATE_RE = re.compile(r"(20(?:1[4-9]|2[0-9]))[_-](0[1-9]|1[0-2])[_-](0[1-9]|[12]\d|3[01])")
+ISO_DATE_RE = re.compile(r"\b(20\d{2})-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])\b")
+ISO_DATE_V5_RE = re.compile(r"\b(20\d{2})-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])(?![0-9])")
+LEGACY_ISO_DATE_RE = re.compile(r"\b(20(?:1[4-9]|2\d|3\d))-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])\b")
+COMPACT_DATE_RE = re.compile(r"(20(?:1[4-9]|[2-9]\d))[_-](0[1-9]|1[0-2])[_-](0[1-9]|[12]\d|3[01])")
 EMAIL_DATE_HEADER_RE = re.compile(r"(?im)^date\s*:\s*([^\r\n]{6,80})$")
 US_MONTH_DATE_RE = re.compile(
     r"\b(jan(?:uary|\.)?|feb(?:ruary|\.)?|mar(?:ch|\.)?|apr(?:il|\.)?|may|jun(?:e|\.)?|"
     r"jul(?:y|\.)?|aug(?:ust|\.)?|sep(?:t(?:ember)?|\.)?|oct(?:ober|\.)?|nov(?:ember|\.)?|"
-    r"dec(?:ember|\.)?)\s+(0?[1-9]|[12]\d|3[01])(?:,\s*|\s+)(20(?:0\d|1\d|2[0-6]))\b",
+    r"dec(?:ember|\.)?)\s+(0?[1-9]|[12]\d|3[01])(?:,\s*|\s+)(20\d{2})\b",
     re.I,
 )
 US_SLASH_DATE_RE = re.compile(
-    r"\b(0?[1-9]|1[0-2])/(0?[1-9]|[12]\d|3[01])/(20(?:0\d|1\d|2[0-6]))\b"
+    r"\b(0?[1-9]|1[0-2])/(0?[1-9]|[12]\d|3[01])/(20\d{2})\b"
 )
 
 _MONTH_NUM = {
@@ -126,7 +127,7 @@ def _valid_iso_date(year: int, month: int, day: int) -> str | None:
 def _parse_email_date_value(raw: str) -> str | None:
     try:
         dt = parsedate_to_datetime(raw.strip())
-        if dt is not None and 2000 <= dt.year <= 2026:
+        if dt is not None and 2000 <= dt.year <= 2099:
             return dt.date().isoformat()
     except (TypeError, ValueError, IndexError, OverflowError):
         return None
@@ -152,18 +153,19 @@ def _infer_item_date(
             return f"{m2.group(1)}-{m2.group(2)}-{m2.group(3)}"
         return default_date
 
-    # World v4/v5 date inference: email Date: headers, ISO YYYY-MM-DD, US Month DD, YYYY, MM/DD/YYYY
+    # World v4/v5 date inference: email Date: headers, ISO YYYY-MM-DD (including ISO timestamps in v5), US Month DD, YYYY, MM/DD/YYYY
     if header_date:
         parsed = _parse_email_date_value(header_date)
         if parsed:
             return parsed
-    head = text_sample[:12000]
+    head = text_sample if mode == "v5" else text_sample[:12000]
     m_hdr = EMAIL_DATE_HEADER_RE.search(head[:4000])
     if m_hdr:
         parsed = _parse_email_date_value(m_hdr.group(1))
         if parsed:
             return parsed
-    m_iso = ISO_DATE_RE.search(head)
+    iso_pat = ISO_DATE_V5_RE if mode == "v5" else ISO_DATE_RE
+    m_iso = iso_pat.search(head)
     if m_iso:
         iso = _valid_iso_date(int(m_iso.group(1)), int(m_iso.group(2)), int(m_iso.group(3)))
         if iso:
@@ -261,6 +263,7 @@ class DatedWorld:
         self.opened_items: list[str] = []
         self.submission: dict[str, Any] | None = None
         self.submitted_deliverable_text: str = ""
+        self.submitted_artifacts: dict[str, bytes] = {}
 
         self._load_immutable_records(extra_docs=extra_docs or {}, synthetic_docs=merged_synth)
         self.world_sha256 = self._compute_world_digest()
@@ -279,11 +282,25 @@ class DatedWorld:
         else:
             import json
             cfg_dict = json.loads(Path(config_path_or_dict).read_text(encoding="utf-8"))
+        # Auto-select v5 full-document + ISO-timestamp date inference for all non-legacy configs,
+        # while preserving legacy v4 date inference for v3.1.2/v2.8.3 Public-50 / Private-1000 rollouts!
+        explicit_mode = cfg_dict.get("date_inference_mode")
+        if explicit_mode:
+            mode = str(explicit_mode)
+        elif (
+            cfg_dict.get("schema") == "legal_estate.world_config.v2"
+            and isinstance(cfg_dict.get("public_contract"), dict)
+            and cfg_dict["public_contract"].get("schema_version") == "2.0.0"
+        ):
+            mode = "v4"
+        else:
+            mode = "v5"
         return cls(
             task_dir=None,
             config=cfg_dict,
             documents_dir=Path(documents_dir),
             extra_docs=extra_docs,
+            date_inference_mode=mode,
         )
 
     def _load_immutable_records(
@@ -311,7 +328,11 @@ class DatedWorld:
                 raw = raw_override or b""
                 sp = {"page:1": raw.decode("utf-8", errors="replace")}
             digest = hashlib.sha256(raw).hexdigest()
-            sample = " ".join(str(v) for _, v in list(sp.items())[:12])
+            sample = (
+                " ".join(str(v) for _, v in sp.items())
+                if self.date_inference_mode == "v5"
+                else " ".join(str(v) for _, v in list(sp.items())[:12])
+            )
             kind = _classify_kind(
                 path if path is not None else Path(rel),
                 text_sample=sample,
@@ -320,7 +341,10 @@ class DatedWorld:
             hdr_date = sp.get("header:Date") if isinstance(sp, dict) else None
             override_dt = forced_date or self.document_dates.get(rel)
             if override_dt:
-                item_dt_str = override_dt
+                raw_ovr = str(override_dt).strip()
+                m_ovr = ISO_DATE_V5_RE.search(raw_ovr)
+                norm_ovr = _valid_iso_date(int(m_ovr.group(1)), int(m_ovr.group(2)), int(m_ovr.group(3))) if m_ovr else None
+                item_dt_str = norm_ovr or raw_ovr
                 date_inferred = True
             else:
                 sentinel = "__UNDATED__"
@@ -383,6 +407,7 @@ class DatedWorld:
         self.opened_items = []
         self.submission = None
         self.submitted_deliverable_text = ""
+        self.submitted_artifacts = {}
         return self.snapshot()
 
     def snapshot(self) -> WorldSnapshot:
@@ -443,7 +468,7 @@ class DatedWorld:
         return hits
 
     def state_summary(self) -> dict[str, Any]:
-        return {
+        out: dict[str, Any] = {
             "world_version": WORLD_VERSION,
             "environment_tier": ENVIRONMENT_TIER,
             "task_id": self.task_id,
@@ -461,4 +486,31 @@ class DatedWorld:
             "litigation_holds_count": len(self.litigation_holds),
             "matter_tracker_fields": len(self.matter_tracker),
             "submitted": self.submission is not None,
+        }
+        if self.submitted_artifacts:
+            out["submitted_artifacts"] = sorted(self.submitted_artifacts.keys())
+            out["submitted_artifacts_sha256"] = {
+                k: hashlib.sha256(v).hexdigest() for k, v in sorted(self.submitted_artifacts.items())
+            }
+        return out
+
+    def full_state_dict(
+        self,
+        *,
+        tool_calls_used: int = 0,
+        max_tool_calls: int = 240,
+        sql_calls: int = 0,
+    ) -> dict[str, Any]:
+        """Canonical complete world-state representation used identically for initial grading, HTTP persistence, and replay."""
+        return {
+            **self.state_summary(),
+            "tool_calls_used": int(tool_calls_used),
+            "max_tool_calls": int(max_tool_calls),
+            "sql_calls": int(sql_calls),
+            "sent_emails": list(self.sent_emails),
+            "privilege_log": dict(self.privilege_log),
+            "production_tags": dict(self.production_tags),
+            "litigation_holds": dict(self.litigation_holds),
+            "matter_tracker": dict(self.matter_tracker),
+            "tracker_write_log": list(self.tracker_writes),
         }

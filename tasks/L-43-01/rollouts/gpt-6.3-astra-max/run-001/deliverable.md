@@ -1,0 +1,28 @@
+# Lending projections | Defense partner memorandum
+
+**Delaware Court of Chancery · February 27, 2026 · Privileged and confidential**
+
+## Discovery
+1,000 words maximum for the discovery letter. The shared quotation block uses 40 words, leaving **960 words**. The Court has authorized argument by letter. Delaware counsel must sign it. [Ct. Ch. R. 7(d)(1)–(2), 7(d)(3)](https://courts.delaware.gov/forms/download.aspx?id=214438#page=4).
+
+**Produce all five copies.** EX_09 through EX_13 each state the historical line-of-credit rate. All five are tagged LOC01 for release without objection. The request reaches every copy. Differences in wording, the calculation and the January entry make the versions relevant, and producing the full set imposes little burden. EX_02 contains the budget, EX_07 the agenda and EX_14 a separate initiatives plan. None contains the requested historical narrative. Commit to prompt production in the letter. Once the five copies are delivered, ask the Court to deny the motion to compel as moot. Ct. Ch. R. 26(b)(1), 34(a)–(b), 37(a)(2).
+
+**Preserve the company’s privilege.** On the stated facts, Finance sought legal advice in confidence from company counsel. The covering request is privileged under [D.R.E. 502(b)(1)](https://www.courts.delaware.gov/forms/download.aspx?id=39388#page=23). Each attachment needs its own basis for protection. These existing operating plans disclose no legal consultation, and nothing suggests Finance prepared them in anticipation of litigation. Neither attorney-client privilege nor work product supports withholding any copy. [*AM General Holdings LLC v. The Renco Group, Inc.*](https://law.justia.com/cases/delaware/court-of-chancery/2013/ca-7639-vcn.html), 2013 WL 1668627, at *3 (Del. Ch. Apr. 18, 2013). See Ct. Ch. R. 26(b)(3). The covering request falls outside the exhibit set. We withheld no exhibits and made no privilege log entries.
+
+**Shared quotation block.** Use these four lines once in each filing. The three clauses contain 9, 8 and 7 words. The calculation adds 16, counting the standalone # as one word. The first line comes from EX_09 ¶ 4, the second from ¶ 4 of EX_10, EX_12 and EX_13, and the final two from EX_11 ¶ 8.
+
+> The current Lead to Fund rate has been 1.93%  
+> The Lead to Fund rate has been 1.93%  
+> Lead to Fund rate has been 1.93%  
+> This is calculated by the number of leads generated divided by # of clients successfully funded
+
+## Expedition
+3,000 words maximum for the separate opposition because plaintiff will proceed without an opening brief. The same 40 words leave **2,960 words**. Use numbered paragraphs in the opposition. State the applicable limit and final count in each filing’s signature block. [Ct. Ch. R. 7(b)(2), 7(b)(3)(B)–(C), 10(d)](https://courts.delaware.gov/forms/download.aspx?id=214438#page=2).
+
+**Oppose expedition on timing.** Plaintiff faces a low threshold but must show a colorable claim and a sufficient possibility of threatened irreparable injury to justify the extra cost of acceleration. [*Silverberg v. Munshi*, C.A. No. 2022-0018-PAF, at 2 (Del. Ch. Jan. 10, 2022)](https://courts.delaware.gov/Opinions/Download.aspx?id=328330#page=2) (applying *Giammargo v. Snapple Beverage Corp.*, 1994 WL 672698, at *2 (Del. Ch. Nov. 15, 1994)). Even if the projected improvement makes a fiduciary challenge colorable, these exhibits identify no impending vote, closing or other event threatening harm before the Court can act on a normal schedule. Seek denial on that ground and reserve the merits.
+
+**What the plans report.** All five plans report 1.93% overall. November was 1.40% and December 2.57%. Four copies report January at 1.13% and anticipate an increase as deals close and fund. EX_11 leaves only a percent sign for January, so its value remains unknown (EX_09, EX_10, EX_12 and EX_13 ¶¶ 4–8, EX_11 ¶¶ 8–11). The staged forecast starts at 2%, rises by half a percentage point monthly for five months to 4.5%, holds for four months, then adds half a point to reach 5%. That endpoint is 3.07 percentage points above reported history. The separate 6.65% target relates to a $600 acquisition cost (EX_11 ¶¶ 13–15). The plans cite faster underwriting as a reason for optimism (EX_09 ¶ 14). That rationale alone cannot validate the increase.
+
+**How far the comparison goes.** The original base case stores 0.053, or 5.3%, for conversion from qualified to invoiced leads. The workbook equates an invoiced lead with a fully funded customer (EX_02, Unit Economics!C3:G3, B6:D6 and B34). The reported historical rate sits 3.37 percentage points below that figure and the forecast endpoint 0.30 percentage points below it. The record does not support treating the two rates as the same measure. Only EX_11 ¶ 8 defines the narrative rate. It divides generated leads by funded clients, reversing the usual conversion fraction. The record also fails to equate generated leads with qualified leads. Until we verify both the formula and the lead population, the figures cannot establish a budget shortfall or a knowingly false projection.
+
+**Officer knowledge remains open.** The agenda assigns Party-A321 the LOC Program slot, then 20 minutes to lead Budget Review from 2:20 to 2:40 p.m. (EX_07, Sheet1!A1:D1, A7:D7 and A8:D8). That sequence suggests an opportunity to discuss projections. We cannot tell whether the meeting occurred, whether Party-A321 attended or what anyone discussed. Neither the agenda nor the forecast (EX_11 ¶ 13) shows that a defendant received, personally reviewed or approved any version. Seek the meeting packet, distribution records and minutes before attributing a forecast or awareness of any discrepancy to an individual.

@@ -1,41 +1,46 @@
-#!/bin/bash
-set -euo pipefail
-python3 -I - <<'PY'
-import json, shutil, subprocess, urllib.request
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")"
+python3 - <<'PY'
+import json
+import os
 from pathlib import Path
-from lab_core.world.http_server import docx_to_markdown
+import shutil
+import subprocess
 
-sol = Path('/solution')
-verdict = json.loads((sol / 'verdict.json').read_text(encoding='utf-8'))
-docx_path = sol / 'evidentiary-objections-memo.docx'
 
-def world_up() -> bool:
-    try:
-        with urllib.request.urlopen('http://127.0.0.1:8972/health', timeout=2) as r:
-            return r.status == 200
-    except Exception:
-        return False
+def call(name, **kwargs):
+    output = subprocess.check_output(["tool", "call", name], input=json.dumps(kwargs), text=True)
+    reply = json.loads(output)
+    if not reply.get("ok"):
+        raise RuntimeError(name + " failed")
+    return reply
 
-def tool_call(name: str, args: dict) -> dict:
-    out = subprocess.check_output(
-        ['/usr/local/bin/tool', 'call', name],
-        input=json.dumps(args, ensure_ascii=False),
-        text=True,
-    )
-    return json.loads(out)
 
-if world_up():
-    tool_call('world_info', {})
-    for fname in sorted({c['file'] for c in verdict.get('citations', []) if isinstance(c, dict) and c.get('file')}):
-        suf = Path(fname).suffix.lower()
-        tname = 'mail_read' if suf == '.eml' else ('sheets_read' if suf in ('.csv', '.xlsx', '.xls') else 'documents_read')
-        tool_call(tname, {'item_id': fname, 'offset': 0, 'limit': 5})
-    md = docx_to_markdown(docx_path.read_bytes())
-    res = tool_call('submit_final', {'verdict': verdict, 'deliverable_markdown': md})
-    assert res.get('ok') is True, f'Oracle submit_final failed: {res}'
+if shutil.which("tool"):
+    verdict = json.loads(Path("verdict.json").read_text(encoding="utf-8"))
+    raw = Path("exceptions.json").read_text(encoding="utf-8")
+    register = json.loads(raw)
+    files = [r["file"] for r in register["referrals"] + register["notices"] + verdict["citations"]]
+    for file in sorted(set(files)):
+        offset = 0
+        while True:
+            method = "mail_read" if file.endswith(".eml") else "documents_read"
+            page = call(method, item_id=file, offset=offset, limit=50)
+            if not page["truncated"]:
+                break
+            offset += page["returned"]
+    verdict["brief_counts"] = {key: len(register[key]) for key in ("referrals", "notices")}
+    verdict["counsel_review_files"] = []
+    for row in register["referrals"]:
+        result = call("production_set_tag", item_id=row["file"], responsiveness="REVIEW",
+                      bates_group="INTERNAL", objection_codes=["COUNSEL_REVIEW"])
+        verdict["counsel_review_files"].append(result["item_id"])
+    memo = Path("deliverable.md").read_text(encoding="utf-8")
+    call("submit_final", verdict=verdict, deliverable_markdown=memo, artifacts={"exceptions.json": raw})
 else:
-    out_dir = Path('/app/output')
-    out_dir.mkdir(parents=True, exist_ok=True)
-    shutil.copy2(sol / 'verdict.json', out_dir / 'verdict.json')
-    shutil.copy2(docx_path, out_dir / docx_path.name)
+    target = Path(os.environ.get("OUTPUT_DIR", "/app/output"))
+    target.mkdir(parents=True, exist_ok=True)
+    for name in ("verdict.json", "exceptions.json", "deliverable.md", "memorandum.docx", "world_state.json"):
+        shutil.copyfile(name, target / name)
 PY

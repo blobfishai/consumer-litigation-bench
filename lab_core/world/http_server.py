@@ -119,28 +119,111 @@ def docx_to_markdown(raw_docx: bytes) -> str:
 
 
 def _atomic_write_json(path: Path, payload: Any) -> None:
+    import tempfile
+
     path.parent.mkdir(parents=True, exist_ok=True)
-    tmp = path.with_suffix(path.suffix + ".tmp")
-    tmp.write_text(json.dumps(payload, indent=2, ensure_ascii=False, default=str) + "\n", encoding="utf-8")
-    os.replace(tmp, path)
+    raw = json.dumps(payload, indent=2, ensure_ascii=False, default=str) + "\n"
+    fd, tmp_name = tempfile.mkstemp(prefix=f".{path.name}.", suffix=".tmp", dir=str(path.parent))
+    tmp = Path(tmp_name)
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8") as fh:
+            fh.write(raw)
+        os.replace(tmp, path)
+    except BaseException:
+        try:
+            tmp.unlink(missing_ok=True)
+        except BaseException:
+            pass
+        raise
 
 
 def _atomic_write_bytes(path: Path, raw: bytes) -> None:
+    import tempfile
+
     path.parent.mkdir(parents=True, exist_ok=True)
-    tmp = path.with_suffix(path.suffix + ".tmp")
-    tmp.write_bytes(raw)
-    os.replace(tmp, path)
+    fd, tmp_name = tempfile.mkstemp(prefix=f".{path.name}.", suffix=".tmp", dir=str(path.parent))
+    tmp = Path(tmp_name)
+    try:
+        with os.fdopen(fd, "wb") as fh:
+            fh.write(raw)
+        os.replace(tmp, path)
+    except BaseException:
+        try:
+            tmp.unlink(missing_ok=True)
+        except BaseException:
+            pass
+        raise
 
 
 def _persist_world_state(server: LegalWorldMCPServer, state_dir: Path) -> None:
     world = server.world
+    reserved_sub = {
+        "verdict.json",
+        "deliverable.md",
+        "submitted-answer.json",
+        "world-state.json",
+        "tool-calls.json",
+        "grade.json",
+        "replay.json",
+        "result.json",
+        ".ds_store",
+        Path(str(world.deliverable or "memorandum.docx")).name.lower(),
+    }
+
+    def _is_valid_persisted_artifact_name(rel_name: Any) -> str | None:
+        if not isinstance(rel_name, str) or not rel_name:
+            return None
+        if rel_name != rel_name.strip():
+            return None
+        if any(ord(ch) < 32 or ord(ch) == 127 or (ch.isspace() and ch != " ") for ch in rel_name):
+            return None
+        clean_rel = Path(rel_name).name
+        if (
+            not clean_rel
+            or clean_rel in (".", "..")
+            or clean_rel != rel_name
+            or clean_rel.lower() in reserved_sub
+            or any(ch in clean_rel for ch in ('"', "'", "`", "/", "\\", ":", "\x00"))
+        ):
+            return None
+        return clean_rel
+
+    import unicodedata as _ud_http
+
+    reserved_sub_norm = {_ud_http.normalize("NFKC", r).casefold() for r in reserved_sub}
+    raw_arts = getattr(world, "submitted_artifacts", None) or {}
+    valid_arts: list[tuple[str, bytes]] = []
+    seen_norm_rel: set[str] = set()
+    for rel_name, raw_bytes in sorted(raw_arts.items()):
+        clean_rel = _is_valid_persisted_artifact_name(rel_name)
+        if clean_rel is not None and isinstance(raw_bytes, (bytes, bytearray)):
+            norm_rel = _ud_http.normalize("NFKC", clean_rel).casefold()
+            if norm_rel in reserved_sub_norm or norm_rel in seen_norm_rel:
+                continue
+            seen_norm_rel.add(norm_rel)
+            valid_arts.append((clean_rel, bytes(raw_bytes)))
+    cur_art_shas = {
+        clean_rel: hashlib.sha256(raw_bytes).hexdigest()
+        for clean_rel, raw_bytes in valid_arts
+    }
+
     tool_calls_out = []
     for rec in server.trace:
         args_clean = dict(rec.arguments)
-        if rec.tool == "submit_final" and isinstance(args_clean.get("deliverable_markdown"), str):
-            md_s = args_clean.pop("deliverable_markdown")
-            args_clean["deliverable_markdown_chars"] = len(md_s)
-            args_clean["deliverable_markdown_sha256"] = hashlib.sha256(md_s.encode("utf-8")).hexdigest()
+        # Compact accepted `submit_final` markdown/artifacts to digests (full accepted files live in deliverable.md & submission/)
+        # and persist canonical sanitized `verdict` so `tool-calls.json` matches `submission/verdict.json` & `submitted-answer.json`.
+        # Preserve rejected `submit_final` arguments verbatim so failed submission attempts replay deterministically!
+        if rec.tool == "submit_final" and rec.error is None:
+            if isinstance(world.submission, dict):
+                args_clean["verdict"] = world.submission
+            if isinstance(args_clean.get("deliverable_markdown"), str):
+                md_s = args_clean.pop("deliverable_markdown")
+                args_clean["deliverable_markdown_chars"] = len(md_s)
+                args_clean["deliverable_markdown_sha256"] = hashlib.sha256(md_s.encode("utf-8")).hexdigest()
+            if "artifacts" in args_clean:
+                args_clean.pop("artifacts")
+                if cur_art_shas:
+                    args_clean["artifacts_sha256"] = dict(cur_art_shas)
         tool_calls_out.append({
             "seq": rec.seq,
             "tool": rec.tool,
@@ -150,47 +233,306 @@ def _persist_world_state(server: LegalWorldMCPServer, state_dir: Path) -> None:
             "output_sha256": rec.output_sha256,
         })
 
-    state_obj = {
-        **world.state_summary(),
-        "tool_calls_used": len(server.trace),
-        "max_tool_calls": server.max_tool_calls,
-        "sql_calls": sum(1 for r in server.trace if r.tool == "sheets_query_sql"),
-        "sent_emails": list(world.sent_emails),
-        "privilege_log": dict(world.privilege_log),
-        "production_tags": dict(world.production_tags),
-        "litigation_holds": dict(world.litigation_holds),
-        "matter_tracker": dict(world.matter_tracker),
-        "tracker_write_log": list(world.tracker_writes),
+    state_obj = world.full_state_dict(
+        tool_calls_used=len(server.trace),
+        max_tool_calls=server.max_tool_calls,
+        sql_calls=sum(1 for r in server.trace if r.tool == "sheets_query_sql"),
+    )
+    if "submitted_artifacts_sha256" in state_obj and isinstance(state_obj["submitted_artifacts_sha256"], dict):
+        state_obj["submitted_artifacts_sha256"] = dict(cur_art_shas)
+    if "submitted_artifacts" in state_obj and isinstance(state_obj["submitted_artifacts"], list):
+        state_obj["submitted_artifacts"] = [clean_rel for clean_rel, _ in valid_arts]
+
+    tc_p = state_dir / "tool-calls.json"
+    ws_p = state_dir / "world-state.json"
+    sub_dir = state_dir / "submission"
+    sub_ans_p = state_dir / "submitted-answer.json"
+
+    def _commit_evidence_transaction(
+        *,
+        new_stage_dir: Path | None,
+        new_sub_ans_obj: dict[str, Any] | None,
+        remove_submission: bool,
+    ) -> None:
+        """Stage-then-rename transaction across `submission/`, `submitted-answer.json`, `tool-calls.json`, and `world-state.json`.
+
+        1) Stages ALL new JSON files into a sibling `.txn_stage_*` dir BEFORE modifying any live file (persistent ENOSPC
+           during staging leaves every live file 100% untouched!).
+        2) Moves live targets to `.txn_backup_*` via `os.replace` (rename-only, zero new disk allocation) and commits
+           staged replacements via `os.replace`. Any pre-commit error rolls back purely via `os.replace` (immune to ENOSPC)
+           and surfaces restoration failures explicitly.
+        3) Removes `.txn_backup_*` ONLY AFTER commit succeeds (never renaming a half-deleted backup back into place).
+        """
+        import shutil
+        import tempfile
+
+        txn_stage: Path | None = None
+        txn_backup: Path | None = None
+        backed_up: list[tuple[Path, Path]] = []  # (live_path, backup_path)
+        committed_new: list[Path] = []
+        try:
+            # Phase 1: Allocate temp dirs & stage ALL replacement JSON files before mutating any live evidence file!
+            txn_stage = Path(tempfile.mkdtemp(prefix=".txn_stage_", dir=str(state_dir)))
+            txn_backup = Path(tempfile.mkdtemp(prefix=".txn_backup_", dir=str(state_dir)))
+            staged_tc = txn_stage / "tool-calls.json"
+            staged_ws = txn_stage / "world-state.json"
+            staged_tc.write_text(json.dumps(tool_calls_out, indent=2, ensure_ascii=False, default=str) + "\n", encoding="utf-8")
+            staged_ws.write_text(json.dumps(state_obj, indent=2, ensure_ascii=False, default=str) + "\n", encoding="utf-8")
+            staged_sub_ans: Path | None = None
+            if new_sub_ans_obj is not None:
+                staged_sub_ans = txn_stage / "submitted-answer.json"
+                staged_sub_ans.write_text(json.dumps(new_sub_ans_obj, indent=2, ensure_ascii=False, default=str) + "\n", encoding="utf-8")
+
+            # Phase 2: Move existing live targets into backup dir via rename-only `os.replace` (zero disk allocation!)
+            if (new_stage_dir is not None or remove_submission) and sub_dir.exists():
+                bk_sub = txn_backup / "submission"
+                os.replace(sub_dir, bk_sub)
+                backed_up.append((sub_dir, bk_sub))
+            if (staged_sub_ans is not None or remove_submission) and sub_ans_p.exists():
+                bk_sa = txn_backup / "submitted-answer.json"
+                os.replace(sub_ans_p, bk_sa)
+                backed_up.append((sub_ans_p, bk_sa))
+            if tc_p.exists():
+                bk_tc = txn_backup / "tool-calls.json"
+                os.replace(tc_p, bk_tc)
+                backed_up.append((tc_p, bk_tc))
+            if ws_p.exists():
+                bk_ws = txn_backup / "world-state.json"
+                os.replace(ws_p, bk_ws)
+                backed_up.append((ws_p, bk_ws))
+
+            # Phase 3: Commit all staged replacements via rename-only `os.replace` (zero disk allocation!)
+            if new_stage_dir is not None:
+                os.replace(new_stage_dir, sub_dir)
+                committed_new.append(sub_dir)
+            if staged_sub_ans is not None:
+                os.replace(staged_sub_ans, sub_ans_p)
+                committed_new.append(sub_ans_p)
+            os.replace(staged_tc, tc_p)
+            committed_new.append(tc_p)
+            os.replace(staged_ws, ws_p)
+            committed_new.append(ws_p)
+        except BaseException as primary_exc:
+            rollback_errors: list[str] = []
+            # Remove any newly committed targets back out of the way (rename into txn_stage so zero disk allocation needed!)
+            for idx_c, c_path in enumerate(reversed(committed_new)):
+                if txn_stage is None:
+                    rollback_errors.append(f"undo_{c_path.name}:missing_txn_stage")
+                    continue
+                try:
+                    os.replace(c_path, txn_stage / f".aborted_{idx_c}_{c_path.name}")
+                except BaseException as rb_exc:
+                    rollback_errors.append(f"undo_{c_path.name}:{rb_exc}")
+            # Restore ALL backed-up originals strictly via `os.replace` (zero new file allocations -> works under ENOSPC!)
+            all_restored = True
+            for live_p, bk_p in reversed(backed_up):
+                try:
+                    os.replace(bk_p, live_p)
+                except BaseException as rb_exc:
+                    all_restored = False
+                    rollback_errors.append(f"restore_{live_p.name}:{rb_exc}")
+            if txn_stage is not None:
+                try:
+                    shutil.rmtree(txn_stage, ignore_errors=True)
+                except BaseException:
+                    pass
+            if new_stage_dir is not None:
+                try:
+                    shutil.rmtree(new_stage_dir, ignore_errors=True)
+                except BaseException:
+                    pass
+            if txn_backup is not None and all_restored:
+                try:
+                    shutil.rmtree(txn_backup, ignore_errors=True)
+                except BaseException:
+                    pass
+            if rollback_errors:
+                raise RuntimeError(f"transaction_rollback_failed:{rollback_errors}") from primary_exc
+            raise
+        else:
+            # Commit is durable and 100% consistent: non-throwing cleanup so post-commit errors never diverge memory/disk!
+            for _cleanup_dir in (txn_stage, txn_backup):
+                if _cleanup_dir is not None:
+                    try:
+                        shutil.rmtree(_cleanup_dir, ignore_errors=True)
+                    except BaseException:
+                        pass
+
+    if not isinstance(world.submission, dict):
+        _commit_evidence_transaction(
+            new_stage_dir=None,
+            new_sub_ans_obj=None,
+            remove_submission=True,
+        )
+        return
+
+    # Always synchronize submission/ atomically with the CURRENT world.submission + submitted_artifacts
+    # so resetting & re-persisting into the same state_dir never leaves stale verdicts or artifacts!
+    cur_md_bytes = (world.submitted_deliverable_text or "").encode("utf-8")
+    cur_md_sha = hashlib.sha256(cur_md_bytes).hexdigest()
+    cur_verdict_bytes = (
+        json.dumps(world.submission, indent=2, ensure_ascii=False, default=str) + "\n"
+    ).encode("utf-8")
+
+    def _json_exact_eq_http(a: Any, b: Any) -> bool:
+        if type(a) is not type(b):
+            return False
+        if isinstance(a, dict):
+            return a.keys() == b.keys() and all(_json_exact_eq_http(a[k], b[k]) for k in a)
+        if isinstance(a, list):
+            return len(a) == len(b) and all(_json_exact_eq_http(x, y) for x, y in zip(a, b))
+        return a == b
+
+    def _docx_content_signature(raw_zip: bytes) -> tuple[bytes, str] | None:
+        import io
+        import xml.etree.ElementTree as ET
+        import zipfile
+
+        try:
+            with zipfile.ZipFile(io.BytesIO(raw_zip), "r") as zf:
+                doc_xml = zf.read("word/document.xml")
+                title = ""
+                if "docProps/core.xml" in zf.namelist():
+                    root = ET.fromstring(zf.read("docProps/core.xml"))
+                    for elem in root.iter():
+                        if elem.tag.endswith("}title") or elem.tag == "title":
+                            title = (elem.text or "").strip()
+                            break
+                return doc_xml, title
+        except Exception:
+            return None
+
+    expected_raw_docx = _markdown_to_docx_bytes(
+        world.submitted_deliverable_text, world.submission, world.task_id
+    )
+    expected_docx_sig = _docx_content_signature(expected_raw_docx)
+
+    verdict_p = sub_dir / "verdict.json"
+    deliv_docx_p = sub_dir / world.deliverable
+    deliv_md_p = sub_dir / "deliverable.md"
+    expected_sub_files = {"verdict.json", "deliverable.md", world.deliverable, *{rel for rel, _ in valid_arts}}
+    already_synced = False
+    if sub_ans_p.is_file() and verdict_p.is_file() and deliv_docx_p.is_file() and deliv_md_p.is_file():
+        try:
+            prev_sub = json.loads(sub_ans_p.read_text(encoding="utf-8"))
+            actual_sub_entries = {p.relative_to(sub_dir).as_posix() for p in sub_dir.rglob("*")}
+            disk_docx_bytes = deliv_docx_p.read_bytes()
+            disk_docx_sha = hashlib.sha256(disk_docx_bytes).hexdigest()
+            disk_docx_sig = _docx_content_signature(disk_docx_bytes)
+            docx_content_synced = (
+                expected_docx_sig is not None
+                and disk_docx_sig is not None
+                and disk_docx_sig == expected_docx_sig
+            )
+            expected_sub_ans = {
+                "answer_submitted": True,
+                "verdict": world.submission,
+                "deliverable_file": world.deliverable,
+                "deliverable_sha256": disk_docx_sha,
+                "deliverable_markdown_sha256": cur_md_sha,
+                "deliverable_markdown_chars": len(world.submitted_deliverable_text or ""),
+                "submitted_artifacts": [clean_rel for clean_rel, _ in valid_arts],
+                "submitted_artifact_sha256s": cur_art_shas,
+            }
+            if (
+                docx_content_synced
+                and isinstance(prev_sub, dict)
+                and _json_exact_eq_http(prev_sub, expected_sub_ans)
+                and actual_sub_entries == expected_sub_files
+                and verdict_p.read_bytes() == cur_verdict_bytes
+                and hashlib.sha256(deliv_md_p.read_bytes()).hexdigest() == cur_md_sha
+                and all(
+                    (sub_dir / rel).is_file()
+                    and hashlib.sha256((sub_dir / rel).read_bytes()).hexdigest() == cur_art_shas[rel]
+                    for rel, _ in valid_arts
+                )
+            ):
+                already_synced = True
+        except Exception:
+            already_synced = False
+
+    if already_synced:
+        _commit_evidence_transaction(
+            new_stage_dir=None,
+            new_sub_ans_obj=None,
+            remove_submission=False,
+        )
+        return
+
+    import shutil
+    import tempfile
+
+    # Stage complete replacement submission directory FIRST before entering the rename-only transaction!
+    # Write directly inside the private `stage_dir` (no sibling `.tmp` filenames that could collide with `<name>.tmp` artifacts).
+    stage_dir = Path(tempfile.mkdtemp(prefix=".submission_stage_", dir=str(state_dir)))
+    try:
+        (stage_dir / "verdict.json").write_text(
+            json.dumps(world.submission, indent=2, ensure_ascii=False, default=str) + "\n",
+            encoding="utf-8",
+        )
+        (stage_dir / world.deliverable).write_bytes(expected_raw_docx)
+        (stage_dir / "deliverable.md").write_bytes((world.submitted_deliverable_text or "").encode("utf-8"))
+        persisted_artifacts: list[str] = []
+        for clean_rel, raw_bytes in valid_arts:
+            (stage_dir / clean_rel).write_bytes(raw_bytes)
+            persisted_artifacts.append(clean_rel)
+        persisted_docx_sha = hashlib.sha256((stage_dir / world.deliverable).read_bytes()).hexdigest()
+        new_sub_ans = {
+            "answer_submitted": True,
+            "verdict": world.submission,
+            "deliverable_file": world.deliverable,
+            "deliverable_sha256": persisted_docx_sha,
+            "deliverable_markdown_chars": len(world.submitted_deliverable_text),
+            "deliverable_markdown_sha256": cur_md_sha,
+            "submitted_artifacts": persisted_artifacts,
+            "submitted_artifact_sha256s": cur_art_shas,
+        }
+    except BaseException:
+        try:
+            shutil.rmtree(stage_dir, ignore_errors=True)
+        except BaseException:
+            pass
+        raise
+
+    _commit_evidence_transaction(
+        new_stage_dir=stage_dir,
+        new_sub_ans_obj=new_sub_ans,
+        remove_submission=False,
+    )
+
+
+def _snapshot_server_state(mcp_server: LegalWorldMCPServer) -> dict[str, Any]:
+    import copy
+
+    w = mcp_server.world
+    return {
+        "trace": list(mcp_server.trace),
+        "sent_emails": copy.deepcopy(w.sent_emails),
+        "tracker_writes": copy.deepcopy(w.tracker_writes),
+        "privilege_log": copy.deepcopy(w.privilege_log),
+        "production_tags": copy.deepcopy(w.production_tags),
+        "litigation_holds": copy.deepcopy(w.litigation_holds),
+        "matter_tracker": copy.deepcopy(w.matter_tracker),
+        "opened_items": list(w.opened_items),
+        "submission": copy.deepcopy(w.submission),
+        "submitted_deliverable_text": w.submitted_deliverable_text,
+        "submitted_artifacts": dict(w.submitted_artifacts),
     }
 
-    _atomic_write_json(state_dir / "tool-calls.json", tool_calls_out)
-    _atomic_write_json(state_dir / "world-state.json", state_obj)
 
-    if isinstance(world.submission, dict):
-        sub_dir = state_dir / "submission"
-        verdict_p = sub_dir / "verdict.json"
-        if not verdict_p.is_file():
-            _atomic_write_json(verdict_p, world.submission)
-            raw_docx = _markdown_to_docx_bytes(
-                world.submitted_deliverable_text, world.submission, world.task_id
-            )
-            _atomic_write_bytes(sub_dir / world.deliverable, raw_docx)
-            _atomic_write_bytes(
-                sub_dir / "deliverable.md",
-                (world.submitted_deliverable_text or "").encode("utf-8"),
-            )
-            _atomic_write_json(
-                state_dir / "submitted-answer.json",
-                {
-                    "verdict": world.submission,
-                    "deliverable_file": world.deliverable,
-                    "deliverable_sha256": hashlib.sha256(raw_docx).hexdigest(),
-                    "deliverable_markdown_chars": len(world.submitted_deliverable_text),
-                    "deliverable_markdown_sha256": hashlib.sha256(
-                        (world.submitted_deliverable_text or "").encode("utf-8")
-                    ).hexdigest(),
-                },
-            )
+def _restore_server_state(mcp_server: LegalWorldMCPServer, snap: dict[str, Any]) -> None:
+    w = mcp_server.world
+    mcp_server.trace = list(snap["trace"])
+    w.sent_emails = snap["sent_emails"]
+    w.tracker_writes = snap["tracker_writes"]
+    w.privilege_log = snap["privilege_log"]
+    w.production_tags = snap["production_tags"]
+    w.litigation_holds = snap["litigation_holds"]
+    w.matter_tracker = snap["matter_tracker"]
+    w.opened_items = snap["opened_items"]
+    w.submission = snap["submission"]
+    w.submitted_deliverable_text = snap["submitted_deliverable_text"]
+    w.submitted_artifacts = snap["submitted_artifacts"]
 
 
 def make_http_server(
@@ -205,6 +547,7 @@ def make_http_server(
     mcp_server = LegalWorldMCPServer(world, max_tool_calls=max_tool_calls)
     tools = mcp_server.list_tools()
     lock = threading.Lock()
+    closed_event = threading.Event()
     _persist_world_state(mcp_server, state_dir)
 
     class Handler(BaseHTTPRequestHandler):
@@ -327,8 +670,32 @@ def make_http_server(
                 tname = str(params.get("name") or "")
                 targs = params.get("arguments") if isinstance(params.get("arguments"), dict) else {}
                 with lock:
+                    if closed_event.is_set():
+                        self._send(
+                            503,
+                            {
+                                "jsonrpc": "2.0",
+                                "id": rid,
+                                "error": {"code": -32001, "message": "server_shutting_down"},
+                            },
+                            close=True,
+                        )
+                        return
+                    snap = _snapshot_server_state(mcp_server)
                     out = mcp_server.call_tool(tname, targs)
-                    _persist_world_state(mcp_server, state_dir)
+                    try:
+                        _persist_world_state(mcp_server, state_dir)
+                    except Exception as exc:
+                        _restore_server_state(mcp_server, snap)
+                        self._send(
+                            500,
+                            {
+                                "jsonrpc": "2.0",
+                                "id": rid,
+                                "error": {"code": -32000, "message": f"persistence_failed: {exc}"},
+                            },
+                        )
+                        return
                 res = {
                     "content": [{"type": "text", "text": json.dumps(out, ensure_ascii=False, default=str)}],
                     "isError": out.get("ok") is not True,
@@ -342,6 +709,24 @@ def make_http_server(
 
     httpd = ThreadingHTTPServer(("127.0.0.1", port), Handler)
     httpd.daemon_threads = True
+
+    def _freeze_and_drain() -> None:
+        """Stop accepting new requests, reject late tools/call mutations, and drain any in-flight tool handler before cleanup."""
+        closed_event.set()
+        try:
+            httpd.shutdown()
+        finally:
+            try:
+                httpd.server_close()
+            except Exception:
+                pass
+            # Acquire & release `lock` to guarantee any in-flight `tools/call` handler has fully completed!
+            with lock:
+                pass
+
+    httpd._world_lock = lock  # type: ignore[attr-defined]
+    httpd._closed_event = closed_event  # type: ignore[attr-defined]
+    httpd.freeze_and_drain = _freeze_and_drain  # type: ignore[attr-defined]
     return httpd, mcp_server
 
 
@@ -546,6 +931,20 @@ def render_test_sh(view: str = "view_a_base") -> str:
         "mkdir -p /logs/verifier\n"
         "rm -f /logs/verifier/reward.txt /logs/verifier/reward.json\n"
         "echo 0 > /logs/verifier/reward.txt\n"
+        "if [ -f /tests/verify_task.py ]; then\n"
+        "  DOCS_DIR=/opt/world/documents\n"
+        "  [ -d \"$DOCS_DIR\" ] || DOCS_DIR=/app/documents\n"
+        "  SUB_DIR=/var/lib/world/submission\n"
+        "  [ -d \"$SUB_DIR\" ] || SUB_DIR=/app/output\n"
+        "  python3 -I -B /tests/verify_task.py \\\n"
+        "    --tests-dir /tests \\\n"
+        "    --docs-dir \"$DOCS_DIR\" \\\n"
+        "    --submission-dir \"$SUB_DIR\" \\\n"
+        "    --world-state /var/lib/world/world-state.json \\\n"
+        "    --out-reward /logs/verifier/reward.txt \\\n"
+        "    --out-json /logs/verifier/reward.json\n"
+        "  exit 0\n"
+        "fi\n"
         "python3 -I -B - <<'PY'\n"
         "import hashlib, json, shutil, tempfile\n"
         "from pathlib import Path\n"

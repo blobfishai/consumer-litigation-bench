@@ -1,0 +1,42 @@
+# Filing
+
+**FTC litigation team · Internal work product · February 12, 2026**
+
+**Hold the motion.** The approval email and reported calls could reasonably suggest a loan. The written card terms support a competing inference. We need better evidence of what the advisor said and when the applicant saw those terms. Both briefs also exceed the ordinary limits.
+
+Only the deceptive funding representations claim is at issue. All other claims and remedies remain for trial. The Eastern District of Texas expressly treats partial summary judgment as **non-dispositive** for page limits. The additional aggregate limits apply only to multiple summary judgment motions. [E.D. Tex. Local Rule CV-7(a)(1)–(3)](https://txed.uscourts.gov/?q=rules-orders&title=2025).
+
+| Brief | Limit | Planned | Cut |
+|---|---:|---:|---:|
+| Opening | 15 | 26 | 11 |
+| Reply | 5 | 8 | 3 |
+
+The opening counts eight argument pages plus all 18 physical pages of `EX_12_record.pdf`, including enclosures and separators. The reply counts two argument pages plus six inline analyses. Separate exhibit copies are excluded.
+
+Delete the reproduction and six analyses. That leaves seven pages available within the opening limit for the issues, a **Statement of Undisputed Material Facts** and any further argument. Combine the motion and brief. File a separate searchable, editable proposed order and only relevant exhibit excerpts, citing pages and lines where available. Partial summary judgment requires neither a conference nor a conference certificate. [Local Rules CV-5(a)(6), CV-7(a)–(c), (i)(3) and CV-56(a), (c)–(d)](https://txed.uscourts.gov/?q=rules-orders&title=2025).
+
+**File and serve the reply by 5 p.m. Central on Thursday, February 26, 2026.** Exclude the February 19 service date and count seven calendar days, including the weekend. Rule 6(d) adds no time for CM/ECF service. Filing remains timely before midnight Central, but the district deems filings after 5 p.m. served the next day. Respond only to issues raised in opposition. The court may rule sooner. [Local Rules CV-5(a)(3)(C)–(D) and CV-7(f)](https://txed.uscourts.gov/?q=rules-orders&title=2025) and [Fed. R. Civ. P. 5(b)(2)(E), 6(a), (d)](https://www.uscourts.gov/sites/default/files/document/federal-rules-of-civil-procedure.pdf#page=28).
+
+# Proof
+
+The FTC bears the trial burden. To win now, it must establish every element without genuine material dispute and show entitlement to judgment as a matter of law. The court draws reasonable inferences for the defense and cannot weigh credibility. [Fed. R. Civ. P. 56(a), (c)](https://www.uscourts.gov/sites/default/files/document/federal-rules-of-civil-procedure.pdf#page=101), [18 F.4th 157, 160 (5th Cir. 2021)](https://www.ca5.uscourts.gov/opinions/pub/20/20-11247-CV0.pdf#page=4) and [477 U.S. 242, 255 (1986)](https://www.law.cornell.edu/supremecourt/text/477/242).
+
+Section 5 reaches material misrepresentations and omissions in or affecting commerce. Assess whether the net impression would likely mislead reasonable applicants under the circumstances and affect their choice. Preserve the argument that the initial pitch itself misled. Later disclosures do not automatically cure it. [FTC Act § 5(a)(1), 15 U.S.C. § 45(a)(1)](https://www.law.cornell.edu/uscode/text/15/45) and [FTC Policy Statement on Deception, pp. 1–7](https://www.ftc.gov/sites/default/files/attachments/training-materials/policy_deception.pdf). A Fifth Circuit panel questioned reliance on later disclosures but left the issue open. [538 F. App’x 488, 489–90 (5th Cir. 2013) (unpublished)](https://www.ca5.uscourts.gov/Opinions/unpub/12/12-10520.0.wpd.pdf#page=2).
+
+**The pitch.** The applicant sought a $75,000 loan to buy a tractor-trailer for a new trucking business the applicant’s son planned to start. After a personal-loan referral in April 2023, the applicant received an “APPROVED” email and recalls an advisor offering about $100,000 in funding for the truck. The email identifies no product. The applicant recalls $795 plus roughly 9%, questions about existing cards and no warning that new cards would supply the funds. Avoid claiming an express cash-loan guarantee. (`EX_12_record.pdf`, pp. 1–2, 7, 15.)
+
+The applicant reports at least seven personal and business cards. Staff allegedly waited until after payment to explain how to write a check to oneself against a card limit less 3%, transfer the balance and repeat. The applicant rejected that plan and sold stock to buy the truck. Cash access, fees and revolving debt would matter to a buyer needing usable proceeds. (`EX_12_record.pdf`, pp. 2–4.)
+
+**The defense.** Attachment B estimates $40,000–$60,000 through four to six unsecured business and standard cards with line-of-credit capability. It describes introductory rates and optional services and disclaims any guaranteed amount. The applicant recalls being taken straight to electronic signature, first getting a readable copy during the chargeback and never discussing add-ons. The dispute letter admits some electronic signing but denies prior receipt of the questionnaire and questions the initials. Clarify what appeared on screen and why the letter lists two retained cards where the declaration mentions one. (`EX_12_record.pdf`, pp. 2–4, 9–13, 15–16.)
+
+**No exhibit establishes that this applicant completed the questionnaire and knowingly approved card funding.** The standalone agreement and questionnaire date to December 2022, four months before the application. The questionnaire describes unsecured card applications and typically easier cash access on standard cards while preserving introductory rates. It conditions the custom liquidation plan on full payment including that option and describes possible 0–5% conversion fees. Its full-time executive profile conflicts with the applicant’s semi-retirement. The redacted forms establish neither identity nor forgery. (`EX_13_record.pdf`, pp. 1–4. `EX_14_record.pdf`, pp. 2–5, 7–8. `EX_12_record.pdf`, pp. 4–5, 15.)
+
+**The charge.** Consultation fees turn on total funding approved. The standalone agreement’s § 2 specifies 11.99% below $50,000 and 9.99% above $50,001. Client termination costs $495 within 48 hours and $995 afterward. (`EX_13_record.pdf`, pp. 1–3. Compare `EX_12_record.pdf`, pp. 9–11.)
+
+The applicant attributes an $84,500 base to the provider and reports receiving $54,800 in cards. At the same upper rate of 9.99%, these yield $8,441.55 and $5,474.52 respectively, a **$2,967.03 difference** before caps, add-ons or adjustments. Neither equals the **$9,353.22** challenged in writing. Approvals may exceed receipts, so the calculation cannot establish an overcharge. Reconcile issuer approvals, changes and cancellations with the itemized invoice, applicant-specific billing cap, add-on selections, payment ledger and chargeback outcome. (`EX_12_record.pdf`, pp. 3–4, 10, 12–13, 15–16.)
+
+**None of the six recordings can presently prove the pitch.** Source hash prefixes, sizes and durations distinguish six MP3s despite reused exhibit numbers. The inspections provide no embedded recording time, speaker identities, applicant link or spoken words. All six audits were tagged internally for source authentication. See `evidence.json` for the filenames and each audit’s lines 3–4, 7 and 12 for the metadata.
+
+Obtain the vault originals, verify full hashes and chain of custody, match call logs to the application, and use custodian and participant testimony to establish capture, dates and voices. Check time-coded transcripts against complete audio, including any qualifications. Establish employment and scope for advisor statements offered as party admissions. [Fed. R. Evid. 106, 801(d)(2)(D), 901(a), (b)(1), (5), (9) and 1002–03](https://www.uscourts.gov/sites/default/files/document/federal-rules-of-evidence.pdf).
+
+**Before moving**, obtain a legible signed and dated declaration and take testimony from the applicant, son and advisor. Firsthand testimony can establish the pitch independently of recordings. Collect the original email, scripts and comparable calls. Recover the applicant’s actual agreement, questionnaire and electronic delivery, viewing and signing logs. Identify who saw and signed each version and when relative to applications and payment. Reassess once the critical facts can be shown in admissible form. [Rule 56(c)(2), (4)](https://www.law.cornell.edu/rules/frcp/rule_56) and [28 U.S.C. § 1746](https://www.law.cornell.edu/uscode/text/28/1746).

@@ -3,6 +3,20 @@ set -eu
 mkdir -p /logs/verifier
 rm -f /logs/verifier/reward.txt /logs/verifier/reward.json
 echo 0 > /logs/verifier/reward.txt
+if [ -f /tests/verify_task.py ]; then
+  DOCS_DIR=/opt/world/documents
+  [ -d "$DOCS_DIR" ] || DOCS_DIR=/app/documents
+  SUB_DIR=/var/lib/world/submission
+  [ -d "$SUB_DIR" ] || SUB_DIR=/app/output
+  python3 -I -B /tests/verify_task.py \
+    --tests-dir /tests \
+    --docs-dir "$DOCS_DIR" \
+    --submission-dir "$SUB_DIR" \
+    --world-state /var/lib/world/world-state.json \
+    --out-reward /logs/verifier/reward.txt \
+    --out-json /logs/verifier/reward.json
+  exit 0
+fi
 python3 -I -B - <<'PY'
 import hashlib, json, shutil, tempfile
 from pathlib import Path
